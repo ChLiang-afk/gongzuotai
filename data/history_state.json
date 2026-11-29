@@ -1,6 +1,6 @@
 [
   {
-    "timestamp": "2026-11-29 10:46",
+    "timestamp": "2026-11-29 10:50",
     "pinned": [],
     "fin": [
       {
@@ -44,7 +44,7 @@
         "color": "#f26522",
         "live": true,
         "fin": true,
-        "updated": "2026-11-29 10:46",
+        "updated": "2026-11-29 10:50",
         "items": [
           {
             "t": "韩国11月家庭贷款连续第二个月增长",
@@ -111,7 +111,7 @@
     ]
   },
   {
-    "timestamp": "2026-11-29 10:50",
+    "timestamp": "2026-11-29 11:20",
     "pinned": [],
     "fin": [
       {
@@ -155,17 +155,22 @@
         "color": "#f26522",
         "live": true,
         "fin": true,
-        "updated": "2026-11-29 10:50",
+        "updated": "2026-11-29 11:20",
         "items": [
+          {
+            "t": "英国就业及养老金部遭网络攻击，部分线上服务暂停",
+            "c": "公积金个税",
+            "u": "https://finance.sina.com.cn/7x24/2026-11-29/doc-inkakint0697102.shtml"
+          },
+          {
+            "t": "韩国央行：半导体红利将从明年开始支撑内需",
+            "c": "信贷政策",
+            "u": "https://finance.sina.com.cn/7x24/2026-11-29/doc-inkakinr3919974.shtml"
+          },
           {
             "t": "韩国11月家庭贷款连续第二个月增长",
             "c": "信贷政策",
             "u": "https://finance.sina.com.cn/7x24/2026-11-29/doc-inkakcei0087191.shtml"
-          },
-          {
-            "t": "泰国央行行长：泰铢贬值并非主要担忧",
-            "c": "信贷政策",
-            "u": "https://finance.sina.com.cn/7x24/2026-11-29/doc-inkakceq4354828.shtml"
           }
         ]
       },
