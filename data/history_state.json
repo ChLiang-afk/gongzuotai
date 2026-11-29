@@ -1,6 +1,6 @@
 [
   {
-    "timestamp": "2026-11-29 07:50",
+    "timestamp": "2026-11-29 08:20",
     "pinned": [],
     "fin": [
       {
@@ -44,17 +44,17 @@
         "color": "#f26522",
         "live": true,
         "fin": true,
-        "updated": "2026-11-28 21:50",
+        "updated": "2026-11-29 08:20",
         "items": [
           {
-            "t": "澳门金管局：截至今年9月底 发行或挂牌上市债券累计近1.2万亿等值澳门元",
+            "t": "航行警告！渤海海峡黄海北部执行军事任务",
             "c": "监管处罚",
-            "u": "https://finance.sina.com.cn/7x24/2026-11-28/doc-inkahzsv0411307.shtml"
+            "u": "https://finance.sina.com.cn/7x24/2026-11-29/doc-inkakcei0050463.shtml"
           },
           {
-            "t": "联合富达银行被关闭，成美国两年来最大规模银行倒闭事件",
-            "c": "信贷政策",
-            "u": "https://finance.sina.com.cn/7x24/2026-11-28/doc-inkahzsv0398586.shtml"
+            "t": "AI或已在密码学领域取得重大突破 专家警告全球安全风险",
+            "c": "监管处罚",
+            "u": "https://finance.sina.com.cn/7x24/2026-11-29/doc-inkakcei0044172.shtml"
           }
         ]
       },
@@ -111,7 +111,7 @@
     ]
   },
   {
-    "timestamp": "2026-11-29 08:20",
+    "timestamp": "2026-11-29 08:50",
     "pinned": [],
     "fin": [
       {
@@ -155,8 +155,13 @@
         "color": "#f26522",
         "live": true,
         "fin": true,
-        "updated": "2026-11-29 08:20",
+        "updated": "2026-11-29 08:50",
         "items": [
+          {
+            "t": "泰国央行行长：泰铢贬值并非主要担忧",
+            "c": "信贷政策",
+            "u": "https://finance.sina.com.cn/7x24/2026-11-29/doc-inkakceq4354828.shtml"
+          },
           {
             "t": "航行警告！渤海海峡黄海北部执行军事任务",
             "c": "监管处罚",
