@@ -1,116 +1,5 @@
 [
   {
-    "timestamp": "2026-11-30 08:20",
-    "pinned": [],
-    "fin": [
-      {
-        "name": "财联社",
-        "rank": "电报",
-        "color": "#c0392b",
-        "live": true,
-        "fin": true,
-        "updated": "2026-11-15 08:22",
-        "items": [
-          {
-            "t": "中信建投：预计2027年实际利率进一步上行空间有限 金价有望震荡上行",
-            "c": "信贷政策",
-            "u": "https://www.cls.cn/detail/2534563"
-          },
-          {
-            "t": "美联储柯林斯称，鉴于通胀和就业数据，美联储可能不得不比近期预期更多地加息。",
-            "c": "信贷政策",
-            "u": "https://www.cls.cn/detail/2534562"
-          }
-        ]
-      },
-      {
-        "name": "腾讯新闻",
-        "rank": "热点榜",
-        "color": "#0052d9",
-        "live": true,
-        "fin": true,
-        "updated": "2026-11-14 21:53",
-        "items": [
-          {
-            "t": "证监会主席吴清在首届中国资本市场学术年会开幕式上致辞",
-            "c": "信贷政策",
-            "u": "https://news.qq.com/rain/a/20261114A084XE00"
-          }
-        ]
-      },
-      {
-        "name": "新浪财经",
-        "rank": "7×24快讯",
-        "color": "#f26522",
-        "live": true,
-        "fin": true,
-        "updated": "2026-11-30 08:20",
-        "items": [
-          {
-            "t": "中国央行本周逆回购和国库现金定存到期资金合计近1.4万亿元",
-            "c": "信贷政策",
-            "u": "https://finance.sina.com.cn/7x24/2026-11-30/doc-inkanhct3338198.shtml"
-          }
-        ]
-      },
-      {
-        "name": "36氪热榜",
-        "rank": "热榜",
-        "color": "#0056ff",
-        "live": true,
-        "fin": true,
-        "updated": "2026-11-28 20:50",
-        "items": [
-          {
-            "t": "“打不过，”马斯克公开认输AI模型之争，向员工承认“落后于对手”，警告浪费...",
-            "c": "监管处罚",
-            "u": "https://www.36kr.com/p/4087944117123713"
-          }
-        ]
-      },
-      {
-        "name": "虎嗅",
-        "rank": "热榜",
-        "color": "#b8860b",
-        "live": true,
-        "fin": true,
-        "updated": "2026-11-30 07:50",
-        "items": [
-          {
-            "t": "一些国家正在考虑禁止智能眼镜，如Meta的产品，本文将探讨从澳大利亚和犹他...",
-            "c": "监管处罚",
-            "u": "https://www.huxiu.com/moment/1301020.html"
-          },
-          {
-            "t": "银行理财大面积回撤，网友集中“晒惨”",
-            "c": "信贷政策",
-            "u": "https://www.huxiu.com/moment/1301012.html"
-          }
-        ]
-      },
-      {
-        "name": "东方财富",
-        "rank": "快讯",
-        "color": "#d81e06",
-        "live": true,
-        "fin": true,
-        "updated": "2026-11-15 08:22",
-        "items": [
-          {
-            "t": "美联储重磅报告：“AI热”推高估值与债务",
-            "c": "信贷政策",
-            "u": "https://finance.eastmoney.com/a/202611143931369119.html"
-          },
-          {
-            "t": "税收征收管理法修订草案加强个人税收征管—— 大额欠税“老赖”不再有漏洞可钻",
-            "c": "公积金个税",
-            "u": "https://finance.eastmoney.com/a/202611153931385747.html"
-          }
-        ]
-      }
-    ]
-  },
-  {
     "timestamp": "2026-11-30 08:50",
     "pinned": [],
     "fin": [
@@ -201,6 +90,217 @@
             "t": "银行理财大面积回撤，网友集中“晒惨”",
             "c": "信贷政策",
             "u": "https://www.huxiu.com/moment/1301012.html"
+          }
+        ]
+      },
+      {
+        "name": "东方财富",
+        "rank": "快讯",
+        "color": "#d81e06",
+        "live": true,
+        "fin": true,
+        "updated": "2026-11-15 08:22",
+        "items": [
+          {
+            "t": "美联储重磅报告：“AI热”推高估值与债务",
+            "c": "信贷政策",
+            "u": "https://finance.eastmoney.com/a/202611143931369119.html"
+          },
+          {
+            "t": "税收征收管理法修订草案加强个人税收征管—— 大额欠税“老赖”不再有漏洞可钻",
+            "c": "公积金个税",
+            "u": "https://finance.eastmoney.com/a/202611153931385747.html"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "timestamp": "2026-11-30 09:20",
+    "pinned": [],
+    "fin": [
+      {
+        "name": "财联社",
+        "rank": "电报",
+        "color": "#c0392b",
+        "live": true,
+        "fin": true,
+        "updated": "2026-11-15 08:22",
+        "items": [
+          {
+            "t": "中信建投：预计2027年实际利率进一步上行空间有限 金价有望震荡上行",
+            "c": "信贷政策",
+            "u": "https://www.cls.cn/detail/2534563"
+          },
+          {
+            "t": "美联储柯林斯称，鉴于通胀和就业数据，美联储可能不得不比近期预期更多地加息。",
+            "c": "信贷政策",
+            "u": "https://www.cls.cn/detail/2534562"
+          }
+        ]
+      },
+      {
+        "name": "腾讯新闻",
+        "rank": "热点榜",
+        "color": "#0052d9",
+        "live": true,
+        "fin": true,
+        "updated": "2026-11-14 21:53",
+        "items": [
+          {
+            "t": "证监会主席吴清在首届中国资本市场学术年会开幕式上致辞",
+            "c": "信贷政策",
+            "u": "https://news.qq.com/rain/a/20261114A084XE00"
+          }
+        ]
+      },
+      {
+        "name": "新浪财经",
+        "rank": "7×24快讯",
+        "color": "#f26522",
+        "live": true,
+        "fin": true,
+        "updated": "2026-11-30 09:20",
+        "items": [
+          {
+            "t": "日本央行行长：月度CPI数据可能超过3%",
+            "c": "信贷政策",
+            "u": "https://finance.sina.com.cn/7x24/2026-11-30/doc-inkannmt0062898.shtml"
+          },
+          {
+            "t": "日本央行行长植田和男：汇率波动更容易影响物价和通胀预期",
+            "c": "信贷政策",
+            "u": "https://finance.sina.com.cn/7x24/2026-11-30/doc-inkannmn8055828.shtml"
+          },
+          {
+            "t": "日本央行行长植田和男：中东局势影响、人工智能需求、日元疲软仍是关键风险",
+            "c": "信贷政策",
+            "u": "https://finance.sina.com.cn/7x24/2026-11-30/doc-inkannmr3280587.shtml"
+          },
+          {
+            "t": "日本央行行长植田和男：到本财年末，核心CPI月度数据可能会超过3%",
+            "c": "信贷政策",
+            "u": "https://finance.sina.com.cn/7x24/2026-11-30/doc-inkannmr3279941.shtml"
+          },
+          {
+            "t": "日本央行行长植田和男：越来越多的企业指出，原材料价格飙升以及劳动力短缺是投...",
+            "c": "信贷政策",
+            "u": "https://finance.sina.com.cn/7x24/2026-11-30/doc-inkannmt0055629.shtml"
+          },
+          {
+            "t": "日本央行行长植田和男：日本央行必须以可持续、稳定的方式实现物价目标，因此真...",
+            "c": "信贷政策",
+            "u": "https://finance.sina.com.cn/7x24/2026-11-30/doc-inkannmt0053479.shtml"
+          },
+          {
+            "t": "日本央行行长植田和男：资本支出呈温和增长趋势，但供应侧限制的影响值得关注",
+            "c": "信贷政策",
+            "u": "https://finance.sina.com.cn/7x24/2026-11-30/doc-inkannmr3276777.shtml"
+          },
+          {
+            "t": "日本央行行长植田和男：各期限实际利率均已上升，但主要在短期仍处于低位",
+            "c": "信贷政策",
+            "u": "https://finance.sina.com.cn/7x24/2026-11-30/doc-inkannmr3276597.shtml"
+          },
+          {
+            "t": "日本央行行长植田和男：日元近期贬值反映了美联储政策立场的转变以及其他因素",
+            "c": "信贷政策",
+            "u": "https://finance.sina.com.cn/7x24/2026-11-30/doc-inkannmt0051869.shtml"
+          },
+          {
+            "t": "日本央行行长植田和男：第三季度实际国内生产总值（GDP）增速放缓，主要原因...",
+            "c": "信贷政策",
+            "u": "https://finance.sina.com.cn/7x24/2026-11-30/doc-inkannmt0051207.shtml"
+          },
+          {
+            "t": "日本央行行长植田和男：必须避免价格涨幅超过2%，以免损害经济",
+            "c": "信贷政策",
+            "u": "https://finance.sina.com.cn/7x24/2026-11-30/doc-inkannmn8050480.shtml"
+          },
+          {
+            "t": "日本央行行长植田和男：企业融资条件总体上仍处于低位",
+            "c": "信贷政策",
+            "u": "https://finance.sina.com.cn/7x24/2026-11-30/doc-inkannmn3601187.shtml"
+          },
+          {
+            "t": "日本央行行长植田和男：全球通胀压力已经加剧",
+            "c": "信贷政策",
+            "u": "https://finance.sina.com.cn/7x24/2026-11-30/doc-inkannmn3600908.shtml"
+          },
+          {
+            "t": "日本央行行长植田和男：日本经济已温和复苏，尽管部分领域出现疲软",
+            "c": "信贷政策",
+            "u": "https://finance.sina.com.cn/7x24/2026-11-30/doc-inkannmt0049571.shtml"
+          },
+          {
+            "t": "日本央行行长植田和男：当潜在通胀率达到2%时，就像现在这样，我们需要同时关...",
+            "c": "信贷政策",
+            "u": "https://finance.sina.com.cn/7x24/2026-11-30/doc-inkannmn3600370.shtml"
+          },
+          {
+            "t": "日本央行行长植田和男：将视经济、物价及金融状况决定是否加息",
+            "c": "信贷政策",
+            "u": "https://finance.sina.com.cn/7x24/2026-11-30/doc-inkannmt0049158.shtml"
+          },
+          {
+            "t": "日本央行行长植田和男：全球通胀压力反映出原油价格上涨、芯片价格上涨以及其他因素",
+            "c": "信贷政策",
+            "u": "https://finance.sina.com.cn/7x24/2026-11-30/doc-inkannmr3272572.shtml"
+          },
+          {
+            "t": "日本央行行长植田和男：将继续加息以调整货币宽松程度",
+            "c": "信贷政策",
+            "u": "https://finance.sina.com.cn/7x24/2026-11-30/doc-inkannmn3599966.shtml"
+          },
+          {
+            "t": "日本央行行长植田和男：将在即将召开的政策会议上（包括下次会议）适当引导政策",
+            "c": "信贷政策",
+            "u": "https://finance.sina.com.cn/7x24/2026-11-30/doc-inkannmr3271502.shtml"
+          },
+          {
+            "t": "日本央行行长植田和男：将继续根据经济和物价情况加息",
+            "c": "信贷政策",
+            "u": "https://finance.sina.com.cn/7x24/2026-11-30/doc-inkannmr3271420.shtml"
+          },
+          {
+            "t": "日本央行行长植田和男：海外经济整体温和增长，但也存在一些疲软迹象",
+            "c": "信贷政策",
+            "u": "https://finance.sina.com.cn/7x24/2026-11-30/doc-inkannmr3270333.shtml"
+          }
+        ]
+      },
+      {
+        "name": "36氪热榜",
+        "rank": "热榜",
+        "color": "#0056ff",
+        "live": true,
+        "fin": true,
+        "updated": "2026-11-30 09:20",
+        "items": [
+          {
+            "t": "8点1氪丨央行新规取消贷款罚息利率上下限；SK海力士人均全年奖金或近400...",
+            "c": "信贷政策",
+            "u": "https://www.36kr.com/p/4091496292416134"
+          }
+        ]
+      },
+      {
+        "name": "虎嗅",
+        "rank": "热榜",
+        "color": "#b8860b",
+        "live": true,
+        "fin": true,
+        "updated": "2026-11-30 09:20",
+        "items": [
+          {
+            "t": "个税专项附加扣除明日开始确认，扣除项目包括子女教育、继续教育、3岁以下婴幼...",
+            "c": "公积金个税",
+            "u": "https://www.huxiu.com/moment/1301065.html"
+          },
+          {
+            "t": "3.8万余份孕妇血样被偷运出境，用于非法胎儿性别鉴定，大量人类基因信息违规...",
+            "c": "监管处罚",
+            "u": "https://www.huxiu.com/moment/1301059.html"
           }
         ]
       },
