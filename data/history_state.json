@@ -1,151 +1,5 @@
 [
   {
-    "timestamp": "2026-11-30 12:51",
-    "pinned": [],
-    "fin": [
-      {
-        "name": "财联社",
-        "rank": "电报",
-        "color": "#c0392b",
-        "live": true,
-        "fin": true,
-        "updated": "2026-11-15 08:22",
-        "items": [
-          {
-            "t": "中信建投：预计2027年实际利率进一步上行空间有限 金价有望震荡上行",
-            "c": "信贷政策",
-            "u": "https://www.cls.cn/detail/2534563"
-          },
-          {
-            "t": "美联储柯林斯称，鉴于通胀和就业数据，美联储可能不得不比近期预期更多地加息。",
-            "c": "信贷政策",
-            "u": "https://www.cls.cn/detail/2534562"
-          }
-        ]
-      },
-      {
-        "name": "腾讯新闻",
-        "rank": "热点榜",
-        "color": "#0052d9",
-        "live": true,
-        "fin": true,
-        "updated": "2026-11-14 21:53",
-        "items": [
-          {
-            "t": "证监会主席吴清在首届中国资本市场学术年会开幕式上致辞",
-            "c": "信贷政策",
-            "u": "https://news.qq.com/rain/a/20261114A084XE00"
-          }
-        ]
-      },
-      {
-        "name": "新浪财经",
-        "rank": "7×24快讯",
-        "color": "#f26522",
-        "live": true,
-        "fin": true,
-        "updated": "2026-11-30 12:50",
-        "items": [
-          {
-            "t": "日本央行行长植田和男：我们正在仔细研究各类数据，以评估过去加息对经济的影响...",
-            "c": "信贷政策",
-            "u": "https://finance.sina.com.cn/7x24/2026-11-30/doc-inkanwzp0015659.shtml"
-          },
-          {
-            "t": "日本央行行长植田和男：迄今为止，加息的影响尚未完全显现",
-            "c": "信贷政策",
-            "u": "https://finance.sina.com.cn/7x24/2026-11-30/doc-inkanwzm3239107.shtml"
-          },
-          {
-            "t": "同业活期存款利率将下调",
-            "c": "信贷政策",
-            "u": "https://finance.sina.com.cn/7x24/2026-11-30/doc-inkanwzp0014429.shtml"
-          },
-          {
-            "t": "当被问及其在讲话中的言论是否意在暗示12月加息的可能性时， 日本央行行长植...",
-            "c": "信贷政策",
-            "u": "https://finance.sina.com.cn/7x24/2026-11-30/doc-inkanstp3367849.shtml"
-          },
-          {
-            "t": "日本央行行长植田和男：即便股市下跌，我们仍在6月和9月加息",
-            "c": "信贷政策",
-            "u": "https://finance.sina.com.cn/7x24/2026-11-30/doc-inkanstr0141525.shtml"
-          },
-          {
-            "t": "日本央行行长植田和男：AI相关需求强劲",
-            "c": "信贷政策",
-            "u": "https://finance.sina.com.cn/7x24/2026-11-30/doc-inkanstp3364074.shtml"
-          },
-          {
-            "t": "日本央行行长植田和男：整体而言，金融状况依然宽松",
-            "c": "信贷政策",
-            "u": "https://finance.sina.com.cn/7x24/2026-11-30/doc-inkanstr0139848.shtml"
-          },
-          {
-            "t": "日本央行行长植田和男：近期实际股价有所下跌，但从长期来看，与欧美股价相比，...",
-            "c": "信贷政策",
-            "u": "https://finance.sina.com.cn/7x24/2026-11-30/doc-inkanstp3363025.shtml"
-          },
-          {
-            "t": "日本央行行长植田和男：今年日本股市涨势超过其他国家",
-            "c": "信贷政策",
-            "u": "https://finance.sina.com.cn/7x24/2026-11-30/doc-inkanstk8094215.shtml"
-          }
-        ]
-      },
-      {
-        "name": "36氪热榜",
-        "rank": "热榜",
-        "color": "#0056ff",
-        "live": true,
-        "fin": true,
-        "updated": "2026-11-30 12:50",
-        "items": [
-          {
-            "t": "8点1氪丨央行新规取消贷款罚息利率上下限；SK海力士人均全年奖金或近400...",
-            "c": "信贷政策",
-            "u": "https://www.36kr.com/p/4091496292416134"
-          }
-        ]
-      },
-      {
-        "name": "虎嗅",
-        "rank": "热榜",
-        "color": "#b8860b",
-        "live": true,
-        "fin": true,
-        "updated": "2026-11-30 12:50",
-        "items": [
-          {
-            "t": "韩国逾九成储蓄银行封锁海外IP 金融业接连遭黑客攻击",
-            "c": "信贷政策",
-            "u": "https://www.huxiu.com/moment/1301105.html"
-          }
-        ]
-      },
-      {
-        "name": "东方财富",
-        "rank": "快讯",
-        "color": "#d81e06",
-        "live": true,
-        "fin": true,
-        "updated": "2026-11-15 08:22",
-        "items": [
-          {
-            "t": "美联储重磅报告：“AI热”推高估值与债务",
-            "c": "信贷政策",
-            "u": "https://finance.eastmoney.com/a/202611143931369119.html"
-          },
-          {
-            "t": "税收征收管理法修订草案加强个人税收征管—— 大额欠税“老赖”不再有漏洞可钻",
-            "c": "公积金个税",
-            "u": "https://finance.eastmoney.com/a/202611153931385747.html"
-          }
-        ]
-      }
-    ]
-  },
-  {
     "timestamp": "2026-11-30 13:20",
     "pinned": [],
     "fin": [
@@ -291,6 +145,142 @@
         "live": true,
         "fin": true,
         "updated": "2026-11-30 13:20",
+        "items": [
+          {
+            "t": "韩国逾九成储蓄银行封锁海外IP 金融业接连遭黑客攻击",
+            "c": "信贷政策",
+            "u": "https://www.huxiu.com/moment/1301105.html"
+          }
+        ]
+      },
+      {
+        "name": "东方财富",
+        "rank": "快讯",
+        "color": "#d81e06",
+        "live": true,
+        "fin": true,
+        "updated": "2026-11-15 08:22",
+        "items": [
+          {
+            "t": "美联储重磅报告：“AI热”推高估值与债务",
+            "c": "信贷政策",
+            "u": "https://finance.eastmoney.com/a/202611143931369119.html"
+          },
+          {
+            "t": "税收征收管理法修订草案加强个人税收征管—— 大额欠税“老赖”不再有漏洞可钻",
+            "c": "公积金个税",
+            "u": "https://finance.eastmoney.com/a/202611153931385747.html"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "timestamp": "2026-11-30 13:50",
+    "pinned": [],
+    "fin": [
+      {
+        "name": "财联社",
+        "rank": "电报",
+        "color": "#c0392b",
+        "live": true,
+        "fin": true,
+        "updated": "2026-11-15 08:22",
+        "items": [
+          {
+            "t": "中信建投：预计2027年实际利率进一步上行空间有限 金价有望震荡上行",
+            "c": "信贷政策",
+            "u": "https://www.cls.cn/detail/2534563"
+          },
+          {
+            "t": "美联储柯林斯称，鉴于通胀和就业数据，美联储可能不得不比近期预期更多地加息。",
+            "c": "信贷政策",
+            "u": "https://www.cls.cn/detail/2534562"
+          }
+        ]
+      },
+      {
+        "name": "腾讯新闻",
+        "rank": "热点榜",
+        "color": "#0052d9",
+        "live": true,
+        "fin": true,
+        "updated": "2026-11-14 21:53",
+        "items": [
+          {
+            "t": "证监会主席吴清在首届中国资本市场学术年会开幕式上致辞",
+            "c": "信贷政策",
+            "u": "https://news.qq.com/rain/a/20261114A084XE00"
+          }
+        ]
+      },
+      {
+        "name": "新浪财经",
+        "rank": "7×24快讯",
+        "color": "#f26522",
+        "live": true,
+        "fin": true,
+        "updated": "2026-11-30 13:50",
+        "items": [
+          {
+            "t": "印度法院定于12月14日就大众汽车12亿美元税务纠纷案件作出裁决",
+            "c": "公积金个税",
+            "u": "https://finance.sina.com.cn/7x24/2026-11-30/doc-inkanwzh3553095.shtml"
+          },
+          {
+            "t": "澳新银行称，在当局出手干预之前，日元兑美元可能会进一步贬至164关口",
+            "c": "信贷政策",
+            "u": "https://finance.sina.com.cn/7x24/2026-11-30/doc-inkanwzh7997702.shtml"
+          },
+          {
+            "t": "英国央行明年秋季将迎高层“大换血” 近半数利率决策者一周内集中离任",
+            "c": "信贷政策",
+            "u": "https://finance.sina.com.cn/7x24/2026-11-30/doc-inkanwzh3543759.shtml"
+          },
+          {
+            "t": "泰国央行官员：泰国尚未准备好实现货币政策正常化",
+            "c": "信贷政策",
+            "u": "https://finance.sina.com.cn/7x24/2026-11-30/doc-inkanwzm3263597.shtml"
+          },
+          {
+            "t": "泰国央行：注意到泰铢贬值带来的通胀风险",
+            "c": "信贷政策",
+            "u": "https://finance.sina.com.cn/7x24/2026-11-30/doc-inkanwzm3262540.shtml"
+          },
+          {
+            "t": "泰国央行：尚未达到政策正常化的阶段",
+            "c": "信贷政策",
+            "u": "https://finance.sina.com.cn/7x24/2026-11-30/doc-inkanwzh3539981.shtml"
+          },
+          {
+            "t": "伊朗最高安全官员警告：如果美国重启冲突，伊朗将制造“经济危机”",
+            "c": "监管处罚",
+            "u": "https://finance.sina.com.cn/7x24/2026-11-30/doc-inkanwzp0037835.shtml"
+          }
+        ]
+      },
+      {
+        "name": "36氪热榜",
+        "rank": "热榜",
+        "color": "#0056ff",
+        "live": true,
+        "fin": true,
+        "updated": "2026-11-30 13:50",
+        "items": [
+          {
+            "t": "8点1氪丨央行新规取消贷款罚息利率上下限；SK海力士人均全年奖金或近400...",
+            "c": "信贷政策",
+            "u": "https://www.36kr.com/p/4091496292416134"
+          }
+        ]
+      },
+      {
+        "name": "虎嗅",
+        "rank": "热榜",
+        "color": "#b8860b",
+        "live": true,
+        "fin": true,
+        "updated": "2026-11-30 13:50",
         "items": [
           {
             "t": "韩国逾九成储蓄银行封锁海外IP 金融业接连遭黑客攻击",
