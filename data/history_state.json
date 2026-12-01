@@ -1,136 +1,5 @@
 [
   {
-    "timestamp": "2026-12-01 20:20",
-    "pinned": [],
-    "fin": [
-      {
-        "name": "财联社",
-        "rank": "电报",
-        "color": "#c0392b",
-        "live": true,
-        "fin": true,
-        "updated": "2026-11-15 08:22",
-        "items": [
-          {
-            "t": "中信建投：预计2027年实际利率进一步上行空间有限 金价有望震荡上行",
-            "c": "信贷政策",
-            "u": "https://www.cls.cn/detail/2534563"
-          },
-          {
-            "t": "美联储柯林斯称，鉴于通胀和就业数据，美联储可能不得不比近期预期更多地加息。",
-            "c": "信贷政策",
-            "u": "https://www.cls.cn/detail/2534562"
-          }
-        ]
-      },
-      {
-        "name": "腾讯新闻",
-        "rank": "热点榜",
-        "color": "#0052d9",
-        "live": true,
-        "fin": true,
-        "updated": "2026-11-14 21:53",
-        "items": [
-          {
-            "t": "证监会主席吴清在首届中国资本市场学术年会开幕式上致辞",
-            "c": "信贷政策",
-            "u": "https://news.qq.com/rain/a/20261114A084XE00"
-          }
-        ]
-      },
-      {
-        "name": "新浪财经",
-        "rank": "7×24快讯",
-        "color": "#f26522",
-        "live": true,
-        "fin": true,
-        "updated": "2026-12-01 20:20",
-        "items": [
-          {
-            "t": "德国商业银行预计，柴油价格最早将在春季跌破每吨 1000 美元，并在 20...",
-            "c": "信贷政策",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-01/doc-inkarswc2980274.shtml"
-          },
-          {
-            "t": "德国商业银行：乌克兰战争结束将对油价构成下行压力，因为这可能导致俄罗斯石油...",
-            "c": "信贷政策",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-01/doc-inkarswc2979120.shtml"
-          },
-          {
-            "t": "德国商业银行关于石油的观点：我们的主要假设是局势将逐步缓和，使石油供应随着...",
-            "c": "信贷政策",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-01/doc-inkarsvy2991542.shtml"
-          },
-          {
-            "t": "德国商业银行：一项能让伊朗战争持久结束的协议将给油价带来更强的下行压力",
-            "c": "信贷政策",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-01/doc-inkarsvy2991380.shtml"
-          },
-          {
-            "t": "德国商业银行：预计明年油价将逐步下跌，到年中降至75美元/桶，到年底降至6...",
-            "c": "信贷政策",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-01/doc-inkarsvy2990794.shtml"
-          },
-          {
-            "t": "上海易居房地产研究院：一线城市新房成交面积连续8个月同比正增长",
-            "c": "房抵贷",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-01/doc-inkarswc2973958.shtml"
-          }
-        ]
-      },
-      {
-        "name": "36氪热榜",
-        "rank": "热榜",
-        "color": "#0056ff",
-        "live": true,
-        "fin": true,
-        "updated": "2026-12-01 20:20",
-        "items": [
-          {
-            "t": "8点1氪丨央行新规取消贷款罚息利率上下限；SK海力士人均全年奖金或近400...",
-            "c": "信贷政策",
-            "u": "https://www.36kr.com/p/4091496292416134"
-          }
-        ]
-      },
-      {
-        "name": "虎嗅",
-        "rank": "热榜",
-        "color": "#b8860b",
-        "live": true,
-        "fin": true,
-        "updated": "2026-12-01 20:20",
-        "items": [
-          {
-            "t": "韩国逾九成储蓄银行封锁海外IP 金融业接连遭黑客攻击",
-            "c": "信贷政策",
-            "u": "https://www.huxiu.com/moment/1301105.html"
-          }
-        ]
-      },
-      {
-        "name": "东方财富",
-        "rank": "快讯",
-        "color": "#d81e06",
-        "live": true,
-        "fin": true,
-        "updated": "2026-11-15 08:22",
-        "items": [
-          {
-            "t": "美联储重磅报告：“AI热”推高估值与债务",
-            "c": "信贷政策",
-            "u": "https://finance.eastmoney.com/a/202611143931369119.html"
-          },
-          {
-            "t": "税收征收管理法修订草案加强个人税收征管—— 大额欠税“老赖”不再有漏洞可钻",
-            "c": "公积金个税",
-            "u": "https://finance.eastmoney.com/a/202611153931385747.html"
-          }
-        ]
-      }
-    ]
-  },
-  {
     "timestamp": "2026-12-01 20:50",
     "pinned": [],
     "fin": [
@@ -206,6 +75,132 @@
         "live": true,
         "fin": true,
         "updated": "2026-12-01 20:50",
+        "items": [
+          {
+            "t": "韩国逾九成储蓄银行封锁海外IP 金融业接连遭黑客攻击",
+            "c": "信贷政策",
+            "u": "https://www.huxiu.com/moment/1301105.html"
+          }
+        ]
+      },
+      {
+        "name": "东方财富",
+        "rank": "快讯",
+        "color": "#d81e06",
+        "live": true,
+        "fin": true,
+        "updated": "2026-11-15 08:22",
+        "items": [
+          {
+            "t": "美联储重磅报告：“AI热”推高估值与债务",
+            "c": "信贷政策",
+            "u": "https://finance.eastmoney.com/a/202611143931369119.html"
+          },
+          {
+            "t": "税收征收管理法修订草案加强个人税收征管—— 大额欠税“老赖”不再有漏洞可钻",
+            "c": "公积金个税",
+            "u": "https://finance.eastmoney.com/a/202611153931385747.html"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "timestamp": "2026-12-01 21:20",
+    "pinned": [],
+    "fin": [
+      {
+        "name": "财联社",
+        "rank": "电报",
+        "color": "#c0392b",
+        "live": true,
+        "fin": true,
+        "updated": "2026-11-15 08:22",
+        "items": [
+          {
+            "t": "中信建投：预计2027年实际利率进一步上行空间有限 金价有望震荡上行",
+            "c": "信贷政策",
+            "u": "https://www.cls.cn/detail/2534563"
+          },
+          {
+            "t": "美联储柯林斯称，鉴于通胀和就业数据，美联储可能不得不比近期预期更多地加息。",
+            "c": "信贷政策",
+            "u": "https://www.cls.cn/detail/2534562"
+          }
+        ]
+      },
+      {
+        "name": "腾讯新闻",
+        "rank": "热点榜",
+        "color": "#0052d9",
+        "live": true,
+        "fin": true,
+        "updated": "2026-11-14 21:53",
+        "items": [
+          {
+            "t": "证监会主席吴清在首届中国资本市场学术年会开幕式上致辞",
+            "c": "信贷政策",
+            "u": "https://news.qq.com/rain/a/20261114A084XE00"
+          }
+        ]
+      },
+      {
+        "name": "新浪财经",
+        "rank": "7×24快讯",
+        "color": "#f26522",
+        "live": true,
+        "fin": true,
+        "updated": "2026-12-01 21:20",
+        "items": [
+          {
+            "t": "迪拜国际金融中心管理局与中非银行委员会签署谅解备忘录，深化非洲银行业监管合作",
+            "c": "监管处罚",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-01/doc-inkarxcz2889198.shtml"
+          },
+          {
+            "t": "英国央行的布雷登：这是11月加息投票背后的一个因素",
+            "c": "信贷政策",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-01/doc-inkarxea9658326.shtml"
+          },
+          {
+            "t": "11月30日担保隔夜融资利率为4.03%，而11月27日为3.98%",
+            "c": "信贷政策",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-01/doc-inkarxcw2888080.shtml"
+          },
+          {
+            "t": "英国央行布雷登：目前尚无第二轮效应的迹象，间接影响弱于预期",
+            "c": "信贷政策",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-01/doc-inkarxea9656254.shtml"
+          },
+          {
+            "t": "英国央行布里登：能源冲击持续时间越长，潜在通胀压力就越大",
+            "c": "信贷政策",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-01/doc-inkarxcz2879493.shtml"
+          }
+        ]
+      },
+      {
+        "name": "36氪热榜",
+        "rank": "热榜",
+        "color": "#0056ff",
+        "live": true,
+        "fin": true,
+        "updated": "2026-12-01 21:20",
+        "items": [
+          {
+            "t": "8点1氪丨央行新规取消贷款罚息利率上下限；SK海力士人均全年奖金或近400...",
+            "c": "信贷政策",
+            "u": "https://www.36kr.com/p/4091496292416134"
+          }
+        ]
+      },
+      {
+        "name": "虎嗅",
+        "rank": "热榜",
+        "color": "#b8860b",
+        "live": true,
+        "fin": true,
+        "updated": "2026-12-01 21:20",
         "items": [
           {
             "t": "韩国逾九成储蓄银行封锁海外IP 金融业接连遭黑客攻击",
