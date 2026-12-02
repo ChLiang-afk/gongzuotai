@@ -1,136 +1,5 @@
 [
   {
-    "timestamp": "2026-12-02 19:50",
-    "pinned": [],
-    "fin": [
-      {
-        "name": "财联社",
-        "rank": "电报",
-        "color": "#c0392b",
-        "live": true,
-        "fin": true,
-        "updated": "2026-11-15 08:22",
-        "items": [
-          {
-            "t": "中信建投：预计2027年实际利率进一步上行空间有限 金价有望震荡上行",
-            "c": "信贷政策",
-            "u": "https://www.cls.cn/detail/2534563"
-          },
-          {
-            "t": "美联储柯林斯称，鉴于通胀和就业数据，美联储可能不得不比近期预期更多地加息。",
-            "c": "信贷政策",
-            "u": "https://www.cls.cn/detail/2534562"
-          }
-        ]
-      },
-      {
-        "name": "腾讯新闻",
-        "rank": "热点榜",
-        "color": "#0052d9",
-        "live": true,
-        "fin": true,
-        "updated": "2026-11-14 21:53",
-        "items": [
-          {
-            "t": "证监会主席吴清在首届中国资本市场学术年会开幕式上致辞",
-            "c": "信贷政策",
-            "u": "https://news.qq.com/rain/a/20261114A084XE00"
-          }
-        ]
-      },
-      {
-        "name": "新浪财经",
-        "rank": "7×24快讯",
-        "color": "#f26522",
-        "live": true,
-        "fin": true,
-        "updated": "2026-12-02 19:50",
-        "items": [
-          {
-            "t": "Monzo首席执行官：银行在打造金融AI智能体方面扮演重要角色",
-            "c": "信贷政策",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-02/doc-inkauaaz2505947.shtml"
-          },
-          {
-            "t": "英国就业与养老金部表示，在遭受网络攻击后，统一福利金系统已恢复上线",
-            "c": "公积金个税",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-02/doc-inkauacf0852745.shtml"
-          },
-          {
-            "t": "安阳钢铁：向特定对象发行A股股票申请获中国证监会同意注册批复",
-            "c": "监管处罚",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-02/doc-inkauaaw6771507.shtml"
-          },
-          {
-            "t": "英国政府就养老金部门网络攻击事件回应：通用信贷平台已恢复上线",
-            "c": "公积金个税",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-02/doc-inkauaaz2498177.shtml"
-          },
-          {
-            "t": "欧盟委员会就121亿欧元“安全”防务贷款获得利息",
-            "c": "信贷政策",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-02/doc-inkauacf0845883.shtml"
-          },
-          {
-            "t": "欧洲央行管理委员会成员科赫尔：11月消费者价格指数（CPI）数据未改变政策前景",
-            "c": "信贷政策",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-02/doc-inkatvvc2624159.shtml"
-          }
-        ]
-      },
-      {
-        "name": "36氪热榜",
-        "rank": "热榜",
-        "color": "#0056ff",
-        "live": true,
-        "fin": true,
-        "updated": "2026-12-02 19:50",
-        "items": [
-          {
-            "t": "8点1氪丨央行新规取消贷款罚息利率上下限；SK海力士人均全年奖金或近400...",
-            "c": "信贷政策",
-            "u": "https://www.36kr.com/p/4091496292416134"
-          }
-        ]
-      },
-      {
-        "name": "虎嗅",
-        "rank": "热榜",
-        "color": "#b8860b",
-        "live": true,
-        "fin": true,
-        "updated": "2026-12-02 19:50",
-        "items": [
-          {
-            "t": "韩国逾九成储蓄银行封锁海外IP 金融业接连遭黑客攻击",
-            "c": "信贷政策",
-            "u": "https://www.huxiu.com/moment/1301105.html"
-          }
-        ]
-      },
-      {
-        "name": "东方财富",
-        "rank": "快讯",
-        "color": "#d81e06",
-        "live": true,
-        "fin": true,
-        "updated": "2026-11-15 08:22",
-        "items": [
-          {
-            "t": "美联储重磅报告：“AI热”推高估值与债务",
-            "c": "信贷政策",
-            "u": "https://finance.eastmoney.com/a/202611143931369119.html"
-          },
-          {
-            "t": "税收征收管理法修订草案加强个人税收征管—— 大额欠税“老赖”不再有漏洞可钻",
-            "c": "公积金个税",
-            "u": "https://finance.eastmoney.com/a/202611153931385747.html"
-          }
-        ]
-      }
-    ]
-  },
-  {
     "timestamp": "2026-12-02 20:20",
     "pinned": [],
     "fin": [
@@ -226,6 +95,127 @@
         "live": true,
         "fin": true,
         "updated": "2026-12-02 20:20",
+        "items": [
+          {
+            "t": "韩国逾九成储蓄银行封锁海外IP 金融业接连遭黑客攻击",
+            "c": "信贷政策",
+            "u": "https://www.huxiu.com/moment/1301105.html"
+          }
+        ]
+      },
+      {
+        "name": "东方财富",
+        "rank": "快讯",
+        "color": "#d81e06",
+        "live": true,
+        "fin": true,
+        "updated": "2026-11-15 08:22",
+        "items": [
+          {
+            "t": "美联储重磅报告：“AI热”推高估值与债务",
+            "c": "信贷政策",
+            "u": "https://finance.eastmoney.com/a/202611143931369119.html"
+          },
+          {
+            "t": "税收征收管理法修订草案加强个人税收征管—— 大额欠税“老赖”不再有漏洞可钻",
+            "c": "公积金个税",
+            "u": "https://finance.eastmoney.com/a/202611153931385747.html"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "timestamp": "2026-12-02 20:50",
+    "pinned": [],
+    "fin": [
+      {
+        "name": "财联社",
+        "rank": "电报",
+        "color": "#c0392b",
+        "live": true,
+        "fin": true,
+        "updated": "2026-11-15 08:22",
+        "items": [
+          {
+            "t": "中信建投：预计2027年实际利率进一步上行空间有限 金价有望震荡上行",
+            "c": "信贷政策",
+            "u": "https://www.cls.cn/detail/2534563"
+          },
+          {
+            "t": "美联储柯林斯称，鉴于通胀和就业数据，美联储可能不得不比近期预期更多地加息。",
+            "c": "信贷政策",
+            "u": "https://www.cls.cn/detail/2534562"
+          }
+        ]
+      },
+      {
+        "name": "腾讯新闻",
+        "rank": "热点榜",
+        "color": "#0052d9",
+        "live": true,
+        "fin": true,
+        "updated": "2026-11-14 21:53",
+        "items": [
+          {
+            "t": "证监会主席吴清在首届中国资本市场学术年会开幕式上致辞",
+            "c": "信贷政策",
+            "u": "https://news.qq.com/rain/a/20261114A084XE00"
+          }
+        ]
+      },
+      {
+        "name": "新浪财经",
+        "rank": "7×24快讯",
+        "color": "#f26522",
+        "live": true,
+        "fin": true,
+        "updated": "2026-12-02 20:50",
+        "items": [
+          {
+            "t": "希腊央行行长斯图纳拉斯：不能等到工资完全反映能源冲击",
+            "c": "信贷政策",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-02/doc-inkauaaz2549076.shtml"
+          },
+          {
+            "t": "加拿大丰业银行高管表示，2027财年不良贷款拨备率将在45至55个基点之间",
+            "c": "征信风控",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-02/doc-inkauaaz2548374.shtml"
+          },
+          {
+            "t": "希腊央行行长：几乎没有证据表明存在显著的二次效应",
+            "c": "信贷政策",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-02/doc-inkauaaz2547345.shtml"
+          },
+          {
+            "t": "丰业银行首席执行官预计2027年股本回报率将超过14%",
+            "c": "信贷政策",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-02/doc-inkauaca9313611.shtml"
+          }
+        ]
+      },
+      {
+        "name": "36氪热榜",
+        "rank": "热榜",
+        "color": "#0056ff",
+        "live": true,
+        "fin": true,
+        "updated": "2026-12-02 20:50",
+        "items": [
+          {
+            "t": "8点1氪丨央行新规取消贷款罚息利率上下限；SK海力士人均全年奖金或近400...",
+            "c": "信贷政策",
+            "u": "https://www.36kr.com/p/4091496292416134"
+          }
+        ]
+      },
+      {
+        "name": "虎嗅",
+        "rank": "热榜",
+        "color": "#b8860b",
+        "live": true,
+        "fin": true,
+        "updated": "2026-12-02 20:50",
         "items": [
           {
             "t": "韩国逾九成储蓄银行封锁海外IP 金融业接连遭黑客攻击",
