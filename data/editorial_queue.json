@@ -1,0 +1,16 @@
+{
+  "generated_at": "2026-12-04T08:00:00+08:00",
+  "count": 1,
+  "policy": "热点和搜索结果仅作选题线索；未经官方原始资料核实，不得自动生成事实性结论或发布。",
+  "briefs": [
+    {
+      "topic": "个人征信记录修复新机制下，哪些逾期情况可以依法申请异议处理？",
+      "platform": "知乎",
+      "rank": 1,
+      "writing_angle": "解释该话题与借款人或小微企业主的关系；先核实原始消息、日期和适用地区。",
+      "status": "needs_fact_check",
+      "auto_publish_eligible": false,
+      "reading": []
+    }
+  ]
+}

@@ -1,6 +1,4 @@
 name: Hot Refresh
-# 2026-11-16：刷新窗口改为北京时间 06:00–22:00（第一轮 06:00，最后一轮 22:00）。
-# GitHub Actions cron 只认 UTC：06:00 CST = 22:00 UTC（前一日），22:00 CST = 14:00 UTC。
 
 on:
   schedule:
@@ -22,19 +20,21 @@ jobs:
           python-version: '3.12'
 
       - name: Install dependencies
-        run: pip install requests
+        run: pip install -r collector/requirements.txt
 
-      - name: Fetch Hot Data
-        run: python scripts/fetch_hot.py --repo-root .
+      - name: Fetch Hot Data & Build Editorial Queue
+        run: |
+          python scripts/fetch_hot.py --repo-root .
+          python automation/hot_queue.py --hot data/hot.json --articles data/lowfan.json --output data/editorial_queue.json
 
       - name: Commit and push if changed
         run: |
           git config --global user.name "github-actions[bot]"
           git config --global user.email "github-actions[bot]@users.noreply.github.com"
-          git add index.html data/history_state.json
+          git add data/hot.json data/history_state.json data/editorial_queue.json
           if git diff --cached --quiet; then
             echo "No changes to commit."
           else
-            git commit -m "热点广场换新：$(TZ=Asia/Shanghai date '+%Y-%m-%d %H:%M') 自动刷新"
+            git commit -m "数据刷新：$(TZ=Asia/Shanghai date '+%Y-%m-%d %H:%M') 自动更新"
             git push
           fi
