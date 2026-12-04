@@ -1,4 +1,2 @@
-*.sqlite
-*.db
-.env
+lowfan.json
 __pycache__/
