@@ -345,6 +345,11 @@ def _load_existing_platforms(html):
     if end_idx == -1:
         return {}
     try:
+        groups = json.loads(html[bracket_start:end_idx])
+        return {g["name"]: g for g in groups if "name" in g}
+    except Exception:
+        pass
+    try:
         import subprocess
         js = "const a=" + html[bracket_start:end_idx] + ";console.log(JSON.stringify(a));"
         out = subprocess.run(["node", "-e", js], capture_output=True, text=True, timeout=30)

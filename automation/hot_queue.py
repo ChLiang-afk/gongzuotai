@@ -1,9 +1,5 @@
 #!/usr/bin/env python3
-"""Turn the hourly hotspot snapshot into reviewable, source-linked story briefs.
-
-This job never generates or publishes financial claims. A headline from a trend
-list is a lead, not evidence; matched articles are reading material, not proof.
-"""
+"""Turn the hourly hotspot snapshot into reviewable, source-linked story briefs."""
 
 import argparse
 import json
@@ -23,6 +19,7 @@ PLATFORM_SEARCH = {
     "百度": "https://www.baidu.com/s?wd=", "小红书": "https://www.xiaohongshu.com/search_result?keyword=",
     "哔哩哔哩": "https://search.bilibili.com/all?keyword=", "快手": "https://www.kuaishou.com/search/video?searchKey=",
     "微信": "https://weixin.sogou.com/weixin?type=2&query=", "雪球": "https://xueqiu.com/k?q=",
+    "新浪财经": "https://search.sina.com.cn/?q=", "虎嗅": "https://www.huxiu.com/search.html?s=",
 }
 
 
@@ -31,17 +28,58 @@ def relevant(title):
     return any(term.lower() in text for term in TERMS) and not any(term in text for term in EXCLUDE)
 
 
+def _find_balanced_span(text, start_idx):
+    stack = []
+    in_string = False
+    escape = False
+    for i in range(start_idx, len(text)):
+        ch = text[i]
+        if escape:
+            escape = False
+            continue
+        if ch == "\\":
+            escape = True
+        elif ch in ('"', "'"):
+            if not in_string:
+                in_string = ch
+            elif in_string == ch:
+                in_string = False
+        elif not in_string:
+            if ch in ("[", "{"):
+                stack.append(ch)
+            elif ch in ("]", "}"):
+                if not stack:
+                    return -1
+                last = stack.pop()
+                if (ch == "]" and last != "[") or (ch == "}" and last != "{"):
+                    return -1
+                if not stack:
+                    return i + 1
+    return -1
+
+
 def hot_items(page):
-    match = re.search(r"var HOT_PLATFORMS\s*=\s*\[(.*?)\n\s*\];", page, re.S)
-    if not match:
+    start_idx = page.find("var HOT_PLATFORMS")
+    if start_idx == -1:
         raise ValueError("HOT_PLATFORMS snapshot not found")
-    for platform, raw in re.findall(r'\{ name: "([^"]+)", rank: "[^"]+", color: "[^"]+", items: (\[.*?\])\}', match.group(1)):
+    bracket_start = page.find("[", start_idx)
+    end_idx = _find_balanced_span(page, bracket_start)
+    if end_idx == -1:
+        raise ValueError("HOT_PLATFORMS array unbalanced")
+    platforms = json.loads(page[bracket_start:end_idx])
+    for group in platforms:
+        platform = group.get("name", "")
         if platform not in PLATFORM_SEARCH:
             continue
-        for rank, title in enumerate(json.loads(raw), 1):
-            if relevant(title):
-                yield {"platform": platform, "rank": rank, "hot_title": title,
-                       "search_url": PLATFORM_SEARCH[platform] + quote(title)}
+        for rank, raw in enumerate(group.get("items", []), 1):
+            title = raw.get("t", "") if isinstance(raw, dict) else str(raw)
+            if title and relevant(title):
+                yield {
+                    "platform": platform,
+                    "rank": rank,
+                    "hot_title": title,
+                    "search_url": PLATFORM_SEARCH[platform] + quote(title),
+                }
 
 
 def article_candidates(snapshot, now):
@@ -57,8 +95,14 @@ def article_candidates(snapshot, now):
         url = str(item.get("url", ""))
         if not url.startswith("https://"):
             continue
-        yield {"title": item["title"], "publisher": item.get("author", ""),
-               "published_at": item["published_at"], "url": url}
+        yield {
+            "title": item["title"],
+            "publisher": item.get("author", ""),
+            "published_at": item["published_at"],
+            "baseline": item.get("baseline"),
+            "surgeRatio": item.get("surgeRatio"),
+            "url": url,
+        }
 
 
 def build(index_text, snapshot, now):
@@ -73,14 +117,23 @@ def build(index_text, snapshot, now):
         seen.add(key)
         terms = [term for term in TERMS if term.lower() in title.lower()]
         related = [a for a in articles if any(term.lower() in a["title"].lower() for term in terms)][:3]
-        briefs.append({"topic": title, "platform": hot["platform"], "rank": hot["rank"],
-                       "trend_search_url": hot["search_url"], "reading": related,
-                       "writing_angle": "解释该话题与借款人或小微企业主的关系；先核实原始消息、日期和适用地区。",
-                       "status": "needs_fact_check", "auto_publish_eligible": False})
+        briefs.append({
+            "topic": title,
+            "platform": hot["platform"],
+            "rank": hot["rank"],
+            "trend_search_url": hot["search_url"],
+            "reading": related,
+            "writing_angle": "解释该话题与借款人或小微企业主的关系；先核实原始消息、日期和适用地区。",
+            "status": "needs_fact_check",
+            "auto_publish_eligible": False,
+        })
     briefs.sort(key=lambda x: (not bool(x["reading"]), x["rank"], x["platform"]))
-    return {"generated_at": now.isoformat(timespec="seconds"), "count": len(briefs),
-            "policy": "热点和搜索结果仅作选题线索；未经官方原始资料核实，不得自动生成事实性结论或发布。",
-            "briefs": briefs[:30]}
+    return {
+        "generated_at": now.isoformat(timespec="seconds"),
+        "count": len(briefs),
+        "policy": "热点和搜索结果仅作选题线索；未经官方原始资料核实，不得自动生成事实性结论或发布。",
+        "briefs": briefs[:30],
+    }
 
 
 def write_atomic(path, payload):
@@ -103,10 +156,12 @@ if __name__ == "__main__":
     parser.add_argument("--articles", type=Path, default=root / "lowfan.json")
     parser.add_argument("--output", type=Path, default=root / "editorial_queue.json")
     args = parser.parse_args()
-    result = build(args.index.read_text(encoding="utf-8"),
-                   json.loads(args.articles.read_text(encoding="utf-8")), datetime.now(CST))
+    result = build(
+        args.index.read_text(encoding="utf-8"),
+        json.loads(args.articles.read_text(encoding="utf-8")),
+        datetime.now(CST),
+    )
     if not result["briefs"]:
         raise SystemExit("no relevant topics; existing queue preserved")
     write_atomic(args.output, result)
     print("saved", result["count"], "relevant topics; showing", len(result["briefs"]))
-

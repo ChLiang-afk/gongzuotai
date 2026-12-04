@@ -234,6 +234,20 @@
       .topic-card .t-actions { display: flex; gap: 8px; margin-top: 4px; }
       /* 热点广场 */
       .hot-meta { font-size: 13.5px; color: var(--muted); margin-top: 8px; }
+      /* 低粉爆文 / 低粉爆图 */
+      .chip-btn.active { background: var(--accent); border-color: var(--accent); color: #fff; }
+      #lf-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+      .lf-card { background: var(--card); border: 1px solid var(--line-soft); border-radius: var(--radius); box-shadow: var(--shadow); overflow: hidden; }
+      .lf-card img { width: 100%; display: block; aspect-ratio: 16 / 9; object-fit: cover; background: var(--accent-ghost); }
+      .lf-card-body { padding: 16px 18px 18px; }
+      .lf-badge { display: inline-block; font-size: 11.5px; font-weight: 700; color: var(--accent); background: var(--accent-ghost); border-radius: 999px; padding: 2px 9px; }
+      .lf-card h3 { margin: 8px 0 6px; font-size: 16.5px; font-weight: 800; line-height: 1.5; }
+      .lf-card h3 a { color: inherit; text-decoration: none; }
+      .lf-card h3 a:hover { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
+      .lf-card p { margin: 6px 0 0; font-size: 13.5px; color: var(--muted); }
+      .lf-card .btn { margin-top: 12px; }
+      .lf-empty { color: var(--muted); font-size: 14px; background: var(--panel); border: 1px dashed var(--line); border-radius: 14px; padding: 18px; text-align: center; }
+      @media (max-width: 820px) { #lf-list { grid-template-columns: 1fr; } }
       .hot-note { font-size: 13px; color: var(--muted); line-height: 1.65; margin: 0 0 16px; }
       .hot-search { position: relative; margin-bottom: 16px; }
       .hot-search input { padding-left: 44px; border-radius: 999px; }
@@ -353,7 +367,7 @@
         position: fixed; left: 50%; transform: translateX(-50%);
         bottom: calc(12px + env(safe-area-inset-bottom, 0px));
         z-index: 60; width: min(680px, calc(100vw - 20px));
-        display: grid; grid-template-columns: repeat(5, 1fr); gap: 4px;
+        display: grid; grid-template-columns: repeat(6, 1fr); gap: 4px;
         background: var(--panel); border: 1px solid var(--line); border-radius: 999px;
         box-shadow: 0 14px 34px rgba(21, 60, 40, .18); padding: 6px;
       }
@@ -415,7 +429,7 @@
       /* 主按钮：深绿、圆角 12px、高约 48px */
       .btn.primary:not(.small) { border-radius: 12px; min-height: 48px; padding: 11px 24px; font-size: 15px; }
       .btn.small { border-radius: 999px; }
-      /* 边栏待接入与底部动作 */
+      /* 边栏底部动作 */
       .nav-item.disabled { color: var(--muted); opacity: .55; cursor: default; }
       .nav-item.disabled:hover { background: transparent; }
       .nav-soon { margin-left: auto; font-size: 11px; font-weight: 700; color: var(--muted); border: 1px solid var(--line); border-radius: 999px; padding: 1px 8px; flex: none; }
@@ -434,71 +448,55 @@
       }
       .side-gear svg { width: 20px; height: 20px; stroke: currentColor; }
       .side-gear:hover { border-color: var(--accent); color: var(--accent); }
-      /* ---------- 首页新头区 ---------- */
-      .home-head { position: relative; margin: 6px 0 30px; padding: 12px 4px 4px; overflow: visible; }
-      .hh-deco { position: absolute; inset: 0; pointer-events: none; }
+      /* ---------- 首页头区（紧凑高效版） ---------- */
+      .home-head { position: relative; margin: 0 0 14px; padding: 18px 22px; overflow: hidden; }
+      .hh-deco { position: absolute; inset: 0; pointer-events: none; opacity: .55; }
       .hh-ellipse {
-        position: absolute; right: -30px; top: -34px; width: 480px; height: 190px;
-        border: 1.5px solid rgba(32, 92, 69, .22); border-radius: 50%; transform: rotate(-9deg);
+        position: absolute; right: -40px; top: -54px; width: 320px; height: 130px;
+        border: 1.5px solid rgba(32, 92, 69, .18); border-radius: 50%; transform: rotate(-8deg);
       }
       .hh-deco i { position: absolute; border-radius: 50%; background: var(--accent); }
-      .hh-deco .d1 { width: 9px; height: 9px; right: 120px; top: 6px; }
-      .hh-deco .d2 { width: 6px; height: 6px; right: 300px; top: 118px; opacity: .65; }
-      .hh-deco .d3 { width: 7px; height: 7px; right: 36px; top: 128px; opacity: .45; }
-      .hh-deco .d4 { width: 5px; height: 5px; left: 46%; top: -6px; opacity: .5; }
-      .hh-eyebrow { position: relative; font-size: 13px; font-weight: 700; letter-spacing: .34em; color: var(--accent); margin-bottom: 14px; }
+      .hh-deco .d1 { width: 7px; height: 7px; right: 90px; top: 10px; }
+      .hh-deco .d2 { width: 5px; height: 5px; right: 220px; top: 82px; opacity: .65; }
+      .hh-deco .d3, .hh-deco .d4 { display: none; }
+      .hh-eyebrow { position: relative; font-size: 11.5px; font-weight: 700; letter-spacing: .24em; color: var(--accent); margin-bottom: 4px; }
       .hh-title {
         position: relative; font-family: "Noto Serif SC", serif; font-weight: 900;
-        font-size: clamp(42px, 6.2vw, 60px); line-height: 1.18; margin: 0 0 14px; color: var(--ink);
+        font-size: clamp(26px, 3vw, 32px); line-height: 1.2; margin: 0 0 4px; color: var(--ink); display: inline-block; margin-right: 12px;
       }
       .hh-dot { color: #8FBC94; }
-      .hh-sub { position: relative; margin: 0 0 26px; font-size: 16.5px; color: var(--muted); }
-      .home-head .btn.primary { position: relative; }
-      /* ---------- 首页四张大卡 ---------- */
-      .big-cards { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; margin-bottom: 34px; }
+      .hh-sub { position: relative; margin: 0 0 12px; font-size: 13.5px; color: var(--muted); }
+      .home-head .btn.primary { position: relative; min-height: 36px; padding: 7px 16px; font-size: 13.5px; border-radius: 10px; }
+      /* ---------- 首页四张核心卡（4列紧凑横排） ---------- */
+      .big-cards { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin-bottom: 14px; }
       .big-card {
         position: relative; overflow: hidden; text-align: left; font: inherit; cursor: pointer;
-        background: var(--card); border: 1px solid var(--line-soft); border-radius: 20px;
-        box-shadow: var(--shadow); padding: 28px 30px; color: var(--ink);
-        display: flex; flex-direction: column;
+        background: var(--card); border: 1px solid var(--line-soft); border-radius: 14px;
+        box-shadow: var(--shadow); padding: 15px 16px; color: var(--ink);
+        display: flex; flex-direction: column; min-height: 92px;
       }
       .big-card:hover { border-color: var(--accent); }
-      .big-card.bc-tall { aspect-ratio: 1.9 / 1; }
-      .big-card.bc-wide { aspect-ratio: 3.6 / 1; }
-      .big-card h3 { margin: 0 0 8px; font-size: 20px; font-weight: 800; }
-      .big-card p { margin: 0; font-size: 14.5px; color: var(--muted); max-width: 15em; }
+      .big-card.bc-tall, .big-card.bc-wide { aspect-ratio: auto; min-height: 92px; padding-bottom: 15px; }
+      .big-card h3 { margin: 0 28px 4px 0; font-size: 15.5px; font-weight: 800; }
+      .big-card p { margin: 0; font-size: 12.5px; color: var(--muted); line-height: 1.45; }
       .bc-arrow {
-        position: absolute; left: 30px; bottom: 24px; width: 46px; height: 46px; border-radius: 50%;
-        border: 1px solid var(--line); background: #fff; color: var(--accent);
-        display: grid; place-items: center; font-size: 19px; font-weight: 700;
+        position: absolute; right: 12px; top: 12px; width: 26px; height: 26px; border-radius: 50%;
+        border: 1px solid var(--line); background: var(--bg-soft); color: var(--accent);
+        display: grid; place-items: center; font-size: 13px; font-weight: 700;
       }
       .big-card:hover .bc-arrow { background: var(--accent); border-color: var(--accent); color: #fff; }
-      .bc-aa {
-        position: absolute; right: 26px; top: 50%; transform: translateY(-54%);
-        font-family: "Noto Serif SC", serif; font-weight: 900; font-size: 118px; line-height: 1;
-        color: var(--accent-soft); pointer-events: none;
+      .bc-aa, .bc-illus { display: none; }
+      /* ---------- 免费低粉发现横条 ---------- */
+      .member-strip {
+        margin: 14px 0 18px; padding: 14px 18px;
+        background: var(--panel); border: 1px solid var(--line-soft); border-radius: 14px;
       }
-      .bc-illus { position: absolute; right: 30px; top: 50%; transform: translateY(-50%); pointer-events: none; }
-      .illus-stack3 { width: 128px; height: 96px; }
-      .illus-stack3 i { position: absolute; width: 74px; height: 92px; border-radius: 12px; border: 1px solid var(--line); background: var(--accent-ghost); }
-      .illus-stack3 i:nth-child(1) { left: 0; top: 2px; transform: rotate(-7deg); }
-      .illus-stack3 i:nth-child(2) { left: 27px; top: 0; transform: rotate(0deg); background: var(--accent-soft); }
-      .illus-stack3 i:nth-child(3) { left: 54px; top: 2px; transform: rotate(7deg); }
-      .illus-stack2 { width: 104px; height: 62px; }
-      .illus-stack2 i { position: absolute; width: 62px; height: 62px; border-radius: 12px; border: 1px solid var(--line); background: var(--accent-ghost); }
-      .illus-stack2 i:nth-child(1) { left: 0; top: 0; transform: rotate(-6deg); }
-      .illus-stack2 i:nth-child(2) { left: 40px; top: 0; transform: rotate(6deg); background: var(--accent-soft); }
-      .illus-grid4 { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; width: 75px; height: 75px; transform: translateY(-50%); }
-      .illus-grid4 i { border-radius: 9px; border: 1px solid var(--line); background: var(--accent-ghost); }
-      .illus-grid4 i:nth-child(2), .illus-grid4 i:nth-child(3) { background: var(--accent-soft); }
-      /* ---------- 灵感会员横条 ---------- */
-      .member-strip { margin: 6px 0 34px; padding: 0 4px; }
-      .ms-line1 { font-size: 13px; font-weight: 700; letter-spacing: .22em; color: var(--accent); margin-bottom: 10px; }
-      .ms-line2 { font-family: "Noto Serif SC", serif; font-weight: 900; font-size: clamp(24px, 3.4vw, 32px); color: var(--ink); line-height: 1.3; }
-      .ms-line3 { margin: 8px 0 16px; font-size: 14.5px; color: var(--muted); }
-      .ms-links { display: flex; flex-wrap: wrap; gap: 8px 26px; }
+      .ms-line1 { font-size: 11.5px; font-weight: 700; letter-spacing: .16em; color: var(--accent); margin-bottom: 4px; }
+      .ms-line2 { font-family: "Noto Serif SC", serif; font-weight: 900; font-size: 18px; color: var(--ink); line-height: 1.3; }
+      .ms-line3 { margin: 4px 0 10px; font-size: 13px; color: var(--muted); }
+      .ms-links { display: flex; flex-wrap: wrap; gap: 6px 20px; }
       .ms-link {
-        border: 0; background: transparent; padding: 4px 0; font: inherit; font-size: 15px; font-weight: 700;
+        border: 0; background: transparent; padding: 2px 0; font: inherit; font-size: 13.5px; font-weight: 700;
         color: var(--accent); cursor: pointer;
       }
       .ms-link:hover { text-decoration: underline; text-underline-offset: 4px; }
@@ -579,18 +577,12 @@
         .main { max-width: 1090px; margin: 0; padding: 16px 4px 64px; }
       }
       @media (max-width: 1020px) {
-        .big-cards { gap: 16px; }
+        .big-cards { grid-template-columns: 1fr 1fr; gap: 12px; }
       }
       @media (max-width: 640px) {
         .big-cards { grid-template-columns: 1fr; }
-        .big-card.bc-tall, .big-card.bc-wide { aspect-ratio: auto; min-height: 168px; }
-        .bc-aa { font-size: 84px; }
-        .group-banner { padding: 18px 20px; }
-        .gb-btn { width: 100%; justify-content: center; }
-        .hh-ellipse { width: 320px; height: 140px; right: -16px; }
+        .hh-ellipse { width: 240px; height: 100px; right: -20px; }
       }
-      /* ===== 宽卡防遮挡：正文底部预留圆形按钮的空间 ===== */
-      .big-card.bc-wide { padding-bottom: 92px; min-height: 200px; }
       /* ===== 视觉升级 v2：纸面层级 + 精致卡片 + 热点易读化 ===== */
       :root {
         --shadow-card: 0 1px 2px rgba(16, 47, 37, .05), 0 14px 34px -14px rgba(16, 47, 37, .16);
@@ -623,24 +615,24 @@
       .section-title::before {
         content: ""; width: 9px; height: 9px; border-radius: 3px; background: var(--accent); flex: none;
       }
-      /* ---------- 首页头区做成面板 + 数据条 ---------- */
+      /* ---------- 首页头区做成面板 + 数据条（紧凑对齐） ---------- */
       .home-head {
-        background: var(--panel); border: 1px solid var(--line-soft); border-radius: 28px;
-        box-shadow: var(--shadow-card); padding: 36px 38px 28px; overflow: hidden; margin: 4px 0 26px;
+        background: var(--panel); border: 1px solid var(--line-soft); border-radius: 18px;
+        box-shadow: var(--shadow-card); padding: 18px 24px; overflow: hidden; margin: 0 0 14px;
       }
       .hh-stats {
-        position: relative; display: flex; flex-wrap: wrap; gap: 14px 0;
-        margin-top: 28px; padding-top: 22px; border-top: 1px solid var(--line-soft);
+        position: relative; display: flex; flex-wrap: wrap; gap: 10px 0;
+        margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--line-soft);
       }
-      .hh-stat { padding: 0 26px; border-left: 1px solid var(--line-soft); }
+      .hh-stat { padding: 0 22px; border-left: 1px solid var(--line-soft); }
       .hh-stat:first-child { padding-left: 0; border-left: 0; }
       .hh-stat b {
         display: block; font-family: "Noto Serif SC", serif; font-weight: 900;
-        font-size: 27px; line-height: 1.15; color: var(--ink); font-variant-numeric: tabular-nums;
+        font-size: 20px; line-height: 1.15; color: var(--ink); font-variant-numeric: tabular-nums;
       }
-      .hh-stat span { font-size: 12.5px; color: var(--muted); }
+      .hh-stat span { font-size: 12px; color: var(--muted); }
       /* ---------- 更多工具快捷行 ---------- */
-      .quick-row { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; margin: -4px 0 26px; }
+      .quick-row { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; margin: 0 0 14px; }
       .quick-label { font-size: 13px; font-weight: 700; color: var(--muted); margin-right: 4px; }
       .quick-chip {
         border: 1px solid var(--line); background: var(--card); color: var(--ink-2);
@@ -724,10 +716,81 @@
         .hot-num { width: 22px; font-size: 17px; }
         .hot-item.top3 .hot-num, .hh-item.top3 .hot-num { font-size: 18px; }
       }
+
+      /* ---------- 公众号排版 ---------- */
+      .ts-wrap { display: grid; grid-template-columns: minmax(0, 1fr) 430px; gap: 20px; align-items: start; }
+      .ts-input { min-height: 300px; font-size: 15px; }
+      .ts-presets { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0 4px; }
+      .ts-theme-btn { border: 1px solid var(--line); background: var(--card); color: var(--ink); border-radius: 999px; padding: 7px 14px; font: inherit; font-size: 13px; font-weight: 700; cursor: pointer; }
+      .ts-theme-btn.active { background: var(--accent); border-color: var(--accent); color: #fff; }
+      .ts-tune { display: flex; flex-wrap: wrap; gap: 12px; align-items: end; margin-top: 14px; }
+      .ts-tune label { display: grid; gap: 4px; font-size: 13px; font-weight: 700; color: var(--muted); }
+      .ts-tune select { min-width: 110px; }
+      .ts-desc-row { display: flex; gap: 8px; margin-top: 14px; }
+      .ts-desc-row input { flex: 1; min-width: 0; }
+      .ts-note { margin: 8px 0 0; font-size: 13px; color: var(--muted); line-height: 1.7; }
+      .ts-phone { width: 390px; max-width: 100%; margin: 0 auto; background: var(--card); border: 1px solid var(--line); border-radius: 28px; padding: 22px 18px 26px; box-shadow: var(--shadow); }
+      .ts-phone-bar { width: 64px; height: 5px; border-radius: 99px; background: var(--line); margin: 0 auto 16px; }
+      .ts-preview { word-break: break-word; overflow-wrap: break-word; }
+      .ts-preview img { max-width: 100%; }
+      .ts-checks { list-style: none; margin: 14px 0 0; padding: 0; display: grid; gap: 8px; }
+      .ts-checks li { display: flex; gap: 8px; align-items: baseline; font-size: 14px; line-height: 1.6; padding: 10px 12px; border: 1px solid var(--line); border-radius: 12px; background: var(--card); }
+      .ts-checks .ts-ok { color: var(--accent-deep); font-weight: 800; white-space: nowrap; }
+      .ts-checks .ts-bad { color: var(--warn); font-weight: 800; white-space: nowrap; }
+      .ts-checks li.bad { border-color: var(--warn); background: var(--warn-bg); }
+      .ts-copy-row { display: flex; gap: 10px; align-items: center; margin-top: 14px; flex-wrap: wrap; }
+      @media (max-width: 1020px) {
+        .ts-wrap { grid-template-columns: 1fr; }
+        .ts-phone { width: 390px; }
+      }
+      /* ---------- 低粉爆文 / 爆图卡片与算法面板 ---------- */
+      .lf-algo-bar {
+        background: var(--card); border: 1px solid var(--line-soft); border-radius: 16px;
+        padding: 12px 16px; margin-bottom: 14px; box-shadow: var(--shadow);
+      }
+      .lf-algo-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; font-size: 13px; color: var(--muted); }
+      .lf-algo-controls { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-top: 12px; padding-top: 12px; border-top: 1px dashed var(--line); }
+      .lf-algo-controls[hidden] { display: none; }
+      .lf-slider { display: flex; flex-direction: column; gap: 4px; font-size: 12.5px; color: var(--ink-2); }
+      .lf-slider input[type="range"] { accent-color: var(--accent); min-height: auto; }
+      .lf-toolbar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between; margin: 10px 0 14px; }
+      #lf-sort { width: auto; min-width: 160px; }
+      #lf-list { display: grid; gap: 14px; }
+      #lf-list.is-images { grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); }
+      .lf-card {
+        background: var(--card); border: 1px solid var(--line-soft); border-radius: 16px;
+        overflow: hidden; box-shadow: var(--shadow-card); display: flex; gap: 16px; padding: 16px;
+        transition: border-color .16s ease, transform .16s ease;
+      }
+      .lf-card:hover { border-color: var(--accent); transform: translateY(-1px); }
+      #lf-list.is-images .lf-card { flex-direction: column; padding: 0; gap: 0; }
+      .lf-card img { width: 136px; height: 96px; object-fit: cover; border-radius: 10px; flex: none; background: var(--bg-soft); }
+      #lf-list.is-images .lf-card img { width: 100%; height: 220px; border-radius: 0; }
+      .lf-cover-fallback {
+        width: 100%; height: 220px; padding: 18px; display: flex; align-items: flex-end;
+        background: linear-gradient(145deg, var(--accent), var(--accent-deep)); color: #fff; font-weight: 800; font-size: 16px; line-height: 1.45;
+      }
+      .lf-card-body { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 6px; }
+      #lf-list.is-images .lf-card-body { padding: 14px; }
+      .lf-top-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+      .lf-badge { display: inline-block; font-size: 12px; font-weight: 700; color: var(--accent); background: var(--accent-ghost); padding: 2px 9px; border-radius: 999px; }
+      .lf-surge { font-size: 12px; font-weight: 800; color: var(--warn); background: var(--warn-bg); padding: 2px 9px; border-radius: 999px; }
+      .lf-card-body h3 { margin: 0; font-size: 16.5px; line-height: 1.45; }
+      .lf-card-body h3 a { color: var(--ink); text-decoration: none; }
+      .lf-card-body h3 a:hover { color: var(--accent); text-decoration: underline; }
+      .lf-meta-line { margin: 0; font-size: 13px; color: var(--muted); }
+      .lf-summary { margin: 0; font-size: 13.5px; color: var(--ink-2); }
+      .lf-actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 4px; }
+      .lf-detail-box { font-size: 12.5px; color: var(--ink-2); background: var(--bg-soft); border-radius: 10px; padding: 8px 10px; margin-top: 4px; }
+      .lf-empty { padding: 36px 16px; text-align: center; color: var(--muted); background: var(--card); border: 1px dashed var(--line); border-radius: 16px; }
+      @media (max-width: 720px) {
+        .lf-card { flex-direction: column; }
+        .lf-card img { width: 100%; height: 170px; }
+        .lf-algo-controls { grid-template-columns: 1fr; }
+      }
     </style>
   </head>
   <body>
-    <div class="watermark" id="watermark" aria-hidden="true"></div>
     <div class="layout">
       <!-- 移动端顶栏 -->
       <div class="mobile-bar">
@@ -840,29 +903,18 @@
           </div>
 
           <div class="member-strip">
-            <div class="ms-line1">灵感会员 · 一份会员三项共用</div>
+            <div class="ms-line1">低粉发现 · 全站工具免费开放</div>
             <div class="ms-line2">爆文 + 爆图 + 选题灵感库</div>
-            <p class="ms-line3">一个会员，覆盖图文选题发现与参考。</p>
+            <p class="ms-line3">打开即用、无需登录，直接发现小体量账号的高阅读突破选题并带入创作。</p>
             <div class="ms-links">
-              <button class="ms-link" data-goto="hot" type="button">低粉爆文 ↗</button>
-              <button class="ms-link" data-goto="hot" type="button">低粉爆图 ↗</button>
-              <button class="ms-link" data-goto="hot" type="button">选题灵感库 ↗</button>
-              <button class="ms-link" data-goto="hot" type="button">热点广场免费 · 实时找灵感 ↗</button>
+              <button class="ms-link" data-goto="lowfan" data-mode="articles" type="button">低粉爆文 ↗</button>
+              <button class="ms-link" data-goto="lowfan" data-mode="images" type="button">低粉爆图 ↗</button>
+              <button class="ms-link" data-goto="topics" type="button">选题灵感库 ↗</button>
+              <button class="ms-link" data-goto="hot" type="button">热点广场 · 实时找灵感 ↗</button>
             </div>
           </div>
 
-          <div class="group-banner">
-            <div class="gb-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.4 3.4-5 6.5-5s5.7 1.6 6.5 5"/><circle cx="17" cy="9" r="2.6"/><path d="M16.5 15.2c2.3.3 4.1 1.7 4.9 4.3"/></svg>
-            </div>
-            <div class="gb-text">
-              <div class="gb-title">加入居间好帮手创作交流群</div>
-              <div class="gb-sub">新功能优先体验 · 与站长直接对话</div>
-            </div>
-            <button class="btn primary gb-btn" id="btn-group-join" type="button">查看入群方式</button>
-          </div>
-
-          <h2 class="section-title">草稿箱 <span class="hint">本次打开期间写下的稿子，关掉页面就清空</span></h2>
+          <h2 class="section-title">草稿箱 <span class="hint">已自动保存在本机浏览器，关闭页面也不会丢失</span></h2>
           <div class="draft-list" id="draft-list"></div>
 
           <footer class="home-foot">
@@ -878,6 +930,7 @@
             <p>先选结构模板起稿，写完跑一遍禁用词自查，再复制或导出。深度干货稿的目标篇幅是 900–1400 字。</p>
           </div>
           <div class="editor-card">
+            <input type="hidden" id="wr-topic" />
             <label class="field-label" for="ed-title">文章标题</label>
             <input type="text" id="ed-title" placeholder="先写个工作标题，写完再改也行" />
             <label class="field-label">结构模板（点一下插入骨架，再往里填事实）</label>
@@ -897,6 +950,7 @@
               <button class="btn" id="btn-copy-article">复制全文</button>
               <button class="btn" id="btn-export-md">导出 Markdown</button>
               <button class="btn" id="btn-to-cards">转成贴图 →</button>
+              <button class="btn" id="btn-to-typeset">送去排版 →</button>
             </div>
           </div>
         </section>
@@ -1047,11 +1101,135 @@
           <div id="hot-list"></div>
         </section>
 
+
+        <!-- ===== 公众号排版 ===== -->
+        <section class="panel-view" id="view-typeset">
+          <div class="view-head">
+            <h1>公众号排版</h1>
+            <p>贴文章正文，选一套版式，手机上看到什么样，粘到公众号后台就是什么样。只做排版，不改你一个字。</p>
+          </div>
+          <div class="ts-wrap">
+            <div class="editor-card">
+              <label class="field-label" for="ts-input">文章正文（纯文本或简单 Markdown：# 标题、**加粗**、- 列表、&gt; 引用、--- 分隔线）</label>
+              <textarea id="ts-input" class="ts-input" placeholder="把公众号文章正文粘贴到这里……"># 经营贷续贷，提前半年就要动
+
+续贷不是到期前一个月才开始的事。**征信、流水、抵押物重估**，三件事有一件卡住，额度就可能压下来。
+
+## 先查什么
+
+- 征信：查询次数和逾期记录，行里第一眼看这个
+- 流水：对公流水断一个月，续贷复核就难解释
+- 抵押物：评估价跌了，先压用信别等压额通知
+
+&gt; 评估价不等于变现价，行里按变现折价算安全垫。
+
+---
+
+材料一次对齐：合同、发票、纳税记录，缺一样就多跑一趟。</textarea>
+              <div class="action-row">
+                <button class="btn small" id="ts-sample" type="button">恢复示例</button>
+                <button class="btn small" id="ts-clear" type="button">清空</button>
+              </div>
+              <h2 class="section-title" style="margin-top:18px">版式</h2>
+              <div class="ts-presets" id="ts-presets">
+                <button class="btn ts-theme-btn active" type="button" data-ts-theme="fresh">清新绿</button>
+                <button class="btn ts-theme-btn" type="button" data-ts-theme="ink">商务墨</button>
+                <button class="btn ts-theme-btn" type="button" data-ts-theme="warm">暖阳</button>
+                <button class="btn ts-theme-btn" type="button" data-ts-theme="festive">喜庆红</button>
+                <button class="btn ts-theme-btn" type="button" data-ts-theme="tech">科技蓝</button>
+                <button class="btn ts-theme-btn" type="button" data-ts-theme="minimal">极简素</button>
+              </div>
+              <div class="ts-tune">
+                <label>正文字号
+                  <select id="ts-size">
+                    <option value="normal" selected>标准</option>
+                    <option value="large">大字</option>
+                    <option value="small">小字</option>
+                  </select>
+                </label>
+                <label>行距
+                  <select id="ts-leading">
+                    <option value="normal" selected>标准</option>
+                    <option value="loose">疏</option>
+                    <option value="tight">密</option>
+                  </select>
+                </label>
+              </div>
+              <h2 class="section-title" style="margin-top:18px">按描述换版式</h2>
+              <div class="ts-desc-row">
+                <input type="text" id="ts-desc" placeholder="例如：喜庆一点、红一点 / 商务正式一点 / 清新简约" />
+                <button class="btn" id="ts-apply-desc" type="button">应用描述</button>
+              </div>
+              <p class="ts-note">本地关键词自动匹配：命中“喜庆/红”切喜庆红、“商务/正式”切商务墨、“清新/绿”切清新绿、“温暖/暖”切暖阳、“科技/蓝”切科技蓝、“简约/素”切极简素；没命中就保持当前版式。</p>
+              <p class="ts-note" id="ts-desc-note"></p>
+            </div>
+            <div>
+              <div class="ts-phone">
+                <div class="ts-phone-bar"></div>
+                <div class="ts-preview" id="ts-preview"></div>
+              </div>
+              <div class="editor-card" style="margin-top:16px">
+                <h2 class="section-title" style="margin-top:0">复制前自检</h2>
+                <ul class="ts-checks" id="ts-checks"></ul>
+                <div class="ts-copy-row">
+                  <button class="btn primary" id="ts-copy" type="button">复制到公众号后台</button>
+                </div>
+                <p class="ts-note" id="ts-copy-note">复制的是微信兼容 HTML（白名单标签 + 全 inline 样式），到公众号后台直接粘贴即可。</p>
+              </div>
+            </div>
+          </div>
+        </section>
+                <!-- ===== 低粉爆文 / 低粉爆图 ===== -->
+        <section class="panel-view" id="view-lowfan">
+          <div class="view-head">
+            <h1>低粉爆文 & 爆图</h1>
+            <p>基于账号近 90 天常态阅读基线（取中位数与均值 35% 的较大者），自动筛选跑赢基线的高阅读内容与封面，免费一键带入写作台。</p>
+            <div class="hot-meta" id="lf-meta"></div>
+          </div>
+          <div class="lf-algo-bar">
+            <div class="lf-algo-head">
+              <span id="lf-formula-text">筛选口径：基线 = max(中位数, 均值 × 35%) ｜ 可按阅读与爆发倍率实时调优</span>
+              <button class="btn small" id="lf-algo-toggle" type="button">口径参数调节 ⌄</button>
+            </div>
+            <div class="lf-algo-controls" id="lf-algo-controls" hidden>
+              <label class="lf-slider">
+                <span>最低阅读：<b id="lf-val-reads">0</b></span>
+                <input type="range" id="lf-min-reads" min="0" max="30000" step="1000" value="0" />
+              </label>
+              <label class="lf-slider">
+                <span>基线上限：<b id="lf-val-base">5000</b></span>
+                <input type="range" id="lf-max-base" min="500" max="10000" step="500" value="5000" />
+              </label>
+              <label class="lf-slider">
+                <span>最低爆发倍率：<b id="lf-val-surge">1.0×</b></span>
+                <input type="range" id="lf-min-surge" min="1" max="15" step="0.5" value="1" />
+              </label>
+            </div>
+          </div>
+          <div class="hot-search">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4-4"/></svg>
+            <input type="text" id="lf-search" placeholder="搜索标题、作者、领域或关键词…" aria-label="搜索低粉爆文" />
+          </div>
+          <div class="filter-row" id="lf-sources"></div>
+          <div class="lf-toolbar">
+            <div class="action-row" style="margin:0;">
+              <button class="chip-btn active" id="lf-articles" type="button">爆文列表</button>
+              <button class="chip-btn" id="lf-images" type="button">爆图画廊</button>
+            </div>
+            <select id="lf-sort" aria-label="排序方式" style="min-width:150px;">
+              <option value="hotScore">按爆文综合分</option>
+              <option value="surgeRatio">按爆发倍率</option>
+              <option value="read_count">按阅读量</option>
+              <option value="published_at">按最新发布</option>
+            </select>
+          </div>
+          <div id="lf-list"></div>
+        </section>
         <!-- ===== 我的 ===== -->
         <section class="panel-view" id="view-mine">
           <div class="view-head">
             <h1>我的</h1>
-            <p>草稿箱和收藏的热点都在这里。草稿只存在本次打开期间，写完记得导出 Markdown 或复制全文存好。</p>
+            <p>草稿箱和收藏的热点已自动保存在本地浏览器，写完可随时导出 Markdown 或复制全文。</p>
           </div>
           <h2 class="section-title">草稿箱 <span class="hint">点「打开」回写作台继续写</span></h2>
           <div class="draft-list" id="mine-draft-list"></div>
@@ -1085,33 +1263,16 @@
         <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 5-5.5 8-5.5s6.5 1.5 8 5.5"/></svg>
         <span>我的</span>
       </button>
+      <button class="bnav-item" data-bnav="typeset">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg>
+        <span>排版</span>
+      </button>
     </nav>
-    <div class="modal-backdrop" id="group-modal" hidden>
-      <div class="modal-card" role="dialog" aria-modal="true" aria-label="加入居间好帮手创作交流群">
-        <button class="modal-close" id="group-modal-close" type="button" aria-label="关闭">×</button>
-        <div class="qr-placeholder">群二维码占位，待上传</div>
-        <p class="modal-text">微信扫一扫加入群聊</p>
-      </div>
-    </div>
     <div class="toast" id="toast" role="status"></div>
 <script>
 "use strict";
 var $ = function (s, r) { return (r || document).querySelector(s);};
 var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s));};
-
-/* 水印平铺 */
-(function () {
-var wm = $("#watermark");
-var cols = Math.ceil(window.innerWidth / 300) + 1;
-var rows = Math.ceil(window.innerHeight / 200) + 1;
-var html = "";
-for (var r = 0; r < rows; r++) {
-for (var c = 0; c < cols; c++) {
-html += '<span style="left:' + (c * 300 - 60) + 'px;top:' + (r * 200) + 'px">公众号：居间好帮手</span>';
-}
-}
-wm.innerHTML = html;
-})();
 
 /* ---------- 导航 ---------- */
 var ICONS = {
@@ -1123,9 +1284,12 @@ tietu: '<svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="ro
 fuke: '<svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4-4"/></svg>',
 plaza: '<svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22c4 0 7-3 7-7 0-3-2-5-3-6-1-1-2-3-2-5-3 2-6 5-6 9-1-1-2-2-2-4-1 2-1 4-1 6 0 4 3 7 7 7Z"/></svg>',
 hot: '<svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 17 6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg>',
+lowfan: '<svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22c4 0 7-3 7-7 0-3-2-5-3-6-1-1-2-3-2-5-3 2-6 5-6 9-1-1-2-2-2-4-1 2-1 4-1 6 0 4 3 7 7 7Z"/></svg>',
 titles: '<svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7V5h16v2M9 20h6M12 5v15"/></svg>',
 draft: '<svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9Z"/><path d="M14 3v6h6M9 13h6M9 17h4"/></svg>',
 fav: '<svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3.5 2.6 5.3 5.9.9-4.3 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8L3.5 9.7l5.9-.9Z"/></svg>'
+,
+typeset: '<svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg>',
 };
 var NAV = [
 { id: "home", label: "工作台", group: null},
@@ -1133,8 +1297,10 @@ var NAV = [
 { id: "cards", label: "爆文转贴图", group: "创作"},
 { id: "tietu", label: "贴图号", group: "创作"},
 { id: "fuke", label: "爆款贴图复刻", group: "创作"},
+{ id: "typeset", label: "公众号排版", group: "创作"},
 { id: "plaza", label: "灵感广场", group: "找灵感"},
 { id: "hot", label: "热点广场", group: "找灵感"},
+{ id: "lowfan", label: "低粉爆文", group: "找灵感"},
 { id: "topics", label: "选题灵感库", group: "找灵感"},
 { id: "titles", label: "标题工坊", group: "找灵感"}
 ];
@@ -1143,13 +1309,14 @@ var SIDE_NAV = [
 { group: "选题灵感" },
 { id: "hot", label: "热点广场", icon: "hot" },
 { id: "topics", label: "选题灵感库", icon: "topics" },
-{ label: "低粉爆文", icon: "plaza", soon: true },
-{ label: "低粉爆图", icon: "cards", soon: true },
+{ id: "lowfan", label: "低粉爆文", icon: "plaza", mode: "articles" },
+{ id: "lowfan", label: "低粉爆图", icon: "cards", mode: "images" },
 { group: "创作" },
 { id: "write", label: "公众号写作台", icon: "write" },
 { id: "cards", label: "爆文转贴图", icon: "cards" },
 { id: "tietu", label: "贴图号", icon: "tietu" },
 { id: "fuke", label: "爆款贴图复刻", icon: "fuke" },
+{ id: "typeset", label: "公众号排版", icon: "typeset" },
 { id: "titles", label: "标题工坊", icon: "titles" },
 { group: "我的" },
 { id: "mine", label: "草稿箱", icon: "draft", minePart: "draft" },
@@ -1160,11 +1327,7 @@ function buildNav() {
 var side = $("#side-nav"), mob = $("#mobile-nav"), html = "";
 SIDE_NAV.forEach(function (n) {
 if (n.group) { html += '<div class="nav-label">' + n.group + "</div>"; return; }
-if (n.soon) {
-html += '<button class="nav-item disabled" type="button" disabled aria-disabled="true">' + ICONS[n.icon] + "<span>" + n.label + '</span><span class="nav-soon">待接入</span></button>';
-return;
-}
-html += '<button class="nav-item" data-view="' + n.id + '"' + (n.minePart? ' data-mine-part="' + n.minePart + '"': "") + ">" + ICONS[n.icon] + "<span>" + n.label + "</span>" +
+html += '<button class="nav-item" data-view="' + n.id + '"' + (n.minePart? ' data-mine-part="' + n.minePart + '"': "") + (n.mode? ' data-mode="' + n.mode + '"': "") + ">" + ICONS[n.icon] + "<span>" + n.label + "</span>" +
 (n.id === "write"? '<span class="nav-badge" id="nav-draft-badge" style="display:none"></span>': "") + "</button>";
 });
 side.innerHTML = html;
@@ -1176,6 +1339,8 @@ b.addEventListener("click", function () {
 var v = b.getAttribute("data-view");
 if (!v) return;
 gotoView(v);
+var lfMode = b.getAttribute("data-mode");
+if (lfMode) setLowfanMode(lfMode);
 if (b.getAttribute("data-mine-part") === "fav") {
 var favList = document.getElementById("mine-fav-list");
 if (favList) setTimeout(function () { favList.scrollIntoView({ block: "center", behavior: "auto" }); }, 30);
@@ -1184,15 +1349,23 @@ if (favList) setTimeout(function () { favList.scrollIntoView({ block: "center", 
 });
 markNav();
 }
-var BNAV_BY_VIEW = { home: "home", hot: "inspire", plaza: "inspire", topics: "inspire", titles: "inspire", write: "create", cards: "create", tietu: "create", fuke: "fuke", mine: "mine" };
+var BNAV_BY_VIEW = { home: "home", hot: "inspire", lowfan: "inspire", plaza: "inspire", topics: "inspire", titles: "inspire", write: "create", cards: "create", tietu: "create", fuke: "fuke", typeset: "typeset", mine: "mine" };
 function markNav() {
+var isLowfanImages = currentView === "lowfan" && document.getElementById("lf-images") && document.getElementById("lf-images").classList.contains("active");
 $$(".nav-item").forEach(function (b) {
-b.classList.toggle("active", b.getAttribute("data-view") === currentView);
+var v = b.getAttribute("data-view");
+var m = b.getAttribute("data-mode");
+var active = v === currentView && (!m || (isLowfanImages ? m === "images" : m === "articles"));
+b.classList.toggle("active", active);
 });
 var cur = BNAV_BY_VIEW[currentView] || "home";
 $$(".bnav-item").forEach(function (b) {
 b.classList.toggle("active", b.getAttribute("data-bnav") === cur);
 });
+}
+function setLowfanMode(mode) {
+var btn = document.getElementById(mode === "images" ? "lf-images" : "lf-articles");
+if (btn) btn.click();
 }
 function gotoView(id) {
 currentView = id;
@@ -1209,7 +1382,7 @@ window.scrollTo({ top: 0});
 }
 }
 $$("[data-goto]").forEach(function (b) {
-b.addEventListener("click", function () { gotoView(b.getAttribute("data-goto"));});
+b.addEventListener("click", function () { gotoView(b.getAttribute("data-goto")); var lfMode = b.getAttribute("data-mode"); if (lfMode) setLowfanMode(lfMode); });
 });
 /* 全局点击委托兜底：胶囊/底部导航的点击落到图标或文字子元素上也能触发切换，
    且不依赖单颗按钮各自绑定的监听是否还在。 */
@@ -1253,9 +1426,18 @@ document.body.appendChild(a); a.click();
 setTimeout(function () { URL.revokeObjectURL(a.href); a.remove();}, 400);
 }
 
-/* ---------- 草稿箱（仅本次会话） ---------- */
+/* ---------- 草稿箱（自动持久化到 localStorage） ---------- */
+var DRAFTS_STORAGE_KEY = "gongzuotai-drafts-v1";
 var drafts = [];
+try {
+  var savedDrafts = JSON.parse(localStorage.getItem(DRAFTS_STORAGE_KEY) || "[]");
+  if (Array.isArray(savedDrafts)) drafts = savedDrafts;
+} catch (_) { drafts = []; }
+function persistDrafts() {
+  try { localStorage.setItem(DRAFTS_STORAGE_KEY, JSON.stringify(drafts.slice(0, 40))); } catch (_) {}
+}
 function renderDrafts() {
+  persistDrafts();
 var box = $("#draft-list");
 var badge = $("#nav-draft-badge");
 if (badge) {
@@ -1409,6 +1591,21 @@ $("#cd-body").value = $("#ed-body").value;
 gotoView("cards");
 makeCards();
 });
+var toTypesetBtn = $("#btn-to-typeset");
+if (toTypesetBtn) {
+  toTypesetBtn.addEventListener("click", function () {
+    var title = $("#ed-title").value.trim();
+    var body = $("#ed-body").value.trim();
+    if (!body) { toast("正文还是空的"); return; }
+    var tsIn = $("#ts-input");
+    if (tsIn) {
+      tsIn.value = (title ? "# " + title + "\n\n" : "") + body;
+      if (typeof tsUpdate === "function") tsUpdate();
+    }
+    gotoView("typeset");
+    toast("已带入公众号排版");
+  });
+}
 
 /* ---------- 贴图工坊 ---------- */
 var cardTheme = "mint";
@@ -1879,67 +2076,17 @@ $("#tt-kw").addEventListener("keydown", function (e) { if (e.key === "Enter") ge
     "color": "#f26522",
     "live": true,
     "fin": true,
-    "updated": "2026-12-04 14:50",
+    "updated": "2026-12-02 15:20",
     "items": [
       {
-        "t": "印度央行：总体通胀目标为4%",
-        "c": "信贷政策",
-        "u": "https://finance.sina.com.cn/7x24/2026-12-04/doc-inkayctp5725859.shtml"
+        "t": "许正宇：稳慎推进香港数字资产行业发展 完善及扩展香港的虚拟资产监管制度",
+        "c": "监管处罚",
+        "u": "https://finance.sina.com.cn/7x24/2026-12-02/doc-inkatrpf2556364.shtml"
       },
       {
-        "t": "印度央行行长马尔霍特拉谈政策立场：存在诸多不确定性，因此使用了“校准”一词",
+        "t": "瑞银集团宣布计划赎回全部未偿还的12.5亿美元固定利率/固定利率可赎回高级...",
         "c": "信贷政策",
-        "u": "https://finance.sina.com.cn/7x24/2026-12-04/doc-inkayctp5724932.shtml"
-      },
-      {
-        "t": "印度央行行长马尔霍特拉：面向国有炼油企业的外汇窗口已部分关闭",
-        "c": "信贷政策",
-        "u": "https://finance.sina.com.cn/7x24/2026-12-04/doc-inkayctr2499818.shtml"
-      },
-      {
-        "t": "印度央行行长马尔霍特拉就卢比汇率表示：将继续监控局势，将关注何时需要取消外汇措施",
-        "c": "信贷政策",
-        "u": "https://finance.sina.com.cn/7x24/2026-12-04/doc-inkayctr2499466.shtml"
-      },
-      {
-        "t": "印度央行：对卢比不设任何点位或价格目标",
-        "c": "信贷政策",
-        "u": "https://finance.sina.com.cn/7x24/2026-12-04/doc-inkaycth9763977.shtml"
-      },
-      {
-        "t": "亚洲开发银行批准为卡纳塔克邦项目提供逾5.24亿美元融资",
-        "c": "信贷政策",
-        "u": "https://finance.sina.com.cn/7x24/2026-12-04/doc-inkayctp5721125.shtml"
-      },
-      {
-        "t": "印度央行副行长斯瓦米纳坦：未收到银行方面的任何豁免请求",
-        "c": "信贷政策",
-        "u": "https://finance.sina.com.cn/7x24/2026-12-04/doc-inkaxxmr5847751.shtml"
-      },
-      {
-        "t": "印度储备银行副行长斯瓦米纳坦：黄金抵押品拍卖应是金融机构的最后选择",
-        "c": "房抵贷",
-        "u": "https://finance.sina.com.cn/7x24/2026-12-04/doc-inkaxxmn9700109.shtml"
-      },
-      {
-        "t": "印度储备银行副行长斯瓦米纳坦：部分实体可能因黄金贷款面临压力，印度储备银行...",
-        "c": "信贷政策",
-        "u": "https://finance.sina.com.cn/7x24/2026-12-04/doc-inkaxxmn9699618.shtml"
-      },
-      {
-        "t": "印度储备银行副行长斯瓦米纳坦：黄金贷款的系统层面贷款价值比不是问题",
-        "c": "信贷政策",
-        "u": "https://finance.sina.com.cn/7x24/2026-12-04/doc-inkaxxmr5846024.shtml"
-      },
-      {
-        "t": "印度央行行长马尔霍特拉：在系统层面，黄金贷款不存在任何风险或担忧",
-        "c": "信贷政策",
-        "u": "https://finance.sina.com.cn/7x24/2026-12-04/doc-inkaxxmn9698075.shtml"
-      },
-      {
-        "t": "美国非农就业数据即将出炉 将考验美债收益率波动及美联储利率预期",
-        "c": "信贷政策",
-        "u": "https://finance.sina.com.cn/7x24/2026-12-04/doc-inkaxxmn9697285.shtml"
+        "u": "https://finance.sina.com.cn/7x24/2026-12-02/doc-inkatrpf2547817.shtml"
       }
     ]
   },
@@ -1949,7 +2096,7 @@ $("#tt-kw").addEventListener("keydown", function (e) { if (e.key === "Enter") ge
     "color": "#0056ff",
     "live": true,
     "fin": true,
-    "updated": "2026-12-04 14:50",
+    "updated": "2026-12-02 15:20",
     "items": [
       {
         "t": "8点1氪丨央行新规取消贷款罚息利率上下限；SK海力士人均全年奖金或近400...",
@@ -1964,7 +2111,7 @@ $("#tt-kw").addEventListener("keydown", function (e) { if (e.key === "Enter") ge
     "color": "#b8860b",
     "live": true,
     "fin": true,
-    "updated": "2026-12-04 14:50",
+    "updated": "2026-12-02 15:20",
     "items": [
       {
         "t": "韩国逾九成储蓄银行封锁海外IP 金融业接连遭黑客攻击",
@@ -2904,217 +3051,197 @@ $("#tt-kw").addEventListener("keydown", function (e) { if (e.key === "Enter") ge
     "rank": "热搜",
     "color": "#315efb",
     "live": true,
-    "updated": "2026-12-04 14:00",
+    "updated": "2026-12-02 15:00",
     "items": [
       {
-        "t": "“敌人看到它得多绝望啊”",
+        "t": "国台办回应周杰伦转发中国台北帖文",
         "h": "771万",
-        "u": "https://www.baidu.com/s?wd=%E2%80%9C%E6%95%8C%E4%BA%BA%E7%9C%8B%E5%88%B0%E5%AE%83%E5%BE%97%E5%A4%9A%E7%BB%9D%E6%9C%9B%E5%95%8A%E2%80%9D"
+        "u": "https://www.baidu.com/s?wd=%E5%9B%BD%E5%8F%B0%E5%8A%9E%E5%9B%9E%E5%BA%94%E5%91%A8%E6%9D%B0%E4%BC%A6%E8%BD%AC%E5%8F%91%E4%B8%AD%E5%9B%BD%E5%8F%B0%E5%8C%97%E5%B8%96%E6%96%87"
       },
       {
-        "t": "演员刘诗诗在《人民日报》发文",
-        "h": "752万",
-        "u": "https://www.baidu.com/s?wd=%E6%BC%94%E5%91%98%E5%88%98%E8%AF%97%E8%AF%97%E5%9C%A8%E3%80%8A%E4%BA%BA%E6%B0%91%E6%97%A5%E6%8A%A5%E3%80%8B%E5%8F%91%E6%96%87"
-      },
-      {
-        "t": "蔡天凤案宣判！前夫家3人判终身监禁",
+        "t": "小米再涨价",
         "h": "743万",
-        "u": "https://www.baidu.com/s?wd=%E8%94%A1%E5%A4%A9%E5%87%A4%E6%A1%88%E5%AE%A3%E5%88%A4%EF%BC%81%E5%89%8D%E5%A4%AB%E5%AE%B63%E4%BA%BA%E5%88%A4%E7%BB%88%E8%BA%AB%E7%9B%91%E7%A6%81"
+        "u": "https://www.baidu.com/s?wd=%E5%B0%8F%E7%B1%B3%E5%86%8D%E6%B6%A8%E4%BB%B7"
       },
       {
-        "t": "国乒豪取9连胜 小组第1晋级4强",
+        "t": "“股神”巴菲特去世",
+        "h": "733万",
+        "u": "https://www.baidu.com/s?wd=%E2%80%9C%E8%82%A1%E7%A5%9E%E2%80%9D%E5%B7%B4%E8%8F%B2%E7%89%B9%E5%8E%BB%E4%B8%96"
+      },
+      {
+        "t": "巴菲特曾与四位华人买家共进午餐",
         "h": "723万",
-        "u": "https://www.baidu.com/s?wd=%E5%9B%BD%E4%B9%92%E8%B1%AA%E5%8F%969%E8%BF%9E%E8%83%9C%20%E5%B0%8F%E7%BB%84%E7%AC%AC1%E6%99%8B%E7%BA%A74%E5%BC%BA"
+        "u": "https://www.baidu.com/s?wd=%E5%B7%B4%E8%8F%B2%E7%89%B9%E6%9B%BE%E4%B8%8E%E5%9B%9B%E4%BD%8D%E5%8D%8E%E4%BA%BA%E4%B9%B0%E5%AE%B6%E5%85%B1%E8%BF%9B%E5%8D%88%E9%A4%90"
       },
       {
-        "t": "诗人江一苇因病逝世 终年45岁",
+        "t": "火箭险胜猛龙登顶联盟第一",
         "h": "714万",
-        "u": "https://www.baidu.com/s?wd=%E8%AF%97%E4%BA%BA%E6%B1%9F%E4%B8%80%E8%8B%87%E5%9B%A0%E7%97%85%E9%80%9D%E4%B8%96%20%E7%BB%88%E5%B9%B445%E5%B2%81"
+        "u": "https://www.baidu.com/s?wd=%E7%81%AB%E7%AE%AD%E9%99%A9%E8%83%9C%E7%8C%9B%E9%BE%99%E7%99%BB%E9%A1%B6%E8%81%94%E7%9B%9F%E7%AC%AC%E4%B8%80"
       },
       {
-        "t": "男子对AI扬言“炸掉你总部”被AI举报",
-        "h": "704万",
-        "u": "https://www.baidu.com/s?wd=%E7%94%B7%E5%AD%90%E5%AF%B9AI%E6%89%AC%E8%A8%80%E2%80%9C%E7%82%B8%E6%8E%89%E4%BD%A0%E6%80%BB%E9%83%A8%E2%80%9D%E8%A2%ABAI%E4%B8%BE%E6%8A%A5"
+        "t": "黄渤的“委屈” 行业的镜子",
+        "h": "705万",
+        "u": "https://www.baidu.com/s?wd=%E9%BB%84%E6%B8%A4%E7%9A%84%E2%80%9C%E5%A7%94%E5%B1%88%E2%80%9D%20%E8%A1%8C%E4%B8%9A%E7%9A%84%E9%95%9C%E5%AD%90"
       },
       {
-        "t": "孙艺洲回应演啥都像《爱情公寓》",
+        "t": "《后会友期》也到了影视寒冬",
         "h": "695万",
-        "u": "https://www.baidu.com/s?wd=%E5%AD%99%E8%89%BA%E6%B4%B2%E5%9B%9E%E5%BA%94%E6%BC%94%E5%95%A5%E9%83%BD%E5%83%8F%E3%80%8A%E7%88%B1%E6%83%85%E5%85%AC%E5%AF%93%E3%80%8B"
+        "u": "https://www.baidu.com/s?wd=%E3%80%8A%E5%90%8E%E4%BC%9A%E5%8F%8B%E6%9C%9F%E3%80%8B%E4%B9%9F%E5%88%B0%E4%BA%86%E5%BD%B1%E8%A7%86%E5%AF%92%E5%86%AC"
       },
       {
-        "t": "开水烫一下餐具能杀菌？谣言",
+        "t": "警惕远程操控手机、“AI换脸”诈骗",
         "h": "685万",
-        "u": "https://www.baidu.com/s?wd=%E5%BC%80%E6%B0%B4%E7%83%AB%E4%B8%80%E4%B8%8B%E9%A4%90%E5%85%B7%E8%83%BD%E6%9D%80%E8%8F%8C%EF%BC%9F%E8%B0%A3%E8%A8%80"
+        "u": "https://www.baidu.com/s?wd=%E8%AD%A6%E6%83%95%E8%BF%9C%E7%A8%8B%E6%93%8D%E6%8E%A7%E6%89%8B%E6%9C%BA%E3%80%81%E2%80%9CAI%E6%8D%A2%E8%84%B8%E2%80%9D%E8%AF%88%E9%AA%97"
       },
       {
-        "t": "许家印案 进入候选名单",
+        "t": "巴菲特遗产分配",
         "h": "675万",
-        "u": "https://www.baidu.com/s?wd=%E8%AE%B8%E5%AE%B6%E5%8D%B0%E6%A1%88%20%E8%BF%9B%E5%85%A5%E5%80%99%E9%80%89%E5%90%8D%E5%8D%95"
+        "u": "https://www.baidu.com/s?wd=%E5%B7%B4%E8%8F%B2%E7%89%B9%E9%81%97%E4%BA%A7%E5%88%86%E9%85%8D"
       },
       {
-        "t": "那威离世细节 体检各项支出超标",
+        "t": "巩俐首部电视剧官宣",
         "h": "667万",
-        "u": "https://www.baidu.com/s?wd=%E9%82%A3%E5%A8%81%E7%A6%BB%E4%B8%96%E7%BB%86%E8%8A%82%20%E4%BD%93%E6%A3%80%E5%90%84%E9%A1%B9%E6%94%AF%E5%87%BA%E8%B6%85%E6%A0%87"
+        "u": "https://www.baidu.com/s?wd=%E5%B7%A9%E4%BF%90%E9%A6%96%E9%83%A8%E7%94%B5%E8%A7%86%E5%89%A7%E5%AE%98%E5%AE%A3"
       },
       {
-        "t": "创业板指跌逾4%",
+        "t": "巴菲特退休后沉迷晚上刷视频",
         "h": "656万",
-        "u": "https://www.baidu.com/s?wd=%E5%88%9B%E4%B8%9A%E6%9D%BF%E6%8C%87%E8%B7%8C%E9%80%BE4%25"
+        "u": "https://www.baidu.com/s?wd=%E5%B7%B4%E8%8F%B2%E7%89%B9%E9%80%80%E4%BC%91%E5%90%8E%E6%B2%89%E8%BF%B7%E6%99%9A%E4%B8%8A%E5%88%B7%E8%A7%86%E9%A2%91"
       },
       {
-        "t": "现场感受歼-35A战机的轰鸣",
+        "t": "歼-16飞过头顶压迫感满满",
         "h": "647万",
-        "u": "https://www.baidu.com/s?wd=%E7%8E%B0%E5%9C%BA%E6%84%9F%E5%8F%97%E6%AD%BC-35A%E6%88%98%E6%9C%BA%E7%9A%84%E8%BD%B0%E9%B8%A3"
+        "u": "https://www.baidu.com/s?wd=%E6%AD%BC-16%E9%A3%9E%E8%BF%87%E5%A4%B4%E9%A1%B6%E5%8E%8B%E8%BF%AB%E6%84%9F%E6%BB%A1%E6%BB%A1"
       },
       {
-        "t": "张恒被押1023天无罪后申请国赔",
-        "h": "638万",
-        "u": "https://www.baidu.com/s?wd=%E5%BC%A0%E6%81%92%E8%A2%AB%E6%8A%BC1023%E5%A4%A9%E6%97%A0%E7%BD%AA%E5%90%8E%E7%94%B3%E8%AF%B7%E5%9B%BD%E8%B5%94"
-      },
-      {
-        "t": "美议员说“阿里阿巴”黄仁勋一脸问号",
+        "t": "乡村小学的尽头是养老院吗",
         "h": "628万",
-        "u": "https://www.baidu.com/s?wd=%E7%BE%8E%E8%AE%AE%E5%91%98%E8%AF%B4%E2%80%9C%E9%98%BF%E9%87%8C%E9%98%BF%E5%B7%B4%E2%80%9D%E9%BB%84%E4%BB%81%E5%8B%8B%E4%B8%80%E8%84%B8%E9%97%AE%E5%8F%B7"
+        "u": "https://www.baidu.com/s?wd=%E4%B9%A1%E6%9D%91%E5%B0%8F%E5%AD%A6%E7%9A%84%E5%B0%BD%E5%A4%B4%E6%98%AF%E5%85%BB%E8%80%81%E9%99%A2%E5%90%97"
       },
       {
-        "t": "微信明确：禁止账号多开",
+        "t": "中国首部罕见病地方立法 为何在山东",
         "h": "618万",
-        "u": "https://www.baidu.com/s?wd=%E5%BE%AE%E4%BF%A1%E6%98%8E%E7%A1%AE%EF%BC%9A%E7%A6%81%E6%AD%A2%E8%B4%A6%E5%8F%B7%E5%A4%9A%E5%BC%80"
+        "u": "https://www.baidu.com/s?wd=%E4%B8%AD%E5%9B%BD%E9%A6%96%E9%83%A8%E7%BD%95%E8%A7%81%E7%97%85%E5%9C%B0%E6%96%B9%E7%AB%8B%E6%B3%95%20%E4%B8%BA%E4%BD%95%E5%9C%A8%E5%B1%B1%E4%B8%9C"
       },
       {
-        "t": "燃油车少卖300万辆 消费者都去哪了",
+        "t": "别人扛长枪短炮 他掏出叶子给娃遮阳",
         "h": "609万",
-        "u": "https://www.baidu.com/s?wd=%E7%87%83%E6%B2%B9%E8%BD%A6%E5%B0%91%E5%8D%96300%E4%B8%87%E8%BE%86%20%E6%B6%88%E8%B4%B9%E8%80%85%E9%83%BD%E5%8E%BB%E5%93%AA%E4%BA%86"
+        "u": "https://www.baidu.com/s?wd=%E5%88%AB%E4%BA%BA%E6%89%9B%E9%95%BF%E6%9E%AA%E7%9F%AD%E7%82%AE%20%E4%BB%96%E6%8E%8F%E5%87%BA%E5%8F%B6%E5%AD%90%E7%BB%99%E5%A8%83%E9%81%AE%E9%98%B3"
       },
       {
-        "t": "AI引爆“千年虫2.0”",
+        "t": "王力宏悼念巴菲特",
         "h": "599万",
-        "u": "https://www.baidu.com/s?wd=AI%E5%BC%95%E7%88%86%E2%80%9C%E5%8D%83%E5%B9%B4%E8%99%AB2.0%E2%80%9D"
+        "u": "https://www.baidu.com/s?wd=%E7%8E%8B%E5%8A%9B%E5%AE%8F%E6%82%BC%E5%BF%B5%E5%B7%B4%E8%8F%B2%E7%89%B9"
       },
       {
-        "t": "Anthropic将纳入纳斯达克100指数",
-        "h": "589万",
-        "u": "https://www.baidu.com/s?wd=Anthropic%E5%B0%86%E7%BA%B3%E5%85%A5%E7%BA%B3%E6%96%AF%E8%BE%BE%E5%85%8B100%E6%8C%87%E6%95%B0"
+        "t": "黄仁勋5页声明公布",
+        "h": "590万",
+        "u": "https://www.baidu.com/s?wd=%E9%BB%84%E4%BB%81%E5%8B%8B5%E9%A1%B5%E5%A3%B0%E6%98%8E%E5%85%AC%E5%B8%83"
       },
       {
-        "t": "马斯克2025年度薪酬约1580亿美元",
-        "h": "580万",
-        "u": "https://www.baidu.com/s?wd=%E9%A9%AC%E6%96%AF%E5%85%8B2025%E5%B9%B4%E5%BA%A6%E8%96%AA%E9%85%AC%E7%BA%A61580%E4%BA%BF%E7%BE%8E%E5%85%83"
+        "t": "巩俐已经将近7年没进组了",
+        "h": "579万",
+        "u": "https://www.baidu.com/s?wd=%E5%B7%A9%E4%BF%90%E5%B7%B2%E7%BB%8F%E5%B0%86%E8%BF%917%E5%B9%B4%E6%B2%A1%E8%BF%9B%E7%BB%84%E4%BA%86"
       },
       {
-        "t": "对黄仁勋的修理 拉开序幕了",
+        "t": "女子做乳腺彩超请求换女医生遭拒绝",
         "h": "570万",
-        "u": "https://www.baidu.com/s?wd=%E5%AF%B9%E9%BB%84%E4%BB%81%E5%8B%8B%E7%9A%84%E4%BF%AE%E7%90%86%20%E6%8B%89%E5%BC%80%E5%BA%8F%E5%B9%95%E4%BA%86"
+        "u": "https://www.baidu.com/s?wd=%E5%A5%B3%E5%AD%90%E5%81%9A%E4%B9%B3%E8%85%BA%E5%BD%A9%E8%B6%85%E8%AF%B7%E6%B1%82%E6%8D%A2%E5%A5%B3%E5%8C%BB%E7%94%9F%E9%81%AD%E6%8B%92%E7%BB%9D"
       },
       {
-        "t": "天气稳不住了！暴雨暴雪雷暴大风来袭",
-        "h": "562万",
-        "u": "https://www.baidu.com/s?wd=%E5%A4%A9%E6%B0%94%E7%A8%B3%E4%B8%8D%E4%BD%8F%E4%BA%86%EF%BC%81%E6%9A%B4%E9%9B%A8%E6%9A%B4%E9%9B%AA%E9%9B%B7%E6%9A%B4%E5%A4%A7%E9%A3%8E%E6%9D%A5%E8%A2%AD"
+        "t": "长江边上的巴菲特",
+        "h": "560万",
+        "u": "https://www.baidu.com/s?wd=%E9%95%BF%E6%B1%9F%E8%BE%B9%E4%B8%8A%E7%9A%84%E5%B7%B4%E8%8F%B2%E7%89%B9"
       },
       {
-        "t": "华为Mate X8开售即售罄",
-        "h": "543万",
-        "u": "https://www.baidu.com/s?wd=%E5%8D%8E%E4%B8%BAMate%20X8%E5%BC%80%E5%94%AE%E5%8D%B3%E5%94%AE%E7%BD%84"
+        "t": "50多人走错果园摘蜜橘 果园主人谅解",
+        "h": "531万",
+        "u": "https://www.baidu.com/s?wd=50%E5%A4%9A%E4%BA%BA%E8%B5%B0%E9%94%99%E6%9E%9C%E5%9B%AD%E6%91%98%E8%9C%9C%E6%A9%98%20%E6%9E%9C%E5%9B%AD%E4%B8%BB%E4%BA%BA%E8%B0%85%E8%A7%A3"
       },
       {
-        "t": "中戏演员自曝日薪从几千降到600元",
-        "h": "533万",
-        "u": "https://www.baidu.com/s?wd=%E4%B8%AD%E6%88%8F%E6%BC%94%E5%91%98%E8%87%AA%E6%9B%9D%E6%97%A5%E8%96%AA%E4%BB%8E%E5%87%A0%E5%8D%83%E9%99%8D%E5%88%B0600%E5%85%83"
-      },
-      {
-        "t": "老虎墩墓地 揭开秦朝更多秘密",
+        "t": "巴菲特长寿秘诀",
         "h": "524万",
-        "u": "https://www.baidu.com/s?wd=%E8%80%81%E8%99%8E%E5%A2%A9%E5%A2%93%E5%9C%B0%20%E6%8F%AD%E5%BC%80%E7%A7%A6%E6%9C%9D%E6%9B%B4%E5%A4%9A%E7%A7%98%E5%AF%86"
+        "u": "https://www.baidu.com/s?wd=%E5%B7%B4%E8%8F%B2%E7%89%B9%E9%95%BF%E5%AF%BF%E7%A7%98%E8%AF%80"
       },
       {
-        "t": "宾利新车型灵感来自马路地砖",
+        "t": "专家：艾滋病已进入“慢病化”时代",
         "h": "514万",
-        "u": "https://www.baidu.com/s?wd=%E5%AE%BE%E5%88%A9%E6%96%B0%E8%BD%A6%E5%9E%8B%E7%81%B5%E6%84%9F%E6%9D%A5%E8%87%AA%E9%A9%AC%E8%B7%AF%E5%9C%B0%E7%A0%96"
+        "u": "https://www.baidu.com/s?wd=%E4%B8%93%E5%AE%B6%EF%BC%9A%E8%89%BE%E6%BB%8B%E7%97%85%E5%B7%B2%E8%BF%9B%E5%85%A5%E2%80%9C%E6%85%A2%E7%97%85%E5%8C%96%E2%80%9D%E6%97%B6%E4%BB%A3"
       },
       {
-        "t": "黄仁勋听证会手写笔记曝光",
-        "h": "503万",
-        "u": "https://www.baidu.com/s?wd=%E9%BB%84%E4%BB%81%E5%8B%8B%E5%90%AC%E8%AF%81%E4%BC%9A%E6%89%8B%E5%86%99%E7%AC%94%E8%AE%B0%E6%9B%9D%E5%85%89"
+        "t": "如何评价巴菲特的一生",
+        "h": "505万",
+        "u": "https://www.baidu.com/s?wd=%E5%A6%82%E4%BD%95%E8%AF%84%E4%BB%B7%E5%B7%B4%E8%8F%B2%E7%89%B9%E7%9A%84%E4%B8%80%E7%94%9F"
       },
       {
-        "t": "女主播遭入室杀害 遗体在床上被发现",
-        "h": "486万",
-        "u": "https://www.baidu.com/s?wd=%E5%A5%B3%E4%B8%BB%E6%92%AD%E9%81%AD%E5%85%A5%E5%AE%A4%E6%9D%80%E5%AE%B3%20%E9%81%97%E4%BD%93%E5%9C%A8%E5%BA%8A%E4%B8%8A%E8%A2%AB%E5%8F%91%E7%8E%B0"
+        "t": "“何洁说艺人挺冤赚钱不多”再引争议",
+        "h": "495万",
+        "u": "https://www.baidu.com/s?wd=%E2%80%9C%E4%BD%95%E6%B4%81%E8%AF%B4%E8%89%BA%E4%BA%BA%E6%8C%BA%E5%86%A4%E8%B5%9A%E9%92%B1%E4%B8%8D%E5%A4%9A%E2%80%9D%E5%86%8D%E5%BC%95%E4%BA%89%E8%AE%AE"
       },
       {
-        "t": "煽动歧视中国人 河合悠祐遭抵制",
+        "t": "巴菲特三个孩子都没走父亲的路",
+        "h": "484万",
+        "u": "https://www.baidu.com/s?wd=%E5%B7%B4%E8%8F%B2%E7%89%B9%E4%B8%89%E4%B8%AA%E5%AD%A9%E5%AD%90%E9%83%BD%E6%B2%A1%E8%B5%B0%E7%88%B6%E4%BA%B2%E7%9A%84%E8%B7%AF"
+      },
+      {
+        "t": "詹姆斯快42了还隔扣",
         "h": "475万",
-        "u": "https://www.baidu.com/s?wd=%E7%85%BD%E5%8A%A8%E6%AD%A7%E8%A7%86%E4%B8%AD%E5%9B%BD%E4%BA%BA%20%E6%B2%B3%E5%90%88%E6%82%A0%E7%A5%90%E9%81%AD%E6%8A%B5%E5%88%B6"
+        "u": "https://www.baidu.com/s?wd=%E8%A9%B9%E5%A7%86%E6%96%AF%E5%BF%AB42%E4%BA%86%E8%BF%98%E9%9A%94%E6%89%A3"
       },
       {
-        "t": "物业费不能单方面涨价！最高法明确",
-        "h": "465万",
-        "u": "https://www.baidu.com/s?wd=%E7%89%A9%E4%B8%9A%E8%B4%B9%E4%B8%8D%E8%83%BD%E5%8D%95%E6%96%B9%E9%9D%A2%E6%B6%A8%E4%BB%B7%EF%BC%81%E6%9C%80%E9%AB%98%E6%B3%95%E6%98%8E%E7%A1%AE"
+        "t": "黄仁勋最新声明",
+        "h": "464万",
+        "u": "https://www.baidu.com/s?wd=%E9%BB%84%E4%BB%81%E5%8B%8B%E6%9C%80%E6%96%B0%E5%A3%B0%E6%98%8E"
       },
       {
-        "t": "零距离感受歼-35“下车”",
-        "h": "454万",
-        "u": "https://www.baidu.com/s?wd=%E9%9B%B6%E8%B7%9D%E7%A6%BB%E6%84%9F%E5%8F%97%E6%AD%BC-35%E2%80%9C%E4%B8%8B%E8%BD%A6%E2%80%9D"
+        "t": "巴菲特离世留下的“天问”",
+        "h": "455万",
+        "u": "https://www.baidu.com/s?wd=%E5%B7%B4%E8%8F%B2%E7%89%B9%E7%A6%BB%E4%B8%96%E7%95%99%E4%B8%8B%E7%9A%84%E2%80%9C%E5%A4%A9%E9%97%AE%E2%80%9D"
       },
       {
-        "t": "槟榔行业到底怎么了",
+        "t": "男子因病瘫痪只剩面部手指能动",
         "h": "447万",
-        "u": "https://www.baidu.com/s?wd=%E6%A7%9F%E6%A6%94%E8%A1%8C%E4%B8%9A%E5%88%B0%E5%BA%95%E6%80%8E%E4%B9%88%E4%BA%86"
+        "u": "https://www.baidu.com/s?wd=%E7%94%B7%E5%AD%90%E5%9B%A0%E7%97%85%E7%98%AB%E7%97%AA%E5%8F%AA%E5%89%A9%E9%9D%A2%E9%83%A8%E6%89%8B%E6%8C%87%E8%83%BD%E5%8A%A8"
       },
       {
-        "t": "顺丰回应子公司被暂停军采资格",
-        "h": "436万",
-        "u": "https://www.baidu.com/s?wd=%E9%A1%BA%E4%B8%B0%E5%9B%9E%E5%BA%94%E5%AD%90%E5%85%AC%E5%8F%B8%E8%A2%AB%E6%9A%82%E5%81%9C%E5%86%9B%E9%87%87%E8%B5%84%E6%A0%BC"
+        "t": "董宇辉卖爆的冷冻蛋糕让网友吵成一片",
+        "h": "429万",
+        "u": "https://www.baidu.com/s?wd=%E8%91%A3%E5%AE%87%E8%BE%89%E5%8D%96%E7%88%86%E7%9A%84%E5%86%B7%E5%86%BB%E8%9B%8B%E7%B3%95%E8%AE%A9%E7%BD%91%E5%8F%8B%E5%90%B5%E6%88%90%E4%B8%80%E7%89%87"
       },
       {
-        "t": "小孩哥与对面楼小孩隔空斗舞",
-        "h": "426万",
-        "u": "https://www.baidu.com/s?wd=%E5%B0%8F%E5%AD%A9%E5%93%A5%E4%B8%8E%E5%AF%B9%E9%9D%A2%E6%A5%BC%E5%B0%8F%E5%AD%A9%E9%9A%94%E7%A9%BA%E6%96%97%E8%88%9E"
+        "t": "从5美元到万亿 “股神”的传奇一生",
+        "h": "406万",
+        "u": "https://www.baidu.com/s?wd=%E4%BB%8E5%E7%BE%8E%E5%85%83%E5%88%B0%E4%B8%87%E4%BA%BF%20%E2%80%9C%E8%82%A1%E7%A5%9E%E2%80%9D%E7%9A%84%E4%BC%A0%E5%A5%87%E4%B8%80%E7%94%9F"
       },
       {
-        "t": "华为“史上最强大折叠”Mate X8开售",
-        "h": "419万",
-        "u": "https://www.baidu.com/s?wd=%E5%8D%8E%E4%B8%BA%E2%80%9C%E5%8F%B2%E4%B8%8A%E6%9C%80%E5%BC%BA%E5%A4%A7%E6%8A%98%E5%8F%A0%E2%80%9DMate%20X8%E5%BC%80%E5%94%AE"
+        "t": "比亚迪发文悼念巴菲特",
+        "h": "390万",
+        "u": "https://www.baidu.com/s?wd=%E6%AF%94%E4%BA%9A%E8%BF%AA%E5%8F%91%E6%96%87%E6%82%BC%E5%BF%B5%E5%B7%B4%E8%8F%B2%E7%89%B9"
       },
       {
-        "t": "新疆阔克苏冰河卧谷太美了",
-        "h": "410万",
-        "u": "https://www.baidu.com/s?wd=%E6%96%B0%E7%96%86%E9%98%94%E5%85%8B%E8%8B%8F%E5%86%B0%E6%B2%B3%E5%8D%A7%E8%B0%B7%E5%A4%AA%E7%BE%8E%E4%BA%86"
+        "t": "冬天的狠人belike",
+        "h": "380万",
+        "u": "https://www.baidu.com/s?wd=%E5%86%AC%E5%A4%A9%E7%9A%84%E7%8B%A0%E4%BA%BAbelike"
       },
       {
-        "t": "中老年版“喝大水”？大桶白酒卖爆",
-        "h": "397万",
-        "u": "https://www.baidu.com/s?wd=%E4%B8%AD%E8%80%81%E5%B9%B4%E7%89%88%E2%80%9C%E5%96%9D%E5%A4%A7%E6%B0%B4%E2%80%9D%EF%BC%9F%E5%A4%A7%E6%A1%B6%E7%99%BD%E9%85%92%E5%8D%96%E7%88%86"
+        "t": "22岁患癌女孩给自己办告别仪式",
+        "h": "369万",
+        "u": "https://www.baidu.com/s?wd=22%E5%B2%81%E6%82%A3%E7%99%8C%E5%A5%B3%E5%AD%A9%E7%BB%99%E8%87%AA%E5%B7%B1%E5%8A%9E%E5%91%8A%E5%88%AB%E4%BB%AA%E5%BC%8F"
       },
       {
-        "t": "量子密码概念股受热捧 多家公司提示",
-        "h": "388万",
-        "u": "https://www.baidu.com/s?wd=%E9%87%8F%E5%AD%90%E5%AF%86%E7%A0%81%E6%A6%82%E5%BF%B5%E8%82%A1%E5%8F%97%E7%83%AD%E6%8D%A7%20%E5%A4%9A%E5%AE%B6%E5%85%AC%E5%8F%B8%E6%8F%90%E7%A4%BA"
+        "t": "体育总局：推动“三大球”改革振兴",
+        "h": "343万",
+        "u": "https://www.baidu.com/s?wd=%E4%BD%93%E8%82%B2%E6%80%BB%E5%B1%80%EF%BC%9A%E6%8E%A8%E5%8A%A8%E2%80%9C%E4%B8%89%E5%A4%A7%E7%90%83%E2%80%9D%E6%94%B9%E9%9D%A9%E6%8C%AF%E5%85%B4"
       },
       {
-        "t": "颜宁回应团队论文被质疑篡改数据",
-        "h": "378万",
-        "u": "https://www.baidu.com/s?wd=%E9%A2%9C%E5%AE%81%E5%9B%9E%E5%BA%94%E5%9B%A2%E9%98%9F%E8%AE%BA%E6%96%87%E8%A2%AB%E8%B4%A8%E7%96%91%E7%AF%A1%E6%94%B9%E6%95%B0%E6%8D%AE"
+        "t": "黄仁勋缺席华盛顿GTC",
+        "h": "333万",
+        "u": "https://www.baidu.com/s?wd=%E9%BB%84%E4%BB%81%E5%8B%8B%E7%BC%BA%E5%B8%AD%E5%8D%8E%E7%9B%9B%E9%A1%BFGTC"
       },
       {
-        "t": "美国77岁老人遭护工虐待视频曝光",
-        "h": "361万",
-        "u": "https://www.baidu.com/s?wd=%E7%BE%8E%E5%9B%BD77%E5%B2%81%E8%80%81%E4%BA%BA%E9%81%AD%E6%8A%A4%E5%B7%A5%E8%99%90%E5%BE%85%E8%A7%86%E9%A2%91%E6%9B%9D%E5%85%89"
-      },
-      {
-        "t": "四川母子旅行时木桥断裂坠河离世",
-        "h": "340万",
-        "u": "https://www.baidu.com/s?wd=%E5%9B%9B%E5%B7%9D%E6%AF%8D%E5%AD%90%E6%97%85%E8%A1%8C%E6%97%B6%E6%9C%A8%E6%A1%A5%E6%96%AD%E8%A3%82%E5%9D%A0%E6%B2%B3%E7%A6%BB%E4%B8%96"
-      },
-      {
-        "t": "MiniMax盘中涨超44%",
-        "h": "331万",
-        "u": "https://www.baidu.com/s?wd=MiniMax%E7%9B%98%E4%B8%AD%E6%B6%A8%E8%B6%8544%25"
-      },
-      {
-        "t": "河南一高校连续17年发棉衣",
-        "h": "323万",
-        "u": "https://www.baidu.com/s?wd=%E6%B2%B3%E5%8D%97%E4%B8%80%E9%AB%98%E6%A0%A1%E8%BF%9E%E7%BB%AD17%E5%B9%B4%E5%8F%91%E6%A3%89%E8%A1%A3"
+        "t": "黄仁勋否认泄密",
+        "h": "321万",
+        "u": "https://www.baidu.com/s?wd=%E9%BB%84%E4%BB%81%E5%8B%8B%E5%90%A6%E8%AE%A4%E6%B3%84%E5%AF%86"
       }
     ]
   },
@@ -3382,68 +3509,8 @@ $("#tt-kw").addEventListener("keydown", function (e) { if (e.key === "Enter") ge
     "rank": "热议",
     "color": "#4a9e4d",
     "live": true,
-    "updated": "2026-12-04 14:02",
+    "updated": "2026-12-02 15:02",
     "items": [
-      {
-        "t": "一些手帐日常",
-        "h": "",
-        "u": "https://www.douban.com/group/topic/507500896/?_spm_id=NDM0ODcxNw"
-      },
-      {
-        "t": "白花异木棉，广州初冬限定的「南国落雪」❄️",
-        "h": "",
-        "u": "https://www.douban.com/group/topic/507572199/?_spm_id=MjY2MjA5NjQx"
-      },
-      {
-        "t": "挑战1k在上海躺平一个月（11月总结）",
-        "h": "",
-        "u": "https://www.douban.com/group/topic/507224450/?_spm_id=NTc5MTYxNjM"
-      },
-      {
-        "t": "五彩斑斓的冬季小鸟球",
-        "h": "",
-        "u": "https://www.douban.com/group/topic/507546805/?_spm_id=MzE4MzExNw"
-      },
-      {
-        "t": "希望这贴成为非虚构+非人文社科的避风港",
-        "h": "",
-        "u": "https://www.douban.com/group/topic/507260684/?_spm_id=ODExMjQ2OTM"
-      },
-      {
-        "t": "6万极限硬装自装出来的80平树景房小家",
-        "h": "",
-        "u": "https://www.douban.com/group/topic/507554122/?_spm_id=MTc5NDUxNTQw"
-      },
-      {
-        "t": "被遗忘在千禧年的公园",
-        "h": "",
-        "u": "https://www.douban.com/group/topic/507382316/?_spm_id=MTQ5NzQ4ODUy"
-      },
-      {
-        "t": "以防你没见过火的形状",
-        "h": "",
-        "u": "https://www.douban.com/group/topic/507489785/?_spm_id=MTE5NDczODkz"
-      },
-      {
-        "t": "我种的菜真的好看呀，怎么这么好看",
-        "h": "",
-        "u": "https://www.douban.com/group/topic/507374848/?_spm_id=NTMxNDExOTA"
-      },
-      {
-        "t": "家有儿女😌🫶",
-        "h": "",
-        "u": "https://www.douban.com/group/topic/507321712/?_spm_id=MjYyOTYzNTk0"
-      },
-      {
-        "t": "在顺德吃的每一顿，都成了下次再来的理由",
-        "h": "",
-        "u": "https://www.douban.com/group/topic/507387433/?_spm_id=MTgyMDIwNjQ2"
-      },
-      {
-        "t": "一些提升眼妆精致感的小tips",
-        "h": "",
-        "u": "https://www.douban.com/group/topic/507410497/?_spm_id=Mjc3OTQxNjQ3"
-      },
       {
         "t": "天平山的秋景确实封神",
         "h": "",
@@ -3533,6 +3600,66 @@ $("#tt-kw").addEventListener("keydown", function (e) { if (e.key === "Enter") ge
         "t": "Guardian Building \n装饰艺术的巅峰",
         "h": "",
         "u": "https://www.douban.com/group/topic/506723408/?_spm_id=MTg5NzMwMjIz"
+      },
+      {
+        "t": "冬天了，树上都结出了小麻球",
+        "h": "",
+        "u": "https://www.douban.com/group/topic/506739188/?_spm_id=MzE4MzExNw"
+      },
+      {
+        "t": "凶宅参观：事故物件不动产",
+        "h": "",
+        "u": "https://www.douban.com/group/topic/506730563/?_spm_id=MjA4NDY4NjEy"
+      },
+      {
+        "t": "这么不把我当回事儿么",
+        "h": "",
+        "u": "https://www.douban.com/group/topic/506694610/?_spm_id=MTQ1MTkyMjU3"
+      },
+      {
+        "t": "半夜爬起来也要做的茶叶蛋（补充配方）",
+        "h": "",
+        "u": "https://www.douban.com/group/topic/506827113/?_spm_id=Mjk0MTAyNDky"
+      },
+      {
+        "t": "分享一个便宜包包",
+        "h": "",
+        "u": "https://www.douban.com/group/topic/506663622/?_spm_id=MTQ3NDA2NDY5"
+      },
+      {
+        "t": "可以带来好运和好事的习惯：先冲了再说",
+        "h": "",
+        "u": "https://www.douban.com/group/topic/506846698/?_spm_id=MjUwOTIyMzk5"
+      },
+      {
+        "t": "我的年度爱用📝",
+        "h": "",
+        "u": "https://www.douban.com/group/topic/506742713/?_spm_id=MjAwNjA5Mjg0"
+      },
+      {
+        "t": "会做饭是一项最实用的技能，有条件的话大家要学会做饭",
+        "h": "",
+        "u": "https://www.douban.com/group/topic/506604844/?_spm_id=MjAwNjA5Mjg0"
+      },
+      {
+        "t": "非洲女作家作品推荐",
+        "h": "",
+        "u": "https://www.douban.com/group/topic/506668523/?_spm_id=MjMwODA3ODE0"
+      },
+      {
+        "t": "分享一下我旅行花费低的方法",
+        "h": "",
+        "u": "https://www.douban.com/group/topic/506663257/?_spm_id=MTkwNzExODAx"
+      },
+      {
+        "t": "没有桂花的秋天是不完整的～把桂花烤进曲奇里，融进奶茶里，藏在书页里",
+        "h": "",
+        "u": "https://www.douban.com/group/topic/506389285/?_spm_id=MjY2MjA5NjQx"
+      },
+      {
+        "t": "已深秋🍂🍁",
+        "h": "",
+        "u": "https://www.douban.com/group/topic/506396910/?_spm_id=MTUxNjgxMTUz"
       }
     ]
   },
@@ -4041,7 +4168,7 @@ $("#tt-kw").addEventListener("keydown", function (e) { if (e.key === "Enter") ge
   }
 
 ];
-      var HOT_UPDATED = "2026-12-04 14:50";
+      var HOT_UPDATED = "2026-12-02 15:20";
       function hotSearchUrl(platformName, title) {
         var q = encodeURIComponent(title);
         var map = {
@@ -4064,6 +4191,14 @@ $("#tt-kw").addEventListener("keydown", function (e) { if (e.key === "Enter") ge
       var hotKeyword = "";
       var hotFavOnly = false;
       var hotFavs = {};
+      var FAVS_STORAGE_KEY = "gongzuotai-favs-v1";
+      try {
+        var savedFavs = JSON.parse(localStorage.getItem(FAVS_STORAGE_KEY) || "{}");
+        if (savedFavs && typeof savedFavs === "object") hotFavs = savedFavs;
+      } catch (_) { hotFavs = {}; }
+      function persistHotFavs() {
+        try { localStorage.setItem(FAVS_STORAGE_KEY, JSON.stringify(hotFavs)); } catch (_) {}
+      }
       var hotBatch = {};
       var hotExpanded = {};
       var hotCollapsed = {};
@@ -4231,6 +4366,7 @@ $("#tt-kw").addEventListener("keydown", function (e) { if (e.key === "Enter") ge
             star.addEventListener("click", function () {
               if (hotFavs[it.key]) { delete hotFavs[it.key]; toast("已取消收藏"); }
               else { hotFavs[it.key] = true; toast("已收藏，去「收藏」里能集中看"); }
+              persistHotFavs();
               renderHot();
             });
             acts.appendChild(cp); acts.appendChild(go); acts.appendChild(star);
@@ -4401,7 +4537,7 @@ $("#tt-kw").addEventListener("keydown", function (e) { if (e.key === "Enter") ge
             var un = document.createElement("button");
             un.className = "btn small"; un.textContent = "取消收藏";
             un.addEventListener("click", function () {
-              delete hotFavs[key]; renderHot(); renderMine(); toast("已取消收藏");
+              delete hotFavs[key]; persistHotFavs(); renderHot(); renderMine(); toast("已取消收藏");
             });
             item.appendChild(go); item.appendChild(un);
             fbox.appendChild(item);
@@ -4410,7 +4546,7 @@ $("#tt-kw").addEventListener("keydown", function (e) { if (e.key === "Enter") ge
       }
 
       /* ---------- 底部固定导航 ---------- */
-      var BNAV_TARGET = { home: "home", inspire: "hot", create: "write", fuke: "fuke", mine: "mine" };
+      var BNAV_TARGET = { home: "home", inspire: "hot", create: "write", fuke: "fuke", typeset: "typeset", mine: "mine" };
       $$(".bnav-item").forEach(function (b) {
         b.addEventListener("click", function () {
           var target = BNAV_TARGET[b.getAttribute("data-bnav")] || "home";
@@ -4431,19 +4567,6 @@ $("#tt-kw").addEventListener("keydown", function (e) { if (e.key === "Enter") ge
       if (gearBtn) {
         gearBtn.addEventListener("click", function () { gotoView("mine"); });
       }
-      var groupModal = $("#group-modal");
-      var groupJoinBtn = $("#btn-group-join");
-      if (groupJoinBtn && groupModal) {
-        groupJoinBtn.addEventListener("click", function () { groupModal.hidden = false; });
-      }
-      var groupCloseBtn = $("#group-modal-close");
-      if (groupCloseBtn && groupModal) {
-        groupCloseBtn.addEventListener("click", function () { groupModal.hidden = true; });
-      }
-      if (groupModal) {
-        groupModal.addEventListener("click", function (e) { if (e.target === groupModal) groupModal.hidden = true; });
-        document.addEventListener("keydown", function (e) { if (e.key === "Escape") groupModal.hidden = true; });
-      }
 
       /* ---------- 初始化 ---------- */
 buildNav();
@@ -4456,7 +4579,8 @@ renderHomeHot();
 renderTopicFilters();
 renderTopics();
 updateStats();
-gotoView("home");
+var initView = (location.hash || "").replace(/^#/, "");
+gotoView(document.getElementById("view-" + initView) ? initView : "home");
 
       /* ---------- 打开时从 GitHub 拉最新热点数据（绕过服务器整点拉取与浏览器缓存） ---------- */
       (function refreshHotFromRemote() {
@@ -4517,6 +4641,210 @@ gotoView("home");
         if (document.readyState === "complete") { doFetch(); }
         else { window.addEventListener("load", doFetch); }
       })();
+
+/* ---------- 公众号排版：开始 ---------- */
+var TYPESET_THEMES = {
+  fresh:   { label: "清新绿", titleColor: "#14543a", titleSize: 22, bodySize: 16, lineHeight: 1.9, bodyColor: "#152419", quoteBg: "#dcefe2", quoteBorder: "#1c6a48", hrColor: "#1c6a48", titleBorder: "3px solid #1c6a48" },
+  ink:     { label: "商务墨", titleColor: "#152419", titleSize: 21, bodySize: 16, lineHeight: 1.85, bodyColor: "#152419", quoteBg: "#f2f7f2", quoteBorder: "#152419", hrColor: "#63766a", titleBorder: "1px solid #152419" },
+  warm:    { label: "暖阳",   titleColor: "#b3541e", titleSize: 22, bodySize: 16, lineHeight: 1.9, bodyColor: "#2a2019", quoteBg: "#fdf0e4", quoteBorder: "#b3541e", hrColor: "#b3541e", titleBorder: "3px solid #b3541e" },
+  festive: { label: "喜庆红", titleColor: "#b42318", titleSize: 22, bodySize: 16, lineHeight: 1.9, bodyColor: "#2b1713", quoteBg: "#fdecea", quoteBorder: "#b42318", hrColor: "#b42318", titleBorder: "3px solid #b42318" },
+  tech:    { label: "科技蓝", titleColor: "#14507e", titleSize: 21, bodySize: 16, lineHeight: 1.9, bodyColor: "#152419", quoteBg: "#e3eef7", quoteBorder: "#14507e", hrColor: "#14507e", titleBorder: "3px solid #14507e" },
+  minimal: { label: "极简素", titleColor: "#152419", titleSize: 20, bodySize: 15, lineHeight: 2.0, bodyColor: "#333333", quoteBg: "transparent", quoteBorder: "#d3e0d6", hrColor: "#d3e0d6", titleBorder: "none" }
+};
+var TYPESET_ALLOWED_TAGS = ["section", "p", "span", "strong", "em", "h2", "h3", "blockquote", "ul", "ol", "li", "br"];
+var tsTheme = "fresh", tsSize = "normal", tsLeading = "normal";
+var TS_SAMPLE = "";
+function tsEscape(s) {
+  return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+}
+function tsInline(s) {
+  var t = tsEscape(s);
+  t = t.replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>");
+  t = t.replace(/\*(.+?)\*/g, "<em>$1</em>");
+  return t;
+}
+/* 简单 Markdown -> 块数组：title/h2/h3/para/list/quote/hr */
+function tsParse(md) {
+  var lines = String(md || "").replace(/\r\n/g, "\n").split("\n");
+  var blocks = [], buf = [];
+  function flush() {
+    if (!buf.length) return;
+    blocks.push({ type: "para", text: buf.join("") });
+    buf = [];
+  }
+  lines.forEach(function (line) {
+    var t = line.replace(/\s+$/, "");
+    var m;
+    if (!t) { flush(); return; }
+    if (/^---+$/.test(t)) { flush(); blocks.push({ type: "hr" }); return; }
+    if ((m = t.match(/^#\s+(.*)$/))) { flush(); blocks.push({ type: "title", text: m[1] }); return; }
+    if ((m = t.match(/^##\s+(.*)$/))) { flush(); blocks.push({ type: "h2", text: m[1] }); return; }
+    if ((m = t.match(/^###\s+(.*)$/))) { flush(); blocks.push({ type: "h3", text: m[1] }); return; }
+    if ((m = t.match(/^>\s?(.*)$/))) { flush(); blocks.push({ type: "quote", text: m[1] }); return; }
+    if ((m = t.match(/^[-*]\s+(.*)$/))) { flush(); blocks.push({ type: "list", items: [m[1]] }); return; }
+    buf.push(t);
+  });
+  flush();
+  /* 相邻的 list 行合并成一个列表块 */
+  var merged = [];
+  blocks.forEach(function (b) {
+    var last = merged[merged.length - 1];
+    if (b.type === "list" && last && last.type === "list") { last.items = last.items.concat(b.items); }
+    else { merged.push(b); }
+  });
+  return merged;
+}
+function tsSizes(theme) {
+  var body = theme.bodySize + (tsSize === "large" ? 2 : tsSize === "small" ? -1 : 0);
+  var lh = theme.lineHeight + (tsLeading === "loose" ? 0.25 : tsLeading === "tight" ? -0.2 : 0);
+  return { body: body, title: theme.titleSize + (tsSize === "large" ? 2 : tsSize === "small" ? -1 : 0), lh: lh };
+}
+/* 块 -> 微信兼容 HTML：只用白名单标签，样式全 inline，每块包一层 section（leaf） */
+function tsBuildWeChat(blocks, theme) {
+  var s = tsSizes(theme);
+  var bodyFont = "-apple-system,BlinkMacSystemFont,'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif";
+  var out = '<section style="max-width:100%;margin:0;padding:0 4px;color:' + theme.bodyColor + ';font-family:' + bodyFont + ';">';
+  blocks.forEach(function (b) {
+    if (b.type === "title") {
+      out += '<section style="margin:0 0 16px 0;"><h2 style="margin:4px 0 0 0;padding:0 0 10px 0;font-size:' + s.title + 'px;line-height:1.5;color:' + theme.titleColor + ';font-weight:700;border-bottom:' + theme.titleBorder + ';">' + tsInline(b.text) + '</h2></section>';
+    } else if (b.type === "h2") {
+      out += '<section style="margin:0 0 14px 0;"><h3 style="margin:0;font-size:18px;line-height:1.6;color:' + theme.titleColor + ';font-weight:700;">' + tsInline(b.text) + '</h3></section>';
+    } else if (b.type === "h3") {
+      out += '<section style="margin:0 0 12px 0;"><p style="margin:0;font-size:16px;line-height:1.7;color:' + theme.titleColor + ';font-weight:700;">' + tsInline(b.text) + '</p></section>';
+    } else if (b.type === "quote") {
+      out += '<section style="margin:0 0 16px 0;"><blockquote style="margin:0;padding:12px 14px;background:' + theme.quoteBg + ';border-left:3px solid ' + theme.quoteBorder + ';color:' + theme.bodyColor + ';font-size:15px;line-height:1.8;">' + tsInline(b.text) + '</blockquote></section>';
+    } else if (b.type === "list") {
+      out += '<section style="margin:0 0 16px 0;"><ul style="margin:0;padding-left:20px;font-size:' + s.body + 'px;line-height:' + s.lh + ';color:' + theme.bodyColor + ';">';
+      b.items.forEach(function (it) { out += '<li style="margin:0 0 6px 0;">' + tsInline(it) + '</li>'; });
+      out += '</ul></section>';
+    } else if (b.type === "hr") {
+      out += '<section style="margin:20px 0;border-top:1px solid ' + theme.hrColor + ';"><p style="margin:0;line-height:0;font-size:0;"><br/></p></section>';
+    } else {
+      out += '<section style="margin:0 0 16px 0;"><p style="margin:0;font-size:' + s.body + 'px;line-height:' + s.lh + ';color:' + theme.bodyColor + ';text-align:justify;">' + tsInline(b.text) + '</p></section>';
+    }
+  });
+  out += '</section>';
+  return out;
+}
+/* 预览与复制共用同一份生成逻辑，预览只在外层再包一层手机框样式 */
+function tsBuildPreview(blocks, theme) {
+  return tsBuildWeChat(blocks, theme);
+}
+function tsSelfCheck(html, rawText) {
+  var checks = [];
+  if (!String(rawText || "").trim()) {
+    return [
+      { key: "tags", label: "微信标签白名单", ok: false, detail: "正文为空" },
+      { key: "leaf", label: "leaf 包裹", ok: false, detail: "正文为空" },
+      { key: "mobile", label: "移动端布局质量", ok: false, detail: "正文为空" }
+    ];
+  }
+  var tags = {}, m, re = /<\/?([a-zA-Z][a-zA-Z0-9]*)/g, bad = [];
+  while ((m = re.exec(html))) { tags[m[1].toLowerCase()] = true; }
+  Object.keys(tags).forEach(function (t) { if (TYPESET_ALLOWED_TAGS.indexOf(t) < 0) bad.push(t); });
+  checks.push({ key: "tags", label: "微信标签白名单", ok: bad.length === 0, detail: bad.length ? "含非白名单标签：" + bad.join("、") : "只用 section / p / h2 / h3 / blockquote / ul / li / strong / em / br" });
+  var sections = (html.match(/<section/g) || []).length;
+  checks.push({ key: "leaf", label: "leaf 包裹", ok: html.indexOf("<section") === 0 && sections >= 2, detail: sections >= 2 ? "共 " + sections + " 层 section，每块正文独立包裹" : "section 包裹缺失" });
+  var sizes = [], sm, sre = /font-size:(\d+(?:\.\d+)?)px/g, sizeBad = false;
+  while ((sm = sre.exec(html))) { sizes.push(parseFloat(sm[1])); if (sm[1] < 12 || sm[1] > 30) sizeBad = true; }
+  var widthBad = /100vw/.test(html) || /width:\s*(?:[4-9]\d\d|[1-9]\d{3,})px/.test(html);
+  checks.push({ key: "mobile", label: "移动端布局质量", ok: !sizeBad && !widthBad, detail: sizeBad ? "字号超出 12-30px 合理范围" : widthBad ? "含超宽或 100vw 布局" : "字号 " + Math.min.apply(null, sizes) + "-" + Math.max.apply(null, sizes) + "px，无固定超宽，390px 内阅读" });
+  return checks;
+}
+function tsApplyDesc(desc) {
+  var map = [
+    [/喜庆|红|节日|春节|过年/, "festive", "喜庆/红"],
+    [/商务|正式|严肃|专业/, "ink", "商务/正式"],
+    [/清新|绿|环保|春天/, "fresh", "清新/绿"],
+    [/温暖|暖|亲切|生活|烟火/, "warm", "温暖/暖"],
+    [/科技|蓝|未来|智能/, "tech", "科技/蓝"],
+    [/简约|极简|干净|素雅|素/, "minimal", "简约/素"]
+  ];
+  var d = String(desc || "");
+  for (var i = 0; i < map.length; i++) {
+    if (map[i][0].test(d)) {
+      tsTheme = map[i][1];
+      if (/大字|醒目|大一点/.test(d)) tsSize = "large";
+      if (/紧凑|密/.test(d)) tsLeading = "tight";
+      if (/疏|松/.test(d)) tsLeading = "loose";
+      return { hit: true, theme: tsTheme, note: "命中关键词「" + map[i][2] + "」，已切换到「" + TYPESET_THEMES[tsTheme].label + "」版式（本地关键词匹配，非 AI 生成）。" };
+    }
+  }
+  return { hit: false, note: "没命中关键词（喜庆/红、商务/正式、清新/绿、温暖/暖、科技/蓝、简约/素），已保持当前版式。" };
+}
+function tsUpdate() {
+  var input = document.getElementById("ts-input");
+  var preview = document.getElementById("ts-preview");
+  var checksBox = document.getElementById("ts-checks");
+  var copyBtn = document.getElementById("ts-copy");
+  var copyNote = document.getElementById("ts-copy-note");
+  if (!input || !preview) return;
+  var theme = TYPESET_THEMES[tsTheme] || TYPESET_THEMES.fresh;
+  var blocks = tsParse(input.value);
+  preview.innerHTML = blocks.length ? tsBuildPreview(blocks, theme) : '<p style="color:var(--muted);font-size:14px;line-height:1.8;margin:0;">左侧粘贴正文，这里实时预览 390px 手机阅读效果。</p>';
+  var html = tsBuildWeChat(blocks, theme);
+  var checks = tsSelfCheck(html, input.value);
+  if (checksBox) {
+    checksBox.innerHTML = "";
+    checks.forEach(function (c) {
+      var li = document.createElement("li");
+      if (!c.ok) li.className = "bad";
+      var mark = document.createElement("span");
+      mark.className = c.ok ? "ts-ok" : "ts-bad";
+      mark.textContent = c.ok ? "通过" : "不通过";
+      var tx = document.createElement("span");
+      tx.textContent = c.label + "：" + c.detail;
+      li.appendChild(mark); li.appendChild(tx);
+      checksBox.appendChild(li);
+    });
+  }
+  var allOk = checks.every(function (c) { return c.ok; });
+  if (copyBtn) copyBtn.disabled = !allOk;
+  if (copyNote) copyNote.textContent = allOk ? "自检三项全部通过，可以复制。复制的是微信兼容 HTML，到公众号后台直接粘贴即可。" : "自检未全部通过，已禁止复制：" + checks.filter(function (c) { return !c.ok; }).map(function (c) { return c.label + "（" + c.detail + "）"; }).join("；") + "。";
+  $$(".ts-theme-btn").forEach(function (b) { b.classList.toggle("active", b.getAttribute("data-ts-theme") === tsTheme); });
+  var sizeSel = document.getElementById("ts-size");
+  var leadSel = document.getElementById("ts-leading");
+  if (sizeSel) sizeSel.value = tsSize;
+  if (leadSel) leadSel.value = tsLeading;
+}
+(function initTypeset() {
+  var input = document.getElementById("ts-input");
+  if (!input) return;
+  TS_SAMPLE = input.value;
+  input.addEventListener("input", tsUpdate);
+  $$(".ts-theme-btn").forEach(function (b) {
+    b.addEventListener("click", function () { tsTheme = b.getAttribute("data-ts-theme"); tsUpdate(); });
+  });
+  var sizeSel = document.getElementById("ts-size");
+  if (sizeSel) sizeSel.addEventListener("change", function () { tsSize = sizeSel.value; tsUpdate(); });
+  var leadSel = document.getElementById("ts-leading");
+  if (leadSel) leadSel.addEventListener("change", function () { tsLeading = leadSel.value; tsUpdate(); });
+  var sampleBtn = document.getElementById("ts-sample");
+  if (sampleBtn) sampleBtn.addEventListener("click", function () { input.value = TS_SAMPLE; tsUpdate(); toast("已恢复示例正文"); });
+  var clearBtn = document.getElementById("ts-clear");
+  if (clearBtn) clearBtn.addEventListener("click", function () { input.value = ""; tsUpdate(); });
+  var applyBtn = document.getElementById("ts-apply-desc");
+  if (applyBtn) applyBtn.addEventListener("click", function () {
+    var desc = document.getElementById("ts-desc");
+    var res = tsApplyDesc(desc ? desc.value : "");
+    var note = document.getElementById("ts-desc-note");
+    if (note) note.textContent = res.note;
+    tsUpdate();
+  });
+  var copyBtn = document.getElementById("ts-copy");
+  if (copyBtn) copyBtn.addEventListener("click", function () {
+    var theme = TYPESET_THEMES[tsTheme] || TYPESET_THEMES.fresh;
+    var html = tsBuildWeChat(tsParse(input.value), theme);
+    var checks = tsSelfCheck(html, input.value);
+    var bad = checks.filter(function (c) { return !c.ok; });
+    if (bad.length) { toast("自检未通过，已禁止复制：" + bad.map(function (c) { return c.label; }).join("、")); return; }
+    copyText(html, "已复制，到公众号后台直接粘贴");
+  });
+  tsUpdate();
+})();
+/* ---------- 公众号排版：结束 ---------- */
+
 </script>
+<script src="lowfan.js"></script>
 </body>
 </html>
