@@ -4,6 +4,7 @@ import re
 import json
 import argparse
 from datetime import datetime, timezone, timedelta
+from urllib.parse import quote_plus
 
 # User requested: pip install requests
 try:
@@ -82,6 +83,126 @@ def parse_fin_title(title):
         title = title[:37] + "..."
     return title.strip()
 
+def _format_heat(value):
+    if value is None or value == "":
+        return ""
+    try:
+        number = int(float(str(value).replace(",", "")))
+    except (TypeError, ValueError):
+        return str(value)
+    if number >= 10000:
+        return f"{number / 10000:.1f}".rstrip("0").rstrip(".") + "万"
+    return str(number)
+
+def _get_json(url, referer):
+    response = requests.get(
+        url,
+        headers={
+            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/131 Safari/537.36",
+            "Referer": referer,
+            "Accept": "application/json, text/plain, */*",
+        },
+        timeout=15,
+    )
+    response.raise_for_status()
+    return response.json()
+
+def _live_group(name, rank, color, items):
+    if not items:
+        return None
+    now = datetime.now(CST).strftime("%Y-%m-%d %H:%M")
+    return {
+        "name": name,
+        "rank": rank,
+        "color": color,
+        "live": True,
+        "stale": False,
+        "updated": now,
+        "items": items,
+    }
+
+def fetch_weibo():
+    url = "https://weibo.com/ajax/side/hotSearch"
+    try:
+        payload = _get_json(url, "https://weibo.com/")
+        rows = payload.get("data", {}).get("realtime", [])
+        items = []
+        for row in rows:
+            title = str(row.get("note") or row.get("word") or "").strip()
+            if not title:
+                continue
+            items.append({
+                "t": title,
+                "h": _format_heat(row.get("num") or row.get("raw_hot") or row.get("hot")),
+                "u": "https://s.weibo.com/weibo?q=" + quote_plus(str(row.get("word") or title)),
+            })
+        return _live_group("微博", "热搜", "#c0452f", items)
+    except Exception as exc:
+        print(f"Failed direct fetch 微博: {exc}")
+        return None
+
+def fetch_zhihu():
+    url = "https://api.zhihu.com/topstory/hot-list?limit=30"
+    try:
+        payload = _get_json(url, "https://www.zhihu.com/hot")
+        items = []
+        for row in payload.get("data", []):
+            target = row.get("target") or {}
+            title = str(target.get("title") or "").strip()
+            question_id = target.get("id")
+            if not title or not question_id:
+                continue
+            items.append({
+                "t": title,
+                "h": str(target.get("detail_text") or _format_heat(target.get("trend"))),
+                "u": f"https://www.zhihu.com/question/{question_id}",
+            })
+        return _live_group("知乎", "热榜", "#1772d6", items)
+    except Exception as exc:
+        print(f"Failed direct fetch 知乎: {exc}")
+        return None
+
+def fetch_douyin():
+    url = "https://www.douyin.com/aweme/v1/web/hot/search/list/?device_platform=webapp&aid=6383&channel=channel_pc_web&detail_list=1&source=6&main_billboard_count=5"
+    try:
+        payload = _get_json(url, "https://www.douyin.com/")
+        rows = payload.get("data", {}).get("word_list", [])
+        items = []
+        for row in rows:
+            title = str(row.get("word") or "").strip()
+            if not title:
+                continue
+            sentence_id = row.get("sentence_id")
+            link = f"https://www.douyin.com/hot/{sentence_id}" if sentence_id else "https://www.douyin.com/search/" + quote_plus(title)
+            items.append({"t": title, "h": _format_heat(row.get("hot_value")), "u": link})
+        return _live_group("抖音", "热榜", "#3a3f4a", items)
+    except Exception as exc:
+        print(f"Failed direct fetch 抖音: {exc}")
+        return None
+
+def fetch_toutiao():
+    url = "https://www.toutiao.com/hot-event/hot-board/?origin=toutiao_pc"
+    try:
+        payload = _get_json(url, "https://www.toutiao.com/")
+        items = []
+        for row in payload.get("data", []):
+            title = str(row.get("Title") or row.get("QueryWord") or "").strip()
+            if not title:
+                continue
+            link = row.get("Url") or "https://www.toutiao.com/search/?keyword=" + quote_plus(title)
+            items.append({"t": title, "h": _format_heat(row.get("HotValue")), "u": link})
+        return _live_group("今日头条", "热榜", "#d43a2f", items)
+    except Exception as exc:
+        print(f"Failed direct fetch 今日头条: {exc}")
+        return None
+
+DIRECT_PLATFORM_FETCHERS = {
+    "微博": fetch_weibo,
+    "知乎": fetch_zhihu,
+    "抖音": fetch_douyin,
+    "今日头条": fetch_toutiao,
+}
+
 def fetch_tunbang_platform(name, rank, color, url):
     try:
         r = requests.get(url, headers={"User-Agent": "Mozilla/5.0"}, timeout=15)
@@ -92,10 +213,16 @@ def fetch_tunbang_platform(name, rank, color, url):
         return None
         
     m_time = re.search(r'数据更新于\s*(\d{4}-\d{2}-\d{2}\s+\d{2}:\d{2})', html)
-    if m_time:
-        updated = m_time.group(1)
-    else:
-        updated = datetime.now(CST).strftime("%Y-%m-%d %H:%M")
+    source_updated = m_time.group(1) if m_time else None
+    now = datetime.now(CST)
+    now_str = now.strftime("%Y-%m-%d %H:%M")
+    stale = False
+    if source_updated:
+        try:
+            source_dt = datetime.strptime(source_updated, "%Y-%m-%d %H:%M").replace(tzinfo=CST)
+            stale = now - source_dt > timedelta(hours=2)
+        except ValueError:
+            stale = False
         
     items = []
     m_list = re.search(r'<ol[^>]*id="list"[^>]*>(.*?)</ol>', html, re.DOTALL)
@@ -120,7 +247,9 @@ def fetch_tunbang_platform(name, rank, color, url):
             "rank": rank,
             "color": color,
             "live": True,
-            "updated": updated,
+            "stale": stale,
+            "updated": source_updated if stale else now_str,
+            "source_updated": source_updated,
             "items": items
         }
     return None
@@ -141,14 +270,25 @@ def fetch_tunbang(old_by_name=None):
     
     results = []
     for p in platforms_def:
+        direct_fetch = DIRECT_PLATFORM_FETCHERS.get(p[0])
+        data = direct_fetch() if direct_fetch else None
+        if data:
+            results.append(data)
+            continue
+
         data = fetch_tunbang_platform(*p)
         if data:
+            if data.get("stale"):
+                print(f"Warning: {p[0]} source snapshot is stale since {data.get('source_updated')}")
             results.append(data)
         elif old_by_name and p[0] in old_by_name:
             # Fetch failed: keep the previous round's group instead of
             # writing an empty one, so the page never shows an empty card.
             print(f"Warning: {p[0]} fetch failed, keeping previous round")
-            results.append(old_by_name[p[0]])
+            fallback = dict(old_by_name[p[0]])
+            fallback["stale"] = True
+            fallback["stale_reason"] = "live sources unavailable"
+            results.append(fallback)
         else:
             print(f"Warning: {p[0]} fetch failed, no previous data, skipping")
     return results

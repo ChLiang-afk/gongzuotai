@@ -4330,7 +4330,7 @@ $("#tt-kw").addEventListener("keydown", function (e) { if (e.key === "Enter") ge
             items.forEach(function (x) { if (x.src && srcs.indexOf(x.src) < 0) srcs.push(x.src); });
             head.querySelector(".hg-count").textContent = items.length + " 条 · " + srcs.join(" · ") + " · 已去重筛选";
           } else {
-            head.querySelector(".hg-count").textContent = (expanded ? items.length + " 条 · 全部" : (items.length > pageSize ? "先看 4 条 · 共 " + items.length + " 条" : items.length + " 条")) + (p.pinned ? " · 跨轮保留 · 取消置顶前不淘汰" : "") + (p.fin ? " · 金融" + (p.updated ? " · " + p.updated.slice(11) + " 更新" : "") : (p.live && p.updated ? " · " + p.updated.slice(11) + " 更新" + (p.stale ? "（旧轮次）" : "") : ""));
+            head.querySelector(".hg-count").textContent = (expanded ? items.length + " 条 · 全部" : (items.length > pageSize ? "先看 4 条 · 共 " + items.length + " 条" : items.length + " 条")) + (p.pinned ? " · 跨轮保留 · 取消置顶前不淘汰" : "") + (p.fin ? " · 金融" + (p.updated ? " · " + p.updated.slice(11) + " 更新" : "") : (p.updated ? (p.stale ? " · 数据滞后，沿用 " + p.updated + " 快照" : " · " + p.updated.slice(11) + " 抓取") : ""));
           }
           head.querySelector(".hg-toggle").textContent = collapsed ? "▸" : "▾";
           if (!forceExpand) {
