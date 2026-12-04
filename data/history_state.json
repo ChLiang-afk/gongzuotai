@@ -1,111 +1,5 @@
 [
   {
-    "timestamp": "2026-12-02 14:50",
-    "pinned": [],
-    "fin": [
-      {
-        "name": "财联社",
-        "rank": "电报",
-        "color": "#c0392b",
-        "live": true,
-        "fin": true,
-        "updated": "2026-11-15 08:22",
-        "items": [
-          {
-            "t": "中信建投：预计2027年实际利率进一步上行空间有限 金价有望震荡上行",
-            "c": "信贷政策",
-            "u": "https://www.cls.cn/detail/2534563"
-          },
-          {
-            "t": "美联储柯林斯称，鉴于通胀和就业数据，美联储可能不得不比近期预期更多地加息。",
-            "c": "信贷政策",
-            "u": "https://www.cls.cn/detail/2534562"
-          }
-        ]
-      },
-      {
-        "name": "腾讯新闻",
-        "rank": "热点榜",
-        "color": "#0052d9",
-        "live": true,
-        "fin": true,
-        "updated": "2026-11-14 21:53",
-        "items": [
-          {
-            "t": "证监会主席吴清在首届中国资本市场学术年会开幕式上致辞",
-            "c": "信贷政策",
-            "u": "https://news.qq.com/rain/a/20261114A084XE00"
-          }
-        ]
-      },
-      {
-        "name": "新浪财经",
-        "rank": "7×24快讯",
-        "color": "#f26522",
-        "live": true,
-        "fin": true,
-        "updated": "2026-12-02 14:50",
-        "items": [
-          {
-            "t": "期权市场交易员大举押注美联储最早2027年底降息",
-            "c": "信贷政策",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-02/doc-inkatmfn9620273.shtml"
-          }
-        ]
-      },
-      {
-        "name": "36氪热榜",
-        "rank": "热榜",
-        "color": "#0056ff",
-        "live": true,
-        "fin": true,
-        "updated": "2026-12-02 14:50",
-        "items": [
-          {
-            "t": "8点1氪丨央行新规取消贷款罚息利率上下限；SK海力士人均全年奖金或近400...",
-            "c": "信贷政策",
-            "u": "https://www.36kr.com/p/4091496292416134"
-          }
-        ]
-      },
-      {
-        "name": "虎嗅",
-        "rank": "热榜",
-        "color": "#b8860b",
-        "live": true,
-        "fin": true,
-        "updated": "2026-12-02 14:50",
-        "items": [
-          {
-            "t": "韩国逾九成储蓄银行封锁海外IP 金融业接连遭黑客攻击",
-            "c": "信贷政策",
-            "u": "https://www.huxiu.com/moment/1301105.html"
-          }
-        ]
-      },
-      {
-        "name": "东方财富",
-        "rank": "快讯",
-        "color": "#d81e06",
-        "live": true,
-        "fin": true,
-        "updated": "2026-11-15 08:22",
-        "items": [
-          {
-            "t": "美联储重磅报告：“AI热”推高估值与债务",
-            "c": "信贷政策",
-            "u": "https://finance.eastmoney.com/a/202611143931369119.html"
-          },
-          {
-            "t": "税收征收管理法修订草案加强个人税收征管—— 大额欠税“老赖”不再有漏洞可钻",
-            "c": "公积金个税",
-            "u": "https://finance.eastmoney.com/a/202611153931385747.html"
-          }
-        ]
-      }
-    ]
-  },
-  {
     "timestamp": "2026-12-02 15:20",
     "pinned": [],
     "fin": [
@@ -186,6 +80,152 @@
         "live": true,
         "fin": true,
         "updated": "2026-12-02 15:20",
+        "items": [
+          {
+            "t": "韩国逾九成储蓄银行封锁海外IP 金融业接连遭黑客攻击",
+            "c": "信贷政策",
+            "u": "https://www.huxiu.com/moment/1301105.html"
+          }
+        ]
+      },
+      {
+        "name": "东方财富",
+        "rank": "快讯",
+        "color": "#d81e06",
+        "live": true,
+        "fin": true,
+        "updated": "2026-11-15 08:22",
+        "items": [
+          {
+            "t": "美联储重磅报告：“AI热”推高估值与债务",
+            "c": "信贷政策",
+            "u": "https://finance.eastmoney.com/a/202611143931369119.html"
+          },
+          {
+            "t": "税收征收管理法修订草案加强个人税收征管—— 大额欠税“老赖”不再有漏洞可钻",
+            "c": "公积金个税",
+            "u": "https://finance.eastmoney.com/a/202611153931385747.html"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "timestamp": "2026-12-04 15:16",
+    "pinned": [],
+    "fin": [
+      {
+        "name": "财联社",
+        "rank": "电报",
+        "color": "#c0392b",
+        "live": true,
+        "fin": true,
+        "updated": "2026-11-15 08:22",
+        "items": [
+          {
+            "t": "中信建投：预计2027年实际利率进一步上行空间有限 金价有望震荡上行",
+            "c": "信贷政策",
+            "u": "https://www.cls.cn/detail/2534563"
+          },
+          {
+            "t": "美联储柯林斯称，鉴于通胀和就业数据，美联储可能不得不比近期预期更多地加息。",
+            "c": "信贷政策",
+            "u": "https://www.cls.cn/detail/2534562"
+          }
+        ]
+      },
+      {
+        "name": "腾讯新闻",
+        "rank": "热点榜",
+        "color": "#0052d9",
+        "live": true,
+        "fin": true,
+        "updated": "2026-11-14 21:53",
+        "items": [
+          {
+            "t": "证监会主席吴清在首届中国资本市场学术年会开幕式上致辞",
+            "c": "信贷政策",
+            "u": "https://news.qq.com/rain/a/20261114A084XE00"
+          }
+        ]
+      },
+      {
+        "name": "新浪财经",
+        "rank": "7×24快讯",
+        "color": "#f26522",
+        "live": true,
+        "fin": true,
+        "updated": "2026-12-04 15:16",
+        "items": [
+          {
+            "t": "印度央行副行长斯瓦米纳坦：关注新兴网络风险，将密切关注",
+            "c": "信贷政策",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-04/doc-inkayctr2527493.shtml"
+          },
+          {
+            "t": "印度央行行长马尔霍特拉谈网络安全：央行正在内部制定策略",
+            "c": "信贷政策",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-04/doc-inkayctr2525904.shtml"
+          },
+          {
+            "t": "印度央行行长马尔霍特拉：已意识到网络风险，贷款机构正在采取各种措施",
+            "c": "信贷政策",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-04/doc-inkayctp5748561.shtml"
+          },
+          {
+            "t": "印度央行行长马尔霍特拉：未发现中小型企业面临更大压力的任何迹象",
+            "c": "信贷政策",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-04/doc-inkayctr2522876.shtml"
+          },
+          {
+            "t": "印度央行副行长穆尔穆：银行发行的普通债券将豁免法定流动性比率要求",
+            "c": "信贷政策",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-04/doc-inkayctp5745155.shtml"
+          },
+          {
+            "t": "印度央行行长马尔霍特拉：银行体系流动性有所下降，部分原因也在于政府现金余额偏高",
+            "c": "信贷政策",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-04/doc-inkaycth9782774.shtml"
+          },
+          {
+            "t": "哈萨克斯坦央行维持基准利率在15.75%不变",
+            "c": "信贷政策",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-04/doc-inkayctr2512355.shtml"
+          },
+          {
+            "t": "印度央行行长马尔霍特拉：对上层非银行放贷机构的规则是明确的，将会得到遵守",
+            "c": "信贷政策",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-04/doc-inkayctp5735624.shtml"
+          },
+          {
+            "t": "俄罗斯央行：如果通胀上行，将需要采取相应的货币政策",
+            "c": "信贷政策",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-04/doc-inkayctp5735565.shtml"
+          }
+        ]
+      },
+      {
+        "name": "36氪热榜",
+        "rank": "热榜",
+        "color": "#0056ff",
+        "live": true,
+        "fin": true,
+        "updated": "2026-12-04 15:16",
+        "items": [
+          {
+            "t": "8点1氪丨央行新规取消贷款罚息利率上下限；SK海力士人均全年奖金或近400...",
+            "c": "信贷政策",
+            "u": "https://www.36kr.com/p/4091496292416134"
+          }
+        ]
+      },
+      {
+        "name": "虎嗅",
+        "rank": "热榜",
+        "color": "#b8860b",
+        "live": true,
+        "fin": true,
+        "updated": "2026-12-04 15:16",
         "items": [
           {
             "t": "韩国逾九成储蓄银行封锁海外IP 金融业接连遭黑客攻击",
