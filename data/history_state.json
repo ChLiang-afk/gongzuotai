@@ -1,141 +1,5 @@
 [
   {
-    "timestamp": "2026-12-05 11:12",
-    "pinned": [],
-    "fin": [
-      {
-        "name": "财联社",
-        "rank": "电报",
-        "color": "#c0392b",
-        "live": true,
-        "fin": true,
-        "updated": "2026-11-15 08:22",
-        "items": [
-          {
-            "t": "中信建投：预计2027年实际利率进一步上行空间有限 金价有望震荡上行",
-            "c": "信贷政策",
-            "u": "https://www.cls.cn/detail/2534563"
-          },
-          {
-            "t": "美联储柯林斯称，鉴于通胀和就业数据，美联储可能不得不比近期预期更多地加息。",
-            "c": "信贷政策",
-            "u": "https://www.cls.cn/detail/2534562"
-          }
-        ]
-      },
-      {
-        "name": "腾讯新闻",
-        "rank": "热点榜",
-        "color": "#0052d9",
-        "live": true,
-        "fin": true,
-        "updated": "2026-11-14 21:53",
-        "items": [
-          {
-            "t": "证监会主席吴清在首届中国资本市场学术年会开幕式上致辞",
-            "c": "信贷政策",
-            "u": "https://news.qq.com/rain/a/20261114A084XE00"
-          }
-        ]
-      },
-      {
-        "name": "新浪财经",
-        "rank": "7×24快讯",
-        "color": "#f26522",
-        "live": true,
-        "fin": true,
-        "updated": "2026-12-05 11:12",
-        "items": [
-          {
-            "t": "纽约市议会通过了一系列旨在规范电动自行车和电动滑板车的法案，将禁止销售、租...",
-            "c": "监管处罚",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-05/doc-inkazwav4850420.shtml"
-          },
-          {
-            "t": "中国工商银行董事长廖林会见捷克第一副总理兼工贸部长卡雷尔·哈夫利切克",
-            "c": "信贷政策",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-05/doc-inkazwav4849011.shtml"
-          },
-          {
-            "t": "因信贷管理不审慎、违规转让不良资产，华夏银行武汉分行被罚220万元",
-            "c": "监管处罚",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-05/doc-inkazwav4825378.shtml"
-          },
-          {
-            "t": "伊朗警告美方新一轮军事行动将招致更沉重打击",
-            "c": "监管处罚",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-05/doc-inkazway8269505.shtml"
-          },
-          {
-            "t": "公司股价低迷 美国银行投资者施压莫伊尼汉交出管理权",
-            "c": "信贷政策",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-05/doc-inkazwcm1776470.shtml"
-          },
-          {
-            "t": "我国首部电网公平开放监管部门规章发布",
-            "c": "监管处罚",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-05/doc-inkazwca5037121.shtml"
-          },
-          {
-            "t": "谈及对科技公司的监管 加州州长纽森：我昨晚真的要崩溃 只想让孩子放下那该死的手机",
-            "c": "监管处罚",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-05/doc-inkazwav4808755.shtml"
-          }
-        ]
-      },
-      {
-        "name": "36氪热榜",
-        "rank": "热榜",
-        "color": "#0056ff",
-        "live": true,
-        "fin": true,
-        "updated": "2026-12-05 11:12",
-        "items": [
-          {
-            "t": "8点1氪丨央行新规取消贷款罚息利率上下限；SK海力士人均全年奖金或近400...",
-            "c": "信贷政策",
-            "u": "https://www.36kr.com/p/4091496292416134"
-          }
-        ]
-      },
-      {
-        "name": "虎嗅",
-        "rank": "热榜",
-        "color": "#b8860b",
-        "live": true,
-        "fin": true,
-        "updated": "2026-12-05 11:12",
-        "items": [
-          {
-            "t": "韩国逾九成储蓄银行封锁海外IP 金融业接连遭黑客攻击",
-            "c": "信贷政策",
-            "u": "https://www.huxiu.com/moment/1301105.html"
-          }
-        ]
-      },
-      {
-        "name": "东方财富",
-        "rank": "快讯",
-        "color": "#d81e06",
-        "live": true,
-        "fin": true,
-        "updated": "2026-11-15 08:22",
-        "items": [
-          {
-            "t": "美联储重磅报告：“AI热”推高估值与债务",
-            "c": "信贷政策",
-            "u": "https://finance.eastmoney.com/a/202611143931369119.html"
-          },
-          {
-            "t": "税收征收管理法修订草案加强个人税收征管—— 大额欠税“老赖”不再有漏洞可钻",
-            "c": "公积金个税",
-            "u": "https://finance.eastmoney.com/a/202611153931385747.html"
-          }
-        ]
-      }
-    ]
-  },
-  {
     "timestamp": "2026-12-05 11:20",
     "pinned": [],
     "fin": [
@@ -241,6 +105,127 @@
         "live": true,
         "fin": true,
         "updated": "2026-12-05 11:20",
+        "items": [
+          {
+            "t": "韩国逾九成储蓄银行封锁海外IP 金融业接连遭黑客攻击",
+            "c": "信贷政策",
+            "u": "https://www.huxiu.com/moment/1301105.html"
+          }
+        ]
+      },
+      {
+        "name": "东方财富",
+        "rank": "快讯",
+        "color": "#d81e06",
+        "live": true,
+        "fin": true,
+        "updated": "2026-11-15 08:22",
+        "items": [
+          {
+            "t": "美联储重磅报告：“AI热”推高估值与债务",
+            "c": "信贷政策",
+            "u": "https://finance.eastmoney.com/a/202611143931369119.html"
+          },
+          {
+            "t": "税收征收管理法修订草案加强个人税收征管—— 大额欠税“老赖”不再有漏洞可钻",
+            "c": "公积金个税",
+            "u": "https://finance.eastmoney.com/a/202611153931385747.html"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "timestamp": "2026-12-05 11:50",
+    "pinned": [],
+    "fin": [
+      {
+        "name": "财联社",
+        "rank": "电报",
+        "color": "#c0392b",
+        "live": true,
+        "fin": true,
+        "updated": "2026-11-15 08:22",
+        "items": [
+          {
+            "t": "中信建投：预计2027年实际利率进一步上行空间有限 金价有望震荡上行",
+            "c": "信贷政策",
+            "u": "https://www.cls.cn/detail/2534563"
+          },
+          {
+            "t": "美联储柯林斯称，鉴于通胀和就业数据，美联储可能不得不比近期预期更多地加息。",
+            "c": "信贷政策",
+            "u": "https://www.cls.cn/detail/2534562"
+          }
+        ]
+      },
+      {
+        "name": "腾讯新闻",
+        "rank": "热点榜",
+        "color": "#0052d9",
+        "live": true,
+        "fin": true,
+        "updated": "2026-11-14 21:53",
+        "items": [
+          {
+            "t": "证监会主席吴清在首届中国资本市场学术年会开幕式上致辞",
+            "c": "信贷政策",
+            "u": "https://news.qq.com/rain/a/20261114A084XE00"
+          }
+        ]
+      },
+      {
+        "name": "新浪财经",
+        "rank": "7×24快讯",
+        "color": "#f26522",
+        "live": true,
+        "fin": true,
+        "updated": "2026-12-05 11:50",
+        "items": [
+          {
+            "t": "中信证券：当前南向资金持有银行板块仓位已处于高位",
+            "c": "信贷政策",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-05/doc-inkcaakt4741789.shtml"
+          },
+          {
+            "t": "上海海关在全国率先全域试点船舶物料运抵确认监管模式",
+            "c": "监管处罚",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-05/doc-inkcaami1696855.shtml"
+          },
+          {
+            "t": "纽约市议会通过了一系列旨在规范电动自行车和电动滑板车的法案，将禁止销售、租...",
+            "c": "监管处罚",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-05/doc-inkazwav4850420.shtml"
+          },
+          {
+            "t": "中国工商银行董事长廖林会见捷克第一副总理兼工贸部长卡雷尔·哈夫利切克",
+            "c": "信贷政策",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-05/doc-inkazwav4849011.shtml"
+          }
+        ]
+      },
+      {
+        "name": "36氪热榜",
+        "rank": "热榜",
+        "color": "#0056ff",
+        "live": true,
+        "fin": true,
+        "updated": "2026-12-05 11:50",
+        "items": [
+          {
+            "t": "8点1氪丨央行新规取消贷款罚息利率上下限；SK海力士人均全年奖金或近400...",
+            "c": "信贷政策",
+            "u": "https://www.36kr.com/p/4091496292416134"
+          }
+        ]
+      },
+      {
+        "name": "虎嗅",
+        "rank": "热榜",
+        "color": "#b8860b",
+        "live": true,
+        "fin": true,
+        "updated": "2026-12-05 11:50",
         "items": [
           {
             "t": "韩国逾九成储蓄银行封锁海外IP 金融业接连遭黑客攻击",
