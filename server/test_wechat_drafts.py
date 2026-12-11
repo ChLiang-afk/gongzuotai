@@ -9,10 +9,25 @@ from pathlib import Path
 from unittest.mock import patch
 
 import configure_secret
+import configure_workbench_password
 import wechat_drafts as app
 
 
 class DraftBridgeTests(unittest.TestCase):
+    def test_workbench_password_and_session(self):
+        with tempfile.TemporaryDirectory() as folder:
+            path = Path(folder) / "wechat.env"
+            path.write_text("WECHAT_APP_ID=wx123\nWECHAT_AUTH_URL=old\n", encoding="utf-8")
+            configure_workbench_password.update_password(path, "private-test-password")
+            values = dict(line.split("=", 1) for line in path.read_text().splitlines() if "=" in line)
+            password_hash = values["WORKBENCH_PASSWORD_HASH"].strip("'")
+            with patch.object(app, "PASSWORD_HASH", password_hash), patch.object(app, "SESSION_KEY", values["WORKBENCH_SESSION_KEY"]):
+                self.assertTrue(app.password_matches("private-test-password"))
+                self.assertFalse(app.password_matches("wrong-password"))
+                self.assertTrue(app.admin_authorized("gongzuotai-session=" + app.new_session()))
+                self.assertFalse(app.admin_authorized("geoflow-session=old"))
+            self.assertNotIn("WECHAT_AUTH_URL", values)
+
     def test_secret_helper_replaces_only_secret(self):
         with tempfile.TemporaryDirectory() as folder:
             path = Path(folder) / "wechat.env"
