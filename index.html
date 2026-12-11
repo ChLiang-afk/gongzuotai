@@ -957,6 +957,7 @@
               <button class="btn" id="btn-wechat-draft" type="button">存到公众号草稿箱</button>
             </div>
             <p class="ts-note" id="wechat-status-write" role="status">正在检查公众号连接…</p>
+            <p class="ts-note wechat-login-link" hidden><a href="/geo_admin/login" target="_blank" rel="noopener">登录管理后台</a>后，返回此页存入公众号草稿箱。</p>
           </div>
         </section>
 
@@ -1184,6 +1185,7 @@
                 </div>
                 <p class="ts-note" id="ts-copy-note">复制的是微信兼容 HTML（白名单标签 + 全 inline 样式），到公众号后台直接粘贴即可。</p>
                 <p class="ts-note" id="wechat-status-typeset" role="status">正在检查公众号连接…</p>
+                <p class="ts-note wechat-login-link" hidden><a href="/geo_admin/login" target="_blank" rel="noopener">登录管理后台</a>后，返回此页存入公众号草稿箱。</p>
               </div>
             </div>
           </div>
@@ -4949,11 +4951,15 @@ function wechatStatusText(message) {
     if (el) el.textContent = message;
   });
 }
+function showWechatLoginLinks(show) {
+  $$(".wechat-login-link").forEach(function (el) { el.hidden = !show; });
+}
 function checkWechatConnection() {
   return fetch("api/wechat/status", { credentials: "same-origin", cache: "no-store" })
     .then(function (response) { if (!response.ok) throw new Error("offline"); return response.json(); })
     .then(function (status) {
       wechatConnection = status;
+      showWechatLoginLinks(status.configured && !status.authorized);
       if (!status.configured) wechatStatusText("公众号接口尚未配置；本地草稿和排版复制仍可使用。");
       else if (!status.authorized) wechatStatusText("公众号已连接。请先登录站点管理后台，再存入公众号草稿箱。");
       else wechatStatusText("公众号已连接，可直接存入公众号草稿箱；不会自动发表。");
@@ -4961,6 +4967,7 @@ function checkWechatConnection() {
     })
     .catch(function () {
       wechatConnection = { configured: false, authorized: false };
+      showWechatLoginLinks(false);
       wechatStatusText("公众号接口暂不可用；本地草稿和排版复制仍可使用。");
       return wechatConnection;
     });
