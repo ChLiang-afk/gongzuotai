@@ -1160,7 +1160,10 @@
                 <button class="btn ts-theme-btn" type="button" data-ts-theme="minimal">极简素</button>
               </div>
               <div id="ts-quick-preview" class="ts-quick-preview" aria-label="当前版式预览" hidden></div>
-              <button id="ts-preview-jump" class="btn small ts-preview-jump" type="button" hidden>查看完整排版</button>
+              <div class="ts-copy-row">
+                <button id="ts-preview-jump" class="btn small ts-preview-jump" type="button" hidden>查看完整排版</button>
+                <button id="ts-copy-quick" class="btn small primary" type="button" disabled>复制排版</button>
+              </div>
               <div class="ts-tune">
                 <label>正文字号
                   <select id="ts-size">
@@ -1191,7 +1194,7 @@
                 <div class="ts-preview" id="ts-preview"></div>
               </div>
               <div class="editor-card" style="margin-top:16px">
-                <label class="field-label" for="ts-wechat-title">公众号草稿标题（留空时取正文第一行标题）</label>
+                <label class="field-label" for="ts-wechat-title">公众号草稿标题（留空时取正文首行，最多 32 字）</label>
                 <input type="text" id="ts-wechat-title" maxlength="32" placeholder="例如：经营贷续贷，提前半年就要动" />
                 <h2 class="section-title" style="margin-top:0">复制前自检</h2>
                 <ul class="ts-checks" id="ts-checks"></ul>
@@ -4888,7 +4891,7 @@ function tsBuildWeChat(blocks, theme) {
     } else if (b.type === "quote") {
       out += '<section style="margin:0 0 16px 0;"><blockquote style="margin:0;padding:12px 14px;background:' + theme.quoteBg + ';border-left:3px solid ' + theme.quoteBorder + ';color:' + theme.bodyColor + ';font-size:15px;line-height:1.8;">' + tsInline(b.text) + '</blockquote></section>';
     } else if (b.type === "list") {
-      out += '<section style="margin:0 0 16px 0;"><ul style="margin:0;padding-left:20px;font-size:' + s.body + 'px;line-height:' + s.lh + ';color:' + theme.bodyColor + ';">';
+      out += '<section style="margin:0 0 16px 0;"><ul style="margin:0;padding:0 0 0 20px;font-size:' + s.body + 'px;line-height:' + s.lh + ';color:' + theme.bodyColor + ';">';
       b.items.forEach(function (it) { out += '<li style="margin:0 0 6px 0;">' + tsInline(it) + '</li>'; });
       out += '</ul></section>';
     } else if (b.type === "hr") {
@@ -4983,6 +4986,7 @@ function tsUpdate() {
   }
   var allOk = checks.every(function (c) { return c.ok; });
   if (copyBtn) copyBtn.disabled = !allOk;
+  document.getElementById("ts-copy-quick").disabled = !allOk;
   var wechatBtn = document.getElementById("ts-wechat-draft");
   if (wechatBtn) wechatBtn.disabled = !allOk;
   if (copyNote) copyNote.textContent = allOk ? "自检三项全部通过，可以复制。复制的是微信兼容 HTML，到公众号后台直接粘贴即可。" : "自检未全部通过，已禁止复制：" + checks.filter(function (c) { return !c.ok; }).map(function (c) { return c.label + "（" + c.detail + "）"; }).join("；") + "。";
@@ -5107,9 +5111,12 @@ if (writeWechatBtn) writeWechatBtn.addEventListener("click", function () {
 var tsWechatBtn = document.getElementById("ts-wechat-draft");
 if (tsWechatBtn) tsWechatBtn.addEventListener("click", function () {
   var source = document.getElementById("ts-input").value;
-  var heading = tsParse(source).filter(function (b) { return b.type === "title"; })[0];
+  var blocks = tsParse(source);
+  var heading = blocks.find(function (b) { return b.type === "title" && b.text.trim(); });
+  var first = heading || blocks.find(function (b) { return (b.text || (b.items || [])[0] || "").trim(); });
+  var fallback = first ? (first.text || first.items[0]).split("\n")[0].trim().slice(0, 32) : "";
   var explicit = document.getElementById("ts-wechat-title").value.trim();
-  sendWechatDraft(explicit || (heading && heading.text), source, tsWechatBtn);
+  sendWechatDraft(explicit || fallback, source, tsWechatBtn);
 });
 checkWechatConnection();
 function tsFormatSelection(input, format) {
@@ -5176,15 +5183,16 @@ function tsFormatSelection(input, format) {
     if (note) note.textContent = res.note;
     tsUpdate();
   });
-  var copyBtn = document.getElementById("ts-copy");
-  if (copyBtn) copyBtn.addEventListener("click", function () {
+  function copyTypeset() {
     var theme = TYPESET_THEMES[tsTheme] || TYPESET_THEMES.fresh;
     var html = tsBuildWeChat(tsParse(input.value), theme);
     var checks = tsSelfCheck(html, input.value);
     var bad = checks.filter(function (c) { return !c.ok; });
     if (bad.length) { toast("自检未通过，已禁止复制：" + bad.map(function (c) { return c.label; }).join("、")); return; }
     copyRichHtml(html, input.value);
-  });
+  }
+  document.getElementById("ts-copy").addEventListener("click", copyTypeset);
+  document.getElementById("ts-copy-quick").addEventListener("click", copyTypeset);
   tsUpdate();
 })();
 /* ---------- 公众号排版：结束 ---------- */
