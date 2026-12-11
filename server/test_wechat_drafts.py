@@ -48,7 +48,7 @@ class DraftBridgeTests(unittest.TestCase):
             configure_workbench_password.update_password(path, "private-test-pass")
             values = dict(line.split("=", 1) for line in path.read_text().splitlines() if "=" in line)
             password_hash = values["WORKBENCH_PASSWORD_HASH"].strip("'")
-            with patch.object(app, "PASSWORD_HASH", password_hash), patch.object(app, "SESSION_KEY", values["WORKBENCH_SESSION_KEY"]):
+            with patch.object(app, "AUTH_FILE", Path(folder) / "auth.json"), patch.object(app, "PASSWORD_HASH", password_hash), patch.object(app, "SESSION_KEY", values["WORKBENCH_SESSION_KEY"]):
                 self.assertTrue(app.password_matches("private-test-pass"))
                 self.assertFalse(app.password_matches("wrong-password"))
                 self.assertTrue(app.admin_authorized("gongzuotai-session=" + app.new_session()))
