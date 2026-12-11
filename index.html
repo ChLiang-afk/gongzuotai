@@ -740,8 +740,11 @@
       .ts-checks li.bad { border-color: var(--warn); background: var(--warn-bg); }
       .ts-copy-row { display: flex; gap: 10px; align-items: center; margin-top: 14px; flex-wrap: wrap; }
       @media (max-width: 1020px) {
-        .ts-wrap { grid-template-columns: 1fr; }
-        .ts-phone { width: 390px; }
+        .ts-wrap { grid-template-columns: minmax(0, 1fr); }
+        .ts-wrap > *, .ts-wrap .editor-card { min-width: 0; max-width: 100%; }
+        .ts-wrap textarea, .ts-wrap input { min-width: 0; max-width: 100%; }
+        .ts-wrap .field-label { overflow-wrap: anywhere; }
+        .ts-phone { width: 100%; max-width: 390px; }
       }
       /* ---------- 低粉爆文 / 爆图卡片与算法面板 ---------- */
       .lf-algo-bar {
