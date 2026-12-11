@@ -1,15 +1,27 @@
 import json
+import tempfile
 import threading
 import unittest
 import urllib.error
 import urllib.request
 from http.server import ThreadingHTTPServer
+from pathlib import Path
 from unittest.mock import patch
 
+import configure_secret
 import wechat_drafts as app
 
 
 class DraftBridgeTests(unittest.TestCase):
+    def test_secret_helper_replaces_only_secret(self):
+        with tempfile.TemporaryDirectory() as folder:
+            path = Path(folder) / "wechat.env"
+            path.write_text("WECHAT_APP_ID=wx123\nWECHAT_APP_SECRET=\nWECHAT_THUMB_MEDIA_ID=cover\n", encoding="utf-8")
+            configure_secret.replace_secret(path, "a" * 32)
+            self.assertEqual(path.read_text(encoding="utf-8"), "WECHAT_APP_ID=wx123\nWECHAT_APP_SECRET=" + "a" * 32 + "\nWECHAT_THUMB_MEDIA_ID=cover\n")
+            with self.assertRaises(ValueError):
+                configure_secret.replace_secret(path, "invalid")
+
     def test_generated_markup_is_accepted_and_scripts_are_rejected(self):
         title, markup = app.validate_article({
             "title": "测试标题",
