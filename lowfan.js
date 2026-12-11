@@ -126,6 +126,8 @@
       var count = name === "全部" ? rawData.length : rawData.filter(function (item) { return item.source === name; }).length;
       var button = el("button", "chip-btn" + (name === source ? " active" : ""), name + " " + count);
       button.type = "button";
+      button.disabled = count === 0;
+      if (count === 0) button.title = "当前来源暂无可用内容";
       button.addEventListener("click", function () { source = name; renderSources(); render(); });
       row.appendChild(button);
     });
@@ -172,6 +174,10 @@
           img.alt = "《" + item.title + "》封面";
           img.loading = "lazy";
           img.referrerPolicy = "no-referrer";
+          img.onerror = function () {
+            var fallback = el("div", "lf-cover-fallback", item.title.slice(0, 34));
+            img.replaceWith(fallback);
+          };
           card.appendChild(img);
         } else {
           card.appendChild(el("div", "lf-cover-fallback", item.title.slice(0, 34)));
@@ -182,6 +188,7 @@
         thumb.alt = "《" + item.title + "》的来源配图";
         thumb.loading = "lazy";
         thumb.referrerPolicy = "no-referrer";
+        thumb.onerror = function () { thumb.remove(); };
         card.appendChild(thumb);
       }
 
@@ -302,7 +309,10 @@
     meta.textContent = (isFallback ? "本地内置示例 · " : "快照生成于 " + new Date(snapshot.generated_at).toLocaleString("zh-CN", { timeZone: "Asia/Shanghai" }) + " · ") +
       rawData.length + " 篇文章 · " +
       rawData.filter(function (item) { return !!validImage(item.image); }).length + " 张配图" +
-      (staleSources.length ? " · " + staleSources.join("、") + "本次受限，沿用近 14 天已抓内容" : "");
+      (staleSources.length ? " · " + staleSources.map(function (name) {
+        var count = rawData.filter(function (item) { return item.source === name; }).length;
+        return name + (count ? "本次受限，显示历史抓取内容" : "本次受限，暂无内容");
+      }).join("；") : "");
     renderSources();
     render();
   }

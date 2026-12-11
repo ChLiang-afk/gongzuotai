@@ -1,0 +1,57 @@
+import json
+import threading
+import unittest
+import urllib.error
+import urllib.request
+from http.server import ThreadingHTTPServer
+from unittest.mock import patch
+
+import wechat_drafts as app
+
+
+class DraftBridgeTests(unittest.TestCase):
+    def test_generated_markup_is_accepted_and_scripts_are_rejected(self):
+        title, markup = app.validate_article({
+            "title": "测试标题",
+            "content": '<section style="max-width:100%;margin:0"><p style="font-size:16px">测试<strong>加粗</strong><br/></p></section>',
+        })
+        self.assertEqual(title, "测试标题")
+        self.assertIn("<strong>加粗</strong>", markup)
+        for content in ("<script>alert(1)</script>", '<p onclick="alert(1)">正文</p>', '<p style="background:url(evil)">正文</p>'):
+            with self.subTest(content=content), self.assertRaises(ValueError):
+                app.validate_article({"title": "测试标题", "content": content})
+
+    def test_draft_request_requires_origin_and_admin_session(self):
+        server = ThreadingHTTPServer(("127.0.0.1", 0), app.Handler)
+        thread = threading.Thread(target=server.serve_forever, daemon=True)
+        thread.start()
+        url = "http://127.0.0.1:%s/draft" % server.server_port
+        body = json.dumps({"title": "测试", "content": "<p>正文</p>"}).encode()
+        try:
+            for headers, expected in (({}, 403), ({"Origin": app.PUBLIC_ORIGIN}, 401)):
+                request = urllib.request.Request(url, data=body, headers=headers, method="POST")
+                with self.assertRaises(urllib.error.HTTPError) as raised:
+                    urllib.request.urlopen(request, timeout=3)
+                self.assertEqual(raised.exception.code, expected)
+        finally:
+            server.shutdown()
+            server.server_close()
+
+    def test_wechat_token_and_draft_payload(self):
+        calls = []
+
+        def fake_json(path, token=None, payload=None):
+            calls.append((path, token, payload))
+            if path.endswith("/token"):
+                return {"access_token": "test-token", "expires_in": 7200}
+            return {"media_id": "draft-id"}
+
+        with patch.object(app, "wechat_json", side_effect=fake_json), patch.object(app, "THUMB_MEDIA_ID", "cover-id"):
+            app._token = ""
+            self.assertEqual(app.add_draft("测试", "<p>正文</p>"), "draft-id")
+        self.assertEqual(calls[1][2]["articles"][0]["thumb_media_id"], "cover-id")
+        self.assertEqual(calls[1][1], "test-token")
+
+
+if __name__ == "__main__":
+    unittest.main()

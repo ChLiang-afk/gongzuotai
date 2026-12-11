@@ -1,0 +1,21 @@
+[Unit]
+Description=Gongzuotai WeChat draft bridge
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=gongzuotai
+Group=gongzuotai
+EnvironmentFile=/etc/gongzuotai-wechat.env
+WorkingDirectory=/var/www/tools/gongzuotai
+ExecStart=/usr/bin/python3 /var/www/tools/gongzuotai/server/wechat_drafts.py
+Restart=on-failure
+RestartSec=3
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target

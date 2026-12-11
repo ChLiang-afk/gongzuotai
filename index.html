@@ -951,7 +951,9 @@
               <button class="btn" id="btn-export-md">导出 Markdown</button>
               <button class="btn" id="btn-to-cards">转成贴图 →</button>
               <button class="btn" id="btn-to-typeset">送去排版 →</button>
+              <button class="btn" id="btn-wechat-draft" type="button">存到公众号草稿箱</button>
             </div>
+            <p class="ts-note" id="wechat-status-write" role="status">正在检查公众号连接…</p>
           </div>
         </section>
 
@@ -1169,12 +1171,16 @@
                 <div class="ts-preview" id="ts-preview"></div>
               </div>
               <div class="editor-card" style="margin-top:16px">
+                <label class="field-label" for="ts-wechat-title">公众号草稿标题（留空时取正文第一行标题）</label>
+                <input type="text" id="ts-wechat-title" maxlength="32" placeholder="例如：经营贷续贷，提前半年就要动" />
                 <h2 class="section-title" style="margin-top:0">复制前自检</h2>
                 <ul class="ts-checks" id="ts-checks"></ul>
                 <div class="ts-copy-row">
                   <button class="btn primary" id="ts-copy" type="button">复制到公众号后台</button>
+                  <button class="btn" id="ts-wechat-draft" type="button">存到公众号草稿箱</button>
                 </div>
                 <p class="ts-note" id="ts-copy-note">复制的是微信兼容 HTML（白名单标签 + 全 inline 样式），到公众号后台直接粘贴即可。</p>
+                <p class="ts-note" id="wechat-status-typeset" role="status">正在检查公众号连接…</p>
               </div>
             </div>
           </div>
@@ -1414,9 +1420,39 @@ function fallback() {
 var ta = document.createElement("textarea");
 ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0";
 document.body.appendChild(ta); ta.select();
-try { document.execCommand("copy"); done();} catch (e) { toast("复制失败，长按手动复制");}
+try { if (document.execCommand("copy")) done(); else toast("复制失败，请手动选择文字复制");} catch (e) { toast("复制失败，请手动选择文字复制");}
 document.body.removeChild(ta);
 }
+}
+function copyRichHtml(html, plainText) {
+  function copied() { toast("已复制排版内容，可粘贴到公众号编辑器"); }
+  function failed() { toast("富文本复制失败，请换用支持剪贴板的浏览器"); }
+  function fallback() {
+    var holder = document.createElement("div");
+    holder.contentEditable = "true";
+    holder.style.cssText = "position:fixed;left:-9999px;top:0;opacity:0";
+    holder.innerHTML = html;
+    document.body.appendChild(holder);
+    var selection = window.getSelection();
+    var previous = selection && selection.rangeCount ? selection.getRangeAt(0).cloneRange() : null;
+    var range = document.createRange();
+    range.selectNodeContents(holder);
+    selection.removeAllRanges();
+    selection.addRange(range);
+    var ok = false;
+    try { ok = document.execCommand("copy"); } catch (_) {}
+    selection.removeAllRanges();
+    if (previous) selection.addRange(previous);
+    holder.remove();
+    if (ok) copied(); else failed();
+  }
+  if (navigator.clipboard && navigator.clipboard.write && window.ClipboardItem) {
+    var item = new ClipboardItem({
+      "text/html": new Blob([html], { type: "text/html" }),
+      "text/plain": new Blob([plainText], { type: "text/plain" })
+    });
+    navigator.clipboard.write([item]).then(copied, fallback);
+  } else fallback();
 }
 function download(name, blob) {
 var a = document.createElement("a");
@@ -1664,9 +1700,7 @@ head.innerHTML = '<span style="font-size:14px;color:var(--muted)">共 ' + cardDa
 var all = document.createElement("button");
 all.className = "btn small primary"; all.textContent = "全部下载";
 all.addEventListener("click", function () {
-cardData.forEach(function (c, i) {
-setTimeout(function () { drawCardPNG(c, i, cardData.length);}, i * 350);
-});
+downloadCardsZip(cardData, all);
 });
 head.appendChild(all);
 box.innerHTML = "";
@@ -1706,7 +1740,7 @@ else line += ch;
 if (line) lines.push(line);
 return lines;
 }
-function drawCardPNG(card, idx, total) {
+function makeCardPNGBlob(card, idx, total) {
 var W = 1080, H = 1440, th = THEMES[cardTheme];
 var cv = document.createElement("canvas");
 cv.width = W; cv.height = H;
@@ -1731,9 +1765,63 @@ ctx.font = "500 28px 'Noto Sans SC', sans-serif";
 ctx.fillText("居间好帮手", 92, H - 84);
 var pg = (idx + 1) + " / " + total;
 ctx.fillText(pg, W - 92 - ctx.measureText(pg).width, H - 84);
-cv.toBlob(function (blob) {
-if (blob) { download("贴图-" + (idx + 1) + ".png", blob); toast("第 " + (idx + 1) + " 张已下载");}
-}, "image/png");
+return new Promise(function (resolve, reject) {
+  cv.toBlob(function (blob) { if (blob) resolve(blob); else reject(new Error("图卡生成失败")); }, "image/png");
+});
+}
+function drawCardPNG(card, idx, total) {
+  makeCardPNGBlob(card, idx, total).then(function (blob) {
+    download("贴图-" + (idx + 1) + ".png", blob);
+    toast("第 " + (idx + 1) + " 张已下载");
+  }).catch(function (error) { toast(error.message); });
+}
+function zipCrc32(bytes) {
+  var crc = -1;
+  for (var i = 0; i < bytes.length; i++) {
+    crc ^= bytes[i];
+    for (var j = 0; j < 8; j++) crc = (crc >>> 1) ^ (-(crc & 1) & 0xedb88320);
+  }
+  return (crc ^ -1) >>> 0;
+}
+function zipPngBlobs(entries) {
+  var encoder = new TextEncoder(), chunks = [], directory = [], offset = 0;
+  entries.forEach(function (entry) {
+    var name = encoder.encode(entry.name), data = entry.bytes, crc = zipCrc32(data);
+    var local = new Uint8Array(30 + name.length), l = new DataView(local.buffer);
+    l.setUint32(0, 0x04034b50, true); l.setUint16(4, 20, true); l.setUint16(6, 0x0800, true);
+    l.setUint32(14, crc, true); l.setUint32(18, data.length, true); l.setUint32(22, data.length, true);
+    l.setUint16(26, name.length, true); local.set(name, 30);
+    chunks.push(local, data);
+    var central = new Uint8Array(46 + name.length), c = new DataView(central.buffer);
+    c.setUint32(0, 0x02014b50, true); c.setUint16(4, 20, true); c.setUint16(6, 20, true);
+    c.setUint16(8, 0x0800, true); c.setUint32(16, crc, true);
+    c.setUint32(20, data.length, true); c.setUint32(24, data.length, true);
+    c.setUint16(28, name.length, true); c.setUint32(42, offset, true); central.set(name, 46);
+    directory.push(central);
+    offset += local.length + data.length;
+  });
+  var directorySize = directory.reduce(function (sum, part) { return sum + part.length; }, 0);
+  var end = new Uint8Array(22), e = new DataView(end.buffer);
+  e.setUint32(0, 0x06054b50, true); e.setUint16(8, entries.length, true);
+  e.setUint16(10, entries.length, true); e.setUint32(12, directorySize, true); e.setUint32(16, offset, true);
+  return new Blob(chunks.concat(directory, [end]), { type: "application/zip" });
+}
+async function downloadCardsZip(cards, button) {
+  if (!cards.length) return;
+  button.disabled = true;
+  var oldText = button.textContent;
+  button.textContent = "正在打包…";
+  try {
+    var entries = [];
+    for (var i = 0; i < cards.length; i++) {
+      var blob = await makeCardPNGBlob(cards[i], i, cards.length);
+      entries.push({ name: "贴图-" + String(i + 1).padStart(2, "0") + ".png", bytes: new Uint8Array(await blob.arrayBuffer()) });
+    }
+    download("贴图-全套.zip", zipPngBlobs(entries));
+    toast("已打包 " + entries.length + " 张贴图");
+  } catch (error) { toast(error.message || "贴图打包失败"); }
+  button.disabled = false;
+  button.textContent = oldText;
 }
 $("#btn-make-cards").addEventListener("click", makeCards);
 
@@ -1880,9 +1968,7 @@ $("#tt-kw").addEventListener("keydown", function (e) { if (e.key === "Enter") ge
         var all = document.createElement("button");
         all.className = "btn small primary"; all.textContent = "全部下载";
         all.addEventListener("click", function () {
-          data.forEach(function (c, i) {
-            setTimeout(function () { drawCardPNG(c, i, data.length); }, i * 350);
-          });
+          downloadCardsZip(data, all);
         });
         head.appendChild(info); head.appendChild(all);
         box.appendChild(head);
@@ -4687,6 +4773,7 @@ function tsInline(s) {
   var t = tsEscape(s);
   t = t.replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>");
   t = t.replace(/\*(.+?)\*/g, "<em>$1</em>");
+  t = t.replace(/\n/g, "<br>");
   return t;
 }
 /* 简单 Markdown -> 块数组：title/h2/h3/para/list/quote/hr */
@@ -4695,7 +4782,7 @@ function tsParse(md) {
   var blocks = [], buf = [];
   function flush() {
     if (!buf.length) return;
-    blocks.push({ type: "para", text: buf.join("") });
+    blocks.push({ type: "para", text: buf.join("\n") });
     buf = [];
   }
   lines.forEach(function (line) {
@@ -4826,6 +4913,8 @@ function tsUpdate() {
   }
   var allOk = checks.every(function (c) { return c.ok; });
   if (copyBtn) copyBtn.disabled = !allOk;
+  var wechatBtn = document.getElementById("ts-wechat-draft");
+  if (wechatBtn) wechatBtn.disabled = !allOk;
   if (copyNote) copyNote.textContent = allOk ? "自检三项全部通过，可以复制。复制的是微信兼容 HTML，到公众号后台直接粘贴即可。" : "自检未全部通过，已禁止复制：" + checks.filter(function (c) { return !c.ok; }).map(function (c) { return c.label + "（" + c.detail + "）"; }).join("；") + "。";
   $$(".ts-theme-btn").forEach(function (b) { b.classList.toggle("active", b.getAttribute("data-ts-theme") === tsTheme); });
   var sizeSel = document.getElementById("ts-size");
@@ -4833,6 +4922,75 @@ function tsUpdate() {
   if (sizeSel) sizeSel.value = tsSize;
   if (leadSel) leadSel.value = tsLeading;
 }
+var wechatConnection = { configured: false, authorized: false };
+function wechatStatusText(message) {
+  ["wechat-status-write", "wechat-status-typeset"].forEach(function (id) {
+    var el = document.getElementById(id);
+    if (el) el.textContent = message;
+  });
+}
+function checkWechatConnection() {
+  return fetch("api/wechat/status", { credentials: "same-origin", cache: "no-store" })
+    .then(function (response) { if (!response.ok) throw new Error("offline"); return response.json(); })
+    .then(function (status) {
+      wechatConnection = status;
+      if (!status.configured) wechatStatusText("公众号接口尚未配置；本地草稿和排版复制仍可使用。");
+      else if (!status.authorized) wechatStatusText("公众号已连接。请先登录站点管理后台，再存入公众号草稿箱。");
+      else wechatStatusText("公众号已连接，可直接存入公众号草稿箱；不会自动发表。");
+      return status;
+    })
+    .catch(function () {
+      wechatConnection = { configured: false, authorized: false };
+      wechatStatusText("公众号接口暂不可用；本地草稿和排版复制仍可使用。");
+      return wechatConnection;
+    });
+}
+function sendWechatDraft(title, markdown, button) {
+  title = String(title || "").trim();
+  markdown = String(markdown || "").trim();
+  if (!title || title.length > 32) { toast("公众号标题须为 1–32 个字符"); return; }
+  if (!markdown) { toast("先写好正文再存到公众号"); return; }
+  var html = tsBuildWeChat(tsParse(markdown), TYPESET_THEMES[tsTheme] || TYPESET_THEMES.fresh);
+  if (!tsSelfCheck(html, markdown).every(function (c) { return c.ok; })) { toast("正文排版自检未通过"); return; }
+  var oldText = button.textContent;
+  button.disabled = true;
+  button.textContent = "正在存入…";
+  checkWechatConnection().then(function (status) {
+    if (!status.configured) throw new Error("公众号接口尚未配置或暂不可用");
+    if (!status.authorized) throw new Error("请先登录站点管理后台");
+    return fetch("api/wechat/draft", {
+      method: "POST", credentials: "same-origin",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ title: title, content: html })
+    }).then(function (response) {
+      return response.json().then(function (result) {
+        if (!response.ok) throw new Error(result.message || result.error || "公众号接口请求失败");
+        return result;
+      });
+    });
+  }).then(function (result) {
+    toast("已存入公众号草稿箱，请到公众号后台查看");
+    wechatStatusText("已存入公众号草稿箱，草稿编号：" + result.media_id + "。请到公众号后台检查封面并发表。");
+  }).catch(function (error) {
+    toast(error.message || "存入公众号失败");
+    wechatStatusText("存入失败：" + (error.message || "请稍后重试"));
+  }).then(function () {
+    button.disabled = false;
+    button.textContent = oldText;
+  });
+}
+var writeWechatBtn = document.getElementById("btn-wechat-draft");
+if (writeWechatBtn) writeWechatBtn.addEventListener("click", function () {
+  sendWechatDraft(document.getElementById("ed-title").value, document.getElementById("ed-body").value, writeWechatBtn);
+});
+var tsWechatBtn = document.getElementById("ts-wechat-draft");
+if (tsWechatBtn) tsWechatBtn.addEventListener("click", function () {
+  var source = document.getElementById("ts-input").value;
+  var heading = tsParse(source).filter(function (b) { return b.type === "title"; })[0];
+  var explicit = document.getElementById("ts-wechat-title").value.trim();
+  sendWechatDraft(explicit || (heading && heading.text), source, tsWechatBtn);
+});
+checkWechatConnection();
 (function initTypeset() {
   var input = document.getElementById("ts-input");
   if (!input) return;
@@ -4864,7 +5022,7 @@ function tsUpdate() {
     var checks = tsSelfCheck(html, input.value);
     var bad = checks.filter(function (c) { return !c.ok; });
     if (bad.length) { toast("自检未通过，已禁止复制：" + bad.map(function (c) { return c.label; }).join("、")); return; }
-    copyText(html, "已复制，到公众号后台直接粘贴");
+    copyRichHtml(html, input.value);
   });
   tsUpdate();
 })();
