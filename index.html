@@ -721,6 +721,11 @@
       .ts-wrap { display: grid; grid-template-columns: minmax(0, 1fr) 430px; gap: 20px; align-items: start; }
       .ts-input { min-height: 300px; font-size: 15px; }
       .ts-presets { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0 4px; }
+      .ts-format-tools { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0; }
+      .ts-quick-preview { margin-top: 12px; padding: 12px; border: 1px solid var(--line); border-radius: 12px; background: #fff; color: #152419; }
+      .ts-preview-jump { margin-top: 8px; }
+      .ts-preview-jump[hidden] { display: none; }
+      #ts-preview { scroll-margin-top: 24px; }
       .ts-theme-btn { border: 1px solid var(--line); background: var(--card); color: var(--ink); border-radius: 999px; padding: 7px 14px; font: inherit; font-size: 13px; font-weight: 700; cursor: pointer; }
       .ts-theme-btn.active { background: var(--accent); border-color: var(--accent); color: #fff; }
       .ts-tune { display: flex; flex-wrap: wrap; gap: 12px; align-items: end; margin-top: 14px; }
@@ -1113,11 +1118,19 @@
         <section class="panel-view" id="view-typeset">
           <div class="view-head">
             <h1>公众号排版</h1>
-            <p>贴文章正文，选一套版式，手机上看到什么样，粘到公众号后台就是什么样。只做排版，不改你一个字。</p>
+            <p>粘贴正文，选好版式并预览，再复制或存到公众号草稿箱。</p>
           </div>
           <div class="ts-wrap">
             <div class="editor-card">
-              <label class="field-label" for="ts-input">文章正文（纯文本或简单 Markdown：# 标题、**加粗**、- 列表、&gt; 引用、--- 分隔线）</label>
+              <label class="field-label" for="ts-input">文章正文</label>
+              <p class="ts-note">直接粘贴正文。选中文字或把光标放在要调整的那一行，再点下面的按钮。</p>
+              <div class="ts-format-tools" role="group" aria-label="正文格式">
+                <button class="btn small" type="button" data-ts-format="title">小标题</button>
+                <button class="btn small" type="button" data-ts-format="bold">加粗</button>
+                <button class="btn small" type="button" data-ts-format="list">列表</button>
+                <button class="btn small" type="button" data-ts-format="quote">引用</button>
+                <button class="btn small" type="button" data-ts-format="rule">分隔线</button>
+              </div>
               <textarea id="ts-input" class="ts-input" placeholder="把公众号文章正文粘贴到这里……"># 经营贷续贷，提前半年就要动
 
 续贷不是到期前一个月才开始的事。**征信、流水、抵押物重估**，三件事有一件卡住，额度就可能压下来。
@@ -1146,6 +1159,8 @@
                 <button class="btn ts-theme-btn" type="button" data-ts-theme="tech">科技蓝</button>
                 <button class="btn ts-theme-btn" type="button" data-ts-theme="minimal">极简素</button>
               </div>
+              <div id="ts-quick-preview" class="ts-quick-preview" aria-label="当前版式预览" hidden></div>
+              <button id="ts-preview-jump" class="btn small ts-preview-jump" type="button" hidden>查看完整排版</button>
               <div class="ts-tune">
                 <label>正文字号
                   <select id="ts-size">
@@ -4863,7 +4878,7 @@ function tsBuildWeChat(blocks, theme) {
   var s = tsSizes(theme);
   var bodyFont = "-apple-system,BlinkMacSystemFont,'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif";
   var out = '<section style="max-width:100%;margin:0;padding:0 4px;color:' + theme.bodyColor + ';font-family:' + bodyFont + ';">';
-  blocks.forEach(function (b) {
+  blocks.forEach(function (b, index) {
     if (b.type === "title") {
       out += '<section style="margin:0 0 16px 0;"><h2 style="margin:4px 0 0 0;padding:0 0 10px 0;font-size:' + s.title + 'px;line-height:1.5;color:' + theme.titleColor + ';font-weight:700;border-bottom:' + theme.titleBorder + ';">' + tsInline(b.text) + '</h2></section>';
     } else if (b.type === "h2") {
@@ -4879,7 +4894,9 @@ function tsBuildWeChat(blocks, theme) {
     } else if (b.type === "hr") {
       out += '<section style="margin:20px 0;border-top:1px solid ' + theme.hrColor + ';"><br></section>';
     } else {
-      out += '<section style="margin:0 0 16px 0;"><p style="margin:0;font-size:' + s.body + 'px;line-height:' + s.lh + ';color:' + theme.bodyColor + ';text-align:justify;">' + tsInline(b.text) + '</p></section>';
+      var introStyle = index === 0 && theme !== TYPESET_THEMES.minimal
+        ? 'padding:8px 12px;background:' + theme.quoteBg + ';border-left:3px solid ' + theme.quoteBorder + ';' : '';
+      out += '<section style="margin:0 0 16px 0;"><p style="margin:0;font-size:' + s.body + 'px;line-height:' + s.lh + ';color:' + theme.bodyColor + ';text-align:justify;' + introStyle + '">' + tsInline(b.text) + '</p></section>';
     }
   });
   out += '</section>';
@@ -4940,6 +4957,13 @@ function tsUpdate() {
   if (!input || !preview) return;
   var theme = TYPESET_THEMES[tsTheme] || TYPESET_THEMES.fresh;
   var blocks = tsParse(input.value);
+  var quickPreview = document.getElementById("ts-quick-preview");
+  var jump = document.getElementById("ts-preview-jump");
+  quickPreview.hidden = jump.hidden = !blocks.length;
+  quickPreview.innerHTML = blocks.length ? tsBuildPreview(blocks.slice(0, 2).map(function (block) {
+    if (block.type === "list") return { type: "list", items: block.items.slice(0, 2).map(function (item) { return item.slice(0, 90); }) };
+    return { type: block.type, text: (block.text || "").slice(0, 90) };
+  }), theme) : "";
   preview.innerHTML = blocks.length ? tsBuildPreview(blocks, theme) : '<p style="color:var(--muted);font-size:14px;line-height:1.8;margin:0;">左侧粘贴正文，这里实时预览 390px 手机阅读效果。</p>';
   var html = tsBuildWeChat(blocks, theme);
   var checks = tsSelfCheck(html, input.value);
@@ -4962,7 +4986,11 @@ function tsUpdate() {
   var wechatBtn = document.getElementById("ts-wechat-draft");
   if (wechatBtn) wechatBtn.disabled = !allOk;
   if (copyNote) copyNote.textContent = allOk ? "自检三项全部通过，可以复制。复制的是微信兼容 HTML，到公众号后台直接粘贴即可。" : "自检未全部通过，已禁止复制：" + checks.filter(function (c) { return !c.ok; }).map(function (c) { return c.label + "（" + c.detail + "）"; }).join("；") + "。";
-  $$(".ts-theme-btn").forEach(function (b) { b.classList.toggle("active", b.getAttribute("data-ts-theme") === tsTheme); });
+  $$(".ts-theme-btn").forEach(function (b) {
+    var active = b.getAttribute("data-ts-theme") === tsTheme;
+    b.classList.toggle("active", active);
+    b.setAttribute("aria-pressed", active);
+  });
   var sizeSel = document.getElementById("ts-size");
   var leadSel = document.getElementById("ts-leading");
   if (sizeSel) sizeSel.value = tsSize;
@@ -5084,12 +5112,51 @@ if (tsWechatBtn) tsWechatBtn.addEventListener("click", function () {
   sendWechatDraft(explicit || (heading && heading.text), source, tsWechatBtn);
 });
 checkWechatConnection();
+function tsFormatSelection(input, format) {
+  var source = input.value;
+  var start = input.selectionStart;
+  var end = input.selectionEnd;
+  var lineStart = start ? source.lastIndexOf("\n", start - 1) + 1 : 0;
+  var lastPosition = end > start && source[end - 1] === "\n" ? end - 1 : end;
+  var lineEnd = source.indexOf("\n", lastPosition);
+  if (lineEnd < 0) lineEnd = source.length;
+  if (format === "rule") {
+    input.setRangeText((lineEnd ? "\n\n" : "") + "---\n", lineEnd, lineEnd, "end");
+  } else if (format === "bold") {
+    if (start === end) {
+      start = lineStart;
+      end = lineEnd;
+      var prefix = source.slice(start, end).match(/^(?:#{1,3} |[-*] |> ?)/);
+      if (prefix) start += prefix[0].length;
+    }
+    var selected = source.slice(start, end);
+    if (!selected || selected.indexOf("\n") >= 0) { toast("请选择同一行内要加粗的文字"); return; }
+    input.setRangeText("**" + selected + "**", start, end, "select");
+    input.setSelectionRange(start + 2, end + 2);
+  } else {
+    var marker = { title: "## ", list: "- ", quote: "> " }[format];
+    var replacement = source.slice(lineStart, lineEnd).split("\n").map(function (line) {
+      return line.trim() ? marker + line.replace(/^(?:#{1,3} |[-*] |> ?)/, "") : line;
+    }).join("\n");
+    if (!replacement.trim()) { toast("先输入要排版的文字"); return; }
+    input.setRangeText(replacement, lineStart, lineEnd, "select");
+  }
+  input.focus({ preventScroll: true });
+  tsUpdate();
+}
 (function initTypeset() {
   var input = document.getElementById("ts-input");
   if (!input) return;
   TS_SAMPLE = input.defaultValue;
   if (input.value === TS_SAMPLE) input.value = "";
   input.addEventListener("input", tsUpdate);
+  $$(".ts-format-tools button").forEach(function (button) {
+    button.addEventListener("mousedown", function (event) { event.preventDefault(); });
+    button.addEventListener("click", function () { tsFormatSelection(input, button.getAttribute("data-ts-format")); });
+  });
+  document.getElementById("ts-preview-jump").addEventListener("click", function () {
+    document.getElementById("ts-preview").scrollIntoView({ block: "start" });
+  });
   $$(".ts-theme-btn").forEach(function (b) {
     b.addEventListener("click", function () { tsTheme = b.getAttribute("data-ts-theme"); tsUpdate(); });
   });
