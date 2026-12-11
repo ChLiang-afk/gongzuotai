@@ -4883,7 +4883,7 @@ function tsBuildWeChat(blocks, theme) {
       b.items.forEach(function (it) { out += '<li style="margin:0 0 6px 0;">' + tsInline(it) + '</li>'; });
       out += '</ul></section>';
     } else if (b.type === "hr") {
-      out += '<section style="margin:20px 0;border-top:1px solid ' + theme.hrColor + ';"><p style="margin:0;line-height:0;font-size:0;"><br/></p></section>';
+      out += '<section style="margin:20px 0;border-top:1px solid ' + theme.hrColor + ';"><br></section>';
     } else {
       out += '<section style="margin:0 0 16px 0;"><p style="margin:0;font-size:' + s.body + 'px;line-height:' + s.lh + ';color:' + theme.bodyColor + ';text-align:justify;">' + tsInline(b.text) + '</p></section>';
     }
@@ -4897,7 +4897,7 @@ function tsBuildPreview(blocks, theme) {
 }
 function tsSelfCheck(html, rawText) {
   var checks = [];
-  if (!String(rawText || "").trim()) {
+  if (!String(rawText || "").trim() || !tsParse(rawText).some(function (b) { return b.type !== "hr" && String(b.text || (b.items || []).join("")).trim(); })) {
     return [
       { key: "tags", label: "微信标签白名单", ok: false, detail: "正文为空" },
       { key: "leaf", label: "leaf 包裹", ok: false, detail: "正文为空" },
@@ -5051,7 +5051,8 @@ checkWechatConnection();
 (function initTypeset() {
   var input = document.getElementById("ts-input");
   if (!input) return;
-  TS_SAMPLE = input.value;
+  TS_SAMPLE = input.defaultValue;
+  if (input.value === TS_SAMPLE) input.value = "";
   input.addEventListener("input", tsUpdate);
   $$(".ts-theme-btn").forEach(function (b) {
     b.addEventListener("click", function () { tsTheme = b.getAttribute("data-ts-theme"); tsUpdate(); });
