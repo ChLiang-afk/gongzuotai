@@ -1447,11 +1447,13 @@ function copyRichHtml(html, plainText) {
     if (ok) copied(); else failed();
   }
   if (navigator.clipboard && navigator.clipboard.write && window.ClipboardItem) {
-    var item = new ClipboardItem({
-      "text/html": new Blob([html], { type: "text/html" }),
-      "text/plain": new Blob([plainText], { type: "text/plain" })
-    });
-    navigator.clipboard.write([item]).then(copied, fallback);
+    try {
+      var item = new ClipboardItem({
+        "text/html": new Blob([html], { type: "text/html" }),
+        "text/plain": new Blob([plainText], { type: "text/plain" })
+      });
+      navigator.clipboard.write([item]).then(copied, fallback);
+    } catch (_) { fallback(); }
   } else fallback();
 }
 function download(name, blob) {

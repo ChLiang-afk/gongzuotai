@@ -52,6 +52,23 @@ class DraftBridgeTests(unittest.TestCase):
         self.assertEqual(calls[1][2]["articles"][0]["thumb_media_id"], "cover-id")
         self.assertEqual(calls[1][1], "test-token")
 
+    def test_authorized_post_returns_draft_id(self):
+        server = ThreadingHTTPServer(("127.0.0.1", 0), app.Handler)
+        thread = threading.Thread(target=server.serve_forever, daemon=True)
+        thread.start()
+        url = "http://127.0.0.1:%s/draft" % server.server_port
+        body = json.dumps({"title": "测试标题", "content": "<section><p>正文</p></section>"}).encode()
+        request = urllib.request.Request(url, data=body, headers={"Origin": app.PUBLIC_ORIGIN}, method="POST")
+        try:
+            with patch.object(app, "admin_authorized", return_value=True), patch.object(app, "configured", return_value=True), patch.object(app, "add_draft", return_value="new-draft-id") as add:
+                with urllib.request.urlopen(request, timeout=3) as response:
+                    self.assertEqual(response.status, 200)
+                    self.assertEqual(json.load(response)["media_id"], "new-draft-id")
+                add.assert_called_once_with("测试标题", "<section><p>正文</p></section>")
+        finally:
+            server.shutdown()
+            server.server_close()
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -78,7 +78,12 @@ def wechat_json(path, token=None, payload=None):
         raw = response.read(1_000_001)
     if len(raw) > 1_000_000:
         raise WeChatError("large_response", "微信接口返回数据过大")
-    result = json.loads(raw)
+    try:
+        result = json.loads(raw)
+    except (ValueError, UnicodeError):
+        raise WeChatError("invalid_response", "微信接口返回格式异常") from None
+    if not isinstance(result, dict):
+        raise WeChatError("invalid_response", "微信接口返回格式异常")
     if result.get("errcode") not in (None, 0):
         raise WeChatError(result["errcode"], result.get("errmsg", "微信接口拒绝请求"))
     return result
