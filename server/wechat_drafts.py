@@ -136,7 +136,7 @@ def access_token(force=False):
 
 
 ALLOWED_TAGS = {"section", "p", "span", "strong", "em", "h2", "h3", "blockquote", "ul", "ol", "li", "br"}
-ALLOWED_CSS = {"max-width", "margin", "padding", "color", "font-family", "font-size", "font-weight", "line-height", "background", "border-left", "border-bottom", "border-top", "text-align", "text-decoration"}
+ALLOWED_CSS = {"max-width", "margin", "padding", "padding-left", "color", "font-family", "font-size", "font-weight", "line-height", "background", "border-left", "border-bottom", "border-top", "text-align", "text-decoration"}
 
 
 class SafeArticle(HTMLParser):

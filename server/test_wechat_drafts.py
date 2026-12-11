@@ -71,6 +71,8 @@ class DraftBridgeTests(unittest.TestCase):
         })
         self.assertEqual(title, "测试标题")
         self.assertIn("<strong>加粗</strong>", markup)
+        legacy_list = '<section><ul style="margin:0;padding-left:20px;font-size:16px;"><li>项目</li></ul></section>'
+        self.assertEqual(app.validate_article({"title": "旧版列表", "content": legacy_list})[1], legacy_list)
         for content in ("<script>alert(1)</script>", '<p onclick="alert(1)">正文</p>', '<p style="background:url(evil)">正文</p>'):
             with self.subTest(content=content), self.assertRaises(ValueError):
                 app.validate_article({"title": "测试标题", "content": content})
