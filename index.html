@@ -1104,7 +1104,7 @@
                 <button class="btn small" type="button" data-ts-format="list">项目列表</button>
                 <button class="btn small" type="button" data-ts-format="ordered">编号列表</button>
                 <button class="btn small" type="button" data-ts-format="center">居中</button>
-                <button class="btn small" type="button" data-ts-format="quote">引用</button>
+                <button class="btn small" type="button" data-ts-format="quote" title="给选中的行加引用，再点一次可取消">引用</button>
                 <button class="btn small" type="button" data-ts-format="rule">分隔线</button>
               </div>
               <textarea id="ts-input" class="ts-input" placeholder="把公众号文章正文粘贴到这里……"># 经营贷续贷，提前半年就要动
@@ -4812,7 +4812,7 @@ function tsParse(md) {
     blocks.push({ type: "para", text: buf.join("\n") });
     buf = [];
   }
-  lines.forEach(function (line) {
+  lines.forEach(function (line, index) {
     var t = line.replace(/\s+$/, "");
     var m;
     if (!t) { flush(); return; }
@@ -4820,7 +4820,16 @@ function tsParse(md) {
     if ((m = t.match(/^#\s+(.*)$/))) { flush(); blocks.push({ type: "title", text: m[1] }); return; }
     if ((m = t.match(/^##\s+(.*)$/))) { flush(); blocks.push({ type: "h2", text: m[1] }); return; }
     if ((m = t.match(/^###\s+(.*)$/))) { flush(); blocks.push({ type: "h3", text: m[1] }); return; }
-    if ((m = t.match(/^>\s?(.*)$/))) { flush(); blocks.push({ type: "quote", text: m[1] }); return; }
+    if ((m = t.match(/^>[ \t]?(.*)$/))) {
+      flush();
+      var previous = blocks[blocks.length - 1];
+      if (previous && previous.type === "quote" && /^>/.test(lines[index - 1] || "")) {
+        previous.text += "\n" + m[1];
+      } else {
+        blocks.push({ type: "quote", text: m[1] });
+      }
+      return;
+    }
     if ((m = t.match(/^::center\s+(.*)$/))) { flush(); blocks.push({ type: "center", text: m[1] }); return; }
     if ((m = t.match(/^[-*]\s+(.*)$/))) { flush(); blocks.push({ type: "list", items: [m[1]] }); return; }
     if ((m = t.match(/^\d+[.)、]\s+(.*)$/))) { flush(); blocks.push({ type: "ordered", items: [m[1]] }); return; }
@@ -4846,7 +4855,7 @@ function tsBuildWeChat(blocks, theme) {
   var s = tsSizes(theme);
   var bodyFont = "-apple-system,BlinkMacSystemFont,'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif";
   var out = '<section style="max-width:100%;margin:0;padding:0 4px;color:' + theme.bodyColor + ';font-family:' + bodyFont + ';">';
-  blocks.forEach(function (b, index) {
+  blocks.forEach(function (b) {
     if (b.type === "title") {
       out += '<section style="margin:0 0 16px 0;"><h2 style="margin:4px 0 0 0;padding:0 0 10px 0;font-size:' + s.title + 'px;line-height:1.5;color:' + theme.titleColor + ';font-weight:700;border-bottom:' + theme.titleBorder + ';">' + tsInline(b.text) + '</h2></section>';
     } else if (b.type === "h2") {
@@ -4863,10 +4872,8 @@ function tsBuildWeChat(blocks, theme) {
     } else if (b.type === "hr") {
       out += '<section style="margin:20px 0;border-top:1px solid ' + theme.hrColor + ';"><br></section>';
     } else {
-      var introStyle = index === 0 && theme !== TYPESET_THEMES.minimal
-        ? 'padding:8px 12px;background:' + theme.quoteBg + ';border-left:3px solid ' + theme.quoteBorder + ';' : '';
       var align = b.type === "center" ? "center" : "justify";
-      out += '<section style="margin:0 0 16px 0;"><p style="margin:0;font-size:' + s.body + 'px;line-height:' + s.lh + ';color:' + theme.bodyColor + ';text-align:' + align + ';' + introStyle + '">' + tsInline(b.text) + '</p></section>';
+      out += '<section style="margin:0 0 16px 0;"><p style="margin:0;font-size:' + s.body + 'px;line-height:' + s.lh + ';color:' + theme.bodyColor + ';text-align:' + align + ';">' + tsInline(b.text) + '</p></section>';
     }
   });
   out += '</section>';
@@ -5115,8 +5122,13 @@ function tsFormatSelection(input, format) {
   } else {
     var marker = { heading: "# ", title: "## ", list: "- ", quote: "> ", center: "::center " }[format];
     var itemNumber = 0;
-    var replacement = source.slice(lineStart, lineEnd).split("\n").map(function (line) {
+    var selectedLines = source.slice(lineStart, lineEnd).split("\n");
+    var removeQuote = format === "quote" && selectedLines.filter(function (line) {
+      return line.trim();
+    }).every(function (line) { return /^>/.test(line); });
+    var replacement = selectedLines.map(function (line) {
       if (!line.trim()) return line;
+      if (removeQuote) return line.replace(/^>[ \t]?/, "");
       var prefix = format === "ordered" ? (++itemNumber) + ". " : marker;
       return prefix + line.replace(TS_BLOCK_PREFIX, "");
     }).join("\n");
