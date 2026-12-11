@@ -722,10 +722,11 @@
       .ts-input { min-height: 300px; font-size: 15px; }
       .ts-presets { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0 4px; }
       .ts-format-tools { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0; }
+      .ts-clear-quotes[hidden] { display: none; }
       .ts-quick-preview { margin-top: 12px; padding: 12px; max-height: 170px; overflow: hidden; overflow-wrap: anywhere; border: 1px solid var(--line); border-radius: 12px; background: #fff; color: #152419; }
       .ts-preview-jump { margin-top: 8px; }
       .ts-preview-jump[hidden] { display: none; }
-      #ts-preview { scroll-margin-top: 24px; }
+      .ts-phone { scroll-margin-top: 24px; }
       .ts-theme-btn { border: 1px solid var(--line); background: var(--card); color: var(--ink); border-radius: 999px; padding: 7px 14px; font: inherit; font-size: 13px; font-weight: 700; cursor: pointer; }
       .ts-theme-btn.active { background: var(--accent); border-color: var(--accent); color: #fff; }
       .ts-tune { display: flex; flex-wrap: wrap; gap: 12px; align-items: end; margin-top: 14px; }
@@ -1104,7 +1105,7 @@
                 <button class="btn small" type="button" data-ts-format="list">项目列表</button>
                 <button class="btn small" type="button" data-ts-format="ordered">编号列表</button>
                 <button class="btn small" type="button" data-ts-format="center">居中</button>
-                <button class="btn small" type="button" data-ts-format="quote" title="给选中的行加引用，再点一次可取消">引用</button>
+                <button class="btn small" type="button" data-ts-format="quote" title="只选要引用的几行，或把光标放在那一行">引用</button>
                 <button class="btn small" type="button" data-ts-format="rule">分隔线</button>
               </div>
               <textarea id="ts-input" class="ts-input" placeholder="把公众号文章正文粘贴到这里……"># 经营贷续贷，提前半年就要动
@@ -1167,6 +1168,7 @@
             <div>
               <div class="ts-phone">
                 <div class="ts-phone-bar"></div>
+                <button class="btn small ts-clear-quotes" type="button" hidden>取消全文引用</button>
                 <div class="ts-preview" id="ts-preview"></div>
               </div>
               <div class="editor-card" style="margin-top:16px">
@@ -4934,6 +4936,9 @@ function tsUpdate() {
   if (!input || !preview) return;
   var theme = TYPESET_THEMES[tsTheme] || TYPESET_THEMES.fresh;
   var blocks = tsParse(input.value);
+  var contentBlocks = blocks.filter(function (block) { return block.type !== "hr"; });
+  var wholeArticleQuoted = contentBlocks.length > 0 && contentBlocks.every(function (block) { return block.type === "quote"; });
+  document.querySelector(".ts-clear-quotes").hidden = !wholeArticleQuoted;
   var quickPreview = document.getElementById("ts-quick-preview");
   var jump = document.getElementById("ts-preview-jump");
   quickPreview.hidden = jump.hidden = !blocks.length;
@@ -5123,12 +5128,17 @@ function tsFormatSelection(input, format) {
     var marker = { heading: "# ", title: "## ", list: "- ", quote: "> ", center: "::center " }[format];
     var itemNumber = 0;
     var selectedLines = source.slice(lineStart, lineEnd).split("\n");
-    var removeQuote = format === "quote" && selectedLines.filter(function (line) {
-      return line.trim();
-    }).every(function (line) { return /^>/.test(line); });
+    var nonemptyLines = selectedLines.filter(function (line) { return line.trim(); });
+    var removeQuote = format === "quote" && nonemptyLines.every(function (line) { return /^>/.test(line); });
+    if (format === "quote" && !removeQuote && nonemptyLines.length > 1 &&
+        !source.slice(0, lineStart).trim() && !source.slice(lineEnd).trim()) {
+      toast("请只选择要引用的几行，或把光标放在其中一行");
+      return;
+    }
     var replacement = selectedLines.map(function (line) {
       if (!line.trim()) return line;
       if (removeQuote) return line.replace(/^>[ \t]?/, "");
+      if (format === "quote") return /^>/.test(line) ? line : "> " + line;
       var prefix = format === "ordered" ? (++itemNumber) + ". " : marker;
       return prefix + line.replace(TS_BLOCK_PREFIX, "");
     }).join("\n");
@@ -5144,12 +5154,17 @@ function tsFormatSelection(input, format) {
   TS_SAMPLE = input.defaultValue;
   if (input.value === TS_SAMPLE) input.value = "";
   input.addEventListener("input", tsUpdate);
+  document.querySelector(".ts-clear-quotes").addEventListener("click", function () {
+    input.value = input.value.replace(/^>[ \t]?/gm, "");
+    tsUpdate();
+    toast("已取消全文引用");
+  });
   $$(".ts-format-tools button").forEach(function (button) {
     button.addEventListener("mousedown", function (event) { event.preventDefault(); });
     button.addEventListener("click", function () { tsFormatSelection(input, button.getAttribute("data-ts-format")); });
   });
   document.getElementById("ts-preview-jump").addEventListener("click", function () {
-    document.getElementById("ts-preview").scrollIntoView({ block: "start" });
+    document.getElementById("ts-preview").closest(".ts-phone").scrollIntoView({ block: "start" });
   });
   $$(".ts-theme-btn").forEach(function (b) {
     b.addEventListener("click", function () { tsTheme = b.getAttribute("data-ts-theme"); tsUpdate(); });
