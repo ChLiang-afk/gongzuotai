@@ -7,6 +7,7 @@ import hashlib
 import hmac
 import json
 import os
+from pathlib import Path
 import re
 import threading
 import time
@@ -22,6 +23,7 @@ PORT = int(os.getenv("WECHAT_DRAFT_PORT", "18801"))
 PUBLIC_ORIGIN = os.getenv("WECHAT_PUBLIC_ORIGIN", "https://jjhbsai.com").rstrip("/")
 PASSWORD_HASH = os.getenv("WORKBENCH_PASSWORD_HASH", "")
 SESSION_KEY = os.getenv("WORKBENCH_SESSION_KEY", "")
+AUTH_FILE = Path(os.getenv("WORKBENCH_AUTH_FILE", "/var/lib/gongzuotai/auth.json"))
 APP_ID = os.getenv("WECHAT_APP_ID", "")
 APP_SECRET = os.getenv("WECHAT_APP_SECRET", "")
 THUMB_MEDIA_ID = os.getenv("WECHAT_THUMB_MEDIA_ID", "")
@@ -35,6 +37,13 @@ _login_lock = threading.Lock()
 _login_failures = {}
 
 
+def auth_values():
+    try:
+        return json.loads(AUTH_FILE.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return {"password_hash": PASSWORD_HASH, "session_key": SESSION_KEY}
+
+
 class NoRedirect(urllib.request.HTTPRedirectHandler):
     def redirect_request(self, request, fp, code, msg, headers, newurl):
         return None
@@ -42,8 +51,8 @@ class NoRedirect(urllib.request.HTTPRedirectHandler):
 
 def password_matches(password):
     try:
-        algorithm, salt, digest = PASSWORD_HASH.split("$")
-        if algorithm != "pbkdf2_sha256" or len(password) > 256:
+        algorithm, salt, digest = auth_values()["password_hash"].split("$")
+        if algorithm != "pbkdf2_sha256" or len(password) > 18:
             return False
         actual = hashlib.pbkdf2_hmac("sha256", password.encode(), bytes.fromhex(salt), 300_000)
         return hmac.compare_digest(actual, bytes.fromhex(digest))
@@ -52,15 +61,17 @@ def password_matches(password):
 
 
 def new_session():
+    session_key = auth_values()["session_key"]
     expires = str(int(time.time()) + 7 * 86400)
     nonce = base64.urlsafe_b64encode(os.urandom(18)).decode().rstrip("=")
     value = expires + "." + nonce
-    signature = hmac.new(SESSION_KEY.encode(), value.encode(), hashlib.sha256).hexdigest()
+    signature = hmac.new(session_key.encode(), value.encode(), hashlib.sha256).hexdigest()
     return value + "." + signature
 
 
 def admin_authorized(cookie_header):
-    if not SESSION_KEY or not PASSWORD_HASH:
+    state = auth_values()
+    if not state.get("session_key") or not state.get("password_hash"):
         return False
     match = re.search(r"(?:^|;\s*)gongzuotai-session=([^;]+)", cookie_header or "")
     if not match:
@@ -69,7 +80,7 @@ def admin_authorized(cookie_header):
         expires, nonce, signature = match.group(1).split(".")
         if int(expires) <= time.time() or int(expires) > time.time() + 7 * 86400 or not re.fullmatch(r"[A-Za-z0-9_-]{24}", nonce):
             return False
-        expected = hmac.new(SESSION_KEY.encode(), (expires + "." + nonce).encode(), hashlib.sha256).hexdigest()
+        expected = hmac.new(state["session_key"].encode(), (expires + "." + nonce).encode(), hashlib.sha256).hexdigest()
         return hmac.compare_digest(expected, signature)
     except ValueError:
         return False
@@ -228,15 +239,43 @@ class Handler(BaseHTTPRequestHandler):
         if self.path != "/status":
             return self.send_json(404, {"error": "not_found"})
         authorized = admin_authorized(self.headers.get("Cookie", ""))
-        self.send_json(200, {"configured": configured(), "login_ready": bool(PASSWORD_HASH and SESSION_KEY), "authorized": authorized})
+        state = auth_values()
+        self.send_json(200, {"configured": configured(), "login_ready": bool(state.get("password_hash") and state.get("session_key")), "setup_ready": bool(state.get("setup_code_hash") and state.get("setup_expires", 0) > time.time()), "authorized": authorized})
 
     def do_POST(self):
-        if self.path not in ("/draft", "/login", "/logout"):
+        if self.path not in ("/draft", "/login", "/logout", "/setup"):
             return self.send_json(404, {"error": "not_found"})
         if self.headers.get("Origin") != PUBLIC_ORIGIN:
             return self.send_json(403, {"error": "invalid_origin"})
+        if self.path == "/setup":
+            state = auth_values()
+            if state.get("password_hash") or state.get("setup_expires", 0) < time.time():
+                return self.send_json(403, {"error": "setup_unavailable"})
+            try:
+                data = self.read_json()
+                code = data.get("code", "")
+                password = data.get("password", "")
+                if not isinstance(code, str) or not isinstance(password, str) or len(password) < 5 or len(password) > 18:
+                    raise ValueError()
+                if not hmac.compare_digest(hashlib.sha256(code.encode()).hexdigest(), state.get("setup_code_hash", "")):
+                    raise ValueError()
+            except (ValueError, TypeError, json.JSONDecodeError):
+                return self.send_json(401, {"error": "invalid_setup", "message": "设置码或密码不正确"})
+            salt = os.urandom(16)
+            digest = hashlib.pbkdf2_hmac("sha256", password.encode(), salt, 300_000)
+            replacement = {"password_hash": "pbkdf2_sha256$" + salt.hex() + "$" + digest.hex(), "session_key": os.urandom(32).hex()}
+            temporary = AUTH_FILE.with_suffix(".tmp")
+            try:
+                temporary.write_text(json.dumps(replacement), encoding="utf-8")
+                os.chmod(temporary, 0o600)
+                os.replace(temporary, AUTH_FILE)
+            except OSError:
+                return self.send_json(503, {"error": "setup_write_failed"})
+            self.send_json(200, {"login_ready": True})
+            return
         if self.path == "/login":
-            if not PASSWORD_HASH or not SESSION_KEY:
+            state = auth_values()
+            if not state.get("password_hash") or not state.get("session_key"):
                 return self.send_json(503, {"error": "login_not_configured"})
             key = self.headers.get("X-Real-IP", self.client_address[0])
             now = time.time()

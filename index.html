@@ -958,6 +958,7 @@
             </div>
             <p class="ts-note" id="wechat-status-write" role="status">正在检查公众号连接…</p>
             <p class="ts-note wechat-login-link" hidden><button class="btn small wechat-login-open" type="button">登录工作台</button> 登录后可存入公众号草稿箱。</p>
+            <p class="ts-note wechat-setup-link" hidden><button class="btn small wechat-setup-open" type="button">首次设置密码</button></p>
           </div>
         </section>
 
@@ -1186,6 +1187,7 @@
                 <p class="ts-note" id="ts-copy-note">复制的是微信兼容 HTML（白名单标签 + 全 inline 样式），到公众号后台直接粘贴即可。</p>
                 <p class="ts-note" id="wechat-status-typeset" role="status">正在检查公众号连接…</p>
                 <p class="ts-note wechat-login-link" hidden><button class="btn small wechat-login-open" type="button">登录工作台</button> 登录后可存入公众号草稿箱。</p>
+                <p class="ts-note wechat-setup-link" hidden><button class="btn small wechat-setup-open" type="button">首次设置密码</button></p>
               </div>
             </div>
           </div>
@@ -1288,6 +1290,18 @@
         <input id="wechat-login-password" type="password" autocomplete="current-password" required style="display:block;box-sizing:border-box;width:100%;padding:12px;margin:8px 0 14px;border:1px solid #aaa;border-radius:8px" />
         <p id="wechat-login-error" role="alert" style="color:#b42318;font-size:14px"></p>
         <div style="display:flex;gap:10px;justify-content:flex-end"><button class="btn" type="button" id="wechat-login-cancel">取消</button><button class="btn primary" type="submit">登录</button></div>
+      </form>
+    </dialog>
+    <dialog id="wechat-setup-dialog" style="border:0;border-radius:18px;padding:24px;width:min(90vw,380px);box-shadow:0 20px 70px #0005;color:#152419">
+      <form id="wechat-setup-form">
+        <h2 style="margin:0 0 10px">设置工作台密码</h2>
+        <p style="font-size:14px;line-height:1.6">输入一次性设置码，再设置 5–18 位工作台密码。密码只用于工作台，不影响 GEO。</p>
+        <label for="wechat-setup-code">一次性设置码</label>
+        <input id="wechat-setup-code" autocomplete="one-time-code" required style="display:block;box-sizing:border-box;width:100%;padding:12px;margin:8px 0 14px;border:1px solid #aaa;border-radius:8px" />
+        <label for="wechat-setup-password">新密码</label>
+        <input id="wechat-setup-password" type="password" autocomplete="new-password" minlength="5" maxlength="18" required style="display:block;box-sizing:border-box;width:100%;padding:12px;margin:8px 0 14px;border:1px solid #aaa;border-radius:8px" />
+        <p id="wechat-setup-error" role="alert" style="color:#b42318;font-size:14px"></p>
+        <div style="display:flex;gap:10px;justify-content:flex-end"><button class="btn" type="button" id="wechat-setup-cancel">取消</button><button class="btn primary" type="submit">设置密码</button></div>
       </form>
     </dialog>
 <script>
@@ -4979,12 +4993,16 @@ function wechatStatusText(message) {
 function showWechatLoginLinks(show) {
   $$(".wechat-login-link").forEach(function (el) { el.hidden = !show; });
 }
+function showWechatSetupLinks(show) {
+  $$(".wechat-setup-link").forEach(function (el) { el.hidden = !show; });
+}
 function checkWechatConnection() {
   return fetch("api/wechat/status", { credentials: "same-origin", cache: "no-store" })
     .then(function (response) { if (!response.ok) throw new Error("offline"); return response.json(); })
     .then(function (status) {
       wechatConnection = status;
       showWechatLoginLinks(status.configured && status.login_ready && !status.authorized);
+      showWechatSetupLinks(status.configured && status.setup_ready && !status.login_ready);
       if (!status.configured) wechatStatusText("公众号接口尚未配置；本地草稿和排版复制仍可使用。");
       else if (!status.login_ready) wechatStatusText("工作台登录密码尚未设置。");
       else if (!status.authorized) wechatStatusText("公众号已连接。请先登录工作台，再存入公众号草稿箱。");
@@ -4994,6 +5012,7 @@ function checkWechatConnection() {
     .catch(function () {
       wechatConnection = { configured: false, authorized: false };
       showWechatLoginLinks(false);
+      showWechatSetupLinks(false);
       wechatStatusText("公众号接口暂不可用；本地草稿和排版复制仍可使用。");
       return wechatConnection;
     });
@@ -5034,6 +5053,23 @@ function sendWechatDraft(title, markdown, button) {
 }
 var writeWechatBtn = document.getElementById("btn-wechat-draft");
 var wechatLoginDialog = document.getElementById("wechat-login-dialog");
+var wechatSetupDialog = document.getElementById("wechat-setup-dialog");
+$$('.wechat-setup-open').forEach(function (button) {
+  button.addEventListener('click', function () { document.getElementById('wechat-setup-error').textContent = ''; wechatSetupDialog.showModal(); });
+});
+document.getElementById('wechat-setup-cancel').addEventListener('click', function () { wechatSetupDialog.close(); });
+document.getElementById('wechat-setup-form').addEventListener('submit', function (event) {
+  event.preventDefault();
+  var code = document.getElementById('wechat-setup-code');
+  var password = document.getElementById('wechat-setup-password');
+  var button = this.querySelector('button[type="submit"]');
+  button.disabled = true;
+  fetch('api/wechat/setup', { method: 'POST', credentials: 'same-origin', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ code: code.value.trim(), password: password.value }) })
+    .then(function (response) { return response.json().then(function (result) { if (!response.ok) throw new Error(result.message || '设置失败'); }); })
+    .then(function () { code.value = ''; password.value = ''; wechatSetupDialog.close(); toast('密码已设置，请登录工作台'); return checkWechatConnection(); })
+    .catch(function (error) { document.getElementById('wechat-setup-error').textContent = error.message; })
+    .then(function () { button.disabled = false; });
+});
 $$('.wechat-login-open').forEach(function (button) {
   button.addEventListener('click', function () {
     document.getElementById('wechat-login-error').textContent = '';

@@ -1,4 +1,6 @@
 import json
+import hashlib
+import time
 import tempfile
 import threading
 import unittest
@@ -14,6 +16,31 @@ import wechat_drafts as app
 
 
 class DraftBridgeTests(unittest.TestCase):
+    def test_web_setup_and_login(self):
+        with tempfile.TemporaryDirectory() as folder:
+            state_file = Path(folder) / "auth.json"
+            code = "test-one-time-code"
+            state_file.write_text(json.dumps({"setup_code_hash": hashlib.sha256(code.encode()).hexdigest(), "setup_expires": time.time() + 300}))
+            server = ThreadingHTTPServer(("127.0.0.1", 0), app.Handler)
+            thread = threading.Thread(target=server.serve_forever, daemon=True)
+            thread.start()
+            with patch.object(app, "AUTH_FILE", state_file):
+                try:
+                    base = "http://127.0.0.1:%s" % server.server_port
+                    headers = {"Origin": app.PUBLIC_ORIGIN, "Content-Type": "application/json"}
+                    request = urllib.request.Request(base + "/setup", data=json.dumps({"code": code, "password": "12345"}).encode(), headers=headers, method="POST")
+                    with urllib.request.urlopen(request) as response:
+                        self.assertEqual(response.status, 200)
+                    request = urllib.request.Request(base + "/login", data=json.dumps({"password": "12345"}).encode(), headers=headers, method="POST")
+                    with urllib.request.urlopen(request) as response:
+                        self.assertEqual(response.status, 200)
+                        cookie = response.headers["Set-Cookie"].split(";", 1)[0]
+                    self.assertTrue(app.admin_authorized(cookie))
+                    self.assertFalse(app.admin_authorized("geoflow-session=old"))
+                finally:
+                    server.shutdown()
+                    server.server_close()
+
     def test_workbench_password_and_session(self):
         with tempfile.TemporaryDirectory() as folder:
             path = Path(folder) / "wechat.env"
