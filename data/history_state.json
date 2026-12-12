@@ -1,33 +1,5 @@
 [
   {
-    "timestamp": "2026-12-12 17:20",
-    "pinned": [],
-    "fin": [
-      {
-        "name": "新浪财经",
-        "rank": "7×24快讯",
-        "color": "#f26522",
-        "live": true,
-        "fin": true,
-        "updated": "2026-12-12 17:20",
-        "source_updated": null,
-        "stale": false,
-        "items": [
-          {
-            "t": "加蓬政府要求企业限期提交欠款证明，逾期未申报款项将被取消",
-            "c": "征信风控",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-12/doc-inkcweqp4397397.shtml"
-          },
-          {
-            "t": "印度国家农业和农村发展银行签署2亿美元贷款协议",
-            "c": "信贷政策",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-12/doc-inkcweqf2899159.shtml"
-          }
-        ]
-      }
-    ]
-  },
-  {
     "timestamp": "2026-12-12 17:50",
     "pinned": [],
     "fin": [
@@ -38,6 +10,29 @@
         "live": true,
         "fin": true,
         "updated": "2026-12-12 17:50",
+        "source_updated": null,
+        "stale": false,
+        "items": [
+          {
+            "t": "安心支付被央行注销支付牌照",
+            "c": "信贷政策",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-12/doc-inkcwkwc2868114.shtml"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "timestamp": "2026-12-12 18:20",
+    "pinned": [],
+    "fin": [
+      {
+        "name": "新浪财经",
+        "rank": "7×24快讯",
+        "color": "#f26522",
+        "live": true,
+        "fin": true,
+        "updated": "2026-12-12 18:20",
         "source_updated": null,
         "stale": false,
         "items": [
