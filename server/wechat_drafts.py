@@ -9,6 +9,8 @@ import json
 import os
 from pathlib import Path
 import re
+import secrets
+import tempfile
 import threading
 import time
 import urllib.error
@@ -35,6 +37,38 @@ _token_until = 0.0
 _token_lock = threading.Lock()
 _login_lock = threading.Lock()
 _login_failures = {}
+_gpt_token_lock = threading.Lock()
+
+
+def gpt_token_path():
+    return AUTH_FILE.with_name("gpt-draft-token.sha256")
+
+
+def gpt_token_matches(header):
+    match = re.fullmatch(r"Bearer (gzt_[A-Za-z0-9_-]{43})", header or "", re.I)
+    if not match:
+        return False
+    try:
+        expected = gpt_token_path().read_text(encoding="ascii").strip()
+    except OSError:
+        return False
+    return hmac.compare_digest(expected, hashlib.sha256(match[1].encode("ascii")).hexdigest())
+
+
+def rotate_gpt_token():
+    token = "gzt_" + secrets.token_urlsafe(32)
+    path = gpt_token_path()
+    temporary = None
+    with _gpt_token_lock:
+        try:
+            with tempfile.NamedTemporaryFile(mode="w", encoding="ascii", dir=path.parent, delete=False) as handle:
+                temporary = Path(handle.name)
+                handle.write(hashlib.sha256(token.encode("ascii")).hexdigest())
+            os.replace(temporary, path)
+        finally:
+            if temporary:
+                temporary.unlink(missing_ok=True)
+    return token
 
 
 def auth_values():
@@ -240,13 +274,31 @@ class Handler(BaseHTTPRequestHandler):
             return self.send_json(404, {"error": "not_found"})
         authorized = admin_authorized(self.headers.get("Cookie", ""))
         state = auth_values()
-        self.send_json(200, {"configured": configured(), "login_ready": bool(state.get("password_hash") and state.get("session_key")), "setup_ready": bool(state.get("setup_code_hash") and state.get("setup_expires", 0) > time.time()), "authorized": authorized})
+        result = {"configured": configured(), "login_ready": bool(state.get("password_hash") and state.get("session_key")), "setup_ready": bool(state.get("setup_code_hash") and state.get("setup_expires", 0) > time.time()), "authorized": authorized}
+        if authorized:
+            result["gpt_token_active"] = gpt_token_path().is_file()
+        self.send_json(200, result)
 
     def do_POST(self):
-        if self.path not in ("/draft", "/login", "/logout", "/setup"):
+        if self.path == "/gpt/v1/drafts":
+            if not gpt_token_matches(self.headers.get("Authorization")):
+                return self.send_json(401, {"error": "invalid_token", "message": "需要有效的 GPT 草稿访问令牌"})
+            return self.save_draft(gpt=True)
+        if self.path not in ("/draft", "/login", "/logout", "/setup", "/gpt/token", "/gpt/token/revoke"):
             return self.send_json(404, {"error": "not_found"})
         if self.headers.get("Origin") != PUBLIC_ORIGIN:
             return self.send_json(403, {"error": "invalid_origin"})
+        if self.path in ("/gpt/token", "/gpt/token/revoke"):
+            if not admin_authorized(self.headers.get("Cookie", "")):
+                return self.send_json(401, {"error": "login_required"})
+            try:
+                if self.path.endswith("/revoke"):
+                    with _gpt_token_lock:
+                        gpt_token_path().unlink(missing_ok=True)
+                    return self.send_json(200, {"active": False})
+                return self.send_json(200, {"active": True, "token": rotate_gpt_token()})
+            except OSError:
+                return self.send_json(503, {"error": "token_storage_unavailable"})
         if self.path == "/setup":
             state = auth_values()
             if state.get("password_hash") or state.get("setup_expires", 0) < time.time():
@@ -312,10 +364,21 @@ class Handler(BaseHTTPRequestHandler):
             return
         if not admin_authorized(self.headers.get("Cookie", "")):
             return self.send_json(401, {"error": "login_required"})
+        return self.save_draft()
+
+    def save_draft(self, gpt=False):
         if not configured():
             return self.send_json(503, {"error": "wechat_not_configured"})
         try:
             payload = self.read_json(MAX_REQUEST)
+            if gpt and isinstance(payload, dict):
+                mode = payload.get("format", "text")
+                if mode not in ("text", "html"):
+                    raise ValueError("正文格式须为 text 或 html")
+                raw = payload.get("content")
+                if mode == "text" and isinstance(raw, str) and raw.strip():
+                    paragraphs = re.split(r"\n[ \t]*\n+", raw.strip().replace("\r\n", "\n"))
+                    payload["content"] = "".join("<p>" + html.escape(paragraph).replace("\n", "<br>") + "</p>" for paragraph in paragraphs)
             title, content = validate_article(payload)
             media_id = add_draft(title, content)
             return self.send_json(200, {"media_id": media_id})

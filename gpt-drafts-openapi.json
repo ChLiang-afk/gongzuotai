@@ -1,0 +1,47 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "居间好帮手公众号草稿",
+    "version": "1.0.0",
+    "description": "把用户确认的文章保存为公众号草稿。每次调用新建一篇草稿。"
+  },
+  "servers": [{"url": "https://jjhbsai.com"}],
+  "components": {
+    "securitySchemes": {"draftToken": {"type": "http", "scheme": "bearer"}},
+    "schemas": {
+      "Draft": {
+        "type": "object",
+        "required": ["title", "content"],
+        "properties": {
+          "title": {"type": "string", "minLength": 1, "maxLength": 32, "description": "公众号标题"},
+          "content": {"type": "string", "minLength": 1, "maxLength": 20000, "description": "文章正文。纯文本用空行分段；富文本仅使用公众号支持的标签和行内样式。"},
+          "format": {"type": "string", "enum": ["text", "html"], "default": "text", "description": "纯文本用 text，需要保留加粗、引用等格式时用 html。"}
+        }
+      }
+    }
+  },
+  "paths": {
+    "/gongzuotai/api/wechat/gpt/v1/drafts": {
+      "post": {
+        "operationId": "createWechatDraft",
+        "summary": "创建微信公众号草稿",
+        "description": "在用户明确要求保存时调用。成功返回草稿编号，文章保存在公众号草稿箱。",
+        "x-openai-isConsequential": true,
+        "security": [{"draftToken": []}],
+        "requestBody": {
+          "required": true,
+          "content": {"application/json": {"schema": {"$ref": "#/components/schemas/Draft"}}}
+        },
+        "responses": {
+          "200": {
+            "description": "草稿创建成功",
+            "content": {"application/json": {"schema": {"type": "object", "required": ["media_id"], "properties": {"media_id": {"type": "string"}}}}}
+          },
+          "400": {"description": "标题、正文或格式不合要求"},
+          "401": {"description": "访问令牌不存在、无效或已撤销"},
+          "502": {"description": "公众号接口返回错误"}
+        }
+      }
+    }
+  }
+}

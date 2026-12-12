@@ -1184,6 +1184,20 @@
                 <p class="ts-note" id="wechat-status-typeset" role="status">正在检查公众号连接…</p>
                 <p class="ts-note wechat-login-link" hidden><button class="btn small wechat-login-open" type="button">登录工作台</button> 登录后可存入公众号草稿箱。</p>
                 <p class="ts-note wechat-setup-link" hidden><button class="btn small wechat-setup-open" type="button">首次设置密码</button></p>
+                <details id="gpt-draft-settings" hidden>
+                  <summary>GPT 草稿接口</summary>
+                  <p class="ts-note" id="gpt-token-status" role="status"></p>
+                  <p class="ts-note"><a href="gpt-drafts-openapi.json" target="_blank" rel="noopener">查看接口定义</a></p>
+                  <div class="ts-copy-row">
+                    <button class="btn small" id="gpt-token-create" type="button">生成访问令牌</button>
+                    <button class="btn small" id="gpt-token-revoke" type="button" disabled>撤销令牌</button>
+                  </div>
+                  <div id="gpt-token-result" hidden>
+                    <p class="ts-note">令牌只在生成时显示，请保存到 GPT 客户端的认证设置。</p>
+                    <input id="gpt-token-value" type="text" readonly aria-label="GPT 访问令牌" autocomplete="off" />
+                    <button class="btn small" id="gpt-token-copy" type="button">复制令牌</button>
+                  </div>
+                </details>
               </div>
             </div>
           </div>
@@ -4974,11 +4988,55 @@ function showWechatLoginLinks(show) {
 function showWechatSetupLinks(show) {
   $$(".wechat-setup-link").forEach(function (el) { el.hidden = !show; });
 }
+var gptSettings = document.getElementById("gpt-draft-settings");
+var gptCreate = document.getElementById("gpt-token-create");
+var gptRevoke = document.getElementById("gpt-token-revoke");
+var gptValue = document.getElementById("gpt-token-value");
+var gptResult = document.getElementById("gpt-token-result");
+var gptStatus = document.getElementById("gpt-token-status");
+var gptTokenBusy = false;
+function updateGptSettings(status) {
+  gptSettings.hidden = !status.authorized;
+  if (!status.authorized) { gptValue.value = ""; gptResult.hidden = true; }
+  gptCreate.textContent = status.gpt_token_active ? "重新生成令牌" : "生成访问令牌";
+  gptRevoke.disabled = gptTokenBusy || !status.gpt_token_active;
+  gptCreate.disabled = gptTokenBusy;
+  gptStatus.textContent = status.gpt_token_active ? "已启用，可由 GPT 写入公众号草稿。" : "尚未生成令牌。";
+}
+function changeGptToken(revoke) {
+  if (gptTokenBusy) return;
+  if ((revoke || wechatConnection.gpt_token_active) && !window.confirm("这会让旧令牌立即失效，继续吗？")) return;
+  gptTokenBusy = true;
+  gptCreate.disabled = gptRevoke.disabled = true;
+  fetch(revoke ? "api/wechat/gpt/token/revoke" : "api/wechat/gpt/token", { method: "POST", credentials: "same-origin" })
+    .then(function (response) {
+      if (!response.ok) throw new Error(response.status === 401 ? "请重新登录工作台" : "令牌操作失败，请重试");
+      return response.json();
+    })
+    .then(function (result) {
+      wechatConnection.gpt_token_active = result.active;
+      gptValue.value = result.token || "";
+      gptResult.hidden = !result.token;
+      gptTokenBusy = false;
+      updateGptSettings(wechatConnection);
+    })
+    .catch(function (error) {
+      gptTokenBusy = false;
+      updateGptSettings(wechatConnection);
+      gptStatus.textContent = error.message;
+    });
+}
+gptCreate.addEventListener("click", function () { changeGptToken(false); });
+gptRevoke.addEventListener("click", function () { changeGptToken(true); });
+document.getElementById("gpt-token-copy").addEventListener("click", function () {
+  if (gptValue.value) copyText(gptValue.value, "令牌已复制");
+});
 function checkWechatConnection() {
   return fetch("api/wechat/status", { credentials: "same-origin", cache: "no-store" })
     .then(function (response) { if (!response.ok) throw new Error("offline"); return response.json(); })
     .then(function (status) {
       wechatConnection = status;
+      updateGptSettings(status);
       showWechatLoginLinks(status.configured && status.login_ready && !status.authorized);
       showWechatSetupLinks(status.configured && status.setup_ready && !status.login_ready);
       if (!status.configured) wechatStatusText("公众号接口尚未配置；本地草稿和排版复制仍可使用。");
@@ -4989,6 +5047,7 @@ function checkWechatConnection() {
     })
     .catch(function () {
       wechatConnection = { configured: false, authorized: false };
+      updateGptSettings(wechatConnection);
       showWechatLoginLinks(false);
       showWechatSetupLinks(false);
       wechatStatusText("公众号接口暂不可用；本地草稿和排版复制仍可使用。");
