@@ -115,6 +115,7 @@
       .main { padding: 34px 38px 60px; max-width: 1060px; min-width: 0; width: 100%; margin: 0 auto; }
       .panel-view { display: none; }
       .panel-view.show { display: block; }
+      #wechat-import-frame { display: block; width: 100%; height: 560px; border: 0; }
       .view-head { margin-bottom: 22px; }
       .view-head h1 {
         font-family: "Noto Serif SC", serif; font-weight: 900;
@@ -807,7 +808,7 @@
             <div class="hh-eyebrow">居间好帮手</div>
             <h1 class="hh-title">创作工作台<span class="hh-dot">.</span></h1>
             <p class="hh-sub">找选题、写文章、导入公众号草稿。</p>
-            <a class="btn primary" href="wechat-import.html">导入公众号图文 ZIP ↗</a>
+            <a class="btn primary" href="#import" data-view="import">导入公众号图文 ZIP</a>
             <div class="hh-stats">
               <div class="hh-stat"><b id="stat-hot">—</b><span>条实时热点</span></div>
               <div class="hh-stat"><b id="stat-topic">—</b><span>条选题存货</span></div>
@@ -818,7 +819,7 @@
           <div class="big-cards">
             <button class="big-card bc-tall" data-goto="write" type="button">
               <h3>公众号写作台</h3>
-              <p>用模板起稿，保存到本机或公众号草稿箱。</p>
+              <p>粘贴已有文章或手动编辑，保存草稿。</p>
               <span class="bc-arrow" aria-hidden="true">↗</span>
             </button>
             <button class="big-card bc-tall" data-goto="cards" type="button">
@@ -864,7 +865,7 @@
         <section class="panel-view" id="view-write">
           <div class="view-head">
             <h1>公众号写作台</h1>
-            <p>先选结构模板起稿，写完跑一遍禁用词自查，再复制或导出。深度干货稿的目标篇幅是 900–1400 字。</p>
+            <p>手动编辑正文，或粘贴 ChatGPT 写好的文章。结构模板用于插入提纲，标题和配图可先在 ChatGPT 中完成。</p>
           </div>
           <div class="editor-card">
             <label class="field-label" for="ed-title">文章标题</label>
@@ -881,11 +882,12 @@
             </div>
             <div class="check-box" id="check-box" role="status"></div>
             <div class="action-row">
-              <button class="btn primary" id="btn-check">禁用词自查</button>
+              <button class="btn primary" id="btn-check">词表检查</button>
               <button class="btn" id="btn-save-draft">存入本地草稿</button>
               <button class="btn" id="btn-copy-article">复制全文</button>
               <button class="btn" id="btn-export-md">导出 Markdown</button>
               <button class="btn" id="btn-to-cards">转成贴图 →</button>
+              <button class="btn" data-view="import" type="button">导入完整图文 ZIP →</button>
               <button class="btn" id="btn-to-typeset">送去传统排版 →</button>
               <button class="btn" id="btn-wechat-draft" type="button">存到公众号草稿箱</button>
             </div>
@@ -899,7 +901,7 @@
         <section class="panel-view" id="view-cards">
           <div class="view-head">
             <h1>图卡制作</h1>
-            <p>将文章或短文案生成 3:4 PNG 图卡，可逐张下载或整组打包。</p>
+            <p>把已有文字拆分、渲染成 3:4 PNG 图卡，可逐张下载或整组打包。需要正文配图时，可在 ChatGPT 中先生成图片。</p>
           </div>
           <div class="filter-row" aria-label="图卡输入方式">
             <button class="chip-btn active" id="card-mode-article" type="button" aria-pressed="true">长文拆图</button>
@@ -960,13 +962,13 @@
         <!-- ===== 标题工坊 ===== -->        <section class="panel-view" id="view-titles">
           <div class="view-head">
             <h1>标题工坊</h1>
-            <p>输入一个主题词，按信贷内容的几种稳妥句式批量出标题。不搞标题党：数字、对象、后果都得是正文里真有的东西。</p>
+            <p>输入主题词，套用预设句式生成标题备选。数字、案例和政策变化需要按正文逐项核对。</p>
           </div>
           <div class="editor-card">
             <label class="field-label" for="tt-kw">主题词</label>
             <input type="text" id="tt-kw" placeholder="例如：经营贷续贷 / 征信查询次数 / 公积金提取" />
             <div class="action-row">
-              <button class="btn primary" id="btn-gen-titles">生成标题</button>
+              <button class="btn primary" id="btn-gen-titles">套用标题句式</button>
             </div>
             <div class="title-list" id="title-list"></div>
           </div>
@@ -992,6 +994,15 @@
           <div id="hot-list"></div>
         </section>
 
+
+        <section class="panel-view" id="view-import">
+          <div class="view-head">
+            <h1>公众号图文导入</h1>
+            <p>在 ChatGPT 中完成文章、排版和配图后，上传完整图文 ZIP。</p>
+          </div>
+          <iframe id="wechat-import-frame" title="公众号图文 ZIP 导入" data-src="wechat-import.html?embed=1"></iframe>
+          <p class="ts-note"><button class="btn small" data-view="typeset" type="button">传统排版</button> 手动编辑文字样式。</p>
+        </section>
 
         <!-- ===== 公众号排版 ===== -->
         <section class="panel-view" id="view-typeset">
@@ -1186,7 +1197,7 @@
         <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 5-5.5 8-5.5s6.5 1.5 8 5.5"/></svg>
         <span>我的</span>
       </button>
-      <a class="bnav-item" data-bnav="typeset" href="wechat-import.html">
+      <a class="bnav-item" data-bnav="typeset" data-view="import" href="#import">
         <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg>
         <span>排版</span>
       </a>
@@ -1240,7 +1251,7 @@ var SIDE_NAV = [
 { group: "创作" },
 { id: "write", label: "公众号写作台", shortLabel: "写作台", icon: "write", mobileGroup: "create" },
 { id: "cards", label: "图卡制作", icon: "cards", mobileGroup: "create" },
-{ id: "typeset", label: "公众号排版", icon: "typeset", href: "wechat-import.html" },
+{ id: "import", label: "公众号排版", icon: "typeset" },
 { id: "titles", label: "标题工坊", icon: "titles", mobileGroup: "create" },
 { id: "mine", label: "我的草稿与收藏", icon: "draft" }
 ];
@@ -1256,7 +1267,7 @@ html += '<button type="button" class="nav-item" data-view="' + n.id + '">' + ICO
 side.innerHTML = html;
 markNav();
 }
-var BNAV_BY_VIEW = { home: "home", hot: "inspire", lowfan: "inspire", topics: "inspire", titles: "create", write: "create", cards: "create", typeset: "typeset", mine: "mine" };
+var BNAV_BY_VIEW = { home: "home", hot: "inspire", lowfan: "inspire", topics: "inspire", titles: "create", write: "create", cards: "create", import: "typeset", typeset: "typeset", mine: "mine" };
 function markNav() {
 var cur = BNAV_BY_VIEW[currentView] || "home";
 var mobile = $("#mobile-nav");
@@ -1292,6 +1303,11 @@ currentView = id;
 $$(".panel-view").forEach(function (v) { v.classList.toggle("show", v.id === "view-" + id);});
 markNav();
 if (id === "mine" && typeof renderMine === "function") renderMine();
+if (id === "import") {
+  var frame = $("#wechat-import-frame");
+  if (!frame.getAttribute("src")) frame.src = frame.dataset.src;
+  else frame.contentWindow.postMessage({ type: "workbench-import-active" }, location.origin);
+}
 /* 切完直接把新分区滚到眼前：以前是滚回页顶，顶部导航整屏高，
    用户只看到高亮变色、正文在屏外，看起来就像点不动。 */
 var panel = document.getElementById("view-" + id);
@@ -1311,6 +1327,7 @@ var hit = el && el.closest? el.closest("[data-view], [data-goto], [data-bnav]"):
 if (!hit) return;
 var view = hit.getAttribute("data-view") || hit.getAttribute("data-goto");
 if (view) {
+  e.preventDefault();
   gotoView(view);
   var mode = hit.getAttribute("data-mode");
   if (mode) setLowfanMode(mode);
@@ -1318,6 +1335,14 @@ if (view) {
 }
 var bn = hit.getAttribute("data-bnav");
 if (bn && typeof BNAV_TARGET!== "undefined" && BNAV_TARGET[bn]) gotoView(BNAV_TARGET[bn]);
+});
+window.addEventListener("message", function (event) {
+  var frame = $("#wechat-import-frame");
+  if (event.origin !== location.origin || event.source !== frame.contentWindow) return;
+  if (event.data && event.data.type === "workbench-import-height" &&
+      Number.isFinite(event.data.height) && event.data.height >= 100) {
+    frame.style.height = Math.min(20000, event.data.height) + "px";
+  }
 });
 
 /* ---------- Toast ---------- */
@@ -1479,6 +1504,7 @@ var BANNED = ["说白了", "不得不说", "不可否认", "值得注意的是",
 function hideCheck() { $("#check-box").className = "check-box";}
 function runCheck() {
 var text = $("#ed-title").value + "\n" + $("#ed-body").value;
+if (!text.trim()) { toast("先输入正文再检查"); return; }
 var box = $("#check-box");
 var hits = [];
 BANNED.forEach(function (w) {
@@ -1488,7 +1514,7 @@ if (n) hits.push({ w: w, n: n});
 box.classList.add("show");
 if (!hits.length) {
 box.className = "check-box show ok";
-box.innerHTML = "自查通过：没有命中禁用词清单。再通读一遍，确认没有编造的人名案例、没有鸡汤式收尾，就可以发了。";
+box.textContent = "未命中当前词表。请继续核对文章事实、数字及来源。";
 return;
 }
 var total = hits.reduce(function (s, h) { return s + h.n;}, 0);
@@ -1931,12 +1957,12 @@ $("#tt-kw").addEventListener("keydown", function (e) { if (e.key === "Enter") ge
         card.querySelector("h3").textContent = t.title;
         card.querySelector("p").textContent = t.angle;
         var write = document.createElement("button");
-        write.className = "btn small primary"; write.textContent = "写这篇";
+        write.className = "btn small primary"; write.textContent = "带入写作台";
         write.addEventListener("click", function () {
           bringWriterDraft(t.title, topicSkeleton(t), "选题已带入写作台");
         });
         var tt = document.createElement("button");
-        tt.className = "btn small"; tt.textContent = "出标题";
+        tt.className = "btn small"; tt.textContent = "套用标题句式";
         tt.addEventListener("click", function () {
           $("#tt-kw").value = t.title;
           gotoView("titles");

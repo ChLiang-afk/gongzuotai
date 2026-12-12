@@ -25,11 +25,14 @@
     #covers[hidden]{display:none} figure{margin:0} figcaption{font-size:13px;color:#496356}
     #covers img{display:block;width:100%;aspect-ratio:2.35/1;object-fit:cover;object-position:center;border-radius:6px;background:#d6e2db}
     #covers img.square{aspect-ratio:1}
+    body.embedded{background:transparent}
+    body.embedded main{max-width:none;padding:0}
+    body.embedded #workbench-back,body.embedded h1,body.embedded .legacy-link{display:none}
   </style>
 </head>
 <body>
 <main>
-  <a href="./">返回创作工作台</a>
+  <a id="workbench-back" href="./">返回创作工作台</a>
   <h1>GPT 完整图文导入</h1>
   <p>上传文章、配图和专属封面，检查后存入公众号草稿箱。</p>
   <nav class="account-links" aria-label="选择要导入的公众号">
@@ -102,6 +105,24 @@
 <script>
 "use strict";
 const get = id => document.getElementById(id);
+const embedded = new URLSearchParams(location.search).get("embed") === "1" && parent !== window;
+if (embedded) {
+  document.body.classList.add("embedded");
+  document.querySelectorAll(".account-links a").forEach(link => {
+    const url = new URL(link.href);
+    url.searchParams.set("embed", "1");
+    link.href = url.href;
+  });
+  const reportHeight = () => {
+    parent.postMessage({type: "workbench-import-height",
+      height: Math.ceil(document.querySelector("main").getBoundingClientRect().height) + 4}, location.origin);
+  };
+  new ResizeObserver(reportHeight).observe(document.querySelector("main"));
+  window.addEventListener("message", event => {
+    if (event.origin === location.origin && event.source === parent &&
+        event.data && event.data.type === "workbench-import-active" && get("tools").hidden) refresh();
+  });
+}
 const root = "api/wechat/";
 const requestedAccount = new URLSearchParams(window.location.search).get("account");
 const selectedAccount = requestedAccount === null ? "a" : requestedAccount;

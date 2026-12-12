@@ -9,7 +9,7 @@
 - **创作**：公众号写作台、标题工坊、图卡制作（长文拆图和短文案图卡）。
 - **低粉爆文 & 爆图**（[lowfan.js](lowfan.js)）：基于账号近 90 天常态阅读基线（`max(中位数, 均值 × 35%)`）筛选突破文章与封面，支持参数微调、多维排序、基线明细与一键带入写作台。
 - **本地草稿与收藏**：通过「我的」集中查看，数据保存在当前浏览器的 `localStorage`。
-- **公众号草稿箱**：「排版」打开[图文 ZIP 导入](https://jjhbsai.com/gongzuotai/wechat-import.html)，可选择公众号，预览文章信息及封面，再存入草稿箱。页面底部提供传统排版入口。
+- **公众号草稿箱**：「排版」在工作台内打开图文 ZIP 导入，可选择公众号，预览文章信息及封面，再存入草稿箱。切回「创作」可继续编辑原稿。下方提供传统排版入口，也可直接使用[独立导入页](https://jjhbsai.com/gongzuotai/wechat-import.html)。
 - **自动更新脚本**：
   - [fetch_hot.py](scripts/fetch_hot.py) & [.github/workflows/hot-refresh.yml](.github/workflows/hot-refresh.yml)：定时刷新 `index.html` 热点广场数据。
   - [collect.py](collector/collect.py)：抓取文章快照至 `lowfan.json` 并计算基线。
