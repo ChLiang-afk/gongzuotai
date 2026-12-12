@@ -1,6 +1,6 @@
 [
   {
-    "timestamp": "2026-12-12 19:35",
+    "timestamp": "2026-12-12 19:50",
     "pinned": [],
     "fin": [
       {
@@ -9,7 +9,7 @@
         "color": "#f26522",
         "live": true,
         "fin": true,
-        "updated": "2026-12-12 19:35",
+        "updated": "2026-12-12 19:50",
         "source_updated": null,
         "stale": false,
         "items": [
@@ -23,7 +23,7 @@
     ]
   },
   {
-    "timestamp": "2026-12-12 19:50",
+    "timestamp": "2026-12-12 20:20",
     "pinned": [],
     "fin": [
       {
@@ -34,7 +34,7 @@
         "fin": true,
         "updated": "2026-12-12 19:50",
         "source_updated": null,
-        "stale": false,
+        "stale": true,
         "items": [
           {
             "t": "安心支付被央行注销支付牌照",
