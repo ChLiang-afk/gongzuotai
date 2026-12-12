@@ -10,6 +10,7 @@ import os
 from pathlib import Path
 import re
 import secrets
+import sqlite3
 import tempfile
 import threading
 import time
@@ -18,6 +19,8 @@ import urllib.parse
 import urllib.request
 from html.parser import HTMLParser
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+
+import wechat_import_v2 as v2
 
 
 HOST = "127.0.0.1"
@@ -38,26 +41,29 @@ _token_lock = threading.Lock()
 _login_lock = threading.Lock()
 _login_failures = {}
 _gpt_token_lock = threading.Lock()
+_v2_slots = threading.BoundedSemaphore(2)
 
 
-def gpt_token_path():
-    return AUTH_FILE.with_name("gpt-draft-token.sha256")
+def gpt_token_path(version=1):
+    filename = "gpt-draft-v2-token.sha256" if version == 2 else "gpt-draft-token.sha256"
+    return AUTH_FILE.with_name(filename)
 
 
-def gpt_token_matches(header):
-    match = re.fullmatch(r"Bearer (gzt_[A-Za-z0-9_-]{43})", header or "", re.I)
+def gpt_token_matches(header, version=1):
+    prefix = "gzt2_" if version == 2 else "gzt_"
+    match = re.fullmatch(r"(?i:Bearer) (" + prefix + r"[A-Za-z0-9_-]{43})", header or "")
     if not match:
         return False
     try:
-        expected = gpt_token_path().read_text(encoding="ascii").strip()
+        expected = gpt_token_path(version).read_text(encoding="ascii").strip()
     except OSError:
         return False
     return hmac.compare_digest(expected, hashlib.sha256(match[1].encode("ascii")).hexdigest())
 
 
-def rotate_gpt_token():
-    token = "gzt_" + secrets.token_urlsafe(32)
-    path = gpt_token_path()
+def rotate_gpt_token(version=1):
+    token = ("gzt2_" if version == 2 else "gzt_") + secrets.token_urlsafe(32)
+    path = gpt_token_path(version)
     temporary = None
     with _gpt_token_lock:
         try:
@@ -252,7 +258,41 @@ def add_draft(title, content):
                 raise
 
 
+def upload_article_image(image):
+    boundary = "gongzuotai-" + secrets.token_hex(20)
+    filename = "image.png" if image.mime == "image/png" else "image.jpg"
+    body = (
+        (f'--{boundary}\r\nContent-Disposition: form-data; name="media"; filename="{filename}"\r\n'
+         f"Content-Type: {image.mime}\r\n\r\n").encode("ascii")
+        + image.data + f"\r\n--{boundary}--\r\n".encode("ascii")
+    )
+    for attempt in range(2):
+        query = urllib.parse.urlencode({"access_token": access_token(force=attempt > 0)})
+        request = urllib.request.Request(
+            WECHAT_API + "/cgi-bin/media/uploadimg?" + query,
+            data=body, headers={"Content-Type": f"multipart/form-data; boundary={boundary}"}, method="POST",
+        )
+        with urllib.request.build_opener(NoRedirect).open(request, timeout=10) as response:
+            raw = response.read(65_537)
+        if len(raw) > 65_536:
+            raise ValueError("invalid_upload_response")
+        result = json.loads(raw)
+        if not isinstance(result, dict):
+            raise ValueError("invalid_upload_response")
+        code = result.get("errcode")
+        if code in (None, 0):
+            return result.get("url")
+        if code not in (40001, 40014, 42001) or attempt:
+            raise WeChatError(code, "微信拒绝上传正文图片")
+
+
 class Handler(BaseHTTPRequestHandler):
+    def log_request(self, code="-", size="-"):
+        if self.path.startswith("/gpt/v2/"):
+            self.log_message("GPT v2 %s %s", self.command, code)
+            return
+        super().log_request(code, size)
+
     def send_json(self, status, payload):
         data = json.dumps(payload, ensure_ascii=False).encode("utf-8")
         self.send_response(status)
@@ -270,6 +310,10 @@ class Handler(BaseHTTPRequestHandler):
         return json.loads(self.rfile.read(length))
 
     def do_GET(self):
+        if self.path == "/gpt/v2/token":
+            if not admin_authorized(self.headers.get("Cookie", "")):
+                return self.send_json(401, {"error": "login_required"})
+            return self.send_json(200, {"active": gpt_token_path(2).is_file()})
         if self.path != "/status":
             return self.send_json(404, {"error": "not_found"})
         authorized = admin_authorized(self.headers.get("Cookie", ""))
@@ -280,6 +324,8 @@ class Handler(BaseHTTPRequestHandler):
         self.send_json(200, result)
 
     def do_POST(self):
+        if self.path.startswith("/gpt/v2/"):
+            return self.handle_v2()
         if self.path == "/gpt/v1/drafts":
             if not gpt_token_matches(self.headers.get("Authorization")):
                 return self.send_json(401, {"error": "invalid_token", "message": "需要有效的 GPT 草稿访问令牌"})
@@ -365,6 +411,52 @@ class Handler(BaseHTTPRequestHandler):
         if not admin_authorized(self.headers.get("Cookie", "")):
             return self.send_json(401, {"error": "login_required"})
         return self.save_draft()
+
+    def handle_v2(self):
+        if self.path == "/gpt/v2/drafts":
+            if not gpt_token_matches(self.headers.get("Authorization"), 2):
+                return self.send_json(401, {"error": "invalid_token", "message": "需要有效的 v2 图文导入令牌"})
+        elif self.path in ("/gpt/v2/import", "/gpt/v2/token", "/gpt/v2/token/revoke"):
+            if self.headers.get("Origin") != PUBLIC_ORIGIN:
+                return self.send_json(403, {"error": "invalid_origin"})
+            if not admin_authorized(self.headers.get("Cookie", "")):
+                return self.send_json(401, {"error": "login_required", "message": "请先登录工作台"})
+            try:
+                if self.path == "/gpt/v2/token":
+                    return self.send_json(200, {"active": True, "token": rotate_gpt_token(2)})
+                if self.path == "/gpt/v2/token/revoke":
+                    with _gpt_token_lock:
+                        gpt_token_path(2).unlink(missing_ok=True)
+                    return self.send_json(200, {"active": False})
+            except OSError:
+                return self.send_json(503, {"error": "token_storage_unavailable", "message": "令牌无法保存"})
+        else:
+            return self.send_json(404, {"error": "not_found"})
+        if not configured():
+            return self.send_json(503, {"error": "wechat_not_configured", "message": "公众号接口尚未配置"})
+        if not _v2_slots.acquire(blocking=False):
+            return self.send_json(429, {"error": "import_busy", "message": "已有导入在处理，请用同一防重复标识稍后重试"})
+        try:
+            value = self.headers.get("Content-Length", "")
+            if not re.fullmatch(r"[0-9]{1,9}", value) or not 0 < int(value) <= v2.MAX_BODY:
+                raise v2.ImportErrorV2("invalid_size", "上传大小须在 12 MiB 以内", 413)
+            data = self.rfile.read(int(value))
+            if len(data) != int(value):
+                raise v2.invalid("上传内容不完整")
+            parts = v2.read_parts(self.headers.get("Content-Type", ""), data)
+            if self.path.endswith("/import"):
+                if parts.keys() != {"package"}:
+                    raise v2.invalid("请选择一个完整图文 ZIP 文件")
+                parts = v2.package_files(parts["package"])
+            result = v2.execute(parts, v2.DraftJobs(AUTH_FILE.with_name("draft-import-v2.sqlite3")),
+                                upload_article_image, add_draft, WeChatError)
+            return self.send_json(200, result)
+        except v2.ImportErrorV2 as exc:
+            return self.send_json(exc.status, exc.payload)
+        except (OSError, sqlite3.Error, ImportError):
+            return self.send_json(503, {"error": "import_unavailable", "message": "导入服务暂不可用，请用原防重复标识重试"})
+        finally:
+            _v2_slots.release()
 
     def save_draft(self, gpt=False):
         if not configured():

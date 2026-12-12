@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>GPT 图文导入 · 居间好帮手</title>
+  <style>
+    *{box-sizing:border-box} body{margin:0;background:#edf3ee;color:#142d23;font:16px/1.6 system-ui,sans-serif}
+    main{max-width:660px;margin:auto;padding:28px 16px 48px} a{color:#1c6a48} h1{font-size:clamp(25px,6vw,36px);margin-bottom:8px}
+    h2{font-size:20px;margin:0 0 10px} p{margin:6px 0 12px} section{margin-top:16px;background:#fff;border:1px solid #d2dfd5;border-radius:16px;padding:18px}
+    label{display:block;font-weight:600} input{max-width:100%;font:inherit;margin:6px 0 12px}
+    input:not([type=file]){display:block;width:100%;padding:8px 10px;border:1px solid #8ea698;border-radius:8px}
+    button{padding:10px 15px;border:1px solid #25664c;border-radius:8px;background:#28654d;color:white;font:inherit;cursor:pointer}
+    button.secondary{background:white;color:#20543f} button:disabled{opacity:.55;cursor:default}
+    [role=status],[role=alert]{overflow-wrap:anywhere} [data-error=true]{color:#972b2b}
+  </style>
+</head>
+<body>
+<main>
+  <a href="./">返回创作工作台</a>
+  <h1>GPT 完整图文导入</h1>
+  <p>上传文章和配图，按 V2.1 排版存入公众号草稿箱。</p>
+  <p id="connection" role="status">正在检查登录…</p>
+  <section id="login" hidden>
+    <h2>登录工作台</h2>
+    <form id="login-form">
+      <label for="password">工作台密码</label>
+      <input id="password" type="password" autocomplete="current-password" required>
+      <button type="submit">登录</button>
+    </form>
+  </section>
+  <div id="tools" hidden>
+    <section>
+      <h2>上传图文包</h2>
+      <p>ZIP 须包含正文、图片清单和 JPG/PNG 图片。 <a href="wechat-import-guide.md">图文包格式示例</a></p>
+      <form id="import-form">
+        <label for="package">图文 ZIP 文件</label>
+        <input id="package" type="file" accept=".zip,application/zip" required>
+        <div><button type="submit">存入公众号草稿箱</button></div>
+      </form>
+      <p id="import-result" role="status"></p>
+    </section>
+    <section>
+      <h2>v2 接口令牌</h2>
+      <p id="token-status" role="status"></p>
+      <button id="generate" type="button">生成 v2 令牌</button>
+      <button id="revoke" class="secondary" type="button" disabled>撤销</button>
+      <div id="token-result" hidden>
+        <label for="token">令牌仅在此次生成时显示</label>
+        <input id="token" type="password" readonly autocomplete="off">
+        <button id="copy" type="button" class="secondary">复制令牌</button>
+        <button id="show" type="button" class="secondary">显示令牌</button>
+      </div>
+      <p><a href="gpt-drafts-v2-openapi.json">下载 OpenAPI 接口定义</a></p>
+    </section>
+  </div>
+</main>
+<script>
+"use strict";
+const get = id => document.getElementById(id);
+const root = "api/wechat/";
+let tokenActive = false;
+function status(id, text, error = false) {
+  get(id).textContent = text;
+  get(id).dataset.error = error;
+}
+async function request(path, options = {}) {
+  const response = await fetch(root + path, {credentials: "same-origin", cache: "no-store", ...options});
+  let data;
+  try { data = await response.json(); } catch (_) { data = {}; }
+  if (!response.ok) {
+    const details = [];
+    if (data.image_id) details.push("图片 " + data.image_id);
+    if (data.image_ids) details.push("图片 " + data.image_ids.join("、"));
+    if (data.wechat_code) details.push("微信错误码 " + data.wechat_code);
+    if (data.request_id) details.push("请求编号 " + data.request_id);
+    const error = new Error((data.message || "请求失败（HTTP " + response.status + "）") +
+      (details.length ? "。 " + details.join("，") : ""));
+    error.status = response.status;
+    throw error;
+  }
+  return data;
+}
+function setTokenState(active) {
+  tokenActive = active;
+  get("revoke").disabled = !active;
+  get("generate").textContent = active ? "重新生成 v2 令牌" : "生成 v2 令牌";
+  status("token-status", active ? "v2 令牌已启用。" : "尚未生成 v2 令牌。");
+}
+async function refresh() {
+  try {
+    const data = await request("status");
+    get("login").hidden = data.authorized || !data.login_ready;
+    get("tools").hidden = !data.authorized;
+    if (!data.authorized) {
+      get("token").value = "";
+      get("token-result").hidden = true;
+      status("connection", data.login_ready ? "请先登录工作台。" : "请先在工作台设置登录密码。");
+      return;
+    }
+    status("connection", data.configured ? "已登录，公众号草稿接口可用。" : "公众号草稿接口尚未配置。");
+    setTokenState((await request("gpt/v2/token")).active);
+  } catch (error) {
+    status("connection", error.message, true);
+  }
+}
+get("login-form").addEventListener("submit", async event => {
+  event.preventDefault();
+  const button = event.submitter;
+  button.disabled = true;
+  try {
+    await request("login", {method: "POST", headers: {"Content-Type": "application/json"},
+      body: JSON.stringify({password: get("password").value})});
+    get("password").value = "";
+    await refresh();
+  } catch (error) { status("connection", error.message, true); }
+  finally { button.disabled = false; }
+});
+get("import-form").addEventListener("submit", async event => {
+  event.preventDefault();
+  const file = get("package").files[0];
+  const button = event.submitter;
+  if (!file || file.size > 12 * 1024 * 1024 - 4096) {
+    status("import-result", "请选择小于 12 MiB 的 ZIP 文件。", true);
+    return;
+  }
+  const body = new FormData();
+  body.append("package", file);
+  button.disabled = true;
+  status("import-result", "正在上传图片并保存草稿…");
+  try {
+    const result = await request("gpt/v2/import", {method: "POST", body});
+    status("import-result", (result.duplicate ? "该图文包已导入。" : "已存入公众号草稿箱。") +
+      "图片 " + result.images + " 张。草稿编号 " + result.media_id);
+  } catch (error) {
+    status("import-result", error.message, true);
+    if (error.status === 401) await refresh();
+  } finally { button.disabled = false; }
+});
+async function changeToken(revoke) {
+  if ((revoke || tokenActive) && !confirm("旧 v2 令牌将立即失效，继续吗？")) return;
+  get("generate").disabled = get("revoke").disabled = true;
+  let errorMessage;
+  try {
+    const data = await request(revoke ? "gpt/v2/token/revoke" : "gpt/v2/token", {method: "POST"});
+    tokenActive = data.active;
+    get("token").type = "password";
+    get("show").textContent = "显示令牌";
+    get("token").value = data.token || "";
+    get("token-result").hidden = !data.token;
+  } catch (error) {
+    errorMessage = error.message;
+    if (error.status === 401) await refresh();
+  } finally {
+    get("generate").disabled = false;
+    setTokenState(tokenActive);
+    if (errorMessage) status("token-status", errorMessage, true);
+  }
+}
+get("generate").addEventListener("click", () => changeToken(false));
+get("revoke").addEventListener("click", () => changeToken(true));
+get("show").addEventListener("click", () => {
+  const show = get("token").type === "password";
+  get("token").type = show ? "text" : "password";
+  get("show").textContent = show ? "隐藏令牌" : "显示令牌";
+});
+get("copy").addEventListener("click", async () => {
+  try {
+    await navigator.clipboard.writeText(get("token").value);
+    status("token-status", "令牌已复制。");
+  } catch (_) { status("token-status", "请点击「显示令牌」后手动复制。", true); }
+});
+refresh();
+</script>
+</body>
+</html>

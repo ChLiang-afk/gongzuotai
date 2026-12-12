@@ -8,6 +8,7 @@ Type=simple
 User=gongzuotai
 Group=gongzuotai
 EnvironmentFile=/etc/gongzuotai-wechat.env
+Environment=PYTHONPATH=/opt/gongzuotai-v2-deps
 WorkingDirectory=/var/www/tools/gongzuotai
 ExecStart=/usr/bin/python3 /var/www/tools/gongzuotai/server/wechat_drafts.py
 Restart=on-failure
@@ -17,6 +18,7 @@ ProtectSystem=strict
 ReadWritePaths=/var/lib/gongzuotai
 ProtectHome=true
 PrivateTmp=true
+UMask=0077
 
 [Install]
 WantedBy=multi-user.target

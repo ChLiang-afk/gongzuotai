@@ -1,0 +1,123 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "居间好帮手 · 完整图文草稿",
+    "version": "2.1.0",
+    "description": "导入 HTML 和图片为微信公众号草稿。需要支持 multipart 文件上传的客户端。"
+  },
+  "servers": [
+    {
+      "url": "https://jjhbsai.com"
+    }
+  ],
+  "components": {
+    "securitySchemes": {
+      "draftV2Token": {
+        "type": "http",
+        "scheme": "bearer"
+      }
+    }
+  },
+  "paths": {
+    "/gongzuotai/api/wechat/gpt/v2/drafts": {
+      "post": {
+        "operationId": "createWeChatIllustratedDraft",
+        "summary": "导入完整图文为微信公众号草稿",
+        "x-openai-isConsequential": true,
+        "security": [
+          {
+            "draftV2Token": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "manifest.json",
+                  "article.html"
+                ],
+                "properties": {
+                  "manifest.json": {
+                    "type": "string",
+                    "format": "binary",
+                    "description": "UTF-8 JSON，包含 title、template（2.1）、idempotency_key、images。图片项包含 id、file、description、caption。"
+                  },
+                  "article.html": {
+                    "type": "string",
+                    "format": "binary",
+                    "description": "UTF-8 HTML，图片位置为独占一段的 {{image:图片ID}}。"
+                  }
+                },
+                "patternProperties": {
+                  "^images/[A-Za-z0-9_.-]+\\.(jpg|jpeg|png)$": {
+                    "type": "string",
+                    "format": "binary",
+                    "description": "每张小于 1 MB 的 JPG 或 PNG 文件，字段名与清单中的 file 一致。"
+                  }
+                },
+                "additionalProperties": false
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "已保存新草稿或返回原草稿",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "status",
+                    "media_id",
+                    "request_id",
+                    "duplicate",
+                    "images"
+                  ],
+                  "properties": {
+                    "status": {
+                      "const": "saved"
+                    },
+                    "media_id": {
+                      "type": "string"
+                    },
+                    "request_id": {
+                      "type": "string"
+                    },
+                    "duplicate": {
+                      "type": "boolean"
+                    },
+                    "images": {
+                      "type": "integer"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "文件或参数不符合要求"
+          },
+          "401": {
+            "description": "v2 令牌无效"
+          },
+          "409": {
+            "description": "标识冲突、处理中或需核对结果"
+          },
+          "413": {
+            "description": "请求过大"
+          },
+          "429": {
+            "description": "接口繁忙"
+          },
+          "502": {
+            "description": "微信图片上传、草稿创建或回执异常"
+          }
+        }
+      }
+    }
+  }
+}

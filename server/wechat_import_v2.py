@@ -1,0 +1,463 @@
+"""Validated, idempotent full-article imports for the WeChat draft bridge."""
+
+import hashlib
+import html
+import io
+import json
+import logging
+import re
+import secrets
+import sqlite3
+import urllib.parse
+import zipfile
+from contextlib import closing
+from dataclasses import dataclass, field
+from email import policy
+from email.parser import BytesParser
+from html.parser import HTMLParser
+
+MAX_BODY = 12 * 1024 * 1024
+MAX_IMAGE = 999_999
+MAX_HTML = 120_000
+IMAGE_ID = re.compile(r"[A-Za-z0-9_-]{1,40}")
+PLACEHOLDER = re.compile(r"\{\{image:([A-Za-z0-9_-]{1,40})\}\}")
+IMAGE_NAME = re.compile(r"images/([A-Za-z0-9_.-]{1,80})\.(jpg|jpeg|png)", re.I)
+IDEMPOTENCY_KEY = re.compile(r"[A-Za-z0-9_.-]{8,128}")
+BODY = "font-size:17px;color:#333333;line-height:1.5;"
+PARAGRAPH = BODY + "margin:0 0 15px 0;text-indent:0;"
+HEADING = "font-size:18px;color:#163C65;font-weight:bold;line-height:1.5;margin:0 0 15px 0;"
+TAGS = {"html", "head", "body", "meta", "title", "article", "div", "section", "p", "h1", "h2", "h3",
+        "h4", "h5", "h6", "strong", "b", "em", "i", "u", "s", "del", "mark", "span", "br", "hr",
+        "ul", "ol", "li", "blockquote", "aside"}
+VOID = {"meta", "br", "hr"}
+HEADINGS = {"h1", "h2", "h3", "h4", "h5", "h6"}
+INLINE = {"strong", "b", "em", "i", "u", "s", "del", "mark", "span", "br"}
+LOGGER = logging.getLogger("gongzuotai.import")
+
+
+class ImportErrorV2(Exception):
+    def __init__(self, code, message, status=400, **details):
+        super().__init__(message)
+        self.status = status
+        self.payload = {"error": code, "message": message, **details}
+
+
+def invalid(message, **details):
+    return ImportErrorV2("invalid_import", message, **details)
+
+
+@dataclass
+class Node:
+    tag: str
+    role: str = ""
+    children: list = field(default_factory=list)
+
+
+class ArticleParser(HTMLParser):
+    def __init__(self):
+        super().__init__(convert_charrefs=True)
+        self.root = Node("")
+        self.stack = [self.root]
+
+    def handle_decl(self, decl):
+        if decl.lower() != "doctype html":
+            raise invalid("只接受 HTML 文档声明")
+
+    def handle_pi(self, data):
+        raise invalid("正文包含不支持的处理指令")
+
+    def unknown_decl(self, data):
+        raise invalid("正文包含不支持的声明")
+
+    def handle_starttag(self, tag, attrs):
+        if tag not in TAGS:
+            raise invalid("正文含不支持的标签，请用 {{image:图片ID}} 插入图片")
+        role = ""
+        for key, value in attrs:
+            if key == "data-role" and value in {"key", "core", "knowledge"}:
+                role = value
+            elif key not in {"style", "class", "id", "lang", "dir", "charset", "name", "content"}:
+                raise invalid("正文含不支持的属性")
+        node = Node(tag, role)
+        self.stack[-1].children.append(node)
+        if tag not in VOID:
+            if len(self.stack) >= 40:
+                raise invalid("HTML 嵌套过深")
+            self.stack.append(node)
+
+    def handle_startendtag(self, tag, attrs):
+        if tag not in VOID:
+            raise invalid("HTML 标签未完整闭合")
+        self.handle_starttag(tag, attrs)
+
+    def handle_endtag(self, tag):
+        if tag in VOID or len(self.stack) < 2 or self.stack[-1].tag != tag:
+            raise invalid("HTML 标签未正确闭合")
+        self.stack.pop()
+
+    def handle_data(self, data):
+        self.stack[-1].children.append(data)
+
+
+def text_of(nodes):
+    return "".join(node if isinstance(node, str) else text_of(node.children) for node in nodes)
+
+
+def top_level(nodes):
+    for node in nodes:
+        if isinstance(node, Node) and node.tag in {"head", "title", "meta"}:
+            continue
+        if isinstance(node, Node) and node.tag in {"html", "body", "article", "section", "div"} and not node.role:
+            yield from top_level(node.children)
+        elif not isinstance(node, str) or node.strip():
+            yield node
+
+
+def parse_article(source, title):
+    if not isinstance(source, str) or not source.strip() or len(source.encode()) > MAX_HTML:
+        raise invalid("HTML 正文为空或过大")
+    parser = ArticleParser()
+    parser.feed(source)
+    parser.close()
+    if len(parser.stack) != 1:
+        raise invalid("HTML 标签未正确闭合")
+    blocks = list(top_level(parser.root.children))
+    normalize = lambda value: " ".join(value.split())
+    if blocks and normalize(text_of(blocks[:1])) == normalize(title):
+        blocks.pop(0)
+    if not text_of(blocks).strip():
+        raise invalid("去掉重复标题后正文为空")
+    return blocks
+
+
+class Renderer:
+    def __init__(self, images, urls):
+        self.images = images
+        self.urls = urls
+        self.used = set()
+        self.heading_number = 0
+
+    def image(self, image_id):
+        if image_id not in self.images:
+            raise invalid("正文占位符没有对应图片", image_id=image_id)
+        if image_id in self.used:
+            raise invalid("同一图片占位符重复，请分配不同的图片 ID", image_id=image_id)
+        self.used.add(image_id)
+        item = self.images[image_id]
+        source = html.escape(self.urls.get(image_id, ""), quote=True)
+        alt = html.escape(item.description, quote=True)
+        caption = html.escape(item.caption)
+        content = f'<img src="{source}" alt="{alt}" style="display:block;max-width:100%;height:auto;margin:0 auto;">'
+        if caption:
+            content += f'<p style="font-size:13px;color:#666666;line-height:1.5;text-align:center;margin:6px 0 0 0;">{caption}</p>'
+        return '<section style="text-align:center;margin:0 0 15px 0;">' + content + "</section>"
+
+    def inline(self, nodes):
+        result = []
+        for node in nodes:
+            if isinstance(node, str):
+                if "{{image:" in node:
+                    raise invalid("图片占位符须独占一段，例如 <p>{{image:chart-1}}</p>")
+                result.append(html.escape(node))
+                continue
+            if node.tag not in INLINE:
+                raise invalid("段落或标题内含不支持的嵌套标签")
+            if node.tag == "br":
+                result.append("<br>")
+                continue
+            content = self.inline(node.children)
+            if node.role == "key" or node.tag == "mark":
+                result.append('<strong style="color:#A72A2A;font-weight:bold;">' + content + "</strong>")
+            elif node.role == "core" or node.tag in {"strong", "b"}:
+                result.append('<strong style="color:#000000;font-weight:bold;">' + content + "</strong>")
+            elif node.tag in {"em", "i"}:
+                result.append("<em>" + content + "</em>")
+            elif node.tag in {"u", "s", "del"}:
+                decoration = "underline" if node.tag == "u" else "line-through"
+                result.append(f'<span style="text-decoration:{decoration};">{content}</span>')
+            else:
+                result.append(content)
+        return "".join(result)
+
+    def block(self, node):
+        if isinstance(node, str):
+            marker = PLACEHOLDER.fullmatch(node.strip())
+            return self.image(marker[1]) if marker else f'<p style="{PARAGRAPH}">{self.inline([node])}</p>'
+        if node.tag == "p" and all(isinstance(child, str) for child in node.children):
+            marker = PLACEHOLDER.fullmatch(text_of(node.children).strip())
+            if marker:
+                return self.image(marker[1])
+        if node.tag in HEADINGS:
+            self.heading_number += 1
+            contents = list(node.children)
+            if contents and isinstance(contents[0], str):
+                contents[0] = re.sub(r"^\s*\d+[、.)．]\s*", "", contents[0])
+            return f'<h2 style="{HEADING}">{self.heading_number}、{self.inline(contents)}</h2>'
+        if node.role == "knowledge" or node.tag == "aside":
+            content = self.children(node.children)
+            return f'<section style="{BODY}background-color:#F0F4F8;padding:12px;margin:0 0 15px 0;">{content}</section>'
+        if node.tag == "blockquote":
+            return f'<blockquote style="{PARAGRAPH}padding:8px;border-left:3px solid #163C65;">{self.children(node.children)}</blockquote>'
+        if node.tag in {"ul", "ol"}:
+            items = [child for child in node.children if not isinstance(child, str) or child.strip()]
+            if any(not isinstance(child, Node) or child.tag != "li" for child in items):
+                raise invalid("列表内只接受 li 条目")
+            content = "".join(f'<li style="{BODY}">{self.children(item.children, wrap_inline=False)}</li>' for item in items)
+            return f'<{node.tag} style="{PARAGRAPH}padding-left:22px;">{content}</{node.tag}>'
+        if node.tag == "hr":
+            return '<section style="border-top:1px solid #d9e0e7;margin:0 0 15px 0;"><br></section>'
+        if node.tag in {"section", "div", "article"}:
+            return self.children(node.children)
+        if node.tag == "p":
+            inline = self.inline([Node("span", node.role, node.children)]) if node.role else self.inline(node.children)
+        else:
+            inline = self.inline([node])
+        return f'<p style="{PARAGRAPH}">{inline}</p>'
+
+    def children(self, nodes, wrap_inline=True):
+        result, pending = [], []
+        for node in nodes:
+            if (isinstance(node, str) and not PLACEHOLDER.fullmatch(node.strip())) or (isinstance(node, Node) and node.tag in INLINE):
+                pending.append(node)
+                continue
+            if pending:
+                if text_of(pending).strip():
+                    inline = self.inline(pending)
+                    result.append(f'<p style="{PARAGRAPH}">{inline}</p>' if wrap_inline else inline)
+                pending = []
+            result.append(self.block(node))
+        if text_of(pending).strip():
+            inline = self.inline(pending)
+            result.append(f'<p style="{PARAGRAPH}">{inline}</p>' if wrap_inline else inline)
+        return "".join(result)
+
+    def article(self, blocks):
+        result = f'<section style="{BODY}">' + self.children(blocks) + "</section>"
+        if self.used != self.images.keys():
+            raise invalid("有图片没有对应的正文占位符", image_ids=sorted(self.images.keys() - self.used))
+        if len(result) >= 20_000 or len(result.encode()) >= 1_000_000:
+            raise invalid("排版后的 HTML 超过微信草稿正文上限")
+        return result
+
+
+@dataclass
+class ArticleImage:
+    filename: str
+    description: str
+    caption: str
+    mime: str
+    data: bytes
+
+
+def validate_image(filename, data, image_id):
+    from PIL import Image, UnidentifiedImageError
+
+    def error(message):
+        return invalid(message, image_id=image_id, stage="image_validation")
+
+    if not 0 < len(data) <= MAX_IMAGE:
+        raise error("正文图片须小于 1 MB")
+    expected = "PNG" if filename.lower().endswith(".png") else "JPEG"
+    try:
+        with Image.open(io.BytesIO(data), formats=["PNG", "JPEG"]) as picture:
+            if picture.format != expected or picture.width * picture.height > 20_000_000:
+                raise error("图片格式与文件名不符，或像素过大")
+            if getattr(picture, "is_animated", False):
+                raise error("正文图片须为静态 JPG 或 PNG")
+            picture.verify()
+        with Image.open(io.BytesIO(data), formats=["PNG", "JPEG"]) as picture:
+            picture.load()
+    except (OSError, SyntaxError, ValueError, UnidentifiedImageError, Image.DecompressionBombError):
+        raise error("图片内容损坏或格式不正确") from None
+    return "image/png" if expected == "PNG" else "image/jpeg"
+
+
+def read_parts(content_type, data):
+    if not re.fullmatch(r'multipart/form-data;\s*boundary=(?:"[A-Za-z0-9_+./:=? -]{1,70}"|[A-Za-z0-9_+./:=?-]{1,70})', content_type, re.I):
+        raise ImportErrorV2("unsupported_media_type", "请选择 multipart/form-data 文件上传", 415)
+    parsed = BytesParser(policy=policy.default).parsebytes(
+        b"Content-Type: " + content_type.encode("ascii") + b"\r\nMIME-Version: 1.0\r\n\r\n" + data
+    )
+    if not parsed.is_multipart() or parsed.defects:
+        raise invalid("文件上传格式不完整")
+    parts = {}
+    for part in parsed.iter_parts():
+        if len(parts) >= 12 or part.defects or part.is_multipart() or part.get_content_disposition() != "form-data":
+            raise invalid("上传字段数量过多或格式不正确")
+        name = part.get_param("name", header="content-disposition")
+        if not name or name in parts:
+            raise invalid("上传字段缺少名称或重复")
+        if part.get("Content-Transfer-Encoding"):
+            raise invalid("文件须使用原始字节上传")
+        parts[name] = part.get_payload(decode=True)
+    return parts
+
+
+def package_files(data):
+    try:
+        with zipfile.ZipFile(io.BytesIO(data)) as archive:
+            members = archive.infolist()
+            if len(members) > 13 or sum(item.file_size for item in members) > MAX_BODY:
+                raise invalid("ZIP 内文件太多或解压后过大")
+            result = {}
+            for member in members:
+                name = member.filename
+                if member.is_dir() and name == "images/":
+                    continue
+                if (name not in {"manifest.json", "article.html"} and not IMAGE_NAME.fullmatch(name)) or name in result:
+                    raise invalid("ZIP 只接受 manifest.json、article.html 和 images 目录中的图片，名称不能重复")
+                limit = 32_768 if name == "manifest.json" else MAX_HTML if name == "article.html" else MAX_IMAGE
+                if member.file_size > limit or member.flag_bits & 1:
+                    raise invalid("ZIP 内有超限或加密的文件")
+                with archive.open(member) as item:
+                    result[name] = item.read(limit + 1)
+                if len(result[name]) > limit:
+                    raise invalid("ZIP 内文件超限")
+            return result
+    except (zipfile.BadZipFile, OSError, NotImplementedError, RuntimeError, EOFError):
+        raise invalid("ZIP 无法读取，请使用未加密的标准 ZIP") from None
+
+
+def prepare(parts):
+    try:
+        manifest = parts.pop("manifest.json")
+        if len(manifest) > 32_768:
+            raise invalid("manifest.json 过大")
+        metadata = json.loads(manifest.decode("utf-8-sig"))
+        source = parts.pop("article.html").decode("utf-8-sig")
+    except (KeyError, UnicodeError, ValueError):
+        raise invalid("需要 UTF-8 编码的 manifest.json 和 article.html") from None
+    if not isinstance(metadata, dict):
+        raise invalid("manifest.json 须为 JSON 对象")
+    title = metadata.get("title")
+    key = metadata.get("idempotency_key")
+    if not isinstance(title, str) or not 1 <= len(title.strip()) <= 32 or any(ord(ch) < 32 for ch in title.strip()):
+        raise invalid("公众号标题须为 1–32 个字符")
+    title = title.strip()
+    if metadata.get("template") != "2.1":
+        raise invalid("模板编号须为 2.1")
+    if not isinstance(key, str) or not IDEMPOTENCY_KEY.fullmatch(key):
+        raise invalid("防重复标识须为 8–128 位字母、数字、点、横线或下划线")
+    listing = metadata.get("images")
+    if not isinstance(listing, list) or len(listing) > 10:
+        raise invalid("images 须为数组，最多 10 张")
+    images = {}
+    for entry in listing:
+        if not isinstance(entry, dict):
+            raise invalid("图片清单格式不正确")
+        image_id, filename = entry.get("id"), entry.get("file")
+        if not isinstance(image_id, str) or not IMAGE_ID.fullmatch(image_id) or image_id in images:
+            raise invalid("图片 ID 缺失、无效或重复")
+        if not isinstance(filename, str) or not IMAGE_NAME.fullmatch(filename):
+            raise invalid("图片文件须位于 images/，格式为 JPG 或 PNG", image_id=image_id)
+        description, caption = entry.get("description", ""), entry.get("caption", "")
+        if any(not isinstance(value, str) or len(value) > 250 for value in (description, caption)):
+            raise invalid("图片说明和配文各最多 250 字", image_id=image_id)
+        if filename not in parts:
+            raise invalid("图片文件缺失或被重复使用", image_id=image_id)
+        data = parts.pop(filename)
+        mime = validate_image(filename, data, image_id)
+        images[image_id] = ArticleImage(filename, description, caption, mime, data)
+    if parts:
+        raise invalid("上传中含有未在清单登记的文件")
+    blocks = parse_article(source, title)
+    canonical = Renderer(images, {}).article(blocks)
+    digest = hashlib.sha256(json.dumps([title, canonical, sorted(
+        (name, hashlib.sha256(item.data).hexdigest()) for name, item in images.items()
+    )], ensure_ascii=False).encode()).hexdigest()
+    return title, key, blocks, images, digest
+
+
+class DraftJobs:
+    def __init__(self, database):
+        self.database = database
+
+    def reserve(self, key, digest):
+        run_id = secrets.token_hex(8)
+        with closing(sqlite3.connect(self.database, timeout=5)) as db, db:
+            db.execute("""CREATE TABLE IF NOT EXISTS draft_jobs (
+                key TEXT PRIMARY KEY, digest TEXT NOT NULL, state TEXT NOT NULL,
+                media_id TEXT, run_id TEXT NOT NULL)""")
+            db.execute("BEGIN IMMEDIATE")
+            existing = db.execute("SELECT digest,state,media_id,run_id FROM draft_jobs WHERE key=?", (key,)).fetchone()
+            if not existing:
+                db.execute("INSERT INTO draft_jobs VALUES (?, ?, 'uploading', NULL, ?)", (key, digest, run_id))
+                return run_id, None
+            old_digest, state, media_id, old_run = existing
+            if old_digest != digest:
+                raise ImportErrorV2("idempotency_conflict", "同一防重复标识对应了不同的内容", 409)
+            if state == "saved":
+                return old_run, media_id
+            if state == "retryable":
+                db.execute("UPDATE draft_jobs SET state='uploading', run_id=? WHERE key=?", (run_id, key))
+                return run_id, None
+            error = "result_unknown" if state in {"submitting", "unknown"} else "import_in_progress"
+            raise ImportErrorV2(error, "该请求正在处理或需要到公众号草稿箱核对，请勿换标识重提", 409, request_id=old_run)
+
+    def set_state(self, key, run_id, state, media_id=None):
+        with closing(sqlite3.connect(self.database, timeout=5)) as db, db:
+            db.execute("UPDATE draft_jobs SET state=?, media_id=? WHERE key=? AND run_id=?",
+                       (state, media_id, key, run_id))
+
+
+def safe_image_url(value):
+    if not isinstance(value, str) or len(value) > 1024:
+        return None
+    parsed = urllib.parse.urlsplit(value)
+    if parsed.scheme in {"http", "https"} and parsed.netloc in {"mmbiz.qpic.cn", "mmbiz.qlogo.cn"} and parsed.path:
+        return urllib.parse.urlunsplit(("https", parsed.netloc, parsed.path, parsed.query, ""))
+    return None
+
+
+def wechat_reason(code):
+    return {
+        40001: "微信调用凭据无效", 40014: "微信调用凭据无效", 42001: "微信调用凭据过期",
+        40004: "微信不接受该图片格式", 40006: "图片超过微信大小限制",
+        40164: "服务器 IP 不在微信白名单", 45002: "内容超过微信长度限制",
+        45009: "超过微信接口调用额度", 48001: "公众号未获该接口权限",
+    }.get(code, "")
+
+
+def execute(parts, jobs, upload, submit, known_rejection):
+    title, key, blocks, images, digest = prepare(parts)
+    request_id, saved = jobs.reserve(key, digest)
+    if saved:
+        return {"status": "saved", "media_id": saved, "request_id": request_id, "duplicate": True, "images": len(images)}
+    urls = {}
+    try:
+        for image_id, image in images.items():
+            try:
+                urls[image_id] = safe_image_url(upload(image))
+                if not urls[image_id]:
+                    raise ValueError("invalid_wechat_image_url")
+            except (known_rejection, OSError, ValueError) as exc:
+                LOGGER.warning("request=%s stage=image_upload", request_id)
+                code = exc.code if isinstance(exc, known_rejection) else None
+                reason = wechat_reason(code) if isinstance(code, int) else ""
+                if not reason:
+                    reason = "微信未返回有效图片地址" if isinstance(exc, ValueError) else "微信接口请求失败"
+                raise ImportErrorV2("image_upload_failed", reason + "，未创建草稿", 502,
+                                    stage="image_upload", image_id=image_id, wechat_code=code,
+                                    request_id=request_id) from None
+        content = Renderer(images, urls).article(blocks)
+    except ImportErrorV2:
+        jobs.set_state(key, request_id, "retryable")
+        raise
+    jobs.set_state(key, request_id, "submitting")
+    try:
+        media_id = submit(title, content)
+        if not isinstance(media_id, str) or not media_id:
+            raise ValueError("missing_media_id")
+    except (known_rejection, OSError, ValueError) as exc:
+        code = exc.code if isinstance(exc, known_rejection) else None
+        LOGGER.warning("request=%s stage=draft_add", request_id)
+        if isinstance(code, int) and not isinstance(code, bool) and code > 0:
+            jobs.set_state(key, request_id, "retryable")
+            raise ImportErrorV2("wechat_draft_rejected", wechat_reason(code) or "微信拒绝创建草稿", 502, stage="draft_add",
+                                wechat_code=code, request_id=request_id) from None
+        jobs.set_state(key, request_id, "unknown")
+        raise ImportErrorV2("result_unknown", "微信回执不明确，请先到公众号草稿箱核对", 502,
+                            stage="draft_add", request_id=request_id) from None
+    jobs.set_state(key, request_id, "saved", media_id)
+    LOGGER.info("request=%s stage=saved", request_id)
+    return {"status": "saved", "media_id": media_id, "request_id": request_id, "duplicate": False, "images": len(images)}

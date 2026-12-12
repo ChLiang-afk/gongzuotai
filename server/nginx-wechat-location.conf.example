@@ -1,4 +1,13 @@
 # Add inside the existing jjhbsai.com server block. Keep the public site on HTTPS.
+location ^~ /gongzuotai/api/wechat/gpt/v2/ {
+    proxy_pass http://127.0.0.1:18801/gpt/v2/;
+    proxy_set_header Host $host;
+    proxy_set_header X-Forwarded-Proto $scheme;
+    proxy_set_header X-Real-IP $remote_addr;
+    proxy_read_timeout 360s;
+    client_max_body_size 12m;
+    access_log off;
+}
 location ^~ /gongzuotai/api/wechat/ {
     proxy_pass http://127.0.0.1:18801/;
     proxy_set_header Host $host;
