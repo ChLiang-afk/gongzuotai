@@ -289,6 +289,89 @@ class DraftImportTests(unittest.TestCase):
             self.assertEqual((code, replay["duplicate"], replay["media_id"]), (200, True, saved["media_id"]))
             self.submit.assert_called_once()
 
+    def test_secondary_account_config_verifies_permission_and_keeps_credentials_private(self):
+        state_file = self.directory / "auth.json"
+        setting = {"name":"测试公众号 B", "appid":"wx000000000000000b", "secret":"B" * 32}
+        with patch.object(app, "AUTH_FILE", state_file), patch.object(app, "APP_ID", "wx000000000000000a"), \
+             patch.object(app, "extra_access_token", return_value="secondary-test-token"), \
+             patch.object(app, "wechat_json", return_value={"total_count": 0}) as verify:
+            result = app.save_extra_account("b", setting)
+            self.assertEqual(result.appid, setting["appid"])
+            self.assertNotIn(setting["secret"], repr(result))
+            verify.assert_called_once_with("/cgi-bin/draft/count", "secondary-test-token")
+            self.assertEqual(app.extra_account("b"), result)
+            self.assertIsNone(app.extra_account("c"))
+            with self.assertRaises(v2.ImportErrorV2):
+                app.save_extra_account("c", setting)
+
+    def test_extra_account_uses_only_its_credentials_and_cover(self):
+        b = app.OfficialAccount("b", "B", "wx000000000000000b", "B" * 32, "cover-b")
+        c = app.OfficialAccount("c", "C", "wx000000000000000c", "C" * 32, "cover-c")
+        def answer(path, token=None, payload=None):
+            if path == "/cgi-bin/stable_token":
+                return {"access_token": payload["appid"][-1] + "-token", "expires_in": 7200}
+            return {"media_id":"new-draft"}
+        with patch.object(app, "_extra_tokens", {}), patch.object(app, "wechat_json", side_effect=answer) as wechat:
+            app.add_draft("title","<p>body</p>", account=b)
+            app.add_draft("title","<p>body</p>", account=c)
+            app.add_draft("title","<p>body</p>", account=b)
+            self.assertEqual(wechat.call_args_list[0].kwargs["payload"]["appid"], b.appid)
+            self.assertEqual(wechat.call_args_list[2].kwargs["payload"]["appid"], c.appid)
+            for call, designated in zip([wechat.call_args_list[i] for i in (1,3,4)], (b,c,b)):
+                self.assertEqual(call.args[1], designated.slot + "-token")
+                self.assertEqual(call.args[2]["articles"][0]["thumb_media_id"], designated.cover_id)
+
+    def test_http_account_selection_separates_previews_and_duplicate_keys(self):
+        server = ThreadingHTTPServer(("127.0.0.1", 0), app.Handler)
+        threading.Thread(target=server.serve_forever, daemon=True).start()
+        self.addCleanup(server.server_close)
+        self.addCleanup(server.shutdown)
+        state_file = self.directory / "auth.json"
+        b = app.OfficialAccount("b", "B", "wx000000000000000b", "B" * 32, "cover-b")
+        c = app.OfficialAccount("c", "C", "wx000000000000000c", "C" * 32, "")
+        mixed = {"Origin": app.PUBLIC_ORIGIN, "Cookie": "gongzuotai-session=A"}
+
+        def send(route, data=None, mime="application/json", headers=mixed):
+            url = f"http://127.0.0.1:{server.server_port}/gpt/v2/{route}"
+            request = urllib.request.Request(url, data=data, headers={"Content-Type": mime, **headers})
+            try:
+                with urllib.request.urlopen(request, timeout=5) as response:
+                    return response.status, json.load(response)
+            except urllib.error.HTTPError as error:
+                return error.code, json.load(error)
+
+        def click_preview(slot, data):
+            body, mime = multipart({"package": zip_bytes(data)})
+            code, answer = send(f"accounts/{slot}/import/preview", body, mime)
+            return code, answer
+
+        with patch.object(app, "AUTH_FILE", state_file), patch.object(app, "configured", return_value=True), \
+             patch.object(app, "admin_authorized", side_effect=lambda cookie: cookie == mixed["Cookie"]), \
+             patch.object(app, "upload_article_image", self.upload), patch.object(app, "upload_draft_cover", self.upload_cover), \
+             patch.object(app, "add_draft", self.submit):
+            self.assertEqual(send("accounts", headers={})[0], 401)
+            self.assertEqual(send("accounts/b/import/preview", b"")[0], 503)
+            app.accounts_file().write_text(json.dumps({
+                account.slot: {key: getattr(account,key) for key in ("name", "appid", "secret", "cover_id")}
+                for account in (b, c)
+            }))
+            code, accounts = send("accounts")
+            self.assertEqual(code, 200)
+            self.assertNotIn("secret", json.dumps(accounts))
+            self.assertEqual(click_preview("c", fixture())[0], 400)
+            code, b_info = click_preview("b", cover_fixture())
+            self.assertEqual(code, 200)
+            confirmation = json.dumps({"preview_id": b_info["preview_id"]}).encode()
+            self.assertEqual(send("accounts/c/import/commit", confirmation)[0], 404)
+            self.assertEqual(send("import/commit", confirmation)[0], 404)
+            self.assertFalse(send("accounts/b/import/commit", confirmation)[1]["duplicate"])
+            self.assertTrue(send("accounts/b/import/commit", confirmation)[1]["duplicate"])
+            code, c_info = click_preview("c", cover_fixture())
+            self.assertEqual(code, 200)
+            self.assertFalse(send("accounts/c/import/commit", json.dumps({"preview_id": c_info["preview_id"]}).encode())[1]["duplicate"])
+            self.assertEqual([call.kwargs["account"].slot for call in self.submit.call_args_list], ["b", "c"])
+            self.assertEqual([call.kwargs["account"].slot for call in self.upload_cover.call_args_list], ["b", "c"])
+
 
 if __name__ == "__main__":
     unittest.main()

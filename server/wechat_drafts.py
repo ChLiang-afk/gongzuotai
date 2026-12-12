@@ -3,6 +3,8 @@
 
 import html
 import base64
+from dataclasses import dataclass, field
+from functools import partial
 import hashlib
 import hmac
 import json
@@ -42,6 +44,86 @@ _login_lock = threading.Lock()
 _login_failures = {}
 _gpt_token_lock = threading.Lock()
 _v2_slots = threading.BoundedSemaphore(2)
+_accounts_lock = threading.Lock()
+_extra_token_lock = threading.Lock()
+_extra_tokens = {}
+ACCOUNT_NAMES = {"a": "居间好帮手", "b": "公众号 B", "c": "公众号 C"}
+EXTRA_ROUTE = re.compile(r"/gpt/v2/accounts/([bc])/(settings|import/preview|import/commit)")
+
+
+@dataclass(frozen=True)
+class OfficialAccount:
+    slot: str
+    name: str
+    appid: str
+    secret: str = field(repr=False)
+    cover_id: str = ""
+
+
+def accounts_file():
+    return AUTH_FILE.with_name("wechat-extra-accounts.json")
+
+
+def extra_accounts():
+    try:
+        return json.loads(accounts_file().read_text(encoding="utf-8"))
+    except FileNotFoundError:
+        return {}
+
+
+def extra_account(slot):
+    entry = extra_accounts().get(slot)
+    return OfficialAccount(slot, **entry) if entry else None
+
+
+def save_extra_account(slot, payload):
+    if slot not in ("b", "c") or not isinstance(payload, dict):
+        raise v2.invalid("公众号配置不正确")
+    if not _accounts_lock.acquire(blocking=False):
+        raise v2.ImportErrorV2("account_busy", "正在保存公众号配置，请稍后再试", 429)
+    try:
+        accounts = extra_accounts()
+        old = accounts.get(slot, {})
+        name = payload.get("name", "")
+        appid = payload.get("appid", "")
+        secret = payload.get("secret", "")
+        cover_id = payload.get("cover_id", "")
+        if any(not isinstance(value, str) for value in (name, appid, secret, cover_id)):
+            raise v2.invalid("公众号配置不正确")
+        name, appid, secret, cover_id = (value.strip() for value in (name, appid, secret, cover_id))
+        name = name or old.get("name") or ACCOUNT_NAMES[slot]
+        appid = appid or old.get("appid", "")
+        if appid == old.get("appid"):
+            secret = secret or old.get("secret", "")
+            cover_id = cover_id or old.get("cover_id", "")
+        if len(name) > 32 or any(ord(char) < 32 for char in name):
+            raise v2.invalid("公众号名称须为 1–32 字符")
+        if not re.fullmatch(r"wx[A-Za-z0-9]{16}", appid) or not re.fullmatch(r"[A-Za-z0-9]{32,64}", secret):
+            raise v2.invalid("请填写有效的公众号 AppID 和 AppSecret")
+        if cover_id and not re.fullmatch(r"[A-Za-z0-9_-]{1,128}", cover_id):
+            raise v2.invalid("预设封面素材编号格式不正确")
+        if appid == APP_ID or any(other.get("appid") == appid for key, other in accounts.items() if key != slot):
+            raise v2.ImportErrorV2("account_already_linked", "该 AppID 已配置在另一个入口", 409)
+        candidate = OfficialAccount(slot, name, appid, secret, cover_id)
+        # Verify the credential and this account's draft permission without creating an article.
+        token = extra_access_token(candidate, force=True)
+        result = wechat_json("/cgi-bin/draft/count", token)
+        if not isinstance(result.get("total_count"), int):
+            raise WeChatError("invalid_draft_count", "微信未返回草稿权限检查结果")
+        accounts[slot] = {"name": name, "appid": appid, "secret": secret, "cover_id": cover_id}
+        path = accounts_file()
+        temporary = None
+        try:
+            with tempfile.NamedTemporaryFile(mode="w", encoding="utf-8", dir=path.parent, delete=False) as handle:
+                temporary = Path(handle.name)
+                json.dump(accounts, handle, ensure_ascii=False)
+            os.replace(temporary, path)
+        finally:
+            if temporary:
+                temporary.unlink(missing_ok=True)
+        return candidate
+    finally:
+        _accounts_lock.release()
 
 
 def gpt_token_path(version=1):
@@ -137,8 +219,11 @@ class WeChatError(Exception):
 
 
 def wechat_json(path, token=None, payload=None):
-    query = {"access_token": token} if token else {"grant_type": "client_credential", "appid": APP_ID, "secret": APP_SECRET}
-    url = WECHAT_API + path + "?" + urllib.parse.urlencode(query)
+    if path == "/cgi-bin/stable_token":
+        query = {}
+    else:
+        query = {"access_token": token} if token else {"grant_type": "client_credential", "appid": APP_ID, "secret": APP_SECRET}
+    url = WECHAT_API + path + ("?" + urllib.parse.urlencode(query) if query else "")
     body = json.dumps(payload, ensure_ascii=False).encode("utf-8") if payload is not None else None
     request = urllib.request.Request(
         url,
@@ -146,7 +231,8 @@ def wechat_json(path, token=None, payload=None):
         headers={"Content-Type": "application/json; charset=utf-8", "User-Agent": "gongzuotai-wechat-drafts/1"},
         method="POST" if body is not None else "GET",
     )
-    with urllib.request.urlopen(request, timeout=15) as response:
+    open_request = urllib.request.build_opener(NoRedirect).open if path == "/cgi-bin/stable_token" else urllib.request.urlopen
+    with open_request(request, timeout=15) as response:
         raw = response.read(1_000_001)
     if len(raw) > 1_000_000:
         raise WeChatError("large_response", "微信接口返回数据过大")
@@ -173,6 +259,23 @@ def access_token(force=False):
         _token = token
         _token_until = time.time() + max(60, int(result.get("expires_in", 7200)) - 300)
         return _token
+
+
+def extra_access_token(account, force=False):
+    fingerprint = hashlib.sha256((account.appid + ":" + account.secret).encode("ascii")).digest()
+    with _extra_token_lock:
+        cached = _extra_tokens.get(account.slot)
+        if cached and not force and cached[0] == fingerprint and time.time() < cached[2]:
+            return cached[1]
+        result = wechat_json("/cgi-bin/stable_token", payload={
+            "grant_type": "client_credential", "appid": account.appid, "secret": account.secret,
+            "force_refresh": False,
+        })
+        token, seconds = result.get("access_token"), result.get("expires_in", 7200)
+        if not isinstance(token, str) or not token or not isinstance(seconds, int) or seconds <= 0:
+            raise WeChatError("no_token", "微信未返回接口凭据")
+        _extra_tokens[account.slot] = (fingerprint, token, time.time() + max(0, seconds - 300))
+        return token
 
 
 ALLOWED_TAGS = {"section", "p", "span", "strong", "em", "h2", "h3", "blockquote", "ul", "ol", "li", "br"}
@@ -237,12 +340,13 @@ def validate_article(payload):
     return title.strip(), cleaned
 
 
-def add_draft(title, content, *, cover_id=None, cover=None):
+def add_draft(title, content, *, cover_id=None, cover=None, account=None):
+    thumb_id = cover_id or (account.cover_id if account else THUMB_MEDIA_ID)
     article = {
         "article_type": "news",
         "title": title,
         "content": content,
-        "thumb_media_id": cover_id if cover_id else THUMB_MEDIA_ID,
+        "thumb_media_id": thumb_id,
         "need_open_comment": 0,
         "only_fans_can_comment": 0,
     }
@@ -251,7 +355,8 @@ def add_draft(title, content, *, cover_id=None, cover=None):
         article["pic_crop_1_1"] = cover.crop(1)
     for attempt in range(2):
         try:
-            result = wechat_json("/cgi-bin/draft/add", access_token(force=attempt > 0), {"articles": [article]})
+            token = extra_access_token(account, force=attempt > 0) if account else access_token(force=attempt > 0)
+            result = wechat_json("/cgi-bin/draft/add", token, {"articles": [article]})
             media_id = result.get("media_id")
             if not media_id:
                 raise WeChatError("no_media_id", "微信未返回草稿编号")
@@ -261,17 +366,23 @@ def add_draft(title, content, *, cover_id=None, cover=None):
                 raise
 
 
-def upload_article_image(image):
-    result = upload_image_to_wechat(image, "/cgi-bin/media/uploadimg", "image")
+def upload_article_image(image, *, account=None):
+    if account:
+        result = upload_image_to_wechat(image, "/cgi-bin/media/uploadimg", "image", account=account)
+    else:
+        result = upload_image_to_wechat(image, "/cgi-bin/media/uploadimg", "image")
     return result.get("url")
 
 
-def upload_draft_cover(image):
-    result = upload_image_to_wechat(image, "/cgi-bin/material/add_material", "cover", {"type": "image"})
+def upload_draft_cover(image, *, account=None):
+    if account:
+        result = upload_image_to_wechat(image, "/cgi-bin/material/add_material", "cover", {"type": "image"}, account=account)
+    else:
+        result = upload_image_to_wechat(image, "/cgi-bin/material/add_material", "cover", {"type": "image"})
     return result.get("media_id")
 
 
-def upload_image_to_wechat(image, endpoint, purpose, extra_query=None):
+def upload_image_to_wechat(image, endpoint, purpose, extra_query=None, *, account=None):
     boundary = "gongzuotai-" + secrets.token_hex(20)
     filename = purpose + (".png" if image.mime == "image/png" else ".jpg")
     body = (
@@ -280,7 +391,8 @@ def upload_image_to_wechat(image, endpoint, purpose, extra_query=None):
         + image.data + f"\r\n--{boundary}--\r\n".encode("ascii")
     )
     for attempt in range(2):
-        query = urllib.parse.urlencode({"access_token": access_token(force=attempt > 0), **(extra_query or {})})
+        token = extra_access_token(account, force=attempt > 0) if account else access_token(force=attempt > 0)
+        query = urllib.parse.urlencode({"access_token": token, **(extra_query or {})})
         request = urllib.request.Request(
             WECHAT_API + endpoint + "?" + query,
             data=body, headers={"Content-Type": f"multipart/form-data; boundary={boundary}"}, method="POST",
@@ -323,6 +435,20 @@ class Handler(BaseHTTPRequestHandler):
         return json.loads(self.rfile.read(length))
 
     def do_GET(self):
+        if self.path == "/gpt/v2/accounts":
+            if not admin_authorized(self.headers.get("Cookie", "")):
+                return self.send_json(401, {"error": "login_required"})
+            try:
+                extras = extra_accounts()
+            except (OSError, ValueError):
+                return self.send_json(503, {"error": "accounts_unavailable"})
+            result = [{"id": "a", "name": ACCOUNT_NAMES["a"], "configured": configured(),
+                       "has_preset_cover": bool(THUMB_MEDIA_ID)}]
+            for slot in ("b", "c"):
+                entry = extras.get(slot, {})
+                result.append({"id": slot, "name": entry.get("name", ACCOUNT_NAMES[slot]), "configured": bool(entry),
+                               "appid": entry.get("appid", ""), "has_preset_cover": bool(entry.get("cover_id"))})
+            return self.send_json(200, {"accounts": result})
         if self.path == "/gpt/v2/token":
             if not admin_authorized(self.headers.get("Cookie", "")):
                 return self.send_json(401, {"error": "login_required"})
@@ -427,6 +553,22 @@ class Handler(BaseHTTPRequestHandler):
 
     def handle_v2(self):
         path = self.path
+        extra_route = EXTRA_ROUTE.fullmatch(path)
+        if extra_route:
+            slot, operation = extra_route.groups()
+            if self.headers.get("Origin") != PUBLIC_ORIGIN:
+                return self.send_json(403, {"error": "invalid_origin"})
+            if not admin_authorized(self.headers.get("Cookie", "")):
+                return self.send_json(401, {"error": "login_required", "message": "请先登录工作台"})
+            if operation == "settings":
+                return self.save_account_settings(slot)
+            try:
+                account = extra_account(slot)
+            except (OSError, ValueError, TypeError):
+                return self.send_json(503, {"error": "accounts_unavailable", "message": "公众号配置暂不可读取"})
+            if not account:
+                return self.send_json(503, {"error": "wechat_not_configured", "message": "请先配置所选公众号"})
+            return self.import_v2("/gpt/v2/" + operation, account)
         if path == "/gpt/v2/drafts":
             if not gpt_token_matches(self.headers.get("Authorization"), 2):
                 return self.send_json(401, {"error": "invalid_token", "message": "需要有效的 v2 图文导入令牌"})
@@ -449,6 +591,29 @@ class Handler(BaseHTTPRequestHandler):
             return self.send_json(404, {"error": "not_found"})
         if not configured():
             return self.send_json(503, {"error": "wechat_not_configured", "message": "公众号接口尚未配置"})
+        return self.import_v2(path)
+
+    def save_account_settings(self, slot):
+        try:
+            payload = self.read_json()
+            account = save_extra_account(slot, payload)
+        except v2.ImportErrorV2 as exc:
+            return self.send_json(exc.status, exc.payload)
+        except WeChatError as exc:
+            message = v2.wechat_reason(exc.code) if isinstance(exc.code, int) else ""
+            if not message and exc.code in (40013, 40125):
+                message = "微信拒绝该 AppID 或 AppSecret"
+            return self.send_json(502, {"error": "account_verification_failed",
+                                        "message": message or "微信未通过公众号权限检查",
+                                        "wechat_code": exc.code})
+        except (ValueError, UnicodeError):
+            return self.send_json(400, {"error": "invalid_settings", "message": "公众号配置格式不正确"})
+        except OSError:
+            return self.send_json(503, {"error": "account_settings_failed", "message": "无法验证或保存公众号配置"})
+        return self.send_json(200, {"id": slot, "name": account.name, "configured": True,
+                                    "appid": account.appid, "has_preset_cover": bool(account.cover_id)})
+
+    def import_v2(self, path, account=None):
         if not _v2_slots.acquire(blocking=False):
             return self.send_json(429, {"error": "import_busy", "message": "已有导入在处理，请用同一防重复标识稍后重试"})
         try:
@@ -456,7 +621,10 @@ class Handler(BaseHTTPRequestHandler):
                 session = re.search(r"(?:^|;\s*)gongzuotai-session=([^;]+)", self.headers.get("Cookie", ""))
                 if not session:
                     return self.send_json(401, {"error": "login_required", "message": "请先登录工作台"})
-                owner = hashlib.sha256(session[1].encode("utf-8")).hexdigest()
+                owner_value = session[1]
+                if account:
+                    owner_value += ":" + account.slot + ":" + account.appid
+                owner = hashlib.sha256(owner_value.encode("utf-8")).hexdigest()
                 previews = v2.ImportPreviews(AUTH_FILE.with_name("draft-import-v22-previews.sqlite3"))
             if path == "/gpt/v2/import/commit":
                 try:
@@ -473,6 +641,8 @@ class Handler(BaseHTTPRequestHandler):
                 parts = v2.package_files(package)
                 if path.endswith("/preview"):
                     article = v2.prepare(parts)
+                    if account and not account.cover_id and not article.cover:
+                        raise v2.invalid("这个公众号尚未设置预设封面，请上传带专属封面的 ZIP", stage="cover_validation")
                     cover = article.cover
                     cover_data = {"width": cover.width, "height": cover.height, "preview": cover.preview()} if cover else None
                     return self.send_json(200, {
@@ -480,8 +650,15 @@ class Handler(BaseHTTPRequestHandler):
                         "title": article.title, "template": article.template, "images": len(article.images),
                         "cover": cover_data,
                     })
-            result = v2.execute(parts, v2.DraftJobs(AUTH_FILE.with_name("draft-import-v2.sqlite3")),
-                                upload_article_image, add_draft, WeChatError, upload_cover=upload_draft_cover)
+            if account:
+                account_key = hashlib.sha256(account.appid.encode("ascii")).hexdigest()[:20]
+                result = v2.execute(parts, v2.DraftJobs(AUTH_FILE.with_name("draft-import-v2-" + account_key + ".sqlite3")),
+                                    partial(upload_article_image, account=account), partial(add_draft, account=account),
+                                    WeChatError, upload_cover=partial(upload_draft_cover, account=account),
+                                    require_cover=not account.cover_id)
+            else:
+                result = v2.execute(parts, v2.DraftJobs(AUTH_FILE.with_name("draft-import-v2.sqlite3")),
+                                    upload_article_image, add_draft, WeChatError, upload_cover=upload_draft_cover)
             return self.send_json(200, result)
         except v2.ImportErrorV2 as exc:
             return self.send_json(exc.status, exc.payload)

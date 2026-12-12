@@ -15,6 +15,10 @@
     button.secondary{background:white;color:#20543f} button:disabled{opacity:.55;cursor:default}
     [role=status],[role=alert]{overflow-wrap:anywhere} [data-error=true]{color:#972b2b}
     .legacy-link{margin-top:24px;font-size:14px}
+    .account-links{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0}
+    .account-links a{background:#fff;border:1px solid #aabeaf;border-radius:8px;padding:7px 12px;text-decoration:none;overflow-wrap:anywhere}
+    .account-links a[aria-current=page]{background:#28654d;border-color:#28654d;color:#fff;font-weight:650}
+    .account-help{font-size:14px;margin-top:8px}
     #package-summary{margin:12px 0;padding:12px;background:#edf3ee;border-radius:10px}
     #package-title{font-weight:700;margin:0;overflow-wrap:anywhere}
     #covers{display:grid;grid-template-columns:minmax(0,2.35fr) minmax(0,1fr);gap:10px;margin-top:10px}
@@ -28,6 +32,11 @@
   <a href="./">返回创作工作台</a>
   <h1>GPT 完整图文导入</h1>
   <p>上传文章、配图和专属封面，检查后存入公众号草稿箱。</p>
+  <nav class="account-links" aria-label="选择要导入的公众号">
+    <a href="wechat-import.html" id="account-a">居间好帮手</a>
+    <a href="wechat-import.html?account=b" id="account-b">公众号 B</a>
+    <a href="wechat-import.html?account=c" id="account-c">公众号 C</a>
+  </nav>
   <p id="connection" role="status">正在检查登录…</p>
   <section id="login" hidden>
     <h2>登录工作台</h2>
@@ -38,7 +47,25 @@
     </form>
   </section>
   <div id="tools" hidden>
-    <section>
+    <section id="account-settings" hidden>
+      <details id="settings-details">
+        <summary>配置这个公众号</summary>
+        <form id="account-form">
+          <label for="account-name">公众号名称</label>
+          <input id="account-name" maxlength="32" autocomplete="off">
+          <label for="account-appid">公众号 AppID</label>
+          <input id="account-appid" maxlength="18" autocomplete="off" required>
+          <label for="account-secret">公众号 AppSecret</label>
+          <input id="account-secret" type="password" maxlength="64" autocomplete="new-password">
+          <label for="account-cover">预设封面素材编号（选填）</label>
+          <input id="account-cover" maxlength="128" autocomplete="off">
+          <p class="account-help">未设置预设封面时，使用带专属封面的图文 ZIP。已配置的入口更新信息时，凭据和封面编号留空会保留原值。</p>
+          <button type="submit">验证并保存</button>
+        </form>
+        <p id="account-result" role="status"></p>
+      </details>
+    </section>
+    <section id="import-panel" hidden>
       <h2>上传图文包</h2>
       <p>选择 ZIP 后可检查标题、图片和封面，再保存到公众号草稿箱。 <a href="wechat-import-guide-v22.md">图文包格式示例</a></p>
       <form id="import-form">
@@ -56,7 +83,7 @@
       </form>
       <p id="import-result" role="status"></p>
     </section>
-    <section>
+    <section id="main-token-panel" hidden>
       <h2>v2 接口令牌</h2>
       <p id="token-status" role="status"></p>
       <button id="generate" type="button">生成 v2 令牌</button>
@@ -76,6 +103,13 @@
 "use strict";
 const get = id => document.getElementById(id);
 const root = "api/wechat/";
+const requestedAccount = new URLSearchParams(window.location.search).get("account");
+const selectedAccount = requestedAccount === null ? "a" : requestedAccount;
+const validAccount = ["a", "b", "c"].includes(selectedAccount);
+const extra = selectedAccount === "b" || selectedAccount === "c";
+const apiPrefix = extra ? "gpt/v2/accounts/" + selectedAccount + "/" : "gpt/v2/";
+let targetName = extra ? "公众号 " + selectedAccount.toUpperCase() : "居间好帮手";
+if (validAccount) get("account-" + selectedAccount).setAttribute("aria-current", "page");
 let tokenActive = false;
 let previewId = "";
 let fileSelection = 0;
@@ -108,6 +142,10 @@ function setTokenState(active) {
   status("token-status", active ? "v2 令牌已启用。" : "尚未生成 v2 令牌。");
 }
 async function refresh() {
+  if (!validAccount) {
+    status("connection", "请选择上方的公众号入口。", true);
+    return;
+  }
   try {
     const data = await request("status");
     get("login").hidden = data.authorized || !data.login_ready;
@@ -119,8 +157,24 @@ async function refresh() {
       status("connection", data.login_ready ? "请先登录工作台。" : "请先在工作台设置登录密码。");
       return;
     }
-    status("connection", data.configured ? "已登录，公众号草稿接口可用。" : "公众号草稿接口尚未配置。");
-    setTokenState((await request("gpt/v2/token")).active);
+    const listed = (await request("gpt/v2/accounts")).accounts;
+    for (const account of listed) {
+      get("account-" + account.id).textContent = account.name;
+    }
+    const target = listed.find(account => account.id === selectedAccount);
+    targetName = target.name;
+    get("main-token-panel").hidden = extra;
+    get("import-panel").hidden = !target.configured;
+    get("account-settings").hidden = !extra;
+    if (extra) {
+      get("account-name").value = target.name;
+      get("account-appid").value = target.appid;
+      get("account-secret").required = !target.configured;
+      if (!target.configured) get("settings-details").open = true;
+    } else {
+      setTokenState((await request("gpt/v2/token")).active);
+    }
+    status("connection", "当前目标：" + targetName + (target.configured ? "。可导入草稿。" : "。请先配置公众号。"));
   } catch (error) {
     status("connection", error.message, true);
   }
@@ -136,6 +190,33 @@ get("login-form").addEventListener("submit", async event => {
     await refresh();
   } catch (error) { status("connection", error.message, true); }
   finally { button.disabled = false; }
+});
+get("account-form").addEventListener("submit", async event => {
+  event.preventDefault();
+  if (!extra) return;
+  const button = event.submitter;
+  button.disabled = true;
+  status("account-result", "正在验证微信凭据与草稿权限…");
+  try {
+    const data = await request(apiPrefix + "settings", {
+      method: "POST", headers: {"Content-Type": "application/json"},
+      body: JSON.stringify({name: get("account-name").value, appid: get("account-appid").value,
+        secret: get("account-secret").value, cover_id: get("account-cover").value})
+    });
+    ++fileSelection;
+    resetPreview();
+    get("package").value = "";
+    get("account-cover").value = "";
+    status("import-result", "");
+    await refresh();
+    status("account-result", data.name + "已通过验证。");
+  } catch (error) {
+    status("account-result", error.message, true);
+    if (error.status === 401) await refresh();
+  } finally {
+    get("account-secret").value = "";
+    button.disabled = false;
+  }
 });
 function resetPreview() {
   previewId = "";
@@ -158,12 +239,12 @@ get("package").addEventListener("change", async () => {
   body.append("package", file);
   status("import-result", "正在检查图文包…");
   try {
-    const info = await request("gpt/v2/import/preview", {method: "POST", body});
+    const info = await request(apiPrefix + "import/preview", {method: "POST", body});
     if (selection !== fileSelection) return;
     previewId = info.preview_id;
     get("package-title").textContent = info.title;
     const cover = info.cover;
-    get("package-details").textContent = "V" + info.template + " · 正文配图 " + info.images + " 张 · " +
+    get("package-details").textContent = targetName + " · V" + info.template + " · 正文配图 " + info.images + " 张 · " +
       (cover ? "专属封面 " + cover.width + "×" + cover.height : "使用预设封面");
     if (cover && /^data:image\/jpeg;base64,[A-Za-z0-9+/]+=*$/.test(cover.preview)) {
       get("wide-cover").src = get("square-cover").src = cover.preview;
@@ -185,11 +266,11 @@ get("import-form").addEventListener("submit", async event => {
   get("import-submit").disabled = get("package").disabled = true;
   status("import-result", "正在上传微信素材并保存草稿…");
   try {
-    const result = await request("gpt/v2/import/commit", {
+    const result = await request(apiPrefix + "import/commit", {
       method: "POST", headers: {"Content-Type": "application/json"},
       body: JSON.stringify({preview_id: previewId})
     });
-    status("import-result", (result.duplicate ? "该图文包已导入。" : "已存入公众号草稿箱。") +
+    status("import-result", (result.duplicate ? "该图文包已导入 " : "已存入 ") + targetName + " 的草稿箱。 " +
       "图片 " + result.images + " 张。草稿编号 " + result.media_id);
     previewId = "";
   } catch (error) {

@@ -543,8 +543,10 @@ def wechat_reason(code):
     }.get(code, "")
 
 
-def execute(parts, jobs, upload, submit, known_rejection, upload_cover=None):
+def execute(parts, jobs, upload, submit, known_rejection, upload_cover=None, *, require_cover=False):
     draft = prepare(parts)
+    if require_cover and not draft.cover:
+        raise invalid("这个公众号尚未设置预设封面，请上传带专属封面的 ZIP", stage="cover_validation")
     title, key, blocks, images, digest = draft.title, draft.key, draft.blocks, draft.images, draft.digest
     cover_result = {}
     if draft.template == "2.2" or draft.cover:
