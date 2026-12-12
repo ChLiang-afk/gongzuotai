@@ -100,6 +100,7 @@
         font: inherit; font-size: 14.5px; font-weight: 500; text-align: left; cursor: pointer;
       }
       .nav-item svg { width: 19px; height: 19px; flex: none; stroke: currentColor; }
+      a.nav-item, a.bnav-item { text-decoration: none; }
       .nav-item:hover { background: var(--accent-ghost); }
       .nav-item.active { background: var(--accent); color: #fff; font-weight: 700; }
       .nav-item .nav-badge {
@@ -1088,7 +1089,7 @@
         <!-- ===== 公众号排版 ===== -->
         <section class="panel-view" id="view-typeset">
           <div class="view-head">
-            <h1>公众号排版</h1>
+            <h1>传统排版</h1>
             <p>粘贴正文，选好版式并预览，再复制或存到公众号草稿箱。</p>
           </div>
           <div class="ts-wrap">
@@ -1283,10 +1284,10 @@
         <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 5-5.5 8-5.5s6.5 1.5 8 5.5"/></svg>
         <span>我的</span>
       </button>
-      <button class="bnav-item" data-bnav="typeset">
+      <a class="bnav-item" data-bnav="typeset" href="wechat-import.html">
         <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg>
         <span>排版</span>
-      </button>
+      </a>
     </nav>
     <div class="toast" id="toast" role="status"></div>
     <dialog id="wechat-login-dialog" style="border:0;border-radius:18px;padding:24px;width:min(90vw,380px);box-shadow:0 20px 70px #0005;color:#152419">
@@ -1337,7 +1338,7 @@ var NAV = [
 { id: "write", label: "公众号写作", group: "创作"},
 { id: "cards", label: "爆文转贴图", group: "创作"},
 { id: "tietu", label: "贴图号", group: "创作"},
-{ id: "typeset", label: "公众号排版", group: "创作"},
+{ id: "typeset", label: "公众号排版", group: "创作", href: "wechat-import.html"},
 { id: "plaza", label: "灵感广场", group: "找灵感"},
 { id: "hot", label: "热点广场", group: "找灵感"},
 { id: "lowfan", label: "低粉爆文", group: "找灵感"},
@@ -1355,7 +1356,7 @@ var SIDE_NAV = [
 { id: "write", label: "公众号写作台", icon: "write" },
 { id: "cards", label: "爆文转贴图", icon: "cards" },
 { id: "tietu", label: "贴图号", icon: "tietu" },
-{ id: "typeset", label: "公众号排版", icon: "typeset" },
+{ id: "typeset", label: "公众号排版", icon: "typeset", href: "wechat-import.html" },
 { id: "titles", label: "标题工坊", icon: "titles" },
 { group: "我的" },
 { id: "mine", label: "草稿箱", icon: "draft", minePart: "draft" },
@@ -1366,11 +1367,13 @@ function buildNav() {
 var side = $("#side-nav"), mob = $("#mobile-nav"), html = "";
 SIDE_NAV.forEach(function (n) {
 if (n.group) { html += '<div class="nav-label">' + n.group + "</div>"; return; }
+if (n.href) { html += '<a class="nav-item" href="' + n.href + '">' + ICONS[n.icon] + "<span>" + n.label + "</span></a>"; return; }
 html += '<button class="nav-item" data-view="' + n.id + '"' + (n.minePart? ' data-mine-part="' + n.minePart + '"': "") + (n.mode? ' data-mode="' + n.mode + '"': "") + ">" + ICONS[n.icon] + "<span>" + n.label + "</span>" +
 (n.id === "write"? '<span class="nav-badge" id="nav-draft-badge" style="display:none"></span>': "") + "</button>";
 });
 side.innerHTML = html;
 mob.innerHTML = NAV.map(function (n) {
+if (n.href) return '<a class="nav-item" href="' + n.href + '">' + ICONS[n.id] + "<span>" + n.label + "</span></a>";
 return '<button class="nav-item" data-view="' + n.id + '">' + ICONS[n.id] + "<span>" + n.label + "</span></button>";
 }).join("");
 $$(".nav-item").forEach(function (b) {
@@ -4696,8 +4699,8 @@ $("#tt-kw").addEventListener("keydown", function (e) { if (e.key === "Enter") ge
       }
 
       /* ---------- 底部固定导航 ---------- */
-      var BNAV_TARGET = { home: "home", inspire: "hot", create: "write", typeset: "typeset", mine: "mine" };
-      $$(".bnav-item").forEach(function (b) {
+      var BNAV_TARGET = { home: "home", inspire: "hot", create: "write", mine: "mine" };
+      $$("button.bnav-item").forEach(function (b) {
         b.addEventListener("click", function () {
           var target = BNAV_TARGET[b.getAttribute("data-bnav")] || "home";
           gotoView(target);
