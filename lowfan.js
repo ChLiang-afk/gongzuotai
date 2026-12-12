@@ -9,50 +9,10 @@
   var mode = "articles";
   var search = "";
   var sortBy = "hotScore";
-  var params = { minReads: 0, maxBaseline: 5000, minSurge: 1.0, meanAlpha: 0.35 };
-
-  var FALLBACK_SNAPSHOT = {
-    generated_at: "2026-12-04T08:00:00+08:00",
-    source_success: { "微信搜索": 1, "今日头条": 1 },
-    articles: [
-      {
-        source: "今日头条",
-        title: "三年前炒房的人，现在续贷得先补几十万！经营贷集中到期真相",
-        author: "叶青财经笔记",
-        published_at: "2026-12-03 17:36",
-        url: "https://www.toutiao.com/",
-        image: "",
-        summary: "拆解抵押物评估价缩水后的续贷补差额计算公式，适合借款人与小微企业主参考。",
-        read_count: 14786,
-        keyword: "经营贷",
-        history90d: [420, 510, 390, 480, 610, 520, 460]
-      },
-      {
-        source: "今日头条",
-        title: "总负债压力下，银行审核“收入流水与负债比”的真实口径是什么？",
-        author: "信贷一线观察",
-        published_at: "2026-12-03 14:20",
-        url: "https://www.toutiao.com/",
-        image: "",
-        summary: "把银行常见的 DTI 负债比核算规则讲透，避免盲目申贷拉花征信。",
-        read_count: 8956,
-        keyword: "负债",
-        history90d: [680, 740, 590, 810, 650, 720]
-      },
-      {
-        source: "微信搜索",
-        title: "新规后经营贷完整放款流程，很多老板卡在受托支付这一步",
-        author: "小微融资手记",
-        published_at: "2026-12-03 11:10",
-        url: "https://weixin.sogou.com/",
-        image: "",
-        summary: "梳理审批通过后资金受托支付、合同凭证与回流风控红线。",
-        read_count: null,
-        keyword: "经营贷",
-        history90d: [380, 450, 410, 520]
-      }
-    ]
-  };
+  var initialParams = { minReads: 0, maxBaseline: 5000, minSurge: 1.0, meanAlpha: 0.35 };
+  var params = Object.assign({}, initialParams);
+  var loading = true;
+  var loadError = false;
 
   function validLink(url) {
     try {
@@ -123,10 +83,13 @@
     if (!row) return;
     row.replaceChildren();
     ["全部", "微信搜索", "今日头条"].forEach(function (name) {
-      var count = name === "全部" ? rawData.length : rawData.filter(function (item) { return item.source === name; }).length;
+      var count = rawData.filter(function (item) {
+        return (name === "全部" || item.source === name) && (mode !== "images" || validImage(item.image));
+      }).length;
       var button = el("button", "chip-btn" + (name === source ? " active" : ""), name + " " + count);
       button.type = "button";
       button.disabled = count === 0;
+      button.setAttribute("aria-pressed", name === source);
       if (count === 0) button.title = "当前来源暂无可用内容";
       button.addEventListener("click", function () { source = name; renderSources(); render(); });
       row.appendChild(button);
@@ -137,9 +100,22 @@
     list.replaceChildren();
     list.classList.toggle("is-images", mode === "images");
 
+    if (loading || loadError || !rawData.length) {
+      var state = el("div", "lf-empty", loading ? "正在加载采集结果…" :
+        loadError ? "暂时无法读取采集结果。" : "当前快照没有采集到可用文章。");
+      if (loadError) {
+        var retry = el("button", "btn small", "重新加载");
+        retry.type = "button";
+        retry.addEventListener("click", loadSnapshot);
+        state.appendChild(retry);
+      }
+      list.appendChild(state);
+      return;
+    }
     var evaluated = rawData.map(evaluateItem);
     var matches = evaluated.filter(function (item) {
       if (source !== "全部" && item.source !== source) return false;
+      if (mode === "images" && !validImage(item.image)) return false;
       if (params.minReads > 0 && (!item._reads || item._reads < params.minReads)) return false;
       if (item._baseline > params.maxBaseline) return false;
       if (params.minSurge > 1 && (!item._surgeRatio || item._surgeRatio < params.minSurge)) return false;
@@ -158,7 +134,12 @@
     });
 
     if (!matches.length) {
-      list.appendChild(el("div", "lf-empty", "当前筛选或算法口径下暂无命中内容，试试调低「最低阅读 / 爆发倍率」或切换来源。"));
+      var empty = el("div", "lf-empty", mode === "images" ? "当前条件没有匹配的配图。" : "当前条件没有匹配的文章。");
+      var reset = el("button", "btn small", "清除筛选");
+      reset.type = "button";
+      reset.addEventListener("click", resetFilters);
+      empty.appendChild(reset);
+      list.appendChild(empty);
       return;
     }
 
@@ -175,7 +156,7 @@
           img.loading = "lazy";
           img.referrerPolicy = "no-referrer";
           img.onerror = function () {
-            var fallback = el("div", "lf-cover-fallback", item.title.slice(0, 34));
+            var fallback = el("div", "lf-cover-fallback", "原图暂不可加载");
             img.replaceWith(fallback);
           };
           card.appendChild(img);
@@ -214,6 +195,7 @@
 
       var details = item.author + " · " + item.published_at + " · 基线 " + item._baseline.toLocaleString("zh-CN");
       if (item._reads != null) details += " · 阅读 " + item._reads.toLocaleString("zh-CN");
+      if (!item.followers_verified) details += " · 粉丝数未核实";
       body.appendChild(el("p", "lf-meta-line", details));
 
       if (mode === "articles" && item.summary) {
@@ -223,7 +205,7 @@
       var detailBox = el("div", "lf-detail-box");
       detailBox.hidden = true;
       detailBox.textContent = item._estimated
-        ? "当前账号暂无多期历史数据，暂按默认基线 500 估算；后续每日运行 collector/collect.py 后将自动累积真实 90 天序列。"
+        ? "暂无可核实的阅读历史，基线暂按 500 估算。"
         : "90天中位数：" + item._median + " ｜ 均值×35%：" + item._weightedMean + " ｜ 最终基线：" + item._baseline + (item._surgeRatio != null ? " ｜ 爆发倍率：" + item._surgeRatio + "×" : "");
       body.appendChild(detailBox);
 
@@ -231,17 +213,9 @@
       var use = el("button", "btn small primary", "用这个选题创作");
       use.type = "button";
       use.addEventListener("click", function () {
-        var wrTopic = document.getElementById("wr-topic");
-        var edTitle = document.getElementById("ed-title");
-        var edBody = document.getElementById("ed-body");
-        if (wrTopic) wrTopic.value = item.title;
-        if (edTitle) edTitle.value = item.title;
-        if (edBody && !edBody.value.trim()) {
-          edBody.value = "（一）话题背景\n围绕「" + item.title + "」，先交代清楚涉及人群与已核实事实。\n\n（二）关键影响拆解\n结合产品准入、成本与风险点分条说明。\n\n（三）给读者的实操建议\n列出可以直接核对或避坑的动作清单。";
+        if (typeof bringWriterDraft === "function") {
+          bringWriterDraft(item.title, "（一）话题背景\n先交代涉及的人群和已核实的事实。\n\n（二）关键影响\n分条说明对读者的影响。\n\n（三）实操建议\n列出可以核对的下一步。", "选题已带入写作台");
         }
-        if (typeof updateStats === "function") updateStats();
-        if (typeof gotoView === "function") gotoView("write");
-        if (typeof toast === "function") toast("选题已带入写作台");
       });
       actions.appendChild(use);
 
@@ -262,7 +236,25 @@
     mode = next;
     document.getElementById("lf-articles").classList.toggle("active", next === "articles");
     document.getElementById("lf-images").classList.toggle("active", next === "images");
+    document.getElementById("lf-articles").setAttribute("aria-pressed", next === "articles");
+    document.getElementById("lf-images").setAttribute("aria-pressed", next === "images");
+    if (mode === "images" && !rawData.some(function (item) { return item.source === source && validImage(item.image); })) source = "全部";
     if (typeof markNav === "function") markNav();
+    renderSources();
+    render();
+  }
+
+  function resetFilters() {
+    source = "全部";
+    search = "";
+    params = Object.assign({}, initialParams);
+    document.getElementById("lf-search").value = "";
+    [["lf-min-reads", "lf-val-reads", params.minReads], ["lf-max-base", "lf-val-base", params.maxBaseline],
+     ["lf-min-surge", "lf-val-surge", params.minSurge, "1.0×"]].forEach(function (item) {
+      document.getElementById(item[0]).value = item[2];
+      document.getElementById(item[1]).textContent = item[3] || Number(item[2]).toLocaleString("zh-CN");
+    });
+    renderSources();
     render();
   }
 
@@ -277,7 +269,10 @@
     var algoToggle = document.getElementById("lf-algo-toggle");
     var algoPanel = document.getElementById("lf-algo-controls");
     if (algoToggle && algoPanel) {
-      algoToggle.addEventListener("click", function () { algoPanel.hidden = !algoPanel.hidden; });
+      algoToggle.addEventListener("click", function () {
+        algoPanel.hidden = !algoPanel.hidden;
+        algoToggle.setAttribute("aria-expanded", !algoPanel.hidden);
+      });
     }
 
     var minReadsEl = document.getElementById("lf-min-reads");
@@ -300,18 +295,20 @@
     });
   }
 
-  function applySnapshot(snapshot, isFallback) {
+  function applySnapshot(snapshot) {
     rawData = (snapshot.articles || []).filter(function (item) {
       return item && typeof item.title === "string" && typeof item.author === "string" && typeof item.published_at === "string";
     });
     var sourceStatus = snapshot.source_success || {};
     var staleSources = ["微信搜索", "今日头条"].filter(function (name) { return sourceStatus[name] === 0; });
-    meta.textContent = (isFallback ? "本地内置示例 · " : "快照生成于 " + new Date(snapshot.generated_at).toLocaleString("zh-CN", { timeZone: "Asia/Shanghai" }) + " · ") +
+    var updated = new Date(snapshot.generated_at);
+    meta.textContent = (!Number.isNaN(updated.getTime()) ? "采集于 " + updated.toLocaleString("zh-CN", { timeZone: "Asia/Shanghai" }) + " · " : "") +
       rawData.length + " 篇文章 · " +
-      rawData.filter(function (item) { return !!validImage(item.image); }).length + " 张配图" +
+      rawData.filter(function (item) { return !!validImage(item.image); }).length + " 张配图 · 粉丝数已核实 " +
+      rawData.filter(function (item) { return item.followers_verified; }).length + " 篇" +
       (staleSources.length ? " · " + staleSources.map(function (name) {
         var count = rawData.filter(function (item) { return item.source === name; }).length;
-        return name + (count ? "本次受限，显示历史抓取内容" : "本次受限，暂无内容");
+        return name + (count ? "本次未更新，显示历史内容" : "本次无可用内容");
       }).join("；") : "");
     renderSources();
     render();
@@ -319,21 +316,26 @@
 
   bindControls();
 
-  if (window.location.protocol === "file:") {
-    applySnapshot(FALLBACK_SNAPSHOT, true);
-    return;
-  }
-
-  fetch("lowfan.json", { cache: "no-store" })
+  function loadSnapshot() {
+    loading = true;
+    loadError = false;
+    meta.textContent = "";
+    render();
+    fetch("lowfan.json", { cache: "no-store" })
     .then(function (response) {
       if (!response.ok) throw new Error("HTTP " + response.status);
       return response.json();
     })
     .then(function (snapshot) {
-      if (!Array.isArray(snapshot.articles) || !snapshot.articles.length) throw new Error("empty");
-      applySnapshot(snapshot, false);
+      if (!Array.isArray(snapshot.articles)) throw new Error("invalid snapshot");
+      loading = false;
+      applySnapshot(snapshot);
     })
     .catch(function () {
-      applySnapshot(FALLBACK_SNAPSHOT, true);
+      loading = false;
+      loadError = true;
+      render();
     });
+  }
+  loadSnapshot();
 })();
