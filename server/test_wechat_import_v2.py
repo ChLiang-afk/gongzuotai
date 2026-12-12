@@ -4,8 +4,10 @@ import tempfile
 import threading
 import unittest
 import urllib.error
+import urllib.request
 import zipfile
 from pathlib import Path
+from http.server import ThreadingHTTPServer
 from unittest.mock import Mock, patch
 
 from PIL import Image
@@ -30,6 +32,32 @@ def fixture(source=BODY):
             "article.html": source.encode(), "images/chart.png": buffer.getvalue()}
 
 
+def cover_fixture(size=(1792, 763), color="#163C65", suffix="png"):
+    parts = fixture()
+    metadata = json.loads(parts["manifest.json"])
+    metadata.update(template="2.2", cover={"file": "cover." + suffix})
+    parts["manifest.json"] = json.dumps(metadata, ensure_ascii=False).encode()
+    buffer = io.BytesIO()
+    Image.new("RGB", size, color).save(buffer, "PNG" if suffix == "png" else "JPEG")
+    parts["cover." + suffix] = buffer.getvalue()
+    return parts
+
+
+def zip_bytes(parts):
+    buffer = io.BytesIO()
+    with zipfile.ZipFile(buffer, "w", zipfile.ZIP_DEFLATED) as archive:
+        for name, data in parts.items():
+            archive.writestr(name, data)
+    return buffer.getvalue()
+
+
+def multipart(parts):
+    boundary = "workbench-test-boundary"
+    data = b"".join(f'--{boundary}\r\nContent-Disposition: form-data; name="{name}"\r\n\r\n'.encode() +
+                    content + b"\r\n" for name, content in parts.items()) + f"--{boundary}--\r\n".encode()
+    return data, f"multipart/form-data; boundary={boundary}"
+
+
 class DraftImportTests(unittest.TestCase):
     def setUp(self):
         temporary = tempfile.TemporaryDirectory()
@@ -38,9 +66,11 @@ class DraftImportTests(unittest.TestCase):
         self.jobs = v2.DraftJobs(self.directory / "jobs.sqlite")
         self.upload = Mock(return_value=IMAGE_URL)
         self.submit = Mock(return_value="wechat-draft")
+        self.upload_cover = Mock(return_value="permanent-cover")
 
     def execute(self, parts=None):
-        return v2.execute(parts if parts is not None else fixture(), self.jobs, self.upload, self.submit, app.WeChatError)
+        return v2.execute(parts if parts is not None else fixture(), self.jobs, self.upload, self.submit,
+                          app.WeChatError, upload_cover=self.upload_cover)
 
     def test_template_zip_and_duplicate(self):
         buffer = io.BytesIO()
@@ -132,6 +162,131 @@ class DraftImportTests(unittest.TestCase):
             self.assertTrue(app.gpt_token_matches(new, 2))
             self.assertFalse(app.gpt_token_matches(old, 2))
             self.assertFalse(app.gpt_token_matches(new))
+
+    def test_custom_cover_zip_keeps_format_and_same_id_cannot_replace_cover(self):
+        parts = cover_fixture()
+        result = self.execute(v2.package_files(zip_bytes(parts)))
+        self.assertEqual(result["cover_source"], "custom")
+        title, content = self.submit.call_args.args
+        self.assertEqual(title, TITLE)
+        self.assertNotIn(TITLE, content)
+        for token in ("17px", "#a72a2a", "#163c65", "#f0f4f8", IMAGE_URL[7:], "配文 &lt;校验&gt;"):
+            self.assertIn(token, content.lower())
+        options = self.submit.call_args.kwargs
+        self.assertEqual(options["cover_id"], "permanent-cover")
+        cover = options["cover"]
+        self.assertEqual(cover.data, parts["cover.png"])
+        self.assertEqual(cover.crop(1), "0.287109_0_0.712891_1")
+        self.assertTrue(cover.preview().startswith("data:image/jpeg;base64,"))
+        self.assertTrue(self.execute(cover_fixture())["duplicate"])
+        with self.assertRaisesRegex(v2.ImportErrorV2, "不同的内容"):
+            self.execute(cover_fixture(color="#A72A2A"))
+        self.upload_cover.assert_called_once()
+        self.submit.assert_called_once()
+
+    def test_old_record_fingerprint_is_unchanged_and_no_cover_uses_preset(self):
+        parts = fixture()
+        old = v2.prepare(dict(parts))
+        original = [old.title, v2.Renderer(old.images, {}).article(old.blocks),
+                    [(name, v2.hashlib.sha256(item.data).hexdigest()) for name, item in old.images.items()]]
+        expected = v2.hashlib.sha256(json.dumps(original, ensure_ascii=False).encode()).hexdigest()
+        self.assertEqual(old.digest, expected)
+        run_id, _ = self.jobs.reserve(old.key, expected)
+        self.jobs.set_state(old.key, run_id, "saved", "preexisting-v21-draft")
+        self.assertEqual(self.execute(fixture())["media_id"], "preexisting-v21-draft")
+        meta = json.loads(parts["manifest.json"])
+        meta.update(template="2.2", idempotency_key="new-v22-preset")
+        parts["manifest.json"] = json.dumps(meta).encode()
+        result = self.execute(parts)
+        self.assertEqual(result["cover_source"], "preset")
+        self.assertEqual(self.submit.call_args.kwargs, {})
+        self.upload_cover.assert_not_called()
+
+    def test_missing_or_invalid_cover_never_uploads_or_submits(self):
+        missing = cover_fixture()
+        missing.pop("cover.png")
+        wrong_type = cover_fixture()
+        wrong_type["cover.png"] = cover_fixture(suffix="jpg")["cover.jpg"]
+        for parts in (missing, wrong_type, cover_fixture(size=(900, 900))):
+            with self.subTest(), self.assertRaises(v2.ImportErrorV2) as failure:
+                self.execute(parts)
+            self.assertEqual(failure.exception.payload["stage"], "cover_validation")
+        self.upload.assert_not_called()
+        self.upload_cover.assert_not_called()
+        self.submit.assert_not_called()
+
+    def test_cover_upload_failure_never_creates_draft_then_safe_retry(self):
+        self.upload_cover.side_effect = app.WeChatError(48001, "denied")
+        with self.assertRaises(v2.ImportErrorV2) as failure:
+            self.execute(cover_fixture(suffix="jpg"))
+        self.assertEqual(failure.exception.payload["error"], "cover_upload_failed")
+        self.assertEqual(failure.exception.payload["wechat_code"], 48001)
+        self.submit.assert_not_called()
+        self.upload_cover.side_effect = None
+        self.assertEqual(self.execute(cover_fixture(suffix="jpg"))["cover_source"], "custom")
+        self.submit.assert_called_once()
+
+    def test_wechat_cover_payload_uses_permanent_id_and_both_crops(self):
+        cover = v2.prepare(cover_fixture()).cover
+        with patch.object(app, "THUMB_MEDIA_ID", "preset"), patch.object(app, "access_token", return_value="mock"), \
+             patch.object(app, "wechat_json", return_value={"media_id": "draft"}) as wechat:
+            app.add_draft("test", "<p>body</p>")
+            article = wechat.call_args.args[2]["articles"][0]
+            self.assertEqual(article["thumb_media_id"], "preset")
+            self.assertNotIn("pic_crop_1_1", article)
+            app.add_draft("test", "<p>body</p>", cover_id="cover", cover=cover)
+            article = wechat.call_args.args[2]["articles"][0]
+            self.assertEqual(wechat.call_args.args[0], "/cgi-bin/draft/add")
+            self.assertEqual(article["thumb_media_id"], "cover")
+            for field, target in (("pic_crop_235_1", 2.35), ("pic_crop_1_1", 1)):
+                x1, y1, x2, y2 = map(float, article[field].split("_"))
+                self.assertAlmostEqual(cover.width * (x2 - x1) / (cover.height * (y2 - y1)), target, places=4)
+        with patch.object(app, "upload_image_to_wechat", return_value={"media_id": "new-cover"}) as upload:
+            self.assertEqual(app.upload_draft_cover(cover), "new-cover")
+            upload.assert_called_once_with(cover, "/cgi-bin/material/add_material", "cover", {"type": "image"})
+
+    def test_authenticated_http_preview_commit_and_rest_replay(self):
+        server = ThreadingHTTPServer(("127.0.0.1", 0), app.Handler)
+        threading.Thread(target=server.serve_forever, daemon=True).start()
+        self.addCleanup(server.server_close)
+        self.addCleanup(server.shutdown)
+        origin = {"Origin": app.PUBLIC_ORIGIN}
+        session_a = dict(origin, Cookie="gongzuotai-session=A")
+        session_b = dict(origin, Cookie="gongzuotai-session=B")
+        state_file = self.directory / "auth.json"
+        package = cover_fixture()
+
+        def post(path, body, content_type, headers):
+            request = urllib.request.Request(f"http://127.0.0.1:{server.server_port}/gpt/v2/{path}", data=body,
+                                             headers={"Content-Type": content_type, **headers}, method="POST")
+            try:
+                with urllib.request.urlopen(request, timeout=5) as response:
+                    return response.status, json.load(response)
+            except urllib.error.HTTPError as error:
+                return error.code, json.load(error)
+
+        with patch.object(app, "AUTH_FILE", state_file), patch.object(app, "configured", return_value=True), \
+             patch.object(app, "admin_authorized", side_effect=lambda cookie: cookie in {session_a["Cookie"], session_b["Cookie"]}), \
+             patch.object(app, "upload_article_image", self.upload), patch.object(app, "upload_draft_cover", self.upload_cover), \
+             patch.object(app, "add_draft", self.submit):
+            body, mime = multipart({"package": zip_bytes(package)})
+            self.assertEqual(post("import/preview", body, mime, origin)[0], 401)
+            code, preview = post("import/preview", body, mime, session_a)
+            self.assertEqual(code, 200)
+            self.assertEqual((preview["title"], preview["template"], preview["images"]), (TITLE, "2.2", 1))
+            self.assertEqual(preview["cover"]["width"], 1792)
+            self.submit.assert_not_called()
+            confirmation = json.dumps({"preview_id": preview["preview_id"]}).encode()
+            self.assertEqual(post("import/commit", confirmation, "application/json", session_b)[0], 404)
+            code, saved = post("import/commit", confirmation, "application/json", session_a)
+            self.assertEqual((code, saved["duplicate"], saved["cover_source"]), (200, False, "custom"))
+            api_body, api_type = multipart(package)
+            old = "Bearer " + app.rotate_gpt_token()
+            self.assertEqual(post("drafts", api_body, api_type, {"Authorization": old})[0], 401)
+            new = "Bearer " + app.rotate_gpt_token(2)
+            code, replay = post("drafts", api_body, api_type, {"Authorization": new})
+            self.assertEqual((code, replay["duplicate"], replay["media_id"]), (200, True, saved["media_id"]))
+            self.submit.assert_called_once()
 
 
 if __name__ == "__main__":

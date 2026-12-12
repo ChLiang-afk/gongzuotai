@@ -237,15 +237,18 @@ def validate_article(payload):
     return title.strip(), cleaned
 
 
-def add_draft(title, content):
+def add_draft(title, content, *, cover_id=None, cover=None):
     article = {
         "article_type": "news",
         "title": title,
         "content": content,
-        "thumb_media_id": THUMB_MEDIA_ID,
+        "thumb_media_id": cover_id if cover_id else THUMB_MEDIA_ID,
         "need_open_comment": 0,
         "only_fans_can_comment": 0,
     }
+    if cover_id and cover:
+        article["pic_crop_235_1"] = cover.crop(2.35)
+        article["pic_crop_1_1"] = cover.crop(1)
     for attempt in range(2):
         try:
             result = wechat_json("/cgi-bin/draft/add", access_token(force=attempt > 0), {"articles": [article]})
@@ -259,17 +262,27 @@ def add_draft(title, content):
 
 
 def upload_article_image(image):
+    result = upload_image_to_wechat(image, "/cgi-bin/media/uploadimg", "image")
+    return result.get("url")
+
+
+def upload_draft_cover(image):
+    result = upload_image_to_wechat(image, "/cgi-bin/material/add_material", "cover", {"type": "image"})
+    return result.get("media_id")
+
+
+def upload_image_to_wechat(image, endpoint, purpose, extra_query=None):
     boundary = "gongzuotai-" + secrets.token_hex(20)
-    filename = "image.png" if image.mime == "image/png" else "image.jpg"
+    filename = purpose + (".png" if image.mime == "image/png" else ".jpg")
     body = (
         (f'--{boundary}\r\nContent-Disposition: form-data; name="media"; filename="{filename}"\r\n'
          f"Content-Type: {image.mime}\r\n\r\n").encode("ascii")
         + image.data + f"\r\n--{boundary}--\r\n".encode("ascii")
     )
     for attempt in range(2):
-        query = urllib.parse.urlencode({"access_token": access_token(force=attempt > 0)})
+        query = urllib.parse.urlencode({"access_token": access_token(force=attempt > 0), **(extra_query or {})})
         request = urllib.request.Request(
-            WECHAT_API + "/cgi-bin/media/uploadimg?" + query,
+            WECHAT_API + endpoint + "?" + query,
             data=body, headers={"Content-Type": f"multipart/form-data; boundary={boundary}"}, method="POST",
         )
         with urllib.request.build_opener(NoRedirect).open(request, timeout=10) as response:
@@ -281,9 +294,9 @@ def upload_article_image(image):
             raise ValueError("invalid_upload_response")
         code = result.get("errcode")
         if code in (None, 0):
-            return result.get("url")
+            return result
         if code not in (40001, 40014, 42001) or attempt:
-            raise WeChatError(code, "微信拒绝上传正文图片")
+            raise WeChatError(code, "微信拒绝上传图片")
 
 
 class Handler(BaseHTTPRequestHandler):
@@ -413,10 +426,12 @@ class Handler(BaseHTTPRequestHandler):
         return self.save_draft()
 
     def handle_v2(self):
-        if self.path == "/gpt/v2/drafts":
+        path = self.path
+        if path == "/gpt/v2/drafts":
             if not gpt_token_matches(self.headers.get("Authorization"), 2):
                 return self.send_json(401, {"error": "invalid_token", "message": "需要有效的 v2 图文导入令牌"})
-        elif self.path in ("/gpt/v2/import", "/gpt/v2/token", "/gpt/v2/token/revoke"):
+        elif path in ("/gpt/v2/import", "/gpt/v2/import/preview", "/gpt/v2/import/commit",
+                      "/gpt/v2/token", "/gpt/v2/token/revoke"):
             if self.headers.get("Origin") != PUBLIC_ORIGIN:
                 return self.send_json(403, {"error": "invalid_origin"})
             if not admin_authorized(self.headers.get("Cookie", "")):
@@ -437,19 +452,36 @@ class Handler(BaseHTTPRequestHandler):
         if not _v2_slots.acquire(blocking=False):
             return self.send_json(429, {"error": "import_busy", "message": "已有导入在处理，请用同一防重复标识稍后重试"})
         try:
-            value = self.headers.get("Content-Length", "")
-            if not re.fullmatch(r"[0-9]{1,9}", value) or not 0 < int(value) <= v2.MAX_BODY:
-                raise v2.ImportErrorV2("invalid_size", "上传大小须在 12 MiB 以内", 413)
-            data = self.rfile.read(int(value))
-            if len(data) != int(value):
-                raise v2.invalid("上传内容不完整")
-            parts = v2.read_parts(self.headers.get("Content-Type", ""), data)
-            if self.path.endswith("/import"):
+            if path in ("/gpt/v2/import/preview", "/gpt/v2/import/commit"):
+                session = re.search(r"(?:^|;\s*)gongzuotai-session=([^;]+)", self.headers.get("Cookie", ""))
+                if not session:
+                    return self.send_json(401, {"error": "login_required", "message": "请先登录工作台"})
+                owner = hashlib.sha256(session[1].encode("utf-8")).hexdigest()
+                previews = v2.ImportPreviews(AUTH_FILE.with_name("draft-import-v22-previews.sqlite3"))
+            if path == "/gpt/v2/import/commit":
+                try:
+                    body = self.read_json()
+                except (ValueError, UnicodeError):
+                    raise v2.invalid("提交数据不正确") from None
+                parts = v2.package_files(previews.get(owner, body.get("preview_id") if isinstance(body, dict) else None))
+            else:
+                parts = self.read_v2_parts()
+            if path in ("/gpt/v2/import", "/gpt/v2/import/preview"):
                 if parts.keys() != {"package"}:
                     raise v2.invalid("请选择一个完整图文 ZIP 文件")
-                parts = v2.package_files(parts["package"])
+                package = parts["package"]
+                parts = v2.package_files(package)
+                if path.endswith("/preview"):
+                    article = v2.prepare(parts)
+                    cover = article.cover
+                    cover_data = {"width": cover.width, "height": cover.height, "preview": cover.preview()} if cover else None
+                    return self.send_json(200, {
+                        "preview_id": previews.put(owner, package), "expires_in": previews.ttl,
+                        "title": article.title, "template": article.template, "images": len(article.images),
+                        "cover": cover_data,
+                    })
             result = v2.execute(parts, v2.DraftJobs(AUTH_FILE.with_name("draft-import-v2.sqlite3")),
-                                upload_article_image, add_draft, WeChatError)
+                                upload_article_image, add_draft, WeChatError, upload_cover=upload_draft_cover)
             return self.send_json(200, result)
         except v2.ImportErrorV2 as exc:
             return self.send_json(exc.status, exc.payload)
@@ -457,6 +489,15 @@ class Handler(BaseHTTPRequestHandler):
             return self.send_json(503, {"error": "import_unavailable", "message": "导入服务暂不可用，请用原防重复标识重试"})
         finally:
             _v2_slots.release()
+
+    def read_v2_parts(self):
+        value = self.headers.get("Content-Length", "")
+        if not re.fullmatch(r"[0-9]{1,9}", value) or not 0 < int(value) <= v2.MAX_BODY:
+            raise v2.ImportErrorV2("invalid_size", "上传大小须在 12 MiB 以内", 413)
+        data = self.rfile.read(int(value))
+        if len(data) != int(value):
+            raise v2.invalid("上传内容不完整")
+        return v2.read_parts(self.headers.get("Content-Type", ""), data)
 
     def save_draft(self, gpt=False):
         if not configured():

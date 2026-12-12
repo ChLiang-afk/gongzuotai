@@ -14,13 +14,19 @@
     button{padding:10px 15px;border:1px solid #25664c;border-radius:8px;background:#28654d;color:white;font:inherit;cursor:pointer}
     button.secondary{background:white;color:#20543f} button:disabled{opacity:.55;cursor:default}
     [role=status],[role=alert]{overflow-wrap:anywhere} [data-error=true]{color:#972b2b}
+    #package-summary{margin:12px 0;padding:12px;background:#edf3ee;border-radius:10px}
+    #package-title{font-weight:700;margin:0;overflow-wrap:anywhere}
+    #covers{display:grid;grid-template-columns:minmax(0,2.35fr) minmax(0,1fr);gap:10px;margin-top:10px}
+    #covers[hidden]{display:none} figure{margin:0} figcaption{font-size:13px;color:#496356}
+    #covers img{display:block;width:100%;aspect-ratio:2.35/1;object-fit:cover;object-position:center;border-radius:6px;background:#d6e2db}
+    #covers img.square{aspect-ratio:1}
   </style>
 </head>
 <body>
 <main>
   <a href="./">返回创作工作台</a>
   <h1>GPT 完整图文导入</h1>
-  <p>上传文章和配图，按 V2.1 排版存入公众号草稿箱。</p>
+  <p>上传文章、配图和专属封面，检查后存入公众号草稿箱。</p>
   <p id="connection" role="status">正在检查登录…</p>
   <section id="login" hidden>
     <h2>登录工作台</h2>
@@ -33,11 +39,19 @@
   <div id="tools" hidden>
     <section>
       <h2>上传图文包</h2>
-      <p>ZIP 须包含正文、图片清单和 JPG/PNG 图片。 <a href="wechat-import-guide.md">图文包格式示例</a></p>
+      <p>选择 ZIP 后可检查标题、图片和封面，再保存到公众号草稿箱。 <a href="wechat-import-guide-v22.md">图文包格式示例</a></p>
       <form id="import-form">
         <label for="package">图文 ZIP 文件</label>
-        <input id="package" type="file" accept=".zip,application/zip" required>
-        <div><button type="submit">存入公众号草稿箱</button></div>
+        <input id="package" type="file" accept=".zip,application/zip">
+        <div id="package-summary" hidden>
+          <p id="package-title"></p>
+          <p id="package-details"></p>
+          <div id="covers" hidden>
+            <figure><img id="wide-cover" alt="横版封面"><figcaption>2.35:1 横版预览</figcaption></figure>
+            <figure><img id="square-cover" class="square" alt="居中裁切后的方形封面"><figcaption>1:1 裁切预览</figcaption></figure>
+          </div>
+        </div>
+        <div><button id="import-submit" type="submit" disabled>存入公众号草稿箱</button></div>
       </form>
       <p id="import-result" role="status"></p>
     </section>
@@ -61,6 +75,8 @@
 const get = id => document.getElementById(id);
 const root = "api/wechat/";
 let tokenActive = false;
+let previewId = "";
+let fileSelection = 0;
 function status(id, text, error = false) {
   get(id).textContent = text;
   get(id).dataset.error = error;
@@ -73,6 +89,7 @@ async function request(path, options = {}) {
     const details = [];
     if (data.image_id) details.push("图片 " + data.image_id);
     if (data.image_ids) details.push("图片 " + data.image_ids.join("、"));
+    if (data.stage === "cover_validation" || data.stage === "cover_upload") details.push("专属封面");
     if (data.wechat_code) details.push("微信错误码 " + data.wechat_code);
     if (data.request_id) details.push("请求编号 " + data.request_id);
     const error = new Error((data.message || "请求失败（HTTP " + response.status + "）") +
@@ -94,6 +111,7 @@ async function refresh() {
     get("login").hidden = data.authorized || !data.login_ready;
     get("tools").hidden = !data.authorized;
     if (!data.authorized) {
+      resetPreview();
       get("token").value = "";
       get("token-result").hidden = true;
       status("connection", data.login_ready ? "请先登录工作台。" : "请先在工作台设置登录密码。");
@@ -117,26 +135,70 @@ get("login-form").addEventListener("submit", async event => {
   } catch (error) { status("connection", error.message, true); }
   finally { button.disabled = false; }
 });
-get("import-form").addEventListener("submit", async event => {
-  event.preventDefault();
+function resetPreview() {
+  previewId = "";
+  get("import-submit").disabled = true;
+  get("package-summary").hidden = true;
+  get("covers").hidden = true;
+  get("wide-cover").removeAttribute("src");
+  get("square-cover").removeAttribute("src");
+}
+get("package").addEventListener("change", async () => {
+  const selection = ++fileSelection;
+  resetPreview();
   const file = get("package").files[0];
-  const button = event.submitter;
-  if (!file || file.size > 12 * 1024 * 1024 - 4096) {
+  if (!file) { status("import-result", ""); return; }
+  if (file.size > 12 * 1024 * 1024 - 4096) {
     status("import-result", "请选择小于 12 MiB 的 ZIP 文件。", true);
     return;
   }
   const body = new FormData();
   body.append("package", file);
-  button.disabled = true;
-  status("import-result", "正在上传图片并保存草稿…");
+  status("import-result", "正在检查图文包…");
   try {
-    const result = await request("gpt/v2/import", {method: "POST", body});
+    const info = await request("gpt/v2/import/preview", {method: "POST", body});
+    if (selection !== fileSelection) return;
+    previewId = info.preview_id;
+    get("package-title").textContent = info.title;
+    const cover = info.cover;
+    get("package-details").textContent = "V" + info.template + " · 正文配图 " + info.images + " 张 · " +
+      (cover ? "专属封面 " + cover.width + "×" + cover.height : "使用预设封面");
+    if (cover && /^data:image\/jpeg;base64,[A-Za-z0-9+/]+=*$/.test(cover.preview)) {
+      get("wide-cover").src = get("square-cover").src = cover.preview;
+      get("covers").hidden = false;
+    }
+    get("package-summary").hidden = false;
+    get("import-submit").disabled = false;
+    status("import-result", "校验通过，可以存入草稿箱。");
+  } catch (error) {
+    if (selection !== fileSelection) return;
+    status("import-result", error.message, true);
+    get("package").value = "";
+    if (error.status === 401) await refresh();
+  }
+});
+get("import-form").addEventListener("submit", async event => {
+  event.preventDefault();
+  if (!previewId || get("import-submit").disabled) return;
+  get("import-submit").disabled = get("package").disabled = true;
+  status("import-result", "正在上传微信素材并保存草稿…");
+  try {
+    const result = await request("gpt/v2/import/commit", {
+      method: "POST", headers: {"Content-Type": "application/json"},
+      body: JSON.stringify({preview_id: previewId})
+    });
     status("import-result", (result.duplicate ? "该图文包已导入。" : "已存入公众号草稿箱。") +
       "图片 " + result.images + " 张。草稿编号 " + result.media_id);
+    previewId = "";
   } catch (error) {
     status("import-result", error.message, true);
+    if (error.status === 404) resetPreview();
     if (error.status === 401) await refresh();
-  } finally { button.disabled = false; }
+  } finally {
+    get("package").disabled = false;
+    if (!previewId) get("package").value = "";
+    get("import-submit").disabled = !previewId;
+  }
 });
 async function changeToken(revoke) {
   if ((revoke || tokenActive) && !confirm("旧 v2 令牌将立即失效，继续吗？")) return;

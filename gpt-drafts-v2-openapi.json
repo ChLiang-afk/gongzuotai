@@ -2,8 +2,8 @@
   "openapi": "3.1.0",
   "info": {
     "title": "居间好帮手 · 完整图文草稿",
-    "version": "2.1.0",
-    "description": "导入 HTML 和图片为微信公众号草稿。需要支持 multipart 文件上传的客户端。"
+    "version": "2.2.0",
+    "description": "导入 HTML、正文配图和可选专属封面为微信公众号草稿。需要支持 multipart 文件上传的客户端。原有 v2 路径、令牌和 V2.1 请求兼容。"
   },
   "servers": [
     {
@@ -43,12 +43,12 @@
                   "manifest.json": {
                     "type": "string",
                     "format": "binary",
-                    "description": "UTF-8 JSON，包含 title、template（2.1）、idempotency_key、images。图片项包含 id、file、description、caption。"
+                    "description": "UTF-8 JSON，包含 title、template（2.1 或 2.2）、idempotency_key、images。图片项包含 id、file、description、caption。可选 cover 对象，其 file 为 cover.jpg、cover.jpeg 或 cover.png。"
                   },
                   "article.html": {
                     "type": "string",
                     "format": "binary",
-                    "description": "UTF-8 HTML，图片位置为独占一段的 {{image:图片ID}}。"
+                    "description": "UTF-8 HTML，图片位置为独占一段的 {{image:图片ID}}。封面由清单单独指定，不放正文。"
                   }
                 },
                 "patternProperties": {
@@ -56,6 +56,11 @@
                     "type": "string",
                     "format": "binary",
                     "description": "每张小于 1 MB 的 JPG 或 PNG 文件，字段名与清单中的 file 一致。"
+                  },
+                  "^cover\\.(jpg|jpeg|png)$": {
+                    "type": "string",
+                    "format": "binary",
+                    "description": "最多一个，字段名与 cover.file 一致。静态 JPG 或 PNG，小于 2 MB，比例接近 2.35:1。推荐 1792×763。"
                   }
                 },
                 "additionalProperties": false
@@ -92,6 +97,11 @@
                     },
                     "images": {
                       "type": "integer"
+                    },
+                    "cover_source": {
+                      "type": "string",
+                      "enum": ["custom", "preset"],
+                      "description": "V2.2 或有专属封面的请求返回此字段。"
                     }
                   }
                 }
@@ -114,7 +124,7 @@
             "description": "接口繁忙"
           },
           "502": {
-            "description": "微信图片上传、草稿创建或回执异常"
+            "description": "微信正文图片或封面上传失败、草稿创建失败或回执异常。封面失败不会创建草稿。"
           }
         }
       }

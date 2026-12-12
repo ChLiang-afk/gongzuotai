@@ -1,6 +1,7 @@
 """Validated, idempotent full-article imports for the WeChat draft bridge."""
 
 import hashlib
+import base64
 import html
 import io
 import json
@@ -8,8 +9,10 @@ import logging
 import re
 import secrets
 import sqlite3
+import time
 import urllib.parse
 import zipfile
+import zlib
 from contextlib import closing
 from dataclasses import dataclass, field
 from email import policy
@@ -18,7 +21,9 @@ from html.parser import HTMLParser
 
 MAX_BODY = 12 * 1024 * 1024
 MAX_IMAGE = 999_999
+MAX_COVER = 1_999_999
 MAX_HTML = 120_000
+COVER_FILES = {"cover.jpg", "cover.jpeg", "cover.png"}
 IMAGE_ID = re.compile(r"[A-Za-z0-9_-]{1,40}")
 PLACEHOLDER = re.compile(r"\{\{image:([A-Za-z0-9_-]{1,40})\}\}")
 IMAGE_NAME = re.compile(r"images/([A-Za-z0-9_.-]{1,80})\.(jpg|jpeg|png)", re.I)
@@ -249,14 +254,54 @@ class ArticleImage:
     data: bytes
 
 
-def validate_image(filename, data, image_id):
+@dataclass
+class Cover:
+    filename: str
+    mime: str
+    data: bytes
+    width: int
+    height: int
+
+    def crop(self, ratio):
+        fraction_x = min(1, self.height * ratio / self.width)
+        fraction_y = min(1, self.width / (self.height * ratio))
+        coordinates = ((1 - fraction_x) / 2, (1 - fraction_y) / 2,
+                       (1 + fraction_x) / 2, (1 + fraction_y) / 2)
+        return "_".join(f"{value:.6f}".rstrip("0").rstrip(".") for value in coordinates)
+
+    def preview(self):
+        from PIL import Image
+        with Image.open(io.BytesIO(self.data)) as image:
+            image.thumbnail((900, 420))
+            output = io.BytesIO()
+            if "A" in image.getbands() or "transparency" in image.info:
+                background = Image.new("RGB", image.size, "white")
+                rgba = image.convert("RGBA")
+                background.paste(rgba, mask=rgba.getchannel("A"))
+                image = background
+            image.convert("RGB").save(output, "JPEG", quality=90)
+        return "data:image/jpeg;base64," + base64.b64encode(output.getvalue()).decode("ascii")
+
+
+@dataclass
+class PreparedArticle:
+    title: str
+    key: str
+    blocks: list
+    images: dict
+    digest: str
+    template: str
+    cover: Cover | None = None
+
+
+def inspect_image(filename, data, image_id, *, cover=False):
     from PIL import Image, UnidentifiedImageError
 
     def error(message):
-        return invalid(message, image_id=image_id, stage="image_validation")
+        return invalid(message, image_id=image_id, stage="cover_validation" if cover else "image_validation")
 
-    if not 0 < len(data) <= MAX_IMAGE:
-        raise error("正文图片须小于 1 MB")
+    if not 0 < len(data) <= (MAX_COVER if cover else MAX_IMAGE):
+        raise error("专属封面须小于 2 MB" if cover else "正文图片须小于 1 MB")
     expected = "PNG" if filename.lower().endswith(".png") else "JPEG"
     try:
         with Image.open(io.BytesIO(data), formats=["PNG", "JPEG"]) as picture:
@@ -267,9 +312,30 @@ def validate_image(filename, data, image_id):
             picture.verify()
         with Image.open(io.BytesIO(data), formats=["PNG", "JPEG"]) as picture:
             picture.load()
+            width, height = picture.size
+            orientation = picture.getexif().get(274, 1) if cover else 1
     except (OSError, SyntaxError, ValueError, UnidentifiedImageError, Image.DecompressionBombError):
         raise error("图片内容损坏或格式不正确") from None
-    return "image/png" if expected == "PNG" else "image/jpeg"
+    mime = "image/png" if expected == "PNG" else "image/jpeg"
+    if not cover:
+        return mime
+    if orientation != 1:
+        # Crop coordinates must refer to the uploaded raster, independently of EXIF display behavior.
+        from PIL import ImageOps
+        with Image.open(io.BytesIO(data)) as picture:
+            picture = ImageOps.exif_transpose(picture)
+            width, height = picture.size
+            output = io.BytesIO()
+            if expected == "JPEG":
+                picture.convert("RGB").save(output, "JPEG", quality=95, subsampling=0, icc_profile=picture.info.get("icc_profile"))
+            else:
+                picture.save(output, "PNG", icc_profile=picture.info.get("icc_profile"))
+            data = output.getvalue()
+        if len(data) > MAX_COVER:
+            raise error("封面方向校正后超过 2 MB，请先在本地导出为横版 JPG")
+    if width < 900 or height < 380 or abs(width / height / 2.35 - 1) > 0.02:
+        raise error("封面须接近 2.35:1（容差 2%），至少 900×380 像素，推荐 1792×763")
+    return Cover(filename, mime, data, width, height)
 
 
 def read_parts(content_type, data):
@@ -282,7 +348,7 @@ def read_parts(content_type, data):
         raise invalid("文件上传格式不完整")
     parts = {}
     for part in parsed.iter_parts():
-        if len(parts) >= 12 or part.defects or part.is_multipart() or part.get_content_disposition() != "form-data":
+        if len(parts) >= 13 or part.defects or part.is_multipart() or part.get_content_disposition() != "form-data":
             raise invalid("上传字段数量过多或格式不正确")
         name = part.get_param("name", header="content-disposition")
         if not name or name in parts:
@@ -297,16 +363,22 @@ def package_files(data):
     try:
         with zipfile.ZipFile(io.BytesIO(data)) as archive:
             members = archive.infolist()
-            if len(members) > 13 or sum(item.file_size for item in members) > MAX_BODY:
+            if len(members) > 14 or sum(item.file_size for item in members) > MAX_BODY:
                 raise invalid("ZIP 内文件太多或解压后过大")
+            if len({member.filename for member in members}) != len(members):
+                raise invalid("ZIP 内不能包含重复名称")
             result = {}
             for member in members:
                 name = member.filename
                 if member.is_dir() and name == "images/":
                     continue
-                if (name not in {"manifest.json", "article.html"} and not IMAGE_NAME.fullmatch(name)) or name in result:
-                    raise invalid("ZIP 只接受 manifest.json、article.html 和 images 目录中的图片，名称不能重复")
+                if (name not in {"manifest.json", "article.html"} | COVER_FILES and not IMAGE_NAME.fullmatch(name)) or name in result:
+                    raise invalid("ZIP 只接受清单、HTML、根目录封面和 images 图片，名称不能重复")
+                if (member.external_attr >> 16) & 0o170000 == 0o120000:
+                    raise invalid("ZIP 内不允许符号链接")
                 limit = 32_768 if name == "manifest.json" else MAX_HTML if name == "article.html" else MAX_IMAGE
+                if name in COVER_FILES:
+                    limit = MAX_COVER
                 if member.file_size > limit or member.flag_bits & 1:
                     raise invalid("ZIP 内有超限或加密的文件")
                 with archive.open(member) as item:
@@ -314,7 +386,7 @@ def package_files(data):
                 if len(result[name]) > limit:
                     raise invalid("ZIP 内文件超限")
             return result
-    except (zipfile.BadZipFile, OSError, NotImplementedError, RuntimeError, EOFError):
+    except (zipfile.BadZipFile, zlib.error, OSError, NotImplementedError, RuntimeError, EOFError):
         raise invalid("ZIP 无法读取，请使用未加密的标准 ZIP") from None
 
 
@@ -334,8 +406,9 @@ def prepare(parts):
     if not isinstance(title, str) or not 1 <= len(title.strip()) <= 32 or any(ord(ch) < 32 for ch in title.strip()):
         raise invalid("公众号标题须为 1–32 个字符")
     title = title.strip()
-    if metadata.get("template") != "2.1":
-        raise invalid("模板编号须为 2.1")
+    template = metadata.get("template")
+    if template not in ("2.1", "2.2"):
+        raise invalid("模板编号须为 2.1 或 2.2")
     if not isinstance(key, str) or not IDEMPOTENCY_KEY.fullmatch(key):
         raise invalid("防重复标识须为 8–128 位字母、数字、点、横线或下划线")
     listing = metadata.get("images")
@@ -356,16 +429,29 @@ def prepare(parts):
         if filename not in parts:
             raise invalid("图片文件缺失或被重复使用", image_id=image_id)
         data = parts.pop(filename)
-        mime = validate_image(filename, data, image_id)
+        mime = inspect_image(filename, data, image_id)
         images[image_id] = ArticleImage(filename, description, caption, mime, data)
+    cover = None
+    if "cover" in metadata:
+        value = metadata["cover"]
+        filename = value.get("file") if isinstance(value, dict) else None
+        if not isinstance(filename, str) or filename not in COVER_FILES:
+            raise invalid("cover.file 须为根目录的 cover.jpg、cover.jpeg 或 cover.png", stage="cover_validation")
+        if filename not in parts:
+            raise invalid("清单中的封面文件缺失", stage="cover_validation")
+        cover_data = parts.pop(filename)
+        cover = inspect_image(filename, cover_data, "cover", cover=True)
     if parts:
         raise invalid("上传中含有未在清单登记的文件")
     blocks = parse_article(source, title)
     canonical = Renderer(images, {}).article(blocks)
-    digest = hashlib.sha256(json.dumps([title, canonical, sorted(
+    fingerprint = [title, canonical, sorted(
         (name, hashlib.sha256(item.data).hexdigest()) for name, item in images.items()
-    )], ensure_ascii=False).encode()).hexdigest()
-    return title, key, blocks, images, digest
+    )]
+    if cover:
+        fingerprint.append({"cover": hashlib.sha256(cover_data).hexdigest()})
+    digest = hashlib.sha256(json.dumps(fingerprint, ensure_ascii=False).encode()).hexdigest()
+    return PreparedArticle(title, key, blocks, images, digest, template, cover)
 
 
 class DraftJobs:
@@ -400,6 +486,45 @@ class DraftJobs:
                        (state, media_id, key, run_id))
 
 
+class ImportPreviews:
+    """Short-lived validated ZIPs, scoped to the workbench login that uploaded them."""
+
+    ttl = 20 * 60
+
+    def __init__(self, database):
+        self.database = database
+
+    def put(self, owner, package):
+        identifier = secrets.token_urlsafe(24)
+        expires = int(time.time()) + self.ttl
+        with closing(sqlite3.connect(self.database, timeout=5)) as db, db:
+            db.execute("PRAGMA secure_delete=ON")
+            db.execute("""CREATE TABLE IF NOT EXISTS import_previews (
+                identifier TEXT PRIMARY KEY, owner TEXT NOT NULL, expires INTEGER NOT NULL, package BLOB NOT NULL)""")
+            db.execute("BEGIN IMMEDIATE")
+            db.execute("DELETE FROM import_previews WHERE expires <= ?", (int(time.time()),))
+            count, total = db.execute("SELECT COUNT(*),coalesce(SUM(length(package)),0) FROM import_previews").fetchone()
+            if count >= 32 or total + len(package) > 40 * 1024 * 1024:
+                raise ImportErrorV2("preview_busy", "预览空间暂满，请稍后再试", 429)
+            db.execute("INSERT INTO import_previews VALUES (?, ?, ?, ?)", (identifier, owner, expires, package))
+        return identifier
+
+    def get(self, owner, identifier):
+        if not isinstance(identifier, str) or not re.fullmatch(r"[A-Za-z0-9_-]{32}", identifier):
+            raise invalid("预览编号无效")
+        if not self.database.is_file():
+            raise ImportErrorV2("preview_expired", "预览已过期，请重新选择原 ZIP", 404)
+        with closing(sqlite3.connect(self.database, timeout=5)) as db, db:
+            db.execute("PRAGMA secure_delete=ON")
+            now = int(time.time())
+            db.execute("DELETE FROM import_previews WHERE expires <= ?", (now,))
+            row = db.execute("SELECT package FROM import_previews WHERE identifier=? AND owner=?",
+                             (identifier, owner)).fetchone()
+        if row is None:
+            raise ImportErrorV2("preview_expired", "预览已过期或登录已切换，请重新选择原 ZIP", 404)
+        return row[0]
+
+
 def safe_image_url(value):
     if not isinstance(value, str) or len(value) > 1024:
         return None
@@ -418,11 +543,16 @@ def wechat_reason(code):
     }.get(code, "")
 
 
-def execute(parts, jobs, upload, submit, known_rejection):
-    title, key, blocks, images, digest = prepare(parts)
+def execute(parts, jobs, upload, submit, known_rejection, upload_cover=None):
+    draft = prepare(parts)
+    title, key, blocks, images, digest = draft.title, draft.key, draft.blocks, draft.images, draft.digest
+    cover_result = {}
+    if draft.template == "2.2" or draft.cover:
+        cover_result["cover_source"] = "custom" if draft.cover else "preset"
     request_id, saved = jobs.reserve(key, digest)
     if saved:
-        return {"status": "saved", "media_id": saved, "request_id": request_id, "duplicate": True, "images": len(images)}
+        return {"status": "saved", "media_id": saved, "request_id": request_id, "duplicate": True,
+                "images": len(images), **cover_result}
     urls = {}
     try:
         for image_id, image in images.items():
@@ -440,12 +570,29 @@ def execute(parts, jobs, upload, submit, known_rejection):
                                     stage="image_upload", image_id=image_id, wechat_code=code,
                                     request_id=request_id) from None
         content = Renderer(images, urls).article(blocks)
+        cover_id = None
+        if draft.cover:
+            try:
+                cover_id = upload_cover(draft.cover) if upload_cover else None
+                if not isinstance(cover_id, str) or not cover_id:
+                    raise ValueError("missing_cover_media_id")
+            except (known_rejection, OSError, ValueError) as exc:
+                LOGGER.warning("request=%s stage=cover_upload", request_id)
+                code = exc.code if isinstance(exc, known_rejection) else None
+                reason = wechat_reason(code) if isinstance(code, int) else ""
+                if not reason:
+                    reason = "微信未返回有效封面素材编号" if isinstance(exc, ValueError) else "微信封面素材接口请求失败"
+                raise ImportErrorV2("cover_upload_failed", reason + "，未创建草稿", 502,
+                                    stage="cover_upload", wechat_code=code, request_id=request_id) from None
     except ImportErrorV2:
         jobs.set_state(key, request_id, "retryable")
         raise
     jobs.set_state(key, request_id, "submitting")
     try:
-        media_id = submit(title, content)
+        if draft.cover:
+            media_id = submit(title, content, cover_id=cover_id, cover=draft.cover)
+        else:
+            media_id = submit(title, content)
         if not isinstance(media_id, str) or not media_id:
             raise ValueError("missing_media_id")
     except (known_rejection, OSError, ValueError) as exc:
@@ -460,4 +607,5 @@ def execute(parts, jobs, upload, submit, known_rejection):
                             stage="draft_add", request_id=request_id) from None
     jobs.set_state(key, request_id, "saved", media_id)
     LOGGER.info("request=%s stage=saved", request_id)
-    return {"status": "saved", "media_id": media_id, "request_id": request_id, "duplicate": False, "images": len(images)}
+    return {"status": "saved", "media_id": media_id, "request_id": request_id, "duplicate": False,
+            "images": len(images), **cover_result}
