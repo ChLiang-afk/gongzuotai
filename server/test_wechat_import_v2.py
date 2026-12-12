@@ -282,7 +282,8 @@ class DraftImportTests(unittest.TestCase):
             self.assertEqual((code, saved["duplicate"], saved["cover_source"]), (200, False, "custom"))
             api_body, api_type = multipart(package)
             old = "Bearer " + app.rotate_gpt_token()
-            self.assertEqual(post("drafts", api_body, api_type, {"Authorization": old})[0], 401)
+            # Authentication rejects the request before reading a file body.
+            self.assertEqual(post("drafts", b"", api_type, {"Authorization": old})[0], 401)
             new = "Bearer " + app.rotate_gpt_token(2)
             code, replay = post("drafts", api_body, api_type, {"Authorization": new})
             self.assertEqual((code, replay["duplicate"], replay["media_id"]), (200, True, saved["media_id"]))
