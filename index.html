@@ -463,24 +463,6 @@
       .hh-dot { color: #8FBC94; }
       .hh-sub { position: relative; margin: 0 0 12px; font-size: 13.5px; color: var(--muted); }
       .home-head .btn.primary { position: relative; min-height: 36px; padding: 7px 16px; font-size: 13.5px; border-radius: 10px; }
-      /* ---------- 首页常用工具 ---------- */
-      .big-cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-bottom: 14px; }
-      .big-card {
-        position: relative; overflow: hidden; text-align: left; font: inherit; cursor: pointer;
-        background: var(--card); border: 1px solid var(--line-soft); border-radius: 14px;
-        box-shadow: var(--shadow); padding: 15px 16px; color: var(--ink);
-        display: flex; flex-direction: column; min-height: 92px;
-      }
-      .big-card:hover { border-color: var(--accent); }
-      .big-card.bc-tall, .big-card.bc-wide { aspect-ratio: auto; min-height: 92px; padding-bottom: 15px; }
-      .big-card h3 { margin: 0 28px 4px 0; font-size: 15.5px; font-weight: 800; }
-      .big-card p { margin: 0; font-size: 12.5px; color: var(--muted); line-height: 1.45; }
-      .bc-arrow {
-        position: absolute; right: 12px; top: 12px; width: 26px; height: 26px; border-radius: 50%;
-        border: 1px solid var(--line); background: var(--bg-soft); color: var(--accent);
-        display: grid; place-items: center; font-size: 13px; font-weight: 700;
-      }
-      .big-card:hover .bc-arrow { background: var(--accent); border-color: var(--accent); color: #fff; }
       /* ---------- 入群弹窗 ---------- */
       .modal-backdrop {
         position: fixed; inset: 0; z-index: 90; display: grid; place-items: center;
@@ -541,11 +523,7 @@
         .bottom-nav { display: none !important; }
         .main { max-width: 1090px; margin: 0; padding: 16px 4px 64px; }
       }
-      @media (max-width: 1020px) {
-        .big-cards { grid-template-columns: 1fr 1fr; gap: 12px; }
-      }
       @media (max-width: 640px) {
-        .big-cards { grid-template-columns: 1fr; }
         .hh-ellipse { width: 240px; height: 100px; right: -20px; }
       }
       /* ===== 视觉升级 v2：纸面层级 + 精致卡片 + 热点易读化 ===== */
@@ -560,11 +538,11 @@
         }
       }
       /* 卡片统一双层阴影与轻抬升 */
-      .tool-card, .big-card, .topic-card, .editor-card, .hot-group, .draft-item, .title-item { box-shadow: var(--shadow-card); }
-      .tool-card, .big-card, .topic-card, .title-item, .draft-item {
+      .tool-card, .topic-card, .editor-card, .hot-group, .draft-item, .title-item { box-shadow: var(--shadow-card); }
+      .tool-card, .topic-card, .title-item, .draft-item {
         transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease;
       }
-      .tool-card:hover, .big-card:hover, .topic-card:hover, .title-item:hover {
+      .tool-card:hover, .topic-card:hover, .title-item:hover {
         transform: translateY(-2px); box-shadow: var(--shadow-lift); border-color: var(--accent);
       }
       .draft-item:hover { border-color: var(--accent); }
@@ -596,15 +574,6 @@
         font-size: 20px; line-height: 1.15; color: var(--ink); font-variant-numeric: tabular-nums;
       }
       .hh-stat span { font-size: 12px; color: var(--muted); }
-      /* ---------- 更多工具快捷行 ---------- */
-      .quick-row { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; margin: 0 0 14px; }
-      .quick-label { font-size: 13px; font-weight: 700; color: var(--muted); margin-right: 4px; }
-      .quick-chip {
-        border: 1px solid var(--line); background: var(--card); color: var(--ink-2);
-        border-radius: 999px; padding: 7px 15px; font: inherit; font-size: 13.5px; font-weight: 600; cursor: pointer;
-        transition: border-color .15s ease, color .15s ease, background .15s ease;
-      }
-      .quick-chip:hover { border-color: var(--accent); color: var(--accent); background: var(--accent-ghost); }
       /* ---------- 今日双栏：每日一题 + 热点速览 ---------- */
       .today-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px; margin-bottom: 10px; align-items: start; }
       .today-panel {
@@ -814,31 +783,6 @@
               <div class="hh-stat"><b id="stat-topic">—</b><span>条选题存货</span></div>
               <div class="hh-stat"><b id="stat-src">—</b><span>个热点来源</span></div>
             </div>
-          </div>
-
-          <div class="big-cards">
-            <button class="big-card bc-tall" data-goto="write" type="button">
-              <h3>公众号写作台</h3>
-              <p>粘贴已有文章或手动编辑，保存草稿。</p>
-              <span class="bc-arrow" aria-hidden="true">↗</span>
-            </button>
-            <button class="big-card bc-tall" data-goto="cards" type="button">
-              <h3>图卡制作</h3>
-              <p>长文自动拆卡，或用短文案逐行生成。</p>
-              <span class="bc-arrow" aria-hidden="true">↗</span>
-            </button>
-            <button class="big-card bc-wide" data-goto="topics" type="button">
-              <h3>选题灵感库</h3>
-              <p>看今日推荐、按业务分类找题，或随机抽一题。</p>
-              <span class="bc-arrow" aria-hidden="true">↗</span>
-            </button>
-          </div>
-
-          <div class="quick-row" aria-label="更多工具">
-            <span class="quick-label">更多工具</span>
-            <button class="quick-chip" data-goto="titles" type="button">标题工坊 ↗</button>
-            <button class="quick-chip" data-goto="lowfan" data-mode="articles" type="button">低粉爆文与爆图 ↗</button>
-            <button class="quick-chip" data-goto="mine" type="button">本地草稿与收藏 ↗</button>
           </div>
 
           <div class="today-grid">
