@@ -1,28 +1,5 @@
 [
   {
-    "timestamp": "2026-12-12 20:50",
-    "pinned": [],
-    "fin": [
-      {
-        "name": "新浪财经",
-        "rank": "7×24快讯",
-        "color": "#f26522",
-        "live": true,
-        "fin": true,
-        "updated": "2026-12-12 19:50",
-        "source_updated": null,
-        "stale": true,
-        "items": [
-          {
-            "t": "安心支付被央行注销支付牌照",
-            "c": "信贷政策",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-12/doc-inkcwkwc2868114.shtml"
-          }
-        ]
-      }
-    ]
-  },
-  {
     "timestamp": "2026-12-12 21:20",
     "pinned": [],
     "fin": [
@@ -40,6 +17,34 @@
             "t": "美联储巴尔金警告明年第一季度通胀可能出现反复",
             "c": "监管处罚",
             "u": "https://finance.sina.com.cn/7x24/2026-12-12/doc-inkcwvni5683701.shtml"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "timestamp": "2026-12-12 21:50",
+    "pinned": [],
+    "fin": [
+      {
+        "name": "新浪财经",
+        "rank": "7×24快讯",
+        "color": "#f26522",
+        "live": true,
+        "fin": true,
+        "updated": "2026-12-12 21:50",
+        "source_updated": null,
+        "stale": false,
+        "items": [
+          {
+            "t": "美国副总统万斯据悉将在“商业圆桌会议”上警告反人工智能的“革命”",
+            "c": "监管处罚",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-12/doc-inkcwvmx2742602.shtml"
+          },
+          {
+            "t": "美联储巴尔金警告明年第一季度通胀可能出现反复",
+            "c": "监管处罚",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-12/doc-inkcwvna5187964.shtml"
           }
         ]
       }
