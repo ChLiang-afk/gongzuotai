@@ -127,10 +127,12 @@
     });
 
     matches.sort(function (a, b) {
-      if (sortBy === "published_at") return String(b.published_at || "").localeCompare(String(a.published_at || ""));
-      if (sortBy === "read_count") return (b._reads || 0) - (a._reads || 0);
-      if (sortBy === "surgeRatio") return (b._surgeRatio || 0) - (a._surgeRatio || 0);
-      return (b._hotScore || 0) - (a._hotScore || 0) || String(b.published_at || "").localeCompare(String(a.published_at || ""));
+      var newest = String(b.published_at || "").localeCompare(String(a.published_at || ""));
+      if (sortBy === "published_at") return newest;
+      var field = { read_count: "_reads", surgeRatio: "_surgeRatio" }[sortBy] || "_hotScore";
+      var left = Number.isFinite(a[field]) ? a[field] : -1;
+      var right = Number.isFinite(b[field]) ? b[field] : -1;
+      return right - left || newest || a.title.localeCompare(b.title, "zh-CN");
     });
 
     if (!matches.length) {

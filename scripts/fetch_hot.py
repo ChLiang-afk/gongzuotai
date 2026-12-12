@@ -14,6 +14,19 @@ except ImportError:
     sys.exit(1)
 
 CST = timezone(timedelta(hours=8))
+DISABLED_PLATFORMS = {"虎扑", "快手"}
+MAX_SNAPSHOT_AGE = timedelta(hours=24)
+
+
+def usable_snapshot(group, now=None):
+    if group.get("name") in DISABLED_PLATFORMS or not group.get("items"):
+        return False
+    try:
+        updated = datetime.strptime(group.get("source_updated") or group["updated"], "%Y-%m-%d %H:%M").replace(tzinfo=CST)
+    except (KeyError, TypeError, ValueError):
+        return False
+    age = (now or datetime.now(CST)) - updated
+    return timedelta(minutes=-5) <= age <= MAX_SNAPSHOT_AGE
 
 class MappingHistoryStore:
     def __init__(self, filepath="data/history_state.json"):
@@ -248,14 +261,15 @@ def fetch_tunbang_platform(name, rank, color, url):
             "color": color,
             "live": True,
             "stale": stale,
-            "updated": source_updated if stale else now_str,
+            "updated": source_updated or now_str,
+            "checked_at": now_str,
             "source_updated": source_updated,
             "items": items
         }
     return None
 
 def fetch_tunbang(old_by_name=None):
-    # Order / rank / color aligned to the live page (2026-11-15 08:00 version)
+    # Keep platform order stable across refreshes.
     platforms_def = [
         ("微博", "热搜", "#c0452f", "https://www.tunbang.com/hot/weibo/"),
         ("知乎", "热榜", "#1772d6", "https://www.tunbang.com/hot/zhihu/"),
@@ -264,26 +278,23 @@ def fetch_tunbang(old_by_name=None):
         ("百度", "热搜", "#315efb", "https://www.tunbang.com/hot/baidu/"),
         ("哔哩哔哩", "热门", "#e56a9a", "https://www.tunbang.com/hot/bilibili/"),
         ("豆瓣", "热议", "#4a9e4d", "https://www.tunbang.com/hot/douban-group/"),
-        ("虎扑", "热帖", "#b03a2e", "https://www.tunbang.com/hot/hupu/"),
-        ("快手", "热议", "#e07b24", "https://www.tunbang.com/hot/kuaishou/"),
     ]
     
     results = []
     for p in platforms_def:
         direct_fetch = DIRECT_PLATFORM_FETCHERS.get(p[0])
         data = direct_fetch() if direct_fetch else None
-        if data:
+        if data and usable_snapshot(data):
             results.append(data)
             continue
 
         data = fetch_tunbang_platform(*p)
-        if data:
+        if data and usable_snapshot(data):
             if data.get("stale"):
                 print(f"Warning: {p[0]} source snapshot is stale since {data.get('source_updated')}")
             results.append(data)
-        elif old_by_name and p[0] in old_by_name:
-            # Fetch failed: keep the previous round's group instead of
-            # writing an empty one, so the page never shows an empty card.
+        elif old_by_name and p[0] in old_by_name and usable_snapshot(old_by_name[p[0]]):
+            # Keep only recent fallback data, with its original timestamp.
             print(f"Warning: {p[0]} fetch failed, keeping previous round")
             fallback = dict(old_by_name[p[0]])
             fallback["stale"] = True
@@ -360,44 +371,27 @@ def fetch_fin_sina(seen):
         return None
 
 def fetch_fin_tunbang(url, seen):
-    try:
-        r = requests.get(url, headers={"User-Agent": "Mozilla/5.0"}, timeout=10)
-        r.raise_for_status()
-        html = r.text
-        items = []
-        m_list = re.search(r'<ol[^>]*id="list"[^>]*>(.*?)</ol>', html, re.DOTALL)
-        if m_list:
-            list_html = m_list.group(1)
-            lis = re.findall(r'<li[^>]*class="row"[^>]*>(.*?)</li>', list_html, re.DOTALL)
-            for li in lis:
-                t_match = re.search(r'<a[^>]*class="row-title"[^>]*href="([^"]+)"[^>]*>(.*?)</a>', li, re.DOTALL)
-                if t_match:
-                    u = t_match.group(1).replace('&amp;', '&').strip()
-                    t = re.sub(r'<[^>]+>', '', t_match.group(2)).strip()
-                    t = parse_fin_title(t)
-                    cat = categorize_fin_title(t)
-                    if cat and t not in seen:
-                        seen.add(t)
-                        items.append({"t": t, "c": cat, "u": u})
-        return items
-    except Exception as e:
-        print(f"Tunbang Fin fetch error {url}: {e}")
+    group = fetch_tunbang_platform("", "", "", url)
+    if not group or not usable_snapshot(group):
         return None
+    items = []
+    for row in group["items"]:
+        title = parse_fin_title(row["t"])
+        category = categorize_fin_title(title)
+        if category and title not in seen:
+            seen.add(title)
+            items.append({"t": title, "c": category, "u": row["u"]})
+    group["items"] = items
+    return group
+
 
 def fetch_finance(store):
-    # Group name / rank / color aligned to the live page (2026-11-15 08:00).
-    # NOTE: /hot/tencent/, /hot/eastmoney/, /hot/jin10/ do not exist on
-    # Tunbang (HTTP 404, verified 2026-11-15). Those three sources fall
-    # back to history until a real endpoint is found; do not invent one.
-    # The CLS telegraph API is also dead (HTTP 404 as of 2026-11-15).
+    # Aggregator sources must retain their source timestamps.
     sources = [
         {"name": "财联社", "rank": "电报", "color": "#c0392b"},
-        {"name": "腾讯新闻", "rank": "热点榜", "color": "#0052d9", "tb_url": "https://www.tunbang.com/hot/tencent/"},
         {"name": "新浪财经", "rank": "7×24快讯", "color": "#f26522"},
         {"name": "36氪热榜", "rank": "热榜", "color": "#0056ff", "tb_url": "https://www.tunbang.com/hot/36kr/"},
-        {"name": "虎嗅", "rank": "热榜", "color": "#b8860b", "tb_url": "https://www.tunbang.com/hot/huxiu/"},
-        {"name": "东方财富", "rank": "快讯", "color": "#d81e06", "tb_url": "https://www.tunbang.com/hot/eastmoney/"},
-        {"name": "金十数据快讯", "rank": "快讯", "color": "#0a45b8", "tb_url": "https://www.tunbang.com/hot/jin10/"}
+        {"name": "虎嗅", "rank": "热榜", "color": "#b8860b", "tb_url": "https://www.tunbang.com/hot/huxiu/"}
     ]
     
     last_fin = store.get_last_fin()
@@ -411,6 +405,7 @@ def fetch_finance(store):
     for s in sources:
         name = s["name"]
         items = None
+        source_group = None
         
         if name == "财联社":
             items, p = fetch_fin_cls(seen)
@@ -423,12 +418,17 @@ def fetch_finance(store):
         elif name == "新浪财经":
             items = fetch_fin_sina(seen)
         else:
-            items = fetch_fin_tunbang(s["tb_url"], seen)
+            source_group = fetch_fin_tunbang(s["tb_url"], seen)
+            items = source_group["items"] if source_group else None
             
         if items is None or len(items) == 0:
             print(f"Warning: {name} fetch empty or failed, using history")
-            if name in last_fin_dict:
-                new_fin_groups.append(last_fin_dict[name])
+            previous = last_fin_dict.get(name, {})
+            has_source_time = "tb_url" not in s or bool(previous.get("source_updated"))
+            if has_source_time and usable_snapshot(previous):
+                fallback = dict(last_fin_dict[name])
+                fallback["stale"] = True
+                new_fin_groups.append(fallback)
             else:
                 # No data and no history: skip the group entirely.
                 # Never write an empty finance group to the page.
@@ -440,7 +440,9 @@ def fetch_finance(store):
                 "color": s["color"],
                 "live": True,
                 "fin": True,
-                "updated": datetime.now(CST).strftime("%Y-%m-%d %H:%M"),
+                "updated": source_group["updated"] if source_group else datetime.now(CST).strftime("%Y-%m-%d %H:%M"),
+                "source_updated": source_group.get("source_updated") if source_group else None,
+                "stale": source_group.get("stale", False) if source_group else False,
                 "items": items
             })
             
@@ -546,7 +548,7 @@ def update_document(repo_root):
         
     final_fin_groups.extend(fin_groups)
     
-    final_platforms = final_fin_groups + tb_data
+    final_platforms = [group for group in final_fin_groups + tb_data if usable_snapshot(group)]
     
     start_idx = html.find('var HOT_PLATFORMS')
     if start_idx == -1:
