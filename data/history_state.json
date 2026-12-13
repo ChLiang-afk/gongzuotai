@@ -1,6 +1,6 @@
 [
   {
-    "timestamp": "2026-12-14 05:20",
+    "timestamp": "2026-12-14 05:50",
     "pinned": [],
     "fin": [
       {
@@ -9,7 +9,7 @@
         "color": "#f26522",
         "live": true,
         "fin": true,
-        "updated": "2026-12-14 05:20",
+        "updated": "2026-12-14 05:50",
         "source_updated": null,
         "stale": false,
         "items": [
@@ -27,18 +27,13 @@
             "t": "微软总裁呼吁国会加快推进人工智能监管立法",
             "c": "监管处罚",
             "u": "https://finance.sina.com.cn/7x24/2026-12-14/doc-inkczrhr1873126.shtml"
-          },
-          {
-            "t": "美联储卡什卡里重申通胀过高 央行将履行遏制通胀的职责",
-            "c": "信贷政策",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-14/doc-inkczkyz3360973.shtml"
           }
         ]
       }
     ]
   },
   {
-    "timestamp": "2026-12-14 05:50",
+    "timestamp": "2026-12-14 06:20",
     "pinned": [],
     "fin": [
       {
@@ -47,7 +42,7 @@
         "color": "#f26522",
         "live": true,
         "fin": true,
-        "updated": "2026-12-14 05:50",
+        "updated": "2026-12-14 06:20",
         "source_updated": null,
         "stale": false,
         "items": [
