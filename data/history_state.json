@@ -1,6 +1,6 @@
 [
   {
-    "timestamp": "2026-12-13 13:30",
+    "timestamp": "2026-12-13 13:50",
     "pinned": [],
     "fin": [
       {
@@ -9,7 +9,7 @@
         "color": "#f26522",
         "live": true,
         "fin": true,
-        "updated": "2026-12-13 13:30",
+        "updated": "2026-12-13 13:50",
         "source_updated": null,
         "stale": false,
         "items": [
@@ -33,7 +33,7 @@
     ]
   },
   {
-    "timestamp": "2026-12-13 13:50",
+    "timestamp": "2026-12-13 14:20",
     "pinned": [],
     "fin": [
       {
@@ -42,7 +42,7 @@
         "color": "#f26522",
         "live": true,
         "fin": true,
-        "updated": "2026-12-13 13:50",
+        "updated": "2026-12-13 14:20",
         "source_updated": null,
         "stale": false,
         "items": [
