@@ -1,33 +1,5 @@
 [
   {
-    "timestamp": "2026-12-14 06:50",
-    "pinned": [],
-    "fin": [
-      {
-        "name": "新浪财经",
-        "rank": "7×24快讯",
-        "color": "#f26522",
-        "live": true,
-        "fin": true,
-        "updated": "2026-12-14 06:50",
-        "source_updated": null,
-        "stale": false,
-        "items": [
-          {
-            "t": "从扩容到提质 第二批个人养老金“固收+”基金上新",
-            "c": "公积金个税",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-14/doc-inkczvqp1802199.shtml"
-          },
-          {
-            "t": "日本最高金融监管机构将启用“AI检查员”",
-            "c": "监管处罚",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-14/doc-inkczrhr1912443.shtml"
-          }
-        ]
-      }
-    ]
-  },
-  {
     "timestamp": "2026-12-14 07:20",
     "pinned": [],
     "fin": [
@@ -50,6 +22,39 @@
             "t": "澳大利亚国民银行：澳大利亚央行2027年料宽松利率100基点 从5月开始",
             "c": "信贷政策",
             "u": "https://finance.sina.com.cn/7x24/2026-12-14/doc-inkczzwm1717666.shtml"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "timestamp": "2026-12-14 07:50",
+    "pinned": [],
+    "fin": [
+      {
+        "name": "新浪财经",
+        "rank": "7×24快讯",
+        "color": "#f26522",
+        "live": true,
+        "fin": true,
+        "updated": "2026-12-14 07:50",
+        "source_updated": null,
+        "stale": false,
+        "items": [
+          {
+            "t": "吴克群回应民进党当局罚款：若能促进两岸同胞亲近，“罚再多我都愿意”",
+            "c": "监管处罚",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-14/doc-inkczzwv4699803.shtml"
+          },
+          {
+            "t": "违规销售成瘾性处方药，包头：对涉事药店、卫生室已立案调查",
+            "c": "监管处罚",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-14/doc-inkczzwv4696963.shtml"
+          },
+          {
+            "t": "香港考虑延长银行结算时间",
+            "c": "信贷政策",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-14/doc-inkczzwm1725343.shtml"
           }
         ]
       }
