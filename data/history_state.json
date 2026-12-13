@@ -1,28 +1,5 @@
 [
   {
-    "timestamp": "2026-12-13 12:20",
-    "pinned": [],
-    "fin": [
-      {
-        "name": "新浪财经",
-        "rank": "7×24快讯",
-        "color": "#f26522",
-        "live": true,
-        "fin": true,
-        "updated": "2026-12-13 11:50",
-        "source_updated": null,
-        "stale": true,
-        "items": [
-          {
-            "t": "香港天文台发布黄色暴雨警告",
-            "c": "监管处罚",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-13/doc-inkcxwxv5350964.shtml"
-          }
-        ]
-      }
-    ]
-  },
-  {
     "timestamp": "2026-12-13 12:50",
     "pinned": [],
     "fin": [
@@ -36,6 +13,39 @@
         "source_updated": null,
         "stale": false,
         "items": [
+          {
+            "t": "香港银行账户可以直接在内地扫码付款了",
+            "c": "信贷政策",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-13/doc-inkcyipr5177223.shtml"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "timestamp": "2026-12-13 13:20",
+    "pinned": [],
+    "fin": [
+      {
+        "name": "新浪财经",
+        "rank": "7×24快讯",
+        "color": "#f26522",
+        "live": true,
+        "fin": true,
+        "updated": "2026-12-13 13:20",
+        "source_updated": null,
+        "stale": false,
+        "items": [
+          {
+            "t": "Kingdom Holding拟从PIF手中收购利雅得银行17%的股份",
+            "c": "信贷政策",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-13/doc-inkcyipf2236924.shtml"
+          },
+          {
+            "t": "欧英日央行，下周或集体加息",
+            "c": "信贷政策",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-13/doc-inkcyipr5188881.shtml"
+          },
           {
             "t": "香港银行账户可以直接在内地扫码付款了",
             "c": "信贷政策",
