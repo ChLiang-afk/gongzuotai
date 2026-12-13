@@ -1,33 +1,5 @@
 [
   {
-    "timestamp": "2026-12-13 21:20",
-    "pinned": [],
-    "fin": [
-      {
-        "name": "新浪财经",
-        "rank": "7×24快讯",
-        "color": "#f26522",
-        "live": true,
-        "fin": true,
-        "updated": "2026-12-13 21:20",
-        "source_updated": null,
-        "stale": false,
-        "items": [
-          {
-            "t": "沙特方面表示，纳季兰在发布警告后危险已过去",
-            "c": "监管处罚",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-13/doc-inkcyucm5093313.shtml"
-          },
-          {
-            "t": "沙特就奈季兰可能存在的危险发出警告",
-            "c": "监管处罚",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-13/doc-inkcyucm5088993.shtml"
-          }
-        ]
-      }
-    ]
-  },
-  {
     "timestamp": "2026-12-13 21:50",
     "pinned": [],
     "fin": [
@@ -45,6 +17,39 @@
             "t": "【中国银行保险资产管理业协会王毅：行业要持续优化资产配置框架 完善投研体系...",
             "c": "信贷政策",
             "u": "https://finance.sina.com.cn/7x24/2026-12-13/doc-inkcyymi5072384.shtml"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "timestamp": "2026-12-14 02:11",
+    "pinned": [],
+    "fin": [
+      {
+        "name": "新浪财经",
+        "rank": "7×24快讯",
+        "color": "#f26522",
+        "live": true,
+        "fin": true,
+        "updated": "2026-12-14 02:11",
+        "source_updated": null,
+        "stale": false,
+        "items": [
+          {
+            "t": "美联储卡什卡里重申通胀过高 央行将履行遏制通胀的职责",
+            "c": "信贷政策",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-14/doc-inkczkyz3360973.shtml"
+          },
+          {
+            "t": "美联储卡什卡利：各地区联邦储备银行行长并未收到特朗普的邮件",
+            "c": "信贷政策",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-14/doc-inkczkyt1941368.shtml"
+          },
+          {
+            "t": "伊朗革命卫队海军：两艘违规油轮在霍尔木兹海峡撞上水雷后发生爆炸并起火",
+            "c": "监管处罚",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-13/doc-inkczetf5002461.shtml"
           }
         ]
       }
