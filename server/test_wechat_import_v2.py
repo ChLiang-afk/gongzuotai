@@ -94,6 +94,54 @@ class DraftImportTests(unittest.TestCase):
         with self.assertRaisesRegex(v2.ImportErrorV2, "不同的内容"):
             self.execute(fixture(BODY.replace("第二段。", "新正文。")))
 
+    def test_layout_without_manifest_preserves_cover_caption_and_replay(self):
+        assets = cover_fixture()
+        source = """<!DOCTYPE html><html><head><title>测试标题</title></head><body>
+        <main><h1>测试标题</h1><p>开头</p><h2>一、第一节</h2>
+        <section><img src="images/chart.png" alt="说明" style="width:100%">
+        <p style="font-size:12px;color:#777">配文 &amp; 图示</p></section>
+        <p><a href="https://example.org">资料来源</a></p></main></body></html>"""
+        files = {"article.html": source.encode(), "images/cover.png": assets["cover.png"],
+                 "images/chart.png": assets["images/chart.png"], "使用说明.txt": b"skip"}
+        first = v2.package_files(zip_bytes(files))
+        self.assertEqual(first["cover.png"], assets["cover.png"])
+        self.assertFalse(self.execute(first)["duplicate"])
+        title, content = self.submit.call_args.args
+        self.assertEqual(title, "测试标题")
+        self.assertNotIn(title, content)
+        self.assertIn("1、第一节", content)
+        self.assertIn("资料来源", content)
+        self.assertNotIn("example.org", content)
+        self.assertIn('alt="说明"', content)
+        self.assertIn("font-size:13px", content)
+        self.assertEqual(content.count("配文 &amp; 图示"), 1)
+        self.assertLess(content.index("<img "), content.index("配文"))
+        files.pop("使用说明.txt")
+        self.assertTrue(self.execute(v2.package_files(zip_bytes(dict(reversed(files.items())))))["duplicate"])
+        self.submit.assert_called_once()
+        self.upload_cover.assert_called_once()
+        self.upload.assert_called_once()
+
+    def test_layout_requires_safe_images_and_unambiguous_title(self):
+        for markup in ('<img src="https://example.org/p.png">', '<img src="../p.png">',
+                       '<img src="images/chart.png" onload="alert(1)">', '<script>bad</script>',
+                       '<img src="images/missing.png">', '<title>不同标题</title>',
+                       '<img src="images/chart.png" src="images/a.png">', '<main></article>'):
+            with self.subTest(markup=markup), self.assertRaises(v2.ImportErrorV2):
+                self.execute(v2.package_files(zip_bytes({"article.html": ("<h1>T</h1><p>body</p>" + markup).encode()})))
+        self.submit.assert_not_called()
+        self.upload.assert_not_called()
+
+    def test_layout_rejects_ambiguous_files_and_cannot_bypass_manifest(self):
+        parts = {"article.html": b"<h1>T</h1><p>body</p>"}
+        for extra in ({"cover.png": b"", "images/cover.jpg": b""}, {"unknown.txt": b""},
+                      {"README.txt": b"x" * 32769}, {"manifest.json": b"broken"},
+                      {"images/unreferenced.png": b""}, {"../使用说明.txt": b""}):
+            with self.subTest(extra=list(extra)), self.assertRaises(v2.ImportErrorV2):
+                self.execute(v2.package_files(zip_bytes({**parts, **extra})))
+        self.submit.assert_not_called()
+        self.assertEqual(self.execute(v2.package_files(zip_bytes(parts)))["cover_source"], "preset")
+
     def test_image_failure_keeps_draft_empty_and_can_retry(self):
         self.upload.side_effect = app.WeChatError(48001, "denied")
         with self.assertRaises(v2.ImportErrorV2) as failure:

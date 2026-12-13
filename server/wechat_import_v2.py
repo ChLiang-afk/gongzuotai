@@ -405,6 +405,112 @@ def read_parts(content_type, data):
     return parts
 
 
+class LayoutParser(ArticleParser):
+    """Convert standalone HTML packages to the existing V2.2 input format."""
+
+    aliases = {"main": "article", "a": "span", "figure": "section", "figcaption": "p"}
+
+    def __init__(self):
+        super().__init__()
+        self.images = {}
+        self.small_paragraphs = set()
+        self.titles = []
+
+    def handle_starttag(self, tag, attrs):
+        if tag == "img":
+            fields = dict(attrs)
+            if len(fields) != len(attrs) or fields.keys() - {"src", "alt", "style", "width", "height", "class"}:
+                raise invalid("正文图片含不支持或重复的属性")
+            path = (fields.get("src") or "").removeprefix("./")
+            if not IMAGE_NAME.fullmatch(path):
+                raise invalid("正文图片须引用包内 images/ 下的 JPG 或 PNG 文件")
+            if len(self.images) >= 10:
+                raise invalid("正文配图最多 10 张")
+            image_id = f"img{len(self.images) + 1}"
+            self.images[image_id] = {"id": image_id, "file": path, "description": fields.get("alt") or ""}
+            self.stack[-1].children.append(Node("img", image_id))
+            return
+        if tag == "a":
+            # Retain visible source text only. Never fetch or emit the URL.
+            attrs = [(k, v) for k, v in attrs if k not in {"href", "target", "rel"}]
+        mapped = self.aliases.get(tag, tag)
+        super().handle_starttag(mapped, attrs)
+        if mapped in VOID:
+            return
+        node = self.stack[-1]
+        node.tag = tag  # Check original opening/closing pairs before conversion.
+        if tag in ("title", "h1"):
+            self.titles.append(node)
+        if tag == "p" and re.search(r"(?:^|;)\s*font-size\s*:\s*1[0-4]px\s*(?:;|$)", dict(attrs).get("style") or "", re.I):
+            self.small_paragraphs.add(id(node))
+
+    def handle_startendtag(self, tag, attrs):
+        if tag == "img":
+            return self.handle_starttag(tag, attrs)
+        super().handle_startendtag(tag, attrs)
+
+    def serialize(self, node):
+        if isinstance(node, str):
+            if "{{image:" in node:
+                raise invalid("使用图片占位符时请同时提供 manifest.json")
+            return html.escape(node)
+        if node.tag == "img":
+            return "{{image:" + node.role + "}}"
+        if node.tag in VOID:
+            return f"<{node.tag}>"
+        tag = self.aliases.get(node.tag, node.tag)
+        children = node.children
+        if tag in ("section", "div"):
+            items = [n for n in children if not isinstance(n, str) or n.strip()]
+            if (len(items) == 2 and isinstance(items[0], Node) and items[0].tag == "img"
+                    and isinstance(items[1], Node) and (items[1].tag == "figcaption" or id(items[1]) in self.small_paragraphs)
+                    and all(isinstance(n, str) for n in items[1].children)):
+                self.images[items[0].role]["caption"] = text_of(items[1].children).strip()
+                children = items[:1]
+        content = "".join(self.serialize(child) for child in children)
+        if tag in HEADINGS - {"h1"}:
+            content = re.sub(r"^\s*[一二三四五六七八九十百]+、\s*", "", content)
+        role = f' data-role="{node.role}"' if node.role else ""
+        return f"<{tag}{role}>{content}</{tag}>"
+
+
+def normalize_layout(parts):
+    try:
+        source = parts["article.html"].decode("utf-8-sig")
+    except UnicodeError:
+        raise invalid("article.html 须使用 UTF-8 编码") from None
+    parser = LayoutParser()
+    parser.feed(source)
+    parser.close()
+    if len(parser.stack) != 1:
+        raise invalid("HTML 标签未正确闭合")
+    titles = {" ".join(text_of(n.children).split()) for n in parser.titles}
+    titles.discard("")
+    if len(titles) != 1:
+        raise invalid("未提供 manifest.json，请在 article.html 中填写一致的 title 或 h1 标题")
+    normalized = "".join(parser.serialize(n) for n in parser.root.children).encode()
+    metadata = {"title": titles.pop(), "template": "2.2", "images": list(parser.images.values())}
+    referenced = {entry["file"] for entry in metadata["images"]}
+    covers = [name for name in parts if name.removeprefix("images/") in COVER_FILES]
+    if referenced.intersection(covers):
+        raise invalid("封面与正文图片请分开命名，正文图片不能使用 cover 文件名")
+    if len(covers) > 1:
+        raise invalid("找到多个候选封面，请只保留一张 cover.jpg、cover.jpeg 或 cover.png")
+    if covers:
+        filename = covers[0].removeprefix("images/")
+        parts[filename] = parts.pop(covers[0])
+        metadata["cover"] = {"file": filename}
+    for name in referenced:
+        if name not in parts:
+            raise invalid(f"正文引用的图片「{name}」缺失", filename=name)
+    parts["article.html"] = normalized
+    # Stable across repacking, file order and changes to the ignored readme.
+    identity = [metadata, [(name, hashlib.sha256(parts[name]).hexdigest()) for name in sorted(parts)]]
+    metadata["idempotency_key"] = "layout-" + hashlib.sha256(json.dumps(identity).encode()).hexdigest()
+    parts["manifest.json"] = json.dumps(metadata, ensure_ascii=False).encode()
+    return parts
+
+
 def package_files(data):
     if len(data) > MAX_PACKAGE:
         raise size_error("图文 ZIP", len(data), MAX_PACKAGE)
@@ -416,22 +522,25 @@ def package_files(data):
             total = sum(item.file_size for item in members)
             if total > MAX_UNPACKED:
                 raise size_error("ZIP 解压后全部文件", total, MAX_UNPACKED)
-            if len({member.filename for member in members}) != len(members):
+            names = {member.filename for member in members}
+            if len(names) != len(members):
                 raise invalid("ZIP 内不能包含重复名称")
+            layout = "article.html" in names and "manifest.json" not in names
             result = {}
             for member in members:
                 name = member.filename
-                if member.is_dir() and name == "images/":
-                    continue
-                if (name not in {"manifest.json", "article.html"} | COVER_FILES and not IMAGE_NAME.fullmatch(name)) or name in result:
-                    raise invalid("ZIP 只接受清单、HTML、根目录封面和 images 图片，名称不能重复")
+                if member.orig_filename != name:
+                    raise invalid("ZIP 内含无效的文件路径")
                 if (member.external_attr >> 16) & 0o170000 == 0o120000:
                     raise invalid("ZIP 内不允许符号链接")
-                limit = 32_768 if name == "manifest.json" else MAX_HTML if name == "article.html" else MAX_IMAGE
-                if name in COVER_FILES:
-                    limit = MAX_COVER
                 if member.flag_bits & 1:
                     raise invalid(f"文件「{name}」已加密，请使用未加密的 ZIP", filename=name)
+                if member.is_dir() and name == "images/" and not member.file_size:
+                    continue
+                note = layout and name in {"使用说明.txt", "README.txt"}
+                if not note and name not in {"manifest.json", "article.html"} | COVER_FILES and not IMAGE_NAME.fullmatch(name):
+                    raise invalid(f"ZIP 含不支持的文件「{name}」，请核对图文包目录和文件名", filename=name)
+                limit = 32_768 if note or name == "manifest.json" else MAX_HTML if name == "article.html" else MAX_IMAGE
                 if member.file_size > limit:
                     raise size_error(name, member.file_size, limit)
                 with archive.open(member) as item:
@@ -440,6 +549,10 @@ def package_files(data):
                     raise size_error(name, len(result[name]), limit)
                 if sum(map(len, result.values())) > MAX_UNPACKED:
                     raise size_error("ZIP 解压后全部文件", sum(map(len, result.values())), MAX_UNPACKED)
+            if layout:
+                result.pop("使用说明.txt", None)
+                result.pop("README.txt", None)
+                return normalize_layout(result)
             return result
     except (zipfile.BadZipFile, zlib.error, OSError, NotImplementedError, RuntimeError, EOFError):
         raise invalid("ZIP 无法读取，请使用未加密的标准 ZIP") from None
@@ -500,7 +613,8 @@ def prepare(parts):
         cover_data = parts.pop(filename)
         cover = inspect_image(filename, cover_data, "cover", cover=True)
     if parts:
-        raise invalid("上传中含有未在清单登记的文件")
+        name = next(iter(parts))
+        raise invalid(f"文件「{name}」未被正文或清单引用，请检查文件名和图片位置", filename=name)
     blocks = parse_article(source, title)
     canonical = Renderer(images, {}).article(blocks)
     fingerprint = [title, canonical, sorted(

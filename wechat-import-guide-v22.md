@@ -13,6 +13,12 @@
 
 清单和 HTML 放在 ZIP 根目录。封面是可选的独立文件，正文配图放在 images/。ZIP 可用 Deflate 或普通未压缩格式。不要加外层文件夹、隐藏文件、文件说明、软链接、加密条目或重复路径。HTML 与 JSON 使用 UTF-8，推荐无 BOM。
 
+## 无清单的 HTML 图文包
+
+工作台也能导入根目录有 `article.html`、没有 `manifest.json` 的简易包。标题取自 `title` 或 `h1`，两处都写时须一致。可将一张专属封面 `cover.png`、`cover.jpg` 或 `cover.jpeg` 放在根目录或 `images/`，请勿在正文中引用封面。根目录的 `使用说明.txt` 和 `README.txt` 每份最多 32 KB，只校验文件，不导入文字。
+
+正文配图使用包内相对路径，例如 `<figure><img src="images/chart.png" alt="示意图"><figcaption>图片配文</figcaption></figure>`。不抓取外部图片。导入时按 V2.2 统一排版，来源链接保留可见文字，移除跳转。系统按内容生成防重复标识。同一篇文章重试请使用原包。带清单的标准包继续按下列规则处理。
+
 ## 清单
 
     {
