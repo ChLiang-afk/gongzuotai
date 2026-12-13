@@ -1,38 +1,5 @@
 [
   {
-    "timestamp": "2026-12-13 16:50",
-    "pinned": [],
-    "fin": [
-      {
-        "name": "新浪财经",
-        "rank": "7×24快讯",
-        "color": "#f26522",
-        "live": true,
-        "fin": true,
-        "updated": "2026-12-13 16:50",
-        "source_updated": null,
-        "stale": false,
-        "items": [
-          {
-            "t": "伊朗革命卫队：从昨夜至今，三艘违规油轮在霍尔木兹海峡水域因触雷发生爆炸并起火",
-            "c": "监管处罚",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-13/doc-inkcypvm3615600.shtml"
-          },
-          {
-            "t": "冀中能源：公司及关联方峰峰集团因涉嫌未按规定披露2025年度关联交易被证监会立案",
-            "c": "监管处罚",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-13/doc-inkcypvm3611937.shtml"
-          },
-          {
-            "t": "涉影响证券价量等违规行为，中基协对部分证券私募作出纪律处分",
-            "c": "监管处罚",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-13/doc-inkcypvm3582340.shtml"
-          }
-        ]
-      }
-    ]
-  },
-  {
     "timestamp": "2026-12-13 17:20",
     "pinned": [],
     "fin": [
@@ -43,6 +10,39 @@
         "live": true,
         "fin": true,
         "updated": "2026-12-13 17:20",
+        "source_updated": null,
+        "stale": false,
+        "items": [
+          {
+            "t": "高盛将中国工商银行A股评级上调至买进，目标价9.71元人民币",
+            "c": "信贷政策",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-13/doc-inkcypvp5185537.shtml"
+          },
+          {
+            "t": "伊朗革命卫队：从昨夜至今，三艘违规油轮在霍尔木兹海峡水域因触雷发生爆炸并起火",
+            "c": "监管处罚",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-13/doc-inkcypvm3615600.shtml"
+          },
+          {
+            "t": "冀中能源：公司及关联方峰峰集团因涉嫌未按规定披露2025年度关联交易被证监会立案",
+            "c": "监管处罚",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-13/doc-inkcypvm3611937.shtml"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "timestamp": "2026-12-13 17:50",
+    "pinned": [],
+    "fin": [
+      {
+        "name": "新浪财经",
+        "rank": "7×24快讯",
+        "color": "#f26522",
+        "live": true,
+        "fin": true,
+        "updated": "2026-12-13 17:50",
         "source_updated": null,
         "stale": false,
         "items": [
