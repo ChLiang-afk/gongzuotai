@@ -5,8 +5,14 @@ location ^~ /gongzuotai/api/wechat/gpt/v2/ {
     proxy_set_header X-Forwarded-Proto $scheme;
     proxy_set_header X-Real-IP $remote_addr;
     proxy_read_timeout 360s;
-    client_max_body_size 12m;
+    # 20 MiB ZIP plus multipart overhead, checked separately by the application.
+    client_max_body_size 21m;
+    error_page 413 = @gongzuotai_zip_size_error;
     access_log off;
+}
+location @gongzuotai_zip_size_error {
+    default_type application/json;
+    return 413 '{"error":"invalid_size","message":"上传请求声明大小 $http_content_length 字节，允许表单最大21MB；其中ZIP文件最大20MB（20,971,520字节）。","max_bytes":22020096}';
 }
 location ^~ /gongzuotai/api/wechat/ {
     proxy_pass http://127.0.0.1:18801/;

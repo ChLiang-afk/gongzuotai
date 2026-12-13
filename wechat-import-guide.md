@@ -4,7 +4,7 @@
 
 ## ZIP 结构
 
-压缩包根目录放 manifest.json 和 article.html，图片放 images/ 目录。文本使用 UTF-8。最多 10 张静态 JPG 或 PNG，每张小于 1 MB，整个请求在 12 MiB 以内。
+压缩包根目录放 manifest.json 和 article.html，图片放 images/ 目录。文本使用 UTF-8。最多 10 张静态 JPG 或 PNG，原图每张最大 10 MB，ZIP 最大 20 MB，解压后总量最大 60 MB（MB 按 1,048,576 字节计算）。原图保留，存入微信草稿时自动生成符合接口大小限制的上传副本。
 
 manifest.json 示例：
 

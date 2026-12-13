@@ -1,5 +1,7 @@
 import io
 import json
+import random
+import struct
 import tempfile
 import threading
 import unittest
@@ -371,6 +373,115 @@ class DraftImportTests(unittest.TestCase):
             self.assertFalse(send("accounts/c/import/commit", json.dumps({"preview_id": c_info["preview_id"]}).encode())[1]["duplicate"])
             self.assertEqual([call.kwargs["account"].slot for call in self.submit.call_args_list], ["b", "c"])
             self.assertEqual([call.kwargs["account"].slot for call in self.upload_cover.call_args_list], ["b", "c"])
+
+
+class UploadLimitTests(unittest.TestCase):
+    def test_twenty_mb_zip_boundary_and_original_bytes(self):
+        parts = {"images/first.jpg": b"a" * v2.MAX_IMAGE, "images/second.jpg": b""}
+        def stored():
+            buffer = io.BytesIO()
+            with zipfile.ZipFile(buffer, "w", zipfile.ZIP_STORED) as archive:
+                for name, data in parts.items():
+                    archive.writestr(name, data)
+            return buffer.getvalue()
+        parts["images/second.jpg"] = b"b" * (v2.MAX_PACKAGE - len(stored()))
+        package = stored()
+        self.assertEqual(len(package), v2.MAX_PACKAGE)
+        self.assertEqual(v2.package_files(package), parts)
+        body, content_type = multipart({"package": package})
+        handler = app.Handler.__new__(app.Handler)
+        handler.headers = {"Content-Length": str(len(body)), "Content-Type": content_type}
+        handler.rfile = io.BytesIO(body)
+        self.assertEqual(handler.read_v2_parts()["package"], package)
+        with self.assertRaises(v2.ImportErrorV2) as failure:
+            v2.package_files(package + b"x")
+        self.assertEqual(failure.exception.status, 413)
+        self.assertEqual(failure.exception.payload["actual_bytes"], v2.MAX_PACKAGE + 1)
+        oversized, content_type = multipart({"package": package + b"x"})
+        oversized = oversized.replace(b'name="package"', b'name="package"; filename="large.zip"')
+        with self.assertRaises(v2.ImportErrorV2) as failure:
+            v2.read_parts(content_type, oversized)
+        self.assertEqual(failure.exception.payload["filename"], "large.zip")
+
+    def test_ten_mb_image_boundary_and_specific_filename(self):
+        data = fixture()["images/chart.png"]
+        data += b"\0" * (v2.MAX_IMAGE - len(data))
+        self.assertEqual(v2.inspect_image("images/large.png", data, "large"), "image/png")
+        for name in ("images/large.png", "cover.png"):
+            with self.subTest(name=name), self.assertRaises(v2.ImportErrorV2) as failure:
+                v2.package_files(zip_bytes({name: data + b"x"}))
+            payload = failure.exception.payload
+            self.assertEqual(payload["filename"], name)
+            self.assertEqual(payload["actual_bytes"], v2.MAX_IMAGE + 1)
+            self.assertEqual(payload["max_bytes"], v2.MAX_IMAGE)
+            self.assertIn(name, payload["message"])
+
+    def test_sixty_mb_unpacked_boundary_and_bomb_protection(self):
+        parts = {f"images/p{i}.png": b"0" * v2.MAX_IMAGE for i in range(6)}
+        self.assertEqual(sum(map(len, v2.package_files(zip_bytes(parts)).values())), v2.MAX_UNPACKED)
+        parts["article.html"] = b"x"
+        with self.assertRaises(v2.ImportErrorV2) as failure:
+            v2.package_files(zip_bytes(parts))
+        self.assertEqual(failure.exception.payload["actual_bytes"], v2.MAX_UNPACKED + 1)
+        self.assertEqual(failure.exception.payload["max_bytes"], v2.MAX_UNPACKED)
+
+    def test_encrypted_and_traversal_archives_still_fail(self):
+        package = bytearray(zip_bytes({"images/chart.png": b"png"}))
+        local = package.index(b"PK\x03\x04")
+        central = package.index(b"PK\x01\x02")
+        for offset in (local + 6, central + 8):
+            struct.pack_into("<H", package, offset, struct.unpack_from("<H", package, offset)[0] | 1)
+        with self.assertRaisesRegex(v2.ImportErrorV2, "chart.png.*加密"):
+            v2.package_files(bytes(package))
+        with self.assertRaises(v2.ImportErrorV2):
+            v2.package_files(zip_bytes({"images/../../escape.png": b"png"}))
+
+    def test_originals_preserved_and_wechat_upload_copies_fit(self):
+        rng = random.Random(12)
+        picture = Image.frombytes("RGB", (1792, 763), rng.randbytes(1792 * 763 * 3))
+        buffer = io.BytesIO()
+        picture.save(buffer, "PNG")
+        original = buffer.getvalue()
+        cover = v2.inspect_image("cover.png", original, "cover", cover=True)
+        body = v2.ArticleImage("images/photo.png", "", "", "image/png", original)
+        for source, limit in ((cover, v2.WECHAT_COVER_LIMIT), (body, v2.WECHAT_IMAGE_LIMIT)):
+            prepared = v2.image_for_wechat(source, limit)
+            self.assertLessEqual(len(prepared.data), limit)
+            self.assertEqual(source.data, original)
+            with Image.open(io.BytesIO(prepared.data)) as result:
+                result.verify()
+                self.assertEqual(result.format, "PNG" if source is cover else "JPEG")
+        self.assertIs(v2.image_for_wechat(cover, v2.WECHAT_COVER_LIMIT), cover)
+        padded_cover = v2.replace(cover, data=original + b"\0" * (v2.MAX_IMAGE - len(original)))
+        self.assertLessEqual(len(v2.image_for_wechat(padded_cover, v2.WECHAT_COVER_LIMIT).data),
+                             v2.WECHAT_COVER_LIMIT)
+        self.assertEqual(len(padded_cover.data), v2.MAX_IMAGE)
+        small = fixture()["images/chart.png"]
+        unchanged = v2.ArticleImage("images/chart.png", "", "", "image/png", small)
+        self.assertIs(v2.image_for_wechat(unchanged, v2.WECHAT_IMAGE_LIMIT), unchanged)
+        with patch.object(app, "access_token", return_value="test-token"), \
+             patch.object(app.urllib.request, "build_opener") as opener:
+            response = opener.return_value.open.return_value.__enter__.return_value
+            response.read.return_value = b'{"url":"https://mmbiz.qpic.cn/test"}'
+            app.upload_article_image(body)
+            request = opener.return_value.open.call_args.args[0]
+            self.assertLess(len(request.data), v2.WECHAT_IMAGE_LIMIT + 1024)
+            self.assertEqual(body.data, original)
+
+    def test_cover_exif_is_normalized_only_for_wechat(self):
+        buffer = io.BytesIO()
+        picture = Image.new("RGB", (763, 1792), "#163C65")
+        exif = Image.Exif()
+        exif[274] = 6
+        picture.save(buffer, "JPEG", exif=exif)
+        original = buffer.getvalue()
+        cover = v2.inspect_image("cover.jpg", original, "cover", cover=True)
+        self.assertEqual(cover.data, original)
+        self.assertEqual((cover.width, cover.height), (1792, 763))
+        prepared = v2.image_for_wechat(cover, v2.WECHAT_COVER_LIMIT)
+        with Image.open(io.BytesIO(prepared.data)) as result:
+            self.assertEqual(result.size, (1792, 763))
+            self.assertEqual(result.getexif().get(274, 1), 1)
 
 
 if __name__ == "__main__":

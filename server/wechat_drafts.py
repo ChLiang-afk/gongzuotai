@@ -383,6 +383,7 @@ def upload_draft_cover(image, *, account=None):
 
 
 def upload_image_to_wechat(image, endpoint, purpose, extra_query=None, *, account=None):
+    image = v2.image_for_wechat(image, v2.WECHAT_COVER_LIMIT if purpose == "cover" else v2.WECHAT_IMAGE_LIMIT)
     boundary = "gongzuotai-" + secrets.token_hex(20)
     filename = purpose + (".png" if image.mime == "image/png" else ".jpg")
     body = (
@@ -669,8 +670,10 @@ class Handler(BaseHTTPRequestHandler):
 
     def read_v2_parts(self):
         value = self.headers.get("Content-Length", "")
-        if not re.fullmatch(r"[0-9]{1,9}", value) or not 0 < int(value) <= v2.MAX_BODY:
-            raise v2.ImportErrorV2("invalid_size", "上传大小须在 12 MiB 以内", 413)
+        if not re.fullmatch(r"[0-9]{1,9}", value) or int(value) <= 0:
+            raise v2.ImportErrorV2("invalid_size", "上传请求须提供有效的 Content-Length", 413)
+        if int(value) > v2.MAX_BODY:
+            raise v2.size_error("上传请求（含表单）", int(value), v2.MAX_BODY)
         data = self.rfile.read(int(value))
         if len(data) != int(value):
             raise v2.invalid("上传内容不完整")

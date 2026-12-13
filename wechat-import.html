@@ -73,6 +73,7 @@
       <p>选择 ZIP 后可检查标题、图片和封面，再保存到公众号草稿箱。 <a href="wechat-import-guide-v22.md">图文包格式示例</a></p>
       <form id="import-form">
         <label for="package">图文 ZIP 文件</label>
+        <p>支持20MB以内的ZIP图文包。单张图片最大10MB，解压后总大小最大60MB。保留原始图片，存入微信时自动处理超限图片。</p>
         <input id="package" type="file" accept=".zip,application/zip">
         <div id="package-summary" hidden>
           <p id="package-title"></p>
@@ -252,8 +253,11 @@ get("package").addEventListener("change", async () => {
   resetPreview();
   const file = get("package").files[0];
   if (!file) { status("import-result", ""); return; }
-  if (file.size > 12 * 1024 * 1024 - 4096) {
-    status("import-result", "请选择小于 12 MiB 的 ZIP 文件。", true);
+  if (file.size > 20 * 1024 * 1024) {
+    status("import-result", "文件「" + file.name + "」实际 " +
+      (file.size / (1024 * 1024)).toFixed(2) + " MB（" + file.size.toLocaleString() +
+      " 字节），允许最大 20 MB（20,971,520 字节）。", true);
+    get("package").value = "";
     return;
   }
   const body = new FormData();

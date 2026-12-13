@@ -14,14 +14,20 @@ import urllib.parse
 import zipfile
 import zlib
 from contextlib import closing
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 from email import policy
 from email.parser import BytesParser
 from html.parser import HTMLParser
 
-MAX_BODY = 12 * 1024 * 1024
-MAX_IMAGE = 999_999
-MAX_COVER = 1_999_999
+MAX_PACKAGE = 20 * 1024 * 1024
+MAX_BODY = MAX_PACKAGE + 64 * 1024
+MAX_IMAGE = 10 * 1024 * 1024
+MAX_COVER = MAX_IMAGE
+MAX_UNPACKED = 60 * 1024 * 1024
+WECHAT_IMAGE_LIMIT = 999_999
+# Current permanent image material limit, type=image (not the 64 KB thumb type).
+# https://developers.weixin.qq.com/doc/service/api/material/permanent/api_addmaterial
+WECHAT_COVER_LIMIT = 10_000_000
 MAX_HTML = 120_000
 COVER_FILES = {"cover.jpg", "cover.jpeg", "cover.png"}
 IMAGE_ID = re.compile(r"[A-Za-z0-9_-]{1,40}")
@@ -49,6 +55,13 @@ class ImportErrorV2(Exception):
 
 def invalid(message, **details):
     return ImportErrorV2("invalid_import", message, **details)
+
+
+def size_error(filename, actual, limit, **details):
+    return ImportErrorV2("invalid_size",
+        f"文件「{filename}」实际 {actual / (1024 * 1024):.2f} MB（{actual:,} 字节），"
+        f"允许最大 {limit / (1024 * 1024):.2f} MB（{limit:,} 字节）",
+        413, filename=filename, actual_bytes=actual, max_bytes=limit, **details)
 
 
 @dataclass
@@ -270,8 +283,9 @@ class Cover:
         return "_".join(f"{value:.6f}".rstrip("0").rstrip(".") for value in coordinates)
 
     def preview(self):
-        from PIL import Image
+        from PIL import Image, ImageOps
         with Image.open(io.BytesIO(self.data)) as image:
+            image = ImageOps.exif_transpose(image)
             image.thumbnail((900, 420))
             output = io.BytesIO()
             if "A" in image.getbands() or "transparency" in image.info:
@@ -300,13 +314,19 @@ def inspect_image(filename, data, image_id, *, cover=False):
     def error(message):
         return invalid(message, image_id=image_id, stage="cover_validation" if cover else "image_validation")
 
-    if not 0 < len(data) <= (MAX_COVER if cover else MAX_IMAGE):
-        raise error("专属封面须小于 2 MB" if cover else "正文图片须小于 1 MB")
+    if len(data) > MAX_IMAGE:
+        raise size_error(filename, len(data), MAX_IMAGE, image_id=image_id,
+                         stage="cover_validation" if cover else "image_validation")
+    if not data:
+        raise error(f"图片「{filename}」为空文件")
     expected = "PNG" if filename.lower().endswith(".png") else "JPEG"
     try:
         with Image.open(io.BytesIO(data), formats=["PNG", "JPEG"]) as picture:
-            if picture.format != expected or picture.width * picture.height > 20_000_000:
-                raise error("图片格式与文件名不符，或像素过大")
+            if picture.format != expected:
+                raise error(f"图片「{filename}」的实际格式与扩展名不符")
+            if picture.width * picture.height > 20_000_000:
+                raise error(f"图片「{filename}」实际 {picture.width}×{picture.height} 像素，"
+                            "允许最大 20,000,000 像素")
             if getattr(picture, "is_animated", False):
                 raise error("正文图片须为静态 JPG 或 PNG")
             picture.verify()
@@ -319,23 +339,47 @@ def inspect_image(filename, data, image_id, *, cover=False):
     mime = "image/png" if expected == "PNG" else "image/jpeg"
     if not cover:
         return mime
-    if orientation != 1:
-        # Crop coordinates must refer to the uploaded raster, independently of EXIF display behavior.
-        from PIL import ImageOps
-        with Image.open(io.BytesIO(data)) as picture:
-            picture = ImageOps.exif_transpose(picture)
-            width, height = picture.size
-            output = io.BytesIO()
-            if expected == "JPEG":
-                picture.convert("RGB").save(output, "JPEG", quality=95, subsampling=0, icc_profile=picture.info.get("icc_profile"))
-            else:
-                picture.save(output, "PNG", icc_profile=picture.info.get("icc_profile"))
-            data = output.getvalue()
-        if len(data) > MAX_COVER:
-            raise error("封面方向校正后超过 2 MB，请先在本地导出为横版 JPG")
+    if orientation in (5, 6, 7, 8):
+        width, height = height, width
     if width < 900 or height < 380 or abs(width / height / 2.35 - 1) > 0.02:
         raise error("封面须接近 2.35:1（容差 2%），至少 900×380 像素，推荐 1792×763")
     return Cover(filename, mime, data, width, height)
+
+
+def image_for_wechat(image, limit):
+    """Create an upload copy only when WeChat requires it, keeping original bytes intact."""
+    from PIL import Image, ImageOps
+    with Image.open(io.BytesIO(image.data)) as source:
+        rotated_cover = isinstance(image, Cover) and source.getexif().get(274, 1) != 1
+        if len(image.data) <= limit and not rotated_cover:
+            return image
+        picture = ImageOps.exif_transpose(source)
+        if image.mime == "image/png":
+            output = io.BytesIO()
+            picture.save(output, "PNG", optimize=True)
+            if len(output.getvalue()) <= limit:
+                return replace(image, data=output.getvalue())
+        if "A" in picture.getbands() or "transparency" in picture.info:
+            rgba = picture.convert("RGBA")
+            rgb = Image.new("RGB", picture.size, "white")
+            rgb.paste(rgba, mask=rgba.getchannel("A"))
+            picture = rgb
+        else:
+            picture = picture.convert("RGB")
+        for _ in range(16):
+            for quality in (95, 92, 90, 85, 80, 75):
+                output = io.BytesIO()
+                picture.save(output, "JPEG", quality=quality, subsampling=0)
+                data = output.getvalue()
+                if len(data) <= limit:
+                    return replace(image, data=data, mime="image/jpeg",
+                                   filename=image.filename.rsplit(".", 1)[0] + ".jpg")
+            width, height = picture.size
+            if max(width, height) <= 320:
+                break
+            picture = picture.resize((max(1, round(width * .8)), max(1, round(height * .8))),
+                                     Image.Resampling.LANCZOS)
+    raise size_error(image.filename, len(image.data), limit, stage="image_processing")
 
 
 def read_parts(content_type, data):
@@ -356,15 +400,22 @@ def read_parts(content_type, data):
         if part.get("Content-Transfer-Encoding"):
             raise invalid("文件须使用原始字节上传")
         parts[name] = part.get_payload(decode=True)
+        if name == "package" and len(parts[name]) > MAX_PACKAGE:
+            raise size_error(part.get_filename() or "图文 ZIP", len(parts[name]), MAX_PACKAGE)
     return parts
 
 
 def package_files(data):
+    if len(data) > MAX_PACKAGE:
+        raise size_error("图文 ZIP", len(data), MAX_PACKAGE)
     try:
         with zipfile.ZipFile(io.BytesIO(data)) as archive:
             members = archive.infolist()
-            if len(members) > 14 or sum(item.file_size for item in members) > MAX_BODY:
-                raise invalid("ZIP 内文件太多或解压后过大")
+            if len(members) > 14:
+                raise invalid("ZIP 内最多允许 14 个条目")
+            total = sum(item.file_size for item in members)
+            if total > MAX_UNPACKED:
+                raise size_error("ZIP 解压后全部文件", total, MAX_UNPACKED)
             if len({member.filename for member in members}) != len(members):
                 raise invalid("ZIP 内不能包含重复名称")
             result = {}
@@ -379,12 +430,16 @@ def package_files(data):
                 limit = 32_768 if name == "manifest.json" else MAX_HTML if name == "article.html" else MAX_IMAGE
                 if name in COVER_FILES:
                     limit = MAX_COVER
-                if member.file_size > limit or member.flag_bits & 1:
-                    raise invalid("ZIP 内有超限或加密的文件")
+                if member.flag_bits & 1:
+                    raise invalid(f"文件「{name}」已加密，请使用未加密的 ZIP", filename=name)
+                if member.file_size > limit:
+                    raise size_error(name, member.file_size, limit)
                 with archive.open(member) as item:
                     result[name] = item.read(limit + 1)
                 if len(result[name]) > limit:
-                    raise invalid("ZIP 内文件超限")
+                    raise size_error(name, len(result[name]), limit)
+                if sum(map(len, result.values())) > MAX_UNPACKED:
+                    raise size_error("ZIP 解压后全部文件", sum(map(len, result.values())), MAX_UNPACKED)
             return result
     except (zipfile.BadZipFile, zlib.error, OSError, NotImplementedError, RuntimeError, EOFError):
         raise invalid("ZIP 无法读取，请使用未加密的标准 ZIP") from None
@@ -394,9 +449,12 @@ def prepare(parts):
     try:
         manifest = parts.pop("manifest.json")
         if len(manifest) > 32_768:
-            raise invalid("manifest.json 过大")
+            raise size_error("manifest.json", len(manifest), 32_768)
         metadata = json.loads(manifest.decode("utf-8-sig"))
-        source = parts.pop("article.html").decode("utf-8-sig")
+        source_data = parts.pop("article.html")
+        if len(source_data) > MAX_HTML:
+            raise size_error("article.html", len(source_data), MAX_HTML)
+        source = source_data.decode("utf-8-sig")
     except (KeyError, UnicodeError, ValueError):
         raise invalid("需要 UTF-8 编码的 manifest.json 和 article.html") from None
     if not isinstance(metadata, dict):

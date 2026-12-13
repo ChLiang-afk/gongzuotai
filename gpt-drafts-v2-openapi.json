@@ -55,12 +55,12 @@
                   "^images/[A-Za-z0-9_.-]+\\.(jpg|jpeg|png)$": {
                     "type": "string",
                     "format": "binary",
-                    "description": "每张小于 1 MB 的 JPG 或 PNG 文件，字段名与清单中的 file 一致。"
+                    "description": "原图每张最大 10 MB（10,485,760 字节）的 JPG 或 PNG 文件；提交微信时自动处理超限图片，字段名与清单中的 file 一致。"
                   },
                   "^cover\\.(jpg|jpeg|png)$": {
                     "type": "string",
                     "format": "binary",
-                    "description": "最多一个，字段名与 cover.file 一致。静态 JPG 或 PNG，小于 2 MB，比例接近 2.35:1。推荐 1792×763。"
+                    "description": "最多一个，字段名与 cover.file 一致。静态 JPG 或 PNG，原图最大 10 MB（10,485,760 字节），提交微信时自动处理超限图片，比例接近 2.35:1。推荐 1792×763。"
                   }
                 },
                 "additionalProperties": false
