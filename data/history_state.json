@@ -1,28 +1,5 @@
 [
   {
-    "timestamp": "2026-12-13 07:50",
-    "pinned": [],
-    "fin": [
-      {
-        "name": "新浪财经",
-        "rank": "7×24快讯",
-        "color": "#f26522",
-        "live": true,
-        "fin": true,
-        "updated": "2026-12-13 07:50",
-        "source_updated": null,
-        "stale": false,
-        "items": [
-          {
-            "t": "美国的银行股重挫并跌入熊市 为金融市场和经济释放出危险信号",
-            "c": "信贷政策",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-13/doc-inkcxniz5472523.shtml"
-          }
-        ]
-      }
-    ]
-  },
-  {
     "timestamp": "2026-12-13 08:20",
     "pinned": [],
     "fin": [
@@ -40,6 +17,29 @@
             "t": "美国的银行股重挫并跌入熊市 为金融市场和经济释放出危险信号",
             "c": "信贷政策",
             "u": "https://finance.sina.com.cn/7x24/2026-12-13/doc-inkcxniz5472523.shtml"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "timestamp": "2026-12-13 08:50",
+    "pinned": [],
+    "fin": [
+      {
+        "name": "新浪财经",
+        "rank": "7×24快讯",
+        "color": "#f26522",
+        "live": true,
+        "fin": true,
+        "updated": "2026-12-13 08:50",
+        "source_updated": null,
+        "stale": false,
+        "items": [
+          {
+            "t": "报道：G20草案呼吁审慎出台人工智能监管",
+            "c": "监管处罚",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-13/doc-inkcxwxq4780437.shtml"
           }
         ]
       }
