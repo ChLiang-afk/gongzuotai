@@ -1,38 +1,5 @@
 [
   {
-    "timestamp": "2026-12-14 02:11",
-    "pinned": [],
-    "fin": [
-      {
-        "name": "新浪财经",
-        "rank": "7×24快讯",
-        "color": "#f26522",
-        "live": true,
-        "fin": true,
-        "updated": "2026-12-14 02:11",
-        "source_updated": null,
-        "stale": false,
-        "items": [
-          {
-            "t": "美联储卡什卡里重申通胀过高 央行将履行遏制通胀的职责",
-            "c": "信贷政策",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-14/doc-inkczkyz3360973.shtml"
-          },
-          {
-            "t": "美联储卡什卡利：各地区联邦储备银行行长并未收到特朗普的邮件",
-            "c": "信贷政策",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-14/doc-inkczkyt1941368.shtml"
-          },
-          {
-            "t": "伊朗革命卫队海军：两艘违规油轮在霍尔木兹海峡撞上水雷后发生爆炸并起火",
-            "c": "监管处罚",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-13/doc-inkczetf5002461.shtml"
-          }
-        ]
-      }
-    ]
-  },
-  {
     "timestamp": "2026-12-14 05:20",
     "pinned": [],
     "fin": [
@@ -65,6 +32,39 @@
             "t": "美联储卡什卡里重申通胀过高 央行将履行遏制通胀的职责",
             "c": "信贷政策",
             "u": "https://finance.sina.com.cn/7x24/2026-12-14/doc-inkczkyz3360973.shtml"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "timestamp": "2026-12-14 05:50",
+    "pinned": [],
+    "fin": [
+      {
+        "name": "新浪财经",
+        "rank": "7×24快讯",
+        "color": "#f26522",
+        "live": true,
+        "fin": true,
+        "updated": "2026-12-14 05:50",
+        "source_updated": null,
+        "stale": false,
+        "items": [
+          {
+            "t": "从扩容到提质 第二批个人养老金“固收+”基金上新",
+            "c": "公积金个税",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-14/doc-inkczvqp1802199.shtml"
+          },
+          {
+            "t": "日本最高金融监管机构将启用“AI检查员”",
+            "c": "监管处罚",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-14/doc-inkczrhr1912443.shtml"
+          },
+          {
+            "t": "微软总裁呼吁国会加快推进人工智能监管立法",
+            "c": "监管处罚",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-14/doc-inkczrhr1873126.shtml"
           }
         ]
       }
