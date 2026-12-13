@@ -1,6 +1,6 @@
 [
   {
-    "timestamp": "2026-12-13 11:27",
+    "timestamp": "2026-12-13 11:50",
     "pinned": [],
     "fin": [
       {
@@ -9,7 +9,7 @@
         "color": "#f26522",
         "live": true,
         "fin": true,
-        "updated": "2026-12-13 11:27",
+        "updated": "2026-12-13 11:50",
         "source_updated": null,
         "stale": false,
         "items": [
@@ -23,7 +23,7 @@
     ]
   },
   {
-    "timestamp": "2026-12-13 11:50",
+    "timestamp": "2026-12-13 12:20",
     "pinned": [],
     "fin": [
       {
@@ -34,7 +34,7 @@
         "fin": true,
         "updated": "2026-12-13 11:50",
         "source_updated": null,
-        "stale": false,
+        "stale": true,
         "items": [
           {
             "t": "香港天文台发布黄色暴雨警告",
