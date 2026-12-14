@@ -1,33 +1,5 @@
 [
   {
-    "timestamp": "2026-12-14 10:50",
-    "pinned": [],
-    "fin": [
-      {
-        "name": "新浪财经",
-        "rank": "7×24快讯",
-        "color": "#f26522",
-        "live": true,
-        "fin": true,
-        "updated": "2026-12-14 10:50",
-        "source_updated": null,
-        "stale": false,
-        "items": [
-          {
-            "t": "美国银行分析师在研究报告中表示，将2027年合同煤价预测上调4%至每吨72...",
-            "c": "信贷政策",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-14/doc-inkeahen4109034.shtml"
-          },
-          {
-            "t": "日本邮政警告称，航空公司货运系统中断将导致延误",
-            "c": "监管处罚",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-14/doc-inkeahen4092396.shtml"
-          }
-        ]
-      }
-    ]
-  },
-  {
     "timestamp": "2026-12-14 11:20",
     "pinned": [],
     "fin": [
@@ -60,6 +32,44 @@
             "t": "马来西亚银行间利率升至2016年以来最高水平",
             "c": "信贷政策",
             "u": "https://finance.sina.com.cn/7x24/2026-12-14/doc-inkeahen4122840.shtml"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "timestamp": "2026-12-14 11:50",
+    "pinned": [],
+    "fin": [
+      {
+        "name": "新浪财经",
+        "rank": "7×24快讯",
+        "color": "#f26522",
+        "live": true,
+        "fin": true,
+        "updated": "2026-12-14 11:50",
+        "source_updated": null,
+        "stale": false,
+        "items": [
+          {
+            "t": "小摩：新鸿基地产西九龙IGC获金管局租用，维持“增持”评级",
+            "c": "监管处罚",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-14/doc-inkeannr4659259.shtml"
+          },
+          {
+            "t": "快手：累计前置拦截、整改、下架违规微短剧2.8万余部",
+            "c": "监管处罚",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-14/doc-inkeannf1693636.shtml"
+          },
+          {
+            "t": "高盛：日本央行早些时候公布的短观调查显示，企业仍保持积极的投资态势",
+            "c": "信贷政策",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-14/doc-inkeannr4647620.shtml"
+          },
+          {
+            "t": "Aurionpro赢得东南亚一家银行的700万美元合同",
+            "c": "信贷政策",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-14/doc-inkeannr4646407.shtml"
           }
         ]
       }
