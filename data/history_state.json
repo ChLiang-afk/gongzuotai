@@ -1,43 +1,5 @@
 [
   {
-    "timestamp": "2026-12-14 11:20",
-    "pinned": [],
-    "fin": [
-      {
-        "name": "新浪财经",
-        "rank": "7×24快讯",
-        "color": "#f26522",
-        "live": true,
-        "fin": true,
-        "updated": "2026-12-14 11:20",
-        "source_updated": null,
-        "stale": false,
-        "items": [
-          {
-            "t": "“AI教父”：大型银行很有可能被AI攻陷",
-            "c": "信贷政策",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-14/doc-inkeahei1808080.shtml"
-          },
-          {
-            "t": "“人工智能教父”杰弗里·辛顿警告称，大型银行“很有可能”因网络攻击而倒闭",
-            "c": "监管处罚",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-14/doc-inkeahei1806616.shtml"
-          },
-          {
-            "t": "违规销售成瘾性处方药，四川古蔺：立案调查",
-            "c": "监管处罚",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-14/doc-inkeahei1798079.shtml"
-          },
-          {
-            "t": "马来西亚银行间利率升至2016年以来最高水平",
-            "c": "信贷政策",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-14/doc-inkeahen4122840.shtml"
-          }
-        ]
-      }
-    ]
-  },
-  {
     "timestamp": "2026-12-14 11:50",
     "pinned": [],
     "fin": [
@@ -70,6 +32,44 @@
             "t": "Aurionpro赢得东南亚一家银行的700万美元合同",
             "c": "信贷政策",
             "u": "https://finance.sina.com.cn/7x24/2026-12-14/doc-inkeannr4646407.shtml"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "timestamp": "2026-12-14 12:20",
+    "pinned": [],
+    "fin": [
+      {
+        "name": "新浪财经",
+        "rank": "7×24快讯",
+        "color": "#f26522",
+        "live": true,
+        "fin": true,
+        "updated": "2026-12-14 12:20",
+        "source_updated": null,
+        "stale": false,
+        "items": [
+          {
+            "t": "香港众安银行称获标普授予 BBB+投资级长期信贷评级及A-2短期信贷评级，...",
+            "c": "信贷政策",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-14/doc-inkeannr4688330.shtml"
+          },
+          {
+            "t": "澳新银行：数字服务问题影响所有ANZ Fileactive和ANZ支付解决...",
+            "c": "信贷政策",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-14/doc-inkeannf1709642.shtml"
+          },
+          {
+            "t": "澳新银行表示，系统降级可能导致进出文件和支付处理延迟",
+            "c": "信贷政策",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-14/doc-inkeannp3044371.shtml"
+          },
+          {
+            "t": "澳新银行网站：澳新银行目前在处理澳新银行文件活动服务中的文件时出现性能下降",
+            "c": "信贷政策",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-14/doc-inkeannf1708705.shtml"
           }
         ]
       }
