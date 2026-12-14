@@ -1,43 +1,5 @@
 [
   {
-    "timestamp": "2026-12-14 11:50",
-    "pinned": [],
-    "fin": [
-      {
-        "name": "新浪财经",
-        "rank": "7×24快讯",
-        "color": "#f26522",
-        "live": true,
-        "fin": true,
-        "updated": "2026-12-14 11:50",
-        "source_updated": null,
-        "stale": false,
-        "items": [
-          {
-            "t": "小摩：新鸿基地产西九龙IGC获金管局租用，维持“增持”评级",
-            "c": "监管处罚",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-14/doc-inkeannr4659259.shtml"
-          },
-          {
-            "t": "快手：累计前置拦截、整改、下架违规微短剧2.8万余部",
-            "c": "监管处罚",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-14/doc-inkeannf1693636.shtml"
-          },
-          {
-            "t": "高盛：日本央行早些时候公布的短观调查显示，企业仍保持积极的投资态势",
-            "c": "信贷政策",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-14/doc-inkeannr4647620.shtml"
-          },
-          {
-            "t": "Aurionpro赢得东南亚一家银行的700万美元合同",
-            "c": "信贷政策",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-14/doc-inkeannr4646407.shtml"
-          }
-        ]
-      }
-    ]
-  },
-  {
     "timestamp": "2026-12-14 12:20",
     "pinned": [],
     "fin": [
@@ -70,6 +32,54 @@
             "t": "澳新银行网站：澳新银行目前在处理澳新银行文件活动服务中的文件时出现性能下降",
             "c": "信贷政策",
             "u": "https://finance.sina.com.cn/7x24/2026-12-14/doc-inkeannf1708705.shtml"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "timestamp": "2026-12-14 12:50",
+    "pinned": [],
+    "fin": [
+      {
+        "name": "新浪财经",
+        "rank": "7×24快讯",
+        "color": "#f26522",
+        "live": true,
+        "fin": true,
+        "updated": "2026-12-14 12:50",
+        "source_updated": null,
+        "stale": false,
+        "items": [
+          {
+            "t": "澳新银行表示，正在继续调查数字服务降级问题，已发现澳新银行 FileAct...",
+            "c": "信贷政策",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-14/doc-inkeannf1748427.shtml"
+          },
+          {
+            "t": "3年期、5年期银行定期存款利率降了",
+            "c": "信贷政策",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-14/doc-inkeannf1746128.shtml"
+          },
+          {
+            "t": "VEEFIN SOLUTIONS：与劳埃德银行签署资产分销平台协议",
+            "c": "信贷政策",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-14/doc-inkeannr4701132.shtml"
+          },
+          {
+            "t": "肯尼亚央行指定肯尼亚存款保险公司为非洲银行公司接管人",
+            "c": "信贷政策",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-14/doc-inkeannk4053074.shtml"
+          },
+          {
+            "t": "高盛预计英国央行将在2026年12月加息25个基点，此前预测为2027年2月加息",
+            "c": "信贷政策",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-14/doc-inkeannf1736135.shtml"
+          },
+          {
+            "t": "香港众安银行称获标普授予 BBB+投资级长期信贷评级及A-2短期信贷评级，...",
+            "c": "信贷政策",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-14/doc-inkeannr4688330.shtml"
           }
         ]
       }
