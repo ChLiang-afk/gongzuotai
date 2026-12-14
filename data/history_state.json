@@ -1,33 +1,5 @@
 [
   {
-    "timestamp": "2026-12-14 07:20",
-    "pinned": [],
-    "fin": [
-      {
-        "name": "新浪财经",
-        "rank": "7×24快讯",
-        "color": "#f26522",
-        "live": true,
-        "fin": true,
-        "updated": "2026-12-14 07:20",
-        "source_updated": null,
-        "stale": false,
-        "items": [
-          {
-            "t": "香港考虑延长银行结算时间",
-            "c": "信贷政策",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-14/doc-inkczzwm1725343.shtml"
-          },
-          {
-            "t": "澳大利亚国民银行：澳大利亚央行2027年料宽松利率100基点 从5月开始",
-            "c": "信贷政策",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-14/doc-inkczzwm1717666.shtml"
-          }
-        ]
-      }
-    ]
-  },
-  {
     "timestamp": "2026-12-14 07:50",
     "pinned": [],
     "fin": [
@@ -55,6 +27,44 @@
             "t": "香港考虑延长银行结算时间",
             "c": "信贷政策",
             "u": "https://finance.sina.com.cn/7x24/2026-12-14/doc-inkczzwm1725343.shtml"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "timestamp": "2026-12-14 08:20",
+    "pinned": [],
+    "fin": [
+      {
+        "name": "新浪财经",
+        "rank": "7×24快讯",
+        "color": "#f26522",
+        "live": true,
+        "fin": true,
+        "updated": "2026-12-14 08:20",
+        "source_updated": null,
+        "stale": false,
+        "items": [
+          {
+            "t": "日本央行关键商业景气指数上升，支持加息预期",
+            "c": "信贷政策",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-14/doc-inkczzwq4102261.shtml"
+          },
+          {
+            "t": "日本央行短观调查：大型非制造业景气判断指数创下2026年6月以来最高水平",
+            "c": "信贷政策",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-14/doc-inkczzwq4100044.shtml"
+          },
+          {
+            "t": "吴克群回应民进党当局罚款：若能促进两岸同胞亲近，“罚再多我都愿意”",
+            "c": "监管处罚",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-14/doc-inkczzwv4699803.shtml"
+          },
+          {
+            "t": "违规销售成瘾性处方药，包头：对涉事药店、卫生室已立案调查",
+            "c": "监管处罚",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-14/doc-inkczzwv4696963.shtml"
           }
         ]
       }
