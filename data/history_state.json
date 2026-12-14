@@ -1,28 +1,5 @@
 [
   {
-    "timestamp": "2026-12-14 15:20",
-    "pinned": [],
-    "fin": [
-      {
-        "name": "新浪财经",
-        "rank": "7×24快讯",
-        "color": "#f26522",
-        "live": true,
-        "fin": true,
-        "updated": "2026-12-14 15:20",
-        "source_updated": null,
-        "stale": false,
-        "items": [
-          {
-            "t": "市场监管总局曝光4起售卖论文违法经营主体典型案例",
-            "c": "监管处罚",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-14/doc-inkeasup4670487.shtml"
-          }
-        ]
-      }
-    ]
-  },
-  {
     "timestamp": "2026-12-14 15:50",
     "pinned": [],
     "fin": [
@@ -55,6 +32,29 @@
             "t": "科威特谴责伊朗无人机袭击 警告局势“危险升级”",
             "c": "监管处罚",
             "u": "https://finance.sina.com.cn/7x24/2026-12-14/doc-inkeasup4701083.shtml"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "timestamp": "2026-12-14 16:20",
+    "pinned": [],
+    "fin": [
+      {
+        "name": "新浪财经",
+        "rank": "7×24快讯",
+        "color": "#f26522",
+        "live": true,
+        "fin": true,
+        "updated": "2026-12-14 16:20",
+        "source_updated": null,
+        "stale": false,
+        "items": [
+          {
+            "t": "大众汽车股价上涨2.7%，此前印度法院驳回了该公司的税务追缴异议",
+            "c": "公积金个税",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-14/doc-inkeaxae3949793.shtml"
           }
         ]
       }
