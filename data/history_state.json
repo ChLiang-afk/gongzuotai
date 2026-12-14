@@ -1,33 +1,5 @@
 [
   {
-    "timestamp": "2026-12-14 09:50",
-    "pinned": [],
-    "fin": [
-      {
-        "name": "新浪财经",
-        "rank": "7×24快讯",
-        "color": "#f26522",
-        "live": true,
-        "fin": true,
-        "updated": "2026-12-14 09:50",
-        "source_updated": null,
-        "stale": false,
-        "items": [
-          {
-            "t": "凯投宏观经济学家Abhijit Surya：日本央行12月短观调查显示，鉴...",
-            "c": "信贷政策",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-14/doc-inkeahei1713167.shtml"
-          },
-          {
-            "t": "房地产板块短线拉升，首开股份涨停",
-            "c": "房抵贷",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-14/doc-inkeahet4650766.shtml"
-          }
-        ]
-      }
-    ]
-  },
-  {
     "timestamp": "2026-12-14 10:20",
     "pinned": [],
     "fin": [
@@ -70,6 +42,34 @@
             "t": "印度互换市场的交易员正押注，尽管央行决策者仍为未来进一步加息保留空间，印度...",
             "c": "信贷政策",
             "u": "https://finance.sina.com.cn/7x24/2026-12-14/doc-inkeahen4065730.shtml"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "timestamp": "2026-12-14 10:50",
+    "pinned": [],
+    "fin": [
+      {
+        "name": "新浪财经",
+        "rank": "7×24快讯",
+        "color": "#f26522",
+        "live": true,
+        "fin": true,
+        "updated": "2026-12-14 10:50",
+        "source_updated": null,
+        "stale": false,
+        "items": [
+          {
+            "t": "美国银行分析师在研究报告中表示，将2027年合同煤价预测上调4%至每吨72...",
+            "c": "信贷政策",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-14/doc-inkeahen4109034.shtml"
+          },
+          {
+            "t": "日本邮政警告称，航空公司货运系统中断将导致延误",
+            "c": "监管处罚",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-14/doc-inkeahen4092396.shtml"
           }
         ]
       }
