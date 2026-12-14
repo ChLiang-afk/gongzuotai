@@ -1,53 +1,5 @@
 [
   {
-    "timestamp": "2026-12-14 12:50",
-    "pinned": [],
-    "fin": [
-      {
-        "name": "新浪财经",
-        "rank": "7×24快讯",
-        "color": "#f26522",
-        "live": true,
-        "fin": true,
-        "updated": "2026-12-14 12:50",
-        "source_updated": null,
-        "stale": false,
-        "items": [
-          {
-            "t": "澳新银行表示，正在继续调查数字服务降级问题，已发现澳新银行 FileAct...",
-            "c": "信贷政策",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-14/doc-inkeannf1748427.shtml"
-          },
-          {
-            "t": "3年期、5年期银行定期存款利率降了",
-            "c": "信贷政策",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-14/doc-inkeannf1746128.shtml"
-          },
-          {
-            "t": "VEEFIN SOLUTIONS：与劳埃德银行签署资产分销平台协议",
-            "c": "信贷政策",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-14/doc-inkeannr4701132.shtml"
-          },
-          {
-            "t": "肯尼亚央行指定肯尼亚存款保险公司为非洲银行公司接管人",
-            "c": "信贷政策",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-14/doc-inkeannk4053074.shtml"
-          },
-          {
-            "t": "高盛预计英国央行将在2026年12月加息25个基点，此前预测为2027年2月加息",
-            "c": "信贷政策",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-14/doc-inkeannf1736135.shtml"
-          },
-          {
-            "t": "香港众安银行称获标普授予 BBB+投资级长期信贷评级及A-2短期信贷评级，...",
-            "c": "信贷政策",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-14/doc-inkeannr4688330.shtml"
-          }
-        ]
-      }
-    ]
-  },
-  {
     "timestamp": "2026-12-14 13:20",
     "pinned": [],
     "fin": [
@@ -95,6 +47,34 @@
             "t": "VEEFIN SOLUTIONS：与劳埃德银行签署资产分销平台协议",
             "c": "信贷政策",
             "u": "https://finance.sina.com.cn/7x24/2026-12-14/doc-inkeannr4701132.shtml"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "timestamp": "2026-12-14 13:50",
+    "pinned": [],
+    "fin": [
+      {
+        "name": "新浪财经",
+        "rank": "7×24快讯",
+        "color": "#f26522",
+        "live": true,
+        "fin": true,
+        "updated": "2026-12-14 13:50",
+        "source_updated": null,
+        "stale": false,
+        "items": [
+          {
+            "t": "印度法院驳回大众汽车针对印度税务要求提出的申诉",
+            "c": "公积金个税",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-14/doc-inkeasuc1662194.shtml"
+          },
+          {
+            "t": "希捷：明年HDD产能已售罄，整个行业已连续14个季度供不应求，毛利率攀升至60%",
+            "c": "信贷政策",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-14/doc-inkeasuh3972197.shtml"
           }
         ]
       }
