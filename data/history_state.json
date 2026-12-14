@@ -1,48 +1,5 @@
 [
   {
-    "timestamp": "2026-12-14 14:20",
-    "pinned": [],
-    "fin": [
-      {
-        "name": "新浪财经",
-        "rank": "7×24快讯",
-        "color": "#f26522",
-        "live": true,
-        "fin": true,
-        "updated": "2026-12-14 14:20",
-        "source_updated": null,
-        "stale": false,
-        "items": [
-          {
-            "t": "摩根士丹利放弃对土耳其银行的战术性看多观点",
-            "c": "信贷政策",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-14/doc-inkeasuc1681842.shtml"
-          },
-          {
-            "t": "云南农村商业银行股份公司登记成立，注册资本412亿元",
-            "c": "信贷政策",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-14/doc-inkeasup4631847.shtml"
-          },
-          {
-            "t": "澳新银行：因科技股遭遇抛售，引发市场对广泛应用于数据中心的铜的需求担忧",
-            "c": "信贷政策",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-14/doc-inkeasuh3979119.shtml"
-          },
-          {
-            "t": "欧盟对卢旺达矿业、石油和天然气委员会（RMB）负责人实施制裁，指控其监管从...",
-            "c": "监管处罚",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-14/doc-inkeasup4623837.shtml"
-          },
-          {
-            "t": "印度法院要求大众汽车在六周内回复税务部门的通知",
-            "c": "公积金个税",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-14/doc-inkeasup4622027.shtml"
-          }
-        ]
-      }
-    ]
-  },
-  {
     "timestamp": "2026-12-14 14:50",
     "pinned": [],
     "fin": [
@@ -60,6 +17,29 @@
             "t": "印度Nifty银行指数下跌1%",
             "c": "信贷政策",
             "u": "https://finance.sina.com.cn/7x24/2026-12-14/doc-inkeasup4657039.shtml"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "timestamp": "2026-12-14 15:20",
+    "pinned": [],
+    "fin": [
+      {
+        "name": "新浪财经",
+        "rank": "7×24快讯",
+        "color": "#f26522",
+        "live": true,
+        "fin": true,
+        "updated": "2026-12-14 15:20",
+        "source_updated": null,
+        "stale": false,
+        "items": [
+          {
+            "t": "市场监管总局曝光4起售卖论文违法经营主体典型案例",
+            "c": "监管处罚",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-14/doc-inkeasup4670487.shtml"
           }
         ]
       }
