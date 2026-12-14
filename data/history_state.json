@@ -1,38 +1,5 @@
 [
   {
-    "timestamp": "2026-12-14 16:50",
-    "pinned": [],
-    "fin": [
-      {
-        "name": "新浪财经",
-        "rank": "7×24快讯",
-        "color": "#f26522",
-        "live": true,
-        "fin": true,
-        "updated": "2026-12-14 16:50",
-        "source_updated": null,
-        "stale": false,
-        "items": [
-          {
-            "t": "金房能源：取得金融机构不超7200万元股票回购专项贷款承诺函",
-            "c": "信贷政策",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-14/doc-inkeaxam4648812.shtml"
-          },
-          {
-            "t": "快手：近期累计前置拦截、整改、下架违规微短剧2.8万余部",
-            "c": "监管处罚",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-14/doc-inkeawzz1687339.shtml"
-          },
-          {
-            "t": "瑞士央行将活期存款门槛系数由13.5下调至12",
-            "c": "信贷政策",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-14/doc-inkeawzz1682242.shtml"
-          }
-        ]
-      }
-    ]
-  },
-  {
     "timestamp": "2026-12-14 17:20",
     "pinned": [],
     "fin": [
@@ -90,6 +57,44 @@
             "t": "德意志银行首次覆盖Anthropic, PBC，给予买入评级，目标价170美元",
             "c": "信贷政策",
             "u": "https://finance.sina.com.cn/7x24/2026-12-14/doc-inkeaxai3010924.shtml"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "timestamp": "2026-12-14 17:45",
+    "pinned": [],
+    "fin": [
+      {
+        "name": "新浪财经",
+        "rank": "7×24快讯",
+        "color": "#f26522",
+        "live": true,
+        "fin": true,
+        "updated": "2026-12-14 17:45",
+        "source_updated": null,
+        "stale": false,
+        "items": [
+          {
+            "t": "航天长峰：朝阳市电源质押延期购回344万股并补充质押26万股",
+            "c": "经营贷实操",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-14/doc-inkeawzz1739974.shtml"
+          },
+          {
+            "t": "【证监会： 严把融资并购入口关，进一步加强财务造假综合惩防体系建设，依法严...",
+            "c": "监管处罚",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-14/doc-inkeaxai3028419.shtml"
+          },
+          {
+            "t": "【证监会： 支持保险、企业年金、社保基金等各类中长期资金进一步加大入市力度...",
+            "c": "监管处罚",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-14/doc-inkeaxam4685989.shtml"
+          },
+          {
+            "t": "中国证监会党委传达学习贯彻中央经济工作会议精神",
+            "c": "监管处罚",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-14/doc-inkeaxam4685600.shtml"
           }
         ]
       }
