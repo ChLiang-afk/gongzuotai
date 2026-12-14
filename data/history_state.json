@@ -1,88 +1,5 @@
 [
   {
-    "timestamp": "2026-12-14 19:50",
-    "pinned": [],
-    "fin": [
-      {
-        "name": "新浪财经",
-        "rank": "7×24快讯",
-        "color": "#f26522",
-        "live": true,
-        "fin": true,
-        "updated": "2026-12-14 19:50",
-        "source_updated": null,
-        "stale": false,
-        "items": [
-          {
-            "t": "东京市中心二手房价13年半来首次同比下跌",
-            "c": "房抵贷",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-14/doc-inkecckm2377191.shtml"
-          },
-          {
-            "t": "美国银行全球研究将AMD的目标价从700美元下调至550美元",
-            "c": "信贷政策",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-14/doc-inkeccki4669085.shtml"
-          },
-          {
-            "t": "美国银行全球研究将英特尔的目标价从80美元下调至60美元",
-            "c": "信贷政策",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-14/doc-inkecckf2994311.shtml"
-          },
-          {
-            "t": "美国银行全球研究将Arm Holdings的目标价从230美元下调至175美元",
-            "c": "信贷政策",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-14/doc-inkeccki4668253.shtml"
-          },
-          {
-            "t": "美国银行全球研究将美光科技的目标价从1550美元下调至950美元",
-            "c": "信贷政策",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-14/doc-inkecckf2992459.shtml"
-          },
-          {
-            "t": "11月上海新增人民币贷款17亿元，住户存款增加1161亿元",
-            "c": "信贷政策",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-14/doc-inkecckm2367513.shtml"
-          },
-          {
-            "t": "富国银行将达美乐披萨的目标价从320美元上调至360美元",
-            "c": "信贷政策",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-14/doc-inkecckn7857964.shtml"
-          },
-          {
-            "t": "富国银行将麦当劳公司的目标价从300美元上调至320美元",
-            "c": "信贷政策",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-14/doc-inkecckf2986846.shtml"
-          },
-          {
-            "t": "富国银行将礼来公司的目标价从1500美元上调至1700美元",
-            "c": "信贷政策",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-14/doc-inkecckm2367151.shtml"
-          },
-          {
-            "t": "富国银行将Meta Platforms的目标价从995美元下调至900美元",
-            "c": "信贷政策",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-14/doc-inkeccki4659551.shtml"
-          },
-          {
-            "t": "富国银行将Alphabet的目标价从365美元上调至375美元",
-            "c": "信贷政策",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-14/doc-inkecckm2366905.shtml"
-          },
-          {
-            "t": "富国银行将亚马逊的目标价从326美元上调至360美元",
-            "c": "信贷政策",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-14/doc-inkecckm2366804.shtml"
-          },
-          {
-            "t": "创世纪：使用公积金23.89亿元弥补母公司亏损并通知债权人",
-            "c": "公积金个税",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-14/doc-inkeccki4656224.shtml"
-          }
-        ]
-      }
-    ]
-  },
-  {
     "timestamp": "2026-12-14 20:20",
     "pinned": [],
     "fin": [
@@ -120,6 +37,29 @@
             "t": "国家外汇管理局：以支持科技创新、中小微企业为重点，做好金融“五篇大文章”",
             "c": "经营贷实操",
             "u": "https://finance.sina.com.cn/7x24/2026-12-14/doc-inkecckn7878677.shtml"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "timestamp": "2026-12-14 20:50",
+    "pinned": [],
+    "fin": [
+      {
+        "name": "新浪财经",
+        "rank": "7×24快讯",
+        "color": "#f26522",
+        "live": true,
+        "fin": true,
+        "updated": "2026-12-14 20:50",
+        "source_updated": null,
+        "stale": false,
+        "items": [
+          {
+            "t": "汇丰银行将2027年底标普500指数目标位定为8500点",
+            "c": "信贷政策",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-14/doc-inkecisi2281430.shtml"
           }
         ]
       }
