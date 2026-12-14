@@ -1,28 +1,5 @@
 [
   {
-    "timestamp": "2026-12-14 08:50",
-    "pinned": [],
-    "fin": [
-      {
-        "name": "新浪财经",
-        "rank": "7×24快讯",
-        "color": "#f26522",
-        "live": true,
-        "fin": true,
-        "updated": "2026-12-14 08:50",
-        "source_updated": null,
-        "stale": false,
-        "items": [
-          {
-            "t": "高盛预计中国银行股将继续跑赢大盘",
-            "c": "信贷政策",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-14/doc-inkczzwm1784164.shtml"
-          }
-        ]
-      }
-    ]
-  },
-  {
     "timestamp": "2026-12-14 09:20",
     "pinned": [],
     "fin": [
@@ -40,6 +17,34 @@
             "t": "高盛预计中国银行股将继续跑赢大盘",
             "c": "信贷政策",
             "u": "https://finance.sina.com.cn/7x24/2026-12-14/doc-inkczzwm1784164.shtml"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "timestamp": "2026-12-14 09:50",
+    "pinned": [],
+    "fin": [
+      {
+        "name": "新浪财经",
+        "rank": "7×24快讯",
+        "color": "#f26522",
+        "live": true,
+        "fin": true,
+        "updated": "2026-12-14 09:50",
+        "source_updated": null,
+        "stale": false,
+        "items": [
+          {
+            "t": "凯投宏观经济学家Abhijit Surya：日本央行12月短观调查显示，鉴...",
+            "c": "信贷政策",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-14/doc-inkeahei1713167.shtml"
+          },
+          {
+            "t": "房地产板块短线拉升，首开股份涨停",
+            "c": "房抵贷",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-14/doc-inkeahet4650766.shtml"
           }
         ]
       }
