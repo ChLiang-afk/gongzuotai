@@ -1,38 +1,5 @@
 [
   {
-    "timestamp": "2026-12-14 21:50",
-    "pinned": [],
-    "fin": [
-      {
-        "name": "新浪财经",
-        "rank": "7×24快讯",
-        "color": "#f26522",
-        "live": true,
-        "fin": true,
-        "updated": "2026-12-14 21:50",
-        "source_updated": null,
-        "stale": false,
-        "items": [
-          {
-            "t": "曼城财务违规案上诉开始审理",
-            "c": "监管处罚",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-14/doc-inkecisi2335849.shtml"
-          },
-          {
-            "t": "穆迪评级将意大利联合信贷银行的存款评级从Aa3上调至AA2，基准信用评估从...",
-            "c": "信贷政策",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-14/doc-inkecisi2328607.shtml"
-          },
-          {
-            "t": "美联储穆萨勒姆表示，经济强劲，能够支持更高的利率",
-            "c": "信贷政策",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-14/doc-inkecisi2319897.shtml"
-          }
-        ]
-      }
-    ]
-  },
-  {
     "timestamp": "2026-12-15 05:20",
     "pinned": [],
     "fin": [
@@ -43,6 +10,29 @@
         "live": true,
         "fin": true,
         "updated": "2026-12-15 05:20",
+        "source_updated": null,
+        "stale": false,
+        "items": [
+          {
+            "t": "白宫表示，越南将接受美国汽车标准，并简化药品的监管要求",
+            "c": "监管处罚",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-15/doc-inkecypz2190154.shtml"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "timestamp": "2026-12-15 05:50",
+    "pinned": [],
+    "fin": [
+      {
+        "name": "新浪财经",
+        "rank": "7×24快讯",
+        "color": "#f26522",
+        "live": true,
+        "fin": true,
+        "updated": "2026-12-15 05:50",
         "source_updated": null,
         "stale": false,
         "items": [
