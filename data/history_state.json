@@ -1,73 +1,5 @@
 [
   {
-    "timestamp": "2026-12-15 06:50",
-    "pinned": [],
-    "fin": [
-      {
-        "name": "新浪财经",
-        "rank": "7×24快讯",
-        "color": "#f26522",
-        "live": true,
-        "fin": true,
-        "updated": "2026-12-15 06:50",
-        "source_updated": null,
-        "stale": false,
-        "items": [
-          {
-            "t": "澳大利亚央行官员肯特：央行已减持“少量”加元持仓",
-            "c": "信贷政策",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-15/doc-inkeeevv4413321.shtml"
-          },
-          {
-            "t": "澳大利亚央行官员肯特：大部分外汇储备投资于政府债券、黄金和债务工具",
-            "c": "信贷政策",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-15/doc-inkeeevv4412017.shtml"
-          },
-          {
-            "t": "澳大利亚央行官员肯特：今年早些时候将央行资产增加了100亿澳元",
-            "c": "信贷政策",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-15/doc-inkeeevt2670929.shtml"
-          },
-          {
-            "t": "澳大利亚央行官员肯特：央行在必要时仍具备干预能力",
-            "c": "信贷政策",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-15/doc-inkeeevx2117328.shtml"
-          },
-          {
-            "t": "澳大利亚央行官员肯特：自2008年全球金融危机以来，澳大利亚央行从未干预外汇市场",
-            "c": "信贷政策",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-15/doc-inkeeevx2117212.shtml"
-          },
-          {
-            "t": "澳大利亚央行官员肯特：央行若进行外汇干预，将需要快速动用外汇储备",
-            "c": "信贷政策",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-15/doc-inkeeevx2117058.shtml"
-          },
-          {
-            "t": "澳大利亚央行官员肯特：出售了约36吨黄金，略低于其持有量的一半",
-            "c": "信贷政策",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-15/doc-inkeeevv4405781.shtml"
-          },
-          {
-            "t": "澳大利亚央行官员肯特：将72亿澳元的黄金出售所得保留为外汇",
-            "c": "信贷政策",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-15/doc-inkeeevv4405632.shtml"
-          },
-          {
-            "t": "澳大利亚央行官员肯特：黄金在澳大利亚央行未对冲投资组合中的基准配置比例已调...",
-            "c": "信贷政策",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-15/doc-inkeeevv4404077.shtml"
-          },
-          {
-            "t": "23家A股上市银行已派发逾2600亿元分红大礼包",
-            "c": "信贷政策",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-15/doc-inkeeevx2099299.shtml"
-          }
-        ]
-      }
-    ]
-  },
-  {
     "timestamp": "2026-12-15 07:20",
     "pinned": [],
     "fin": [
@@ -125,6 +57,49 @@
             "t": "澳大利亚央行官员肯特：今年早些时候将央行资产增加了100亿澳元",
             "c": "信贷政策",
             "u": "https://finance.sina.com.cn/7x24/2026-12-15/doc-inkeeevt2670929.shtml"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "timestamp": "2026-12-15 07:50",
+    "pinned": [],
+    "fin": [
+      {
+        "name": "新浪财经",
+        "rank": "7×24快讯",
+        "color": "#f26522",
+        "live": true,
+        "fin": true,
+        "updated": "2026-12-15 07:50",
+        "source_updated": null,
+        "stale": false,
+        "items": [
+          {
+            "t": "中证报：货币政策延续适度宽松 明年降准降息有空间",
+            "c": "信贷政策",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-15/doc-inkeeevv4453182.shtml"
+          },
+          {
+            "t": "机构展望：银行业经营基本面将保持韧性",
+            "c": "信贷政策",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-15/doc-inkeeevv4451524.shtml"
+          },
+          {
+            "t": "澳大利亚央行已卖出约36吨黄金 略低于其持有量的一半",
+            "c": "信贷政策",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-15/doc-inkeeevt2692545.shtml"
+          },
+          {
+            "t": "澳大利亚储备银行助理行长肯特拒绝就2027年降息的市场定价发表评论",
+            "c": "信贷政策",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-15/doc-inkeeevx2146839.shtml"
+          },
+          {
+            "t": "国际货币基金组织批准赞比亚获得14.3亿美元信贷额度",
+            "c": "信贷政策",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-15/doc-inkeeevx2144539.shtml"
           }
         ]
       }
