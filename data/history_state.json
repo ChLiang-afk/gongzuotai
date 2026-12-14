@@ -1,43 +1,5 @@
 [
   {
-    "timestamp": "2026-12-14 18:20",
-    "pinned": [],
-    "fin": [
-      {
-        "name": "新浪财经",
-        "rank": "7×24快讯",
-        "color": "#f26522",
-        "live": true,
-        "fin": true,
-        "updated": "2026-12-14 18:20",
-        "source_updated": null,
-        "stale": false,
-        "items": [
-          {
-            "t": "派能科技：取得招行上海分行1.26亿元回购专项贷款承诺",
-            "c": "信贷政策",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-14/doc-inkeccix1640284.shtml"
-          },
-          {
-            "t": "【部分券商为上市公司大股东可转债不当套利提供便利 监管要求全面梳理、不得新...",
-            "c": "监管处罚",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-14/doc-inkeccix1639078.shtml"
-          },
-          {
-            "t": "渤海化学：拟申请不超过2.63亿元并购贷款支付收购格瑞新材80%股份对价",
-            "c": "信贷政策",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-14/doc-inkeccki4592245.shtml"
-          },
-          {
-            "t": "中国建设银行广东省分行党委副书记、副行长麦文盛接受纪律审查和监察调查",
-            "c": "信贷政策",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-14/doc-inkeaxam4717928.shtml"
-          }
-        ]
-      }
-    ]
-  },
-  {
     "timestamp": "2026-12-14 18:50",
     "pinned": [],
     "fin": [
@@ -65,6 +27,59 @@
             "t": "巴基斯坦央行将关键利率维持在12%不变，符合市场预期",
             "c": "信贷政策",
             "u": "https://finance.sina.com.cn/7x24/2026-12-14/doc-inkecckm2322428.shtml"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "timestamp": "2026-12-14 19:20",
+    "pinned": [],
+    "fin": [
+      {
+        "name": "新浪财经",
+        "rank": "7×24快讯",
+        "color": "#f26522",
+        "live": true,
+        "fin": true,
+        "updated": "2026-12-14 19:20",
+        "source_updated": null,
+        "stale": false,
+        "items": [
+          {
+            "t": "【英国数字银行 Monzo 以 94 亿美元估值完成 D.E. Shaw ...",
+            "c": "信贷政策",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-14/doc-inkecckf2977343.shtml"
+          },
+          {
+            "t": "证监会发布关于对广州康祺资产管理中心（有限合伙）采取责令改正措施的决定",
+            "c": "监管处罚",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-14/doc-inkecckm2351050.shtml"
+          },
+          {
+            "t": "富国银行开始覆盖Anthropic，给予“增持”评级，目标价150美元",
+            "c": "信贷政策",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-14/doc-inkeccki4643157.shtml"
+          },
+          {
+            "t": "证监会发布关于对珠海灏海辰星投资基金管理有限公司采取责令改正措施的决定",
+            "c": "监管处罚",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-14/doc-inkecckm2349289.shtml"
+          },
+          {
+            "t": "法国巴黎银行波兰银行已与工会达成协议，将于 2027 年 1 月 1 日至...",
+            "c": "信贷政策",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-14/doc-inkecckm2348594.shtml"
+          },
+          {
+            "t": "美国银行全球研究部将艾伯维的目标价从319.00美元上调至328.00美元",
+            "c": "信贷政策",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-14/doc-inkecckf2970628.shtml"
+          },
+          {
+            "t": "证监会发布关于对广州城投佳朋产业投资基金管理有限公司采取责令改正措施的决定",
+            "c": "监管处罚",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-14/doc-inkecckn7841224.shtml"
           }
         ]
       }
