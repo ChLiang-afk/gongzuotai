@@ -1,38 +1,5 @@
 [
   {
-    "timestamp": "2026-12-15 15:20",
-    "pinned": [],
-    "fin": [
-      {
-        "name": "新浪财经",
-        "rank": "7×24快讯",
-        "color": "#f26522",
-        "live": true,
-        "fin": true,
-        "updated": "2026-12-15 15:20",
-        "source_updated": null,
-        "stale": false,
-        "items": [
-          {
-            "t": "市场监管总局召开党组（扩大）会议传达学习中央经济工作会议精神",
-            "c": "监管处罚",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-15/doc-inkeezzi2532679.shtml"
-          },
-          {
-            "t": "英国金融行为监管局表示，未来一个月内将与相关公司讨论更有条理的索赔解决方式...",
-            "c": "监管处罚",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-15/doc-inkeezzm4363141.shtml"
-          },
-          {
-            "t": "英国金融行为监管局表示，已认识到汽车金融赔偿计划对仍在进行且争议激烈的诉讼的影响",
-            "c": "监管处罚",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-15/doc-inkeezzp2064594.shtml"
-          }
-        ]
-      }
-    ]
-  },
-  {
     "timestamp": "2026-12-15 15:50",
     "pinned": [],
     "fin": [
@@ -50,6 +17,39 @@
             "t": "英国失业率上升、工资增速放缓 英国央行不久将公布利率决定",
             "c": "信贷政策",
             "u": "https://finance.sina.com.cn/7x24/2026-12-15/doc-inkeezzp2088983.shtml"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "timestamp": "2026-12-15 16:20",
+    "pinned": [],
+    "fin": [
+      {
+        "name": "新浪财经",
+        "rank": "7×24快讯",
+        "color": "#f26522",
+        "live": true,
+        "fin": true,
+        "updated": "2026-12-15 16:20",
+        "source_updated": null,
+        "stale": false,
+        "items": [
+          {
+            "t": "日本金融监管机构召集的一个专家小组敦促银行和证券公司高管加强网络安全防御",
+            "c": "监管处罚",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-15/doc-inkeezzp2149067.shtml"
+          },
+          {
+            "t": "加拿大皇家银行将Puma SE的评级从“与行业同步”下调至“跑输大盘”，该...",
+            "c": "信贷政策",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-15/doc-inkeezzi2571872.shtml"
+          },
+          {
+            "t": "亚美尼亚中央银行将再融资利率从7%上调至7.25%",
+            "c": "信贷政策",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-15/doc-inkeezzm4427941.shtml"
           }
         ]
       }
