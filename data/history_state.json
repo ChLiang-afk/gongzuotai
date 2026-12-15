@@ -1,53 +1,5 @@
 [
   {
-    "timestamp": "2026-12-15 19:50",
-    "pinned": [],
-    "fin": [
-      {
-        "name": "新浪财经",
-        "rank": "7×24快讯",
-        "color": "#f26522",
-        "live": true,
-        "fin": true,
-        "updated": "2026-12-15 19:50",
-        "source_updated": null,
-        "stale": false,
-        "items": [
-          {
-            "t": "富国银行将艾伯森评级下调至“减持”，其股价盘前下跌约2%",
-            "c": "信贷政策",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-15/doc-inkefnrk7350127.shtml"
-          },
-          {
-            "t": "中国贸促会副会长林红红会见新加坡星展银行（中国）有限公司行长兼行政总裁郑思祯",
-            "c": "信贷政策",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-15/doc-inkefnrk7348057.shtml"
-          },
-          {
-            "t": "印度央行：若储户在锁定期结束前去世，银行可结清与海外外汇存款相关的索赔",
-            "c": "信贷政策",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-15/doc-inkefnrm9583848.shtml"
-          },
-          {
-            "t": "欧洲议会正式投票批准国际清算银行总经理德科斯出任欧洲央行行长",
-            "c": "信贷政策",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-15/doc-inkefnri2075420.shtml"
-          },
-          {
-            "t": "春立医疗：募投项目达到预定可使用状态日期延期至2028年12月",
-            "c": "经营贷实操",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-15/doc-inkefnrk7341803.shtml"
-          },
-          {
-            "t": "甘肃金融监管局：会宁5.8级地震灾害保险理赔已超1800万元",
-            "c": "监管处罚",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-15/doc-inkefnrm9577820.shtml"
-          }
-        ]
-      }
-    ]
-  },
-  {
     "timestamp": "2026-12-15 20:20",
     "pinned": [],
     "fin": [
@@ -80,6 +32,34 @@
             "t": "德国大使馆表示，德国向摩洛哥提供5亿欧元贷款，用于帮助资助改革",
             "c": "信贷政策",
             "u": "https://finance.sina.com.cn/7x24/2026-12-15/doc-inkefnri2087748.shtml"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "timestamp": "2026-12-15 20:50",
+    "pinned": [],
+    "fin": [
+      {
+        "name": "新浪财经",
+        "rank": "7×24快讯",
+        "color": "#f26522",
+        "live": true,
+        "fin": true,
+        "updated": "2026-12-15 20:50",
+        "source_updated": null,
+        "stale": false,
+        "items": [
+          {
+            "t": "香港接连发生大规模资料外泄事件，香港证监会提醒持牌机构加强管控措施",
+            "c": "监管处罚",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-15/doc-inkefnrk7391333.shtml"
+          },
+          {
+            "t": "协鑫集成及控股股东、实控人因信披违规被立案，公司回应以公告口径为准",
+            "c": "监管处罚",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-15/doc-inkefnrf4404744.shtml"
           }
         ]
       }
