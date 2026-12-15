@@ -1,68 +1,5 @@
 [
   {
-    "timestamp": "2026-12-15 19:20",
-    "pinned": [],
-    "fin": [
-      {
-        "name": "新浪财经",
-        "rank": "7×24快讯",
-        "color": "#f26522",
-        "live": true,
-        "fin": true,
-        "updated": "2026-12-15 19:20",
-        "source_updated": null,
-        "stale": false,
-        "items": [
-          {
-            "t": "高知特为欧洲金融机构推出人工智能抵押贷款工具",
-            "c": "房抵贷",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-15/doc-inkefnri2055022.shtml"
-          },
-          {
-            "t": "荷兰合作银行部分员工将加入高知特",
-            "c": "信贷政策",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-15/doc-inkefnrk7326958.shtml"
-          },
-          {
-            "t": "荷兰合作银行与高知特宣布建立十年合作伙伴关系，实现抵押贷款服务现代化",
-            "c": "房抵贷",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-15/doc-inkefnri2053603.shtml"
-          },
-          {
-            "t": "美联储官员警告网络安全风险或冲击美国经济",
-            "c": "监管处罚",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-15/doc-inkefnrf4344178.shtml"
-          },
-          {
-            "t": "巴西央行：失业率仍处于历史低位，而就业率增速一直在放缓",
-            "c": "信贷政策",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-15/doc-inkefhim2177983.shtml"
-          },
-          {
-            "t": "巴西央行再次强调财政政策与货币政策保持协调的必要性",
-            "c": "信贷政策",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-15/doc-inkefhim2177585.shtml"
-          },
-          {
-            "t": "巴西央行：坚信财政政策必须具备可预测性、可信度和逆周期性",
-            "c": "信贷政策",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-15/doc-inkefhin7452106.shtml"
-          },
-          {
-            "t": "巴西央行：长期通胀预期已上升，且仍高于通胀目标",
-            "c": "信贷政策",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-15/doc-inkefhin7451030.shtml"
-          },
-          {
-            "t": "巴西央行表示，总需求更大幅度放缓，且GDP增长预测低于潜在产出，表明供给冲...",
-            "c": "信贷政策",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-15/doc-inkefhim2176091.shtml"
-          }
-        ]
-      }
-    ]
-  },
-  {
     "timestamp": "2026-12-15 19:50",
     "pinned": [],
     "fin": [
@@ -105,6 +42,44 @@
             "t": "甘肃金融监管局：会宁5.8级地震灾害保险理赔已超1800万元",
             "c": "监管处罚",
             "u": "https://finance.sina.com.cn/7x24/2026-12-15/doc-inkefnrm9577820.shtml"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "timestamp": "2026-12-15 20:20",
+    "pinned": [],
+    "fin": [
+      {
+        "name": "新浪财经",
+        "rank": "7×24快讯",
+        "color": "#f26522",
+        "live": true,
+        "fin": true,
+        "updated": "2026-12-15 20:20",
+        "source_updated": null,
+        "stale": false,
+        "items": [
+          {
+            "t": "叙利亚国家电视台报道，叙利亚电信监管机构已向SpaceX颁发许可证，允许其...",
+            "c": "监管处罚",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-15/doc-inkefnrk7363468.shtml"
+          },
+          {
+            "t": "欧洲议会支持德科斯接任央行行长",
+            "c": "信贷政策",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-15/doc-inkefnrm9599542.shtml"
+          },
+          {
+            "t": "沙特阿拉伯就利雅得的潜在危险发出警告",
+            "c": "监管处罚",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-15/doc-inkefnrf4384355.shtml"
+          },
+          {
+            "t": "德国大使馆表示，德国向摩洛哥提供5亿欧元贷款，用于帮助资助改革",
+            "c": "信贷政策",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-15/doc-inkefnri2087748.shtml"
           }
         ]
       }
