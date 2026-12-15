@@ -1,73 +1,5 @@
 [
   {
-    "timestamp": "2026-12-16 06:20",
-    "pinned": [],
-    "fin": [
-      {
-        "name": "新浪财经",
-        "rank": "7×24快讯",
-        "color": "#f26522",
-        "live": true,
-        "fin": true,
-        "updated": "2026-12-16 06:20",
-        "source_updated": null,
-        "stale": false,
-        "items": [
-          {
-            "t": "特朗普：美联储应该“醒醒”，降低利率",
-            "c": "信贷政策",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-16/doc-inkehive1311092.shtml"
-          },
-          {
-            "t": "法国总统马克龙：需要监管AI",
-            "c": "监管处罚",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-16/doc-inkehive1308459.shtml"
-          },
-          {
-            "t": "加拿大央行行长麦克勒姆表示，如果用于人工智能安全的支出给金融市场带来一定压...",
-            "c": "信贷政策",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-16/doc-inkehive1289446.shtml"
-          },
-          {
-            "t": "德国总理默茨表示，各方在人工智能监管的适当程度上存在分歧，但他认为许多美国...",
-            "c": "监管处罚",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-16/doc-inkehive1287123.shtml"
-          },
-          {
-            "t": "加拿大央行行长麦克勒姆表示，该行重新采用CPIX通胀衡量指标，原因是该指标...",
-            "c": "信贷政策",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-16/doc-inkehiux1884268.shtml"
-          },
-          {
-            "t": "加拿大央行行长麦克勒姆表示，人工智能建设中的一些环节看起来较为脆弱",
-            "c": "信贷政策",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-16/doc-inkehiux1882808.shtml"
-          },
-          {
-            "t": "加拿大央行行长麦克勒姆表示，我们仍在全面整合PRIMA模型的进程中，一个好...",
-            "c": "信贷政策",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-16/doc-inkehiuy7094853.shtml"
-          },
-          {
-            "t": "加拿大央行行长麦克勒姆：近期事件凸显了使用PRIMA工具的必要性",
-            "c": "信贷政策",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-16/doc-inkehive1281498.shtml"
-          },
-          {
-            "t": "加拿大央行行长麦克勒姆表示，PRIMA模型并未主导利率决策",
-            "c": "信贷政策",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-16/doc-inkehiux1879742.shtml"
-          },
-          {
-            "t": "甲骨文：第二季度与一家供应商签订有担保延迟提取定期贷款信贷协议，协议约定承...",
-            "c": "信贷政策",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-16/doc-inkehiuz9331865.shtml"
-          }
-        ]
-      }
-    ]
-  },
-  {
     "timestamp": "2026-12-16 06:50",
     "pinned": [],
     "fin": [
@@ -90,6 +22,29 @@
             "t": "法国总统马克龙：需要监管AI",
             "c": "监管处罚",
             "u": "https://finance.sina.com.cn/7x24/2026-12-16/doc-inkehive1308459.shtml"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "timestamp": "2026-12-16 07:20",
+    "pinned": [],
+    "fin": [
+      {
+        "name": "新浪财经",
+        "rank": "7×24快讯",
+        "color": "#f26522",
+        "live": true,
+        "fin": true,
+        "updated": "2026-12-16 07:20",
+        "source_updated": null,
+        "stale": false,
+        "items": [
+          {
+            "t": "年末不良资产密集挂牌 盯紧处置“时间账” AI前置赋能清收",
+            "c": "征信风控",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-16/doc-inkehqaw7019911.shtml"
           }
         ]
       }
