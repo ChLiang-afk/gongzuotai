@@ -1,48 +1,5 @@
 [
   {
-    "timestamp": "2026-12-15 07:50",
-    "pinned": [],
-    "fin": [
-      {
-        "name": "新浪财经",
-        "rank": "7×24快讯",
-        "color": "#f26522",
-        "live": true,
-        "fin": true,
-        "updated": "2026-12-15 07:50",
-        "source_updated": null,
-        "stale": false,
-        "items": [
-          {
-            "t": "中证报：货币政策延续适度宽松 明年降准降息有空间",
-            "c": "信贷政策",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-15/doc-inkeeevv4453182.shtml"
-          },
-          {
-            "t": "机构展望：银行业经营基本面将保持韧性",
-            "c": "信贷政策",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-15/doc-inkeeevv4451524.shtml"
-          },
-          {
-            "t": "澳大利亚央行已卖出约36吨黄金 略低于其持有量的一半",
-            "c": "信贷政策",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-15/doc-inkeeevt2692545.shtml"
-          },
-          {
-            "t": "澳大利亚储备银行助理行长肯特拒绝就2027年降息的市场定价发表评论",
-            "c": "信贷政策",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-15/doc-inkeeevx2146839.shtml"
-          },
-          {
-            "t": "国际货币基金组织批准赞比亚获得14.3亿美元信贷额度",
-            "c": "信贷政策",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-15/doc-inkeeevx2144539.shtml"
-          }
-        ]
-      }
-    ]
-  },
-  {
     "timestamp": "2026-12-15 08:20",
     "pinned": [],
     "fin": [
@@ -56,6 +13,49 @@
         "source_updated": null,
         "stale": false,
         "items": [
+          {
+            "t": "美众议院通过退休法案修正条款及税务管理改革法案",
+            "c": "公积金个税",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-15/doc-inkeemcw7469767.shtml"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "timestamp": "2026-12-15 08:50",
+    "pinned": [],
+    "fin": [
+      {
+        "name": "新浪财经",
+        "rank": "7×24快讯",
+        "color": "#f26522",
+        "live": true,
+        "fin": true,
+        "updated": "2026-12-15 08:50",
+        "source_updated": null,
+        "stale": false,
+        "items": [
+          {
+            "t": "花旗聘请美国银行前高管Odani为日本金融机构银行业务主管",
+            "c": "信贷政策",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-15/doc-inkeemct4379977.shtml"
+          },
+          {
+            "t": "花旗集团聘请美国银行的ODANI担任日本金融银行业务负责人",
+            "c": "信贷政策",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-15/doc-inkeemct4375986.shtml"
+          },
+          {
+            "t": "法国兴业银行日本首席经济学家Jin Kenzaki：我们的基准预测是，日本...",
+            "c": "信贷政策",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-15/doc-inkeemcw7484748.shtml"
+          },
+          {
+            "t": "日本央行势将以加息为历史性一年收官 后续或进一步上调政策利率",
+            "c": "信贷政策",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-15/doc-inkeemcw7483826.shtml"
+          },
           {
             "t": "美众议院通过退休法案修正条款及税务管理改革法案",
             "c": "公积金个税",
