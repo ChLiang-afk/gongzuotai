@@ -1,28 +1,5 @@
 [
   {
-    "timestamp": "2026-12-15 08:20",
-    "pinned": [],
-    "fin": [
-      {
-        "name": "新浪财经",
-        "rank": "7×24快讯",
-        "color": "#f26522",
-        "live": true,
-        "fin": true,
-        "updated": "2026-12-15 08:20",
-        "source_updated": null,
-        "stale": false,
-        "items": [
-          {
-            "t": "美众议院通过退休法案修正条款及税务管理改革法案",
-            "c": "公积金个税",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-15/doc-inkeemcw7469767.shtml"
-          }
-        ]
-      }
-    ]
-  },
-  {
     "timestamp": "2026-12-15 08:50",
     "pinned": [],
     "fin": [
@@ -60,6 +37,34 @@
             "t": "美众议院通过退休法案修正条款及税务管理改革法案",
             "c": "公积金个税",
             "u": "https://finance.sina.com.cn/7x24/2026-12-15/doc-inkeemcw7469767.shtml"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "timestamp": "2026-12-15 09:20",
+    "pinned": [],
+    "fin": [
+      {
+        "name": "新浪财经",
+        "rank": "7×24快讯",
+        "color": "#f26522",
+        "live": true,
+        "fin": true,
+        "updated": "2026-12-15 09:20",
+        "source_updated": null,
+        "stale": false,
+        "items": [
+          {
+            "t": "央行进行 1,815 亿元人民币隔夜逆回购操作 操作利率 1.25%",
+            "c": "信贷政策",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-15/doc-inkeemct4420326.shtml"
+          },
+          {
+            "t": "新加坡元跌至逾一年低点 市场预期新加坡金管局将按兵不动",
+            "c": "监管处罚",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-15/doc-inkeemcv2103282.shtml"
           }
         ]
       }
