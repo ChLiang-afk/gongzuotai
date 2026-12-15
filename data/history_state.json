@@ -1,33 +1,5 @@
 [
   {
-    "timestamp": "2026-12-15 10:20",
-    "pinned": [],
-    "fin": [
-      {
-        "name": "新浪财经",
-        "rank": "7×24快讯",
-        "color": "#f26522",
-        "live": true,
-        "fin": true,
-        "updated": "2026-12-15 10:20",
-        "source_updated": null,
-        "stale": false,
-        "items": [
-          {
-            "t": "国家统计局：1—11月份全国房地产开发投资60761亿元 同比下降22.1%",
-            "c": "房抵贷",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-15/doc-inkeemcv2180996.shtml"
-          },
-          {
-            "t": "中国1至11月全国房地产开发投资 -22.1%，前值 -21.6%",
-            "c": "房抵贷",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-15/doc-inkeemct4470900.shtml"
-          }
-        ]
-      }
-    ]
-  },
-  {
     "timestamp": "2026-12-15 10:50",
     "pinned": [],
     "fin": [
@@ -50,6 +22,29 @@
             "t": "中国1至11月全国房地产开发投资 -22.1%，前值 -21.6%",
             "c": "房抵贷",
             "u": "https://finance.sina.com.cn/7x24/2026-12-15/doc-inkeemct4470900.shtml"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "timestamp": "2026-12-15 11:20",
+    "pinned": [],
+    "fin": [
+      {
+        "name": "新浪财经",
+        "rank": "7×24快讯",
+        "color": "#f26522",
+        "live": true,
+        "fin": true,
+        "updated": "2026-12-15 11:20",
+        "source_updated": null,
+        "stale": false,
+        "items": [
+          {
+            "t": "算力需求火热 甲骨文CFO：因美国监管新规损失的订单本季度已经补回",
+            "c": "监管处罚",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-15/doc-inkeermp2618722.shtml"
           }
         ]
       }
