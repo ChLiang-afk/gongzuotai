@@ -1,38 +1,5 @@
 [
   {
-    "timestamp": "2026-12-15 15:10",
-    "pinned": [],
-    "fin": [
-      {
-        "name": "新浪财经",
-        "rank": "7×24快讯",
-        "color": "#f26522",
-        "live": true,
-        "fin": true,
-        "updated": "2026-12-15 15:10",
-        "source_updated": null,
-        "stale": false,
-        "items": [
-          {
-            "t": "英国金融行为监管局表示，未来一个月内将与相关公司讨论更有条理的索赔解决方式...",
-            "c": "监管处罚",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-15/doc-inkeezzm4363141.shtml"
-          },
-          {
-            "t": "英国金融行为监管局表示，已认识到汽车金融赔偿计划对仍在进行且争议激烈的诉讼的影响",
-            "c": "监管处罚",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-15/doc-inkeezzp2064594.shtml"
-          },
-          {
-            "t": "芬兰总统警告某种“AI灾难”将在未来半年内出现 多国呼吁管控AI",
-            "c": "监管处罚",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-15/doc-inkeezzp2057623.shtml"
-          }
-        ]
-      }
-    ]
-  },
-  {
     "timestamp": "2026-12-15 15:20",
     "pinned": [],
     "fin": [
@@ -60,6 +27,29 @@
             "t": "英国金融行为监管局表示，已认识到汽车金融赔偿计划对仍在进行且争议激烈的诉讼的影响",
             "c": "监管处罚",
             "u": "https://finance.sina.com.cn/7x24/2026-12-15/doc-inkeezzp2064594.shtml"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "timestamp": "2026-12-15 15:50",
+    "pinned": [],
+    "fin": [
+      {
+        "name": "新浪财经",
+        "rank": "7×24快讯",
+        "color": "#f26522",
+        "live": true,
+        "fin": true,
+        "updated": "2026-12-15 15:50",
+        "source_updated": null,
+        "stale": false,
+        "items": [
+          {
+            "t": "英国失业率上升、工资增速放缓 英国央行不久将公布利率决定",
+            "c": "信贷政策",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-15/doc-inkeezzp2088983.shtml"
           }
         ]
       }
