@@ -1,33 +1,5 @@
 [
   {
-    "timestamp": "2026-12-16 06:50",
-    "pinned": [],
-    "fin": [
-      {
-        "name": "新浪财经",
-        "rank": "7×24快讯",
-        "color": "#f26522",
-        "live": true,
-        "fin": true,
-        "updated": "2026-12-16 06:50",
-        "source_updated": null,
-        "stale": false,
-        "items": [
-          {
-            "t": "特朗普：美联储应该“醒醒”，降低利率",
-            "c": "信贷政策",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-16/doc-inkehive1311092.shtml"
-          },
-          {
-            "t": "法国总统马克龙：需要监管AI",
-            "c": "监管处罚",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-16/doc-inkehive1308459.shtml"
-          }
-        ]
-      }
-    ]
-  },
-  {
     "timestamp": "2026-12-16 07:20",
     "pinned": [],
     "fin": [
@@ -45,6 +17,34 @@
             "t": "年末不良资产密集挂牌 盯紧处置“时间账” AI前置赋能清收",
             "c": "征信风控",
             "u": "https://finance.sina.com.cn/7x24/2026-12-16/doc-inkehqaw7019911.shtml"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "timestamp": "2026-12-16 07:50",
+    "pinned": [],
+    "fin": [
+      {
+        "name": "新浪财经",
+        "rank": "7×24快讯",
+        "color": "#f26522",
+        "live": true,
+        "fin": true,
+        "updated": "2026-12-16 07:50",
+        "source_updated": null,
+        "stale": false,
+        "items": [
+          {
+            "t": "韩国央行：韩元仍被低估",
+            "c": "信贷政策",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-16/doc-inkehqav1847916.shtml"
+          },
+          {
+            "t": "韩国央行：韩元仍被低估，美元兑韩元仍有进一步下跌空间",
+            "c": "信贷政策",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-16/doc-inkehqav1844561.shtml"
           }
         ]
       }
