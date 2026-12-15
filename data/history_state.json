@@ -1,53 +1,5 @@
 [
   {
-    "timestamp": "2026-12-15 19:10",
-    "pinned": [],
-    "fin": [
-      {
-        "name": "新浪财经",
-        "rank": "7×24快讯",
-        "color": "#f26522",
-        "live": true,
-        "fin": true,
-        "updated": "2026-12-15 19:10",
-        "source_updated": null,
-        "stale": false,
-        "items": [
-          {
-            "t": "美联储官员警告网络安全风险或冲击美国经济",
-            "c": "监管处罚",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-15/doc-inkefnrf4344178.shtml"
-          },
-          {
-            "t": "巴西央行：失业率仍处于历史低位，而就业率增速一直在放缓",
-            "c": "信贷政策",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-15/doc-inkefhim2177983.shtml"
-          },
-          {
-            "t": "巴西央行再次强调财政政策与货币政策保持协调的必要性",
-            "c": "信贷政策",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-15/doc-inkefhim2177585.shtml"
-          },
-          {
-            "t": "巴西央行：坚信财政政策必须具备可预测性、可信度和逆周期性",
-            "c": "信贷政策",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-15/doc-inkefhin7452106.shtml"
-          },
-          {
-            "t": "巴西央行：长期通胀预期已上升，且仍高于通胀目标",
-            "c": "信贷政策",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-15/doc-inkefhin7451030.shtml"
-          },
-          {
-            "t": "巴西央行表示，总需求更大幅度放缓，且GDP增长预测低于潜在产出，表明供给冲...",
-            "c": "信贷政策",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-15/doc-inkefhim2176091.shtml"
-          }
-        ]
-      }
-    ]
-  },
-  {
     "timestamp": "2026-12-15 19:20",
     "pinned": [],
     "fin": [
@@ -105,6 +57,54 @@
             "t": "巴西央行表示，总需求更大幅度放缓，且GDP增长预测低于潜在产出，表明供给冲...",
             "c": "信贷政策",
             "u": "https://finance.sina.com.cn/7x24/2026-12-15/doc-inkefhim2176091.shtml"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "timestamp": "2026-12-15 19:50",
+    "pinned": [],
+    "fin": [
+      {
+        "name": "新浪财经",
+        "rank": "7×24快讯",
+        "color": "#f26522",
+        "live": true,
+        "fin": true,
+        "updated": "2026-12-15 19:50",
+        "source_updated": null,
+        "stale": false,
+        "items": [
+          {
+            "t": "富国银行将艾伯森评级下调至“减持”，其股价盘前下跌约2%",
+            "c": "信贷政策",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-15/doc-inkefnrk7350127.shtml"
+          },
+          {
+            "t": "中国贸促会副会长林红红会见新加坡星展银行（中国）有限公司行长兼行政总裁郑思祯",
+            "c": "信贷政策",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-15/doc-inkefnrk7348057.shtml"
+          },
+          {
+            "t": "印度央行：若储户在锁定期结束前去世，银行可结清与海外外汇存款相关的索赔",
+            "c": "信贷政策",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-15/doc-inkefnrm9583848.shtml"
+          },
+          {
+            "t": "欧洲议会正式投票批准国际清算银行总经理德科斯出任欧洲央行行长",
+            "c": "信贷政策",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-15/doc-inkefnri2075420.shtml"
+          },
+          {
+            "t": "春立医疗：募投项目达到预定可使用状态日期延期至2028年12月",
+            "c": "经营贷实操",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-15/doc-inkefnrk7341803.shtml"
+          },
+          {
+            "t": "甘肃金融监管局：会宁5.8级地震灾害保险理赔已超1800万元",
+            "c": "监管处罚",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-15/doc-inkefnrm9577820.shtml"
           }
         ]
       }
