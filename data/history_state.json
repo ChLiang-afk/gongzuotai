@@ -1,33 +1,5 @@
 [
   {
-    "timestamp": "2026-12-15 17:50",
-    "pinned": [],
-    "fin": [
-      {
-        "name": "新浪财经",
-        "rank": "7×24快讯",
-        "color": "#f26522",
-        "live": true,
-        "fin": true,
-        "updated": "2026-12-15 17:50",
-        "source_updated": null,
-        "stale": false,
-        "items": [
-          {
-            "t": "得邦照明：2027年拟申请66.90亿元银行授信及31.90亿元担保额度",
-            "c": "信贷政策",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-15/doc-inkefhin7392331.shtml"
-          },
-          {
-            "t": "金融稳定理事会：全球影子银行资产占比升至52.5%，创历史新高",
-            "c": "信贷政策",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-15/doc-inkefhim2102193.shtml"
-          }
-        ]
-      }
-    ]
-  },
-  {
     "timestamp": "2026-12-15 18:20",
     "pinned": [],
     "fin": [
@@ -130,6 +102,49 @@
             "t": "央行：2025年末普惠小微贷款余额36.57万亿元 同比增长11.1%",
             "c": "经营贷实操",
             "u": "https://finance.sina.com.cn/7x24/2026-12-15/doc-inkefhim2121792.shtml"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "timestamp": "2026-12-15 18:50",
+    "pinned": [],
+    "fin": [
+      {
+        "name": "新浪财经",
+        "rank": "7×24快讯",
+        "color": "#f26522",
+        "live": true,
+        "fin": true,
+        "updated": "2026-12-15 18:50",
+        "source_updated": null,
+        "stale": false,
+        "items": [
+          {
+            "t": "欧洲STOXX 600银行指数跌至六个月新低，跌幅达2%",
+            "c": "信贷政策",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-15/doc-inkefhip9677762.shtml"
+          },
+          {
+            "t": "部分银行取消年末存款任务指标",
+            "c": "信贷政策",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-15/doc-inkefhim2160237.shtml"
+          },
+          {
+            "t": "香港金管局与国际商会签署协议 拟在港成立全球贸易融资中心",
+            "c": "监管处罚",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-15/doc-inkefhin7436838.shtml"
+          },
+          {
+            "t": "在特朗普政府就美联储理事丽莎·库克是否涉嫌抵押贷款欺诈举行听证会后，参议院...",
+            "c": "房抵贷",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-15/doc-inkefhii4445184.shtml"
+          },
+          {
+            "t": "天齐锂业：取得7.20亿元A股股票回购专项贷款承诺",
+            "c": "信贷政策",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-15/doc-inkefhin7431244.shtml"
           }
         ]
       }
