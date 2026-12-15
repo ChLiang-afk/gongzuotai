@@ -1,33 +1,5 @@
 [
   {
-    "timestamp": "2026-12-15 11:50",
-    "pinned": [],
-    "fin": [
-      {
-        "name": "新浪财经",
-        "rank": "7×24快讯",
-        "color": "#f26522",
-        "live": true,
-        "fin": true,
-        "updated": "2026-12-15 11:50",
-        "source_updated": null,
-        "stale": false,
-        "items": [
-          {
-            "t": "上海银行首批参与上海清算所外汇中央对手货币对拓展业务",
-            "c": "信贷政策",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-15/doc-inkeermr4446956.shtml"
-          },
-          {
-            "t": "算力需求火热 甲骨文CFO：因美国监管新规损失的订单本季度已经补回",
-            "c": "监管处罚",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-15/doc-inkeermp2618722.shtml"
-          }
-        ]
-      }
-    ]
-  },
-  {
     "timestamp": "2026-12-15 12:20",
     "pinned": [],
     "fin": [
@@ -55,6 +27,39 @@
             "t": "上海银行首批参与上海清算所外汇中央对手货币对拓展业务",
             "c": "信贷政策",
             "u": "https://finance.sina.com.cn/7x24/2026-12-15/doc-inkeermr4446956.shtml"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "timestamp": "2026-12-15 12:50",
+    "pinned": [],
+    "fin": [
+      {
+        "name": "新浪财经",
+        "rank": "7×24快讯",
+        "color": "#f26522",
+        "live": true,
+        "fin": true,
+        "updated": "2026-12-15 12:50",
+        "source_updated": null,
+        "stale": false,
+        "items": [
+          {
+            "t": "韩国KOSPI指数下跌：科技与银行股下挫 全球资金缩减敞口",
+            "c": "信贷政策",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-15/doc-inkeevts7431040.shtml"
+          },
+          {
+            "t": "中指研究院：展望2027年房地产政策预计将更加注重稳市场与促转型协同推进",
+            "c": "房抵贷",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-15/doc-inkeevtm2553071.shtml"
+          },
+          {
+            "t": "【23家银行中期分红合计超2600亿落地！红利低波ETF华泰柏瑞（5128...",
+            "c": "信贷政策",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-15/doc-inkeermp2669908.shtml"
           }
         ]
       }
