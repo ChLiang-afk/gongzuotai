@@ -1,28 +1,5 @@
 [
   {
-    "timestamp": "2026-12-15 11:20",
-    "pinned": [],
-    "fin": [
-      {
-        "name": "新浪财经",
-        "rank": "7×24快讯",
-        "color": "#f26522",
-        "live": true,
-        "fin": true,
-        "updated": "2026-12-15 11:20",
-        "source_updated": null,
-        "stale": false,
-        "items": [
-          {
-            "t": "算力需求火热 甲骨文CFO：因美国监管新规损失的订单本季度已经补回",
-            "c": "监管处罚",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-15/doc-inkeermp2618722.shtml"
-          }
-        ]
-      }
-    ]
-  },
-  {
     "timestamp": "2026-12-15 11:50",
     "pinned": [],
     "fin": [
@@ -45,6 +22,39 @@
             "t": "算力需求火热 甲骨文CFO：因美国监管新规损失的订单本季度已经补回",
             "c": "监管处罚",
             "u": "https://finance.sina.com.cn/7x24/2026-12-15/doc-inkeermp2618722.shtml"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "timestamp": "2026-12-15 12:20",
+    "pinned": [],
+    "fin": [
+      {
+        "name": "新浪财经",
+        "rank": "7×24快讯",
+        "color": "#f26522",
+        "live": true,
+        "fin": true,
+        "updated": "2026-12-15 12:20",
+        "source_updated": null,
+        "stale": false,
+        "items": [
+          {
+            "t": "【23家银行中期分红合计超2600亿落地！红利低波ETF华泰柏瑞（5128...",
+            "c": "信贷政策",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-15/doc-inkeermp2669908.shtml"
+          },
+          {
+            "t": "新加坡金管局调查显示，经济学家将新加坡2027年总体通胀预期从2.0%下调...",
+            "c": "监管处罚",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-15/doc-inkeermr4469499.shtml"
+          },
+          {
+            "t": "上海银行首批参与上海清算所外汇中央对手货币对拓展业务",
+            "c": "信贷政策",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-15/doc-inkeermr4446956.shtml"
           }
         ]
       }
