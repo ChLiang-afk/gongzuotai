@@ -1,63 +1,5 @@
 [
   {
-    "timestamp": "2026-12-15 13:20",
-    "pinned": [],
-    "fin": [
-      {
-        "name": "新浪财经",
-        "rank": "7×24快讯",
-        "color": "#f26522",
-        "live": true,
-        "fin": true,
-        "updated": "2026-12-15 13:20",
-        "source_updated": null,
-        "stale": false,
-        "items": [
-          {
-            "t": "韩国央行警告抗通胀行动迟缓或推高经济成本",
-            "c": "监管处罚",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-15/doc-inkeevtp4394855.shtml"
-          },
-          {
-            "t": "道富银行正探索与瑞银集团部分业务成立合资企业",
-            "c": "信贷政策",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-15/doc-inkeevtp4391535.shtml"
-          },
-          {
-            "t": "韩国央行行长申铉松：将维持2%的通胀目标",
-            "c": "信贷政策",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-15/doc-inkeevtr2097731.shtml"
-          },
-          {
-            "t": "韩国央行行长申铉松：认真认识到高通胀给公众带来的负担",
-            "c": "信贷政策",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-15/doc-inkeevts7441307.shtml"
-          },
-          {
-            "t": "韩国央行行长申铉松：成本累积增长的连锁反应在短期内还会持续",
-            "c": "信贷政策",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-15/doc-inkeevtp4390010.shtml"
-          },
-          {
-            "t": "广东南澳农商银行董事长方良闯任职资格获批",
-            "c": "信贷政策",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-15/doc-inkeevtp4389274.shtml"
-          },
-          {
-            "t": "美国托管银行道富集团正在探讨收购瑞银集团（UBS）旗下部分业务的交易",
-            "c": "信贷政策",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-15/doc-inkeevtr2094151.shtml"
-          },
-          {
-            "t": "韩国KOSPI指数下跌：科技与银行股下挫 全球资金缩减敞口",
-            "c": "信贷政策",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-15/doc-inkeevts7431040.shtml"
-          }
-        ]
-      }
-    ]
-  },
-  {
     "timestamp": "2026-12-15 13:50",
     "pinned": [],
     "fin": [
@@ -120,6 +62,49 @@
             "t": "澳大利亚国民银行（NAB）表示，没有证据表明其客户账户或数据因近期的分布式...",
             "c": "信贷政策",
             "u": "https://finance.sina.com.cn/7x24/2026-12-15/doc-inkeevtr2108939.shtml"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "timestamp": "2026-12-15 14:20",
+    "pinned": [],
+    "fin": [
+      {
+        "name": "新浪财经",
+        "rank": "7×24快讯",
+        "color": "#f26522",
+        "live": true,
+        "fin": true,
+        "updated": "2026-12-15 14:20",
+        "source_updated": null,
+        "stale": false,
+        "items": [
+          {
+            "t": "近30年来首次 澳大利亚央行罕见抛售36吨黄金",
+            "c": "信贷政策",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-15/doc-inkeevtp4430600.shtml"
+          },
+          {
+            "t": "韩国央行表示，燃油价格上限可能在2027年上半年结束",
+            "c": "信贷政策",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-15/doc-inkeevtr2129171.shtml"
+          },
+          {
+            "t": "韩国央行表示，长期维持燃油价格上限并不可取",
+            "c": "信贷政策",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-15/doc-inkeevtr2128570.shtml"
+          },
+          {
+            "t": "韩国央行行长：中性利率不能直接与货币政策挂钩",
+            "c": "信贷政策",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-15/doc-inkeevts7464680.shtml"
+          },
+          {
+            "t": "韩国央行行长申铉松：更高的潜在增长率表明中性利率已经上升",
+            "c": "信贷政策",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-15/doc-inkeevtr2124486.shtml"
           }
         ]
       }
