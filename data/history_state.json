@@ -1,38 +1,5 @@
 [
   {
-    "timestamp": "2026-12-15 12:50",
-    "pinned": [],
-    "fin": [
-      {
-        "name": "新浪财经",
-        "rank": "7×24快讯",
-        "color": "#f26522",
-        "live": true,
-        "fin": true,
-        "updated": "2026-12-15 12:50",
-        "source_updated": null,
-        "stale": false,
-        "items": [
-          {
-            "t": "韩国KOSPI指数下跌：科技与银行股下挫 全球资金缩减敞口",
-            "c": "信贷政策",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-15/doc-inkeevts7431040.shtml"
-          },
-          {
-            "t": "中指研究院：展望2027年房地产政策预计将更加注重稳市场与促转型协同推进",
-            "c": "房抵贷",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-15/doc-inkeevtm2553071.shtml"
-          },
-          {
-            "t": "【23家银行中期分红合计超2600亿落地！红利低波ETF华泰柏瑞（5128...",
-            "c": "信贷政策",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-15/doc-inkeermp2669908.shtml"
-          }
-        ]
-      }
-    ]
-  },
-  {
     "timestamp": "2026-12-15 13:20",
     "pinned": [],
     "fin": [
@@ -85,6 +52,74 @@
             "t": "韩国KOSPI指数下跌：科技与银行股下挫 全球资金缩减敞口",
             "c": "信贷政策",
             "u": "https://finance.sina.com.cn/7x24/2026-12-15/doc-inkeevts7431040.shtml"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "timestamp": "2026-12-15 13:50",
+    "pinned": [],
+    "fin": [
+      {
+        "name": "新浪财经",
+        "rank": "7×24快讯",
+        "color": "#f26522",
+        "live": true,
+        "fin": true,
+        "updated": "2026-12-15 13:50",
+        "source_updated": null,
+        "stale": false,
+        "items": [
+          {
+            "t": "韩国央行行长：中性利率不能直接与货币政策挂钩",
+            "c": "信贷政策",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-15/doc-inkeevts7464680.shtml"
+          },
+          {
+            "t": "韩国央行行长申铉松：更高的潜在增长率表明中性利率已经上升",
+            "c": "信贷政策",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-15/doc-inkeevtr2124486.shtml"
+          },
+          {
+            "t": "伊朗警告以色列新总理",
+            "c": "监管处罚",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-15/doc-inkeevtr2118443.shtml"
+          },
+          {
+            "t": "韩国央行行长表示，中东战争和主要央行政策是关键变量",
+            "c": "信贷政策",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-15/doc-inkeevtm2587409.shtml"
+          },
+          {
+            "t": "韩国央行预计，2027年全经济范围的工资增速将大幅上升",
+            "c": "信贷政策",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-15/doc-inkeevts7457633.shtml"
+          },
+          {
+            "t": "韩国央行：芯片制造商发放奖金预计将推高整体工资增速",
+            "c": "信贷政策",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-15/doc-inkeevtr2117238.shtml"
+          },
+          {
+            "t": "韩国央行行长申铉松：明年财政支出将支撑通胀的需求端",
+            "c": "信贷政策",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-15/doc-inkeevtr2113169.shtml"
+          },
+          {
+            "t": "韩国央行行长申铉松表示，需求侧通胀压力将在2027年显现",
+            "c": "信贷政策",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-15/doc-inkeevts7452647.shtml"
+          },
+          {
+            "t": "澳大利亚国民银行（NAB）：继续与政府、监管机构及行业伙伴密切合作，以加强...",
+            "c": "监管处罚",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-15/doc-inkeevtr2109038.shtml"
+          },
+          {
+            "t": "澳大利亚国民银行（NAB）表示，没有证据表明其客户账户或数据因近期的分布式...",
+            "c": "信贷政策",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-15/doc-inkeevtr2108939.shtml"
           }
         ]
       }
