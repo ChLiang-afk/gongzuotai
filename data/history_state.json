@@ -1,33 +1,5 @@
 [
   {
-    "timestamp": "2026-12-16 21:50",
-    "pinned": [],
-    "fin": [
-      {
-        "name": "新浪财经",
-        "rank": "7×24快讯",
-        "color": "#f26522",
-        "live": true,
-        "fin": true,
-        "updated": "2026-12-16 21:50",
-        "source_updated": null,
-        "stale": false,
-        "items": [
-          {
-            "t": "据美国纽约联储数据，上个交易日（12月15日）担保隔夜融资利率（SOFR）...",
-            "c": "信贷政策",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-16/doc-inkeivwq4546555.shtml"
-          },
-          {
-            "t": "Databricks的其他参投方包括加拿大养老金计划投资委员会、Capit...",
-            "c": "公积金个税",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-16/doc-inkeivwq4545006.shtml"
-          }
-        ]
-      }
-    ]
-  },
-  {
     "timestamp": "2026-12-16 22:40",
     "pinned": [],
     "fin": [
@@ -75,6 +47,34 @@
             "t": "美联储监管副主席鲍曼：2027年形势可能向好或向坏变化",
             "c": "监管处罚",
             "u": "https://finance.sina.com.cn/7x24/2026-12-16/doc-inkeivws1127029.shtml"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "timestamp": "2026-12-17 05:20",
+    "pinned": [],
+    "fin": [
+      {
+        "name": "新浪财经",
+        "rank": "7×24快讯",
+        "color": "#f26522",
+        "live": true,
+        "fin": true,
+        "updated": "2026-12-17 05:20",
+        "source_updated": null,
+        "stale": false,
+        "items": [
+          {
+            "t": "优步正与银行洽谈推出联名信用卡",
+            "c": "信贷政策",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-17/doc-inkekntx1675167.shtml"
+          },
+          {
+            "t": "沃纳：计划开展为期60天的“AI冲刺”，制定监管规则",
+            "c": "监管处罚",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-17/doc-inkeknue1074931.shtml"
           }
         ]
       }
