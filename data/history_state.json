@@ -1,53 +1,5 @@
 [
   {
-    "timestamp": "2026-12-17 06:20",
-    "pinned": [],
-    "fin": [
-      {
-        "name": "新浪财经",
-        "rank": "7×24快讯",
-        "color": "#f26522",
-        "live": true,
-        "fin": true,
-        "updated": "2026-12-17 06:20",
-        "source_updated": null,
-        "stale": false,
-        "items": [
-          {
-            "t": "美国国土安全部和司法部就休斯顿禁止配合移民与海关执法局一事提起诉讼",
-            "c": "监管处罚",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-17/doc-inkekszv1603200.shtml"
-          },
-          {
-            "t": "德科斯正式获任欧洲央行新任行长",
-            "c": "信贷政策",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-17/doc-inkekszv1599905.shtml"
-          },
-          {
-            "t": "国际货币基金组织完成对塞拉利昂的扩展信贷安排和韧性及可持续性融资工具审查",
-            "c": "信贷政策",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-17/doc-inkektai7407283.shtml"
-          },
-          {
-            "t": "欧盟领导人任命西班牙的巴勃罗·埃尔南德斯·德科斯为欧洲央行行长，将于2月接...",
-            "c": "信贷政策",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-17/doc-inkekszw6589947.shtml"
-          },
-          {
-            "t": "优步正与银行洽谈推出联名信用卡",
-            "c": "信贷政策",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-17/doc-inkekntx1675167.shtml"
-          },
-          {
-            "t": "沃纳：计划开展为期60天的“AI冲刺”，制定监管规则",
-            "c": "监管处罚",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-17/doc-inkeknue1074931.shtml"
-          }
-        ]
-      }
-    ]
-  },
-  {
     "timestamp": "2026-12-17 06:50",
     "pinned": [],
     "fin": [
@@ -85,6 +37,34 @@
             "t": "优步正与银行洽谈推出联名信用卡",
             "c": "信贷政策",
             "u": "https://finance.sina.com.cn/7x24/2026-12-17/doc-inkekntx1675167.shtml"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "timestamp": "2026-12-17 07:20",
+    "pinned": [],
+    "fin": [
+      {
+        "name": "新浪财经",
+        "rank": "7×24快讯",
+        "color": "#f26522",
+        "live": true,
+        "fin": true,
+        "updated": "2026-12-17 07:20",
+        "source_updated": null,
+        "stale": false,
+        "items": [
+          {
+            "t": "中国裁军大使：应坚持多边主义理念 全面平衡加强《禁止生物武器公约》",
+            "c": "监管处罚",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-17/doc-inkekszv1647564.shtml"
+          },
+          {
+            "t": "白宫：哥伦比亚承诺简化美国药品和医疗器械出口的监管审批流程",
+            "c": "监管处罚",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-17/doc-inkektaa1030091.shtml"
           }
         ]
       }
