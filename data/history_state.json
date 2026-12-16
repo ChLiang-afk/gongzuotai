@@ -1,28 +1,5 @@
 [
   {
-    "timestamp": "2026-12-16 21:20",
-    "pinned": [],
-    "fin": [
-      {
-        "name": "新浪财经",
-        "rank": "7×24快讯",
-        "color": "#f26522",
-        "live": true,
-        "fin": true,
-        "updated": "2026-12-16 21:20",
-        "source_updated": null,
-        "stale": false,
-        "items": [
-          {
-            "t": "浙商银行：董事会补选杨朝晖、郑新刚为专门委员会委员",
-            "c": "信贷政策",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-16/doc-inkeivwf1811184.shtml"
-          }
-        ]
-      }
-    ]
-  },
-  {
     "timestamp": "2026-12-16 21:50",
     "pinned": [],
     "fin": [
@@ -45,6 +22,59 @@
             "t": "Databricks的其他参投方包括加拿大养老金计划投资委员会、Capit...",
             "c": "公积金个税",
             "u": "https://finance.sina.com.cn/7x24/2026-12-16/doc-inkeivwq4545006.shtml"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "timestamp": "2026-12-16 22:40",
+    "pinned": [],
+    "fin": [
+      {
+        "name": "新浪财经",
+        "rank": "7×24快讯",
+        "color": "#f26522",
+        "live": true,
+        "fin": true,
+        "updated": "2026-12-16 22:40",
+        "source_updated": null,
+        "stale": false,
+        "items": [
+          {
+            "t": "美联储监管副主席鲍曼表示，美联储加息正在收紧金融环境",
+            "c": "监管处罚",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-16/doc-inkekaeq1006196.shtml"
+          },
+          {
+            "t": "美联储监管副主席鲍曼表示，利率对人工智能建设的影响仍是一个未解问题",
+            "c": "监管处罚",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-16/doc-inkekaek1149545.shtml"
+          },
+          {
+            "t": "鲍曼表示，不应利用利率来影响特定行业",
+            "c": "信贷政策",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-16/doc-inkekaec1747962.shtml"
+          },
+          {
+            "t": "美联储监管副主席鲍曼表示，不反对修改或取消点阵图",
+            "c": "监管处罚",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-16/doc-inkekaek1146140.shtml"
+          },
+          {
+            "t": "美联储监管副主席鲍曼：美联储利率预测是一种干扰",
+            "c": "监管处罚",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-16/doc-inkekaek1145493.shtml"
+          },
+          {
+            "t": "美联储监管副主席鲍曼：不会透露2027年利率预测中的异常值是否出自她本人",
+            "c": "监管处罚",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-16/doc-inkeivwn1271460.shtml"
+          },
+          {
+            "t": "美联储监管副主席鲍曼：2027年形势可能向好或向坏变化",
+            "c": "监管处罚",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-16/doc-inkeivws1127029.shtml"
           }
         ]
       }
