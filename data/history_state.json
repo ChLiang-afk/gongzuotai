@@ -1,38 +1,5 @@
 [
   {
-    "timestamp": "2026-12-16 12:50",
-    "pinned": [],
-    "fin": [
-      {
-        "name": "新浪财经",
-        "rank": "7×24快讯",
-        "color": "#f26522",
-        "live": true,
-        "fin": true,
-        "updated": "2026-12-16 12:50",
-        "source_updated": null,
-        "stale": false,
-        "items": [
-          {
-            "t": "汇丰控股：自明年起选择按公允价值计量于交通银行的权益后，预计综合股东权益及...",
-            "c": "信贷政策",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-16/doc-inkehyst9243418.shtml"
-          },
-          {
-            "t": "汇丰：将自1月1日起选择按公允价值计量持有交通银行的权益",
-            "c": "信贷政策",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-16/doc-inkehysw1273586.shtml"
-          },
-          {
-            "t": "汇丰控股有限公司就交通银行股份有限公司作出会计选择公告：继英国认可委员会采...",
-            "c": "信贷政策",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-16/doc-inkehysr1869794.shtml"
-          }
-        ]
-      }
-    ]
-  },
-  {
     "timestamp": "2026-12-16 13:20",
     "pinned": [],
     "fin": [
@@ -60,6 +27,34 @@
             "t": "汇丰控股有限公司就交通银行股份有限公司作出会计选择公告：继英国认可委员会采...",
             "c": "信贷政策",
             "u": "https://finance.sina.com.cn/7x24/2026-12-16/doc-inkehysr1869794.shtml"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "timestamp": "2026-12-16 13:50",
+    "pinned": [],
+    "fin": [
+      {
+        "name": "新浪财经",
+        "rank": "7×24快讯",
+        "color": "#f26522",
+        "live": true,
+        "fin": true,
+        "updated": "2026-12-16 13:50",
+        "source_updated": null,
+        "stale": false,
+        "items": [
+          {
+            "t": "乌兹别克斯坦央行将政策利率维持在14%",
+            "c": "信贷政策",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-16/doc-inkeieyp1808854.shtml"
+          },
+          {
+            "t": "时代数字跌超23% 朱共山被证监会立案",
+            "c": "监管处罚",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-16/doc-inkeieyu1208421.shtml"
           }
         ]
       }
