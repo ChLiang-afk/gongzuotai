@@ -1,6 +1,6 @@
 [
   {
-    "timestamp": "2026-12-16 12:20",
+    "timestamp": "2026-12-16 12:50",
     "pinned": [],
     "fin": [
       {
@@ -9,7 +9,7 @@
         "color": "#f26522",
         "live": true,
         "fin": true,
-        "updated": "2026-12-16 12:20",
+        "updated": "2026-12-16 12:50",
         "source_updated": null,
         "stale": false,
         "items": [
@@ -33,7 +33,7 @@
     ]
   },
   {
-    "timestamp": "2026-12-16 12:50",
+    "timestamp": "2026-12-16 13:20",
     "pinned": [],
     "fin": [
       {
@@ -44,7 +44,7 @@
         "fin": true,
         "updated": "2026-12-16 12:50",
         "source_updated": null,
-        "stale": false,
+        "stale": true,
         "items": [
           {
             "t": "汇丰控股：自明年起选择按公允价值计量于交通银行的权益后，预计综合股东权益及...",
