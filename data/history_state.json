@@ -1,33 +1,5 @@
 [
   {
-    "timestamp": "2026-12-16 07:50",
-    "pinned": [],
-    "fin": [
-      {
-        "name": "新浪财经",
-        "rank": "7×24快讯",
-        "color": "#f26522",
-        "live": true,
-        "fin": true,
-        "updated": "2026-12-16 07:50",
-        "source_updated": null,
-        "stale": false,
-        "items": [
-          {
-            "t": "韩国央行：韩元仍被低估",
-            "c": "信贷政策",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-16/doc-inkehqav1847916.shtml"
-          },
-          {
-            "t": "韩国央行：韩元仍被低估，美元兑韩元仍有进一步下跌空间",
-            "c": "信贷政策",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-16/doc-inkehqav1844561.shtml"
-          }
-        ]
-      }
-    ]
-  },
-  {
     "timestamp": "2026-12-16 08:20",
     "pinned": [],
     "fin": [
@@ -60,6 +32,39 @@
             "t": "澳股下滑，银行股料将创4月以来最长连跌纪录",
             "c": "信贷政策",
             "u": "https://finance.sina.com.cn/7x24/2026-12-16/doc-inkehqav1864572.shtml"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "timestamp": "2026-12-16 08:50",
+    "pinned": [],
+    "fin": [
+      {
+        "name": "新浪财经",
+        "rank": "7×24快讯",
+        "color": "#f26522",
+        "live": true,
+        "fin": true,
+        "updated": "2026-12-16 08:50",
+        "source_updated": null,
+        "stale": false,
+        "items": [
+          {
+            "t": "澳大利亚联邦银行：发行120亿日元次级债券",
+            "c": "信贷政策",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-16/doc-inkehqav1905642.shtml"
+          },
+          {
+            "t": "航行警告！渤海军事训练",
+            "c": "监管处罚",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-16/doc-inkehqca1281890.shtml"
+          },
+          {
+            "t": "中金保险板块2027年度展望：利率下行将推动寿险负债端步入黄金发展期",
+            "c": "信贷政策",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-16/doc-inkehqav1877824.shtml"
           }
         ]
       }
