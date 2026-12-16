@@ -1,6 +1,6 @@
 [
   {
-    "timestamp": "2026-12-17 05:50",
+    "timestamp": "2026-12-17 06:02",
     "pinned": [],
     "fin": [
       {
@@ -9,10 +9,15 @@
         "color": "#f26522",
         "live": true,
         "fin": true,
-        "updated": "2026-12-17 05:50",
+        "updated": "2026-12-17 06:02",
         "source_updated": null,
         "stale": false,
         "items": [
+          {
+            "t": "欧盟领导人任命西班牙的巴勃罗·埃尔南德斯·德科斯为欧洲央行行长，将于2月接...",
+            "c": "信贷政策",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-17/doc-inkekszw6589947.shtml"
+          },
           {
             "t": "优步正与银行洽谈推出联名信用卡",
             "c": "信贷政策",
@@ -28,7 +33,7 @@
     ]
   },
   {
-    "timestamp": "2026-12-17 06:02",
+    "timestamp": "2026-12-17 06:20",
     "pinned": [],
     "fin": [
       {
@@ -37,10 +42,25 @@
         "color": "#f26522",
         "live": true,
         "fin": true,
-        "updated": "2026-12-17 06:02",
+        "updated": "2026-12-17 06:20",
         "source_updated": null,
         "stale": false,
         "items": [
+          {
+            "t": "美国国土安全部和司法部就休斯顿禁止配合移民与海关执法局一事提起诉讼",
+            "c": "监管处罚",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-17/doc-inkekszv1603200.shtml"
+          },
+          {
+            "t": "德科斯正式获任欧洲央行新任行长",
+            "c": "信贷政策",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-17/doc-inkekszv1599905.shtml"
+          },
+          {
+            "t": "国际货币基金组织完成对塞拉利昂的扩展信贷安排和韧性及可持续性融资工具审查",
+            "c": "信贷政策",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-17/doc-inkektai7407283.shtml"
+          },
           {
             "t": "欧盟领导人任命西班牙的巴勃罗·埃尔南德斯·德科斯为欧洲央行行长，将于2月接...",
             "c": "信贷政策",
