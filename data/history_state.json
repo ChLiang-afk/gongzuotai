@@ -1,33 +1,5 @@
 [
   {
-    "timestamp": "2026-12-16 10:20",
-    "pinned": [],
-    "fin": [
-      {
-        "name": "新浪财经",
-        "rank": "7×24快讯",
-        "color": "#f26522",
-        "live": true,
-        "fin": true,
-        "updated": "2026-12-16 09:20",
-        "source_updated": null,
-        "stale": true,
-        "items": [
-          {
-            "t": "中证报：银行年末不再冲时点揽储 净息差收窄挤压盈利空间",
-            "c": "信贷政策",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-16/doc-inkehukt1786840.shtml"
-          },
-          {
-            "t": "澳大利亚联邦银行：发行120亿日元次级债券",
-            "c": "信贷政策",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-16/doc-inkehqav1905642.shtml"
-          }
-        ]
-      }
-    ]
-  },
-  {
     "timestamp": "2026-12-16 10:50",
     "pinned": [],
     "fin": [
@@ -41,6 +13,39 @@
         "source_updated": null,
         "stale": false,
         "items": [
+          {
+            "t": "银行板块逆市走高，齐鲁银行、交通银行涨超2%",
+            "c": "信贷政策",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-16/doc-inkehukt1904099.shtml"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "timestamp": "2026-12-16 11:01",
+    "pinned": [],
+    "fin": [
+      {
+        "name": "新浪财经",
+        "rank": "7×24快讯",
+        "color": "#f26522",
+        "live": true,
+        "fin": true,
+        "updated": "2026-12-16 11:01",
+        "source_updated": null,
+        "stale": false,
+        "items": [
+          {
+            "t": "港股协鑫科技跌超24%，实控人被证监会立案",
+            "c": "监管处罚",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-16/doc-inkehuky1325224.shtml"
+          },
+          {
+            "t": "税务数据显示：1-11月我国职工医保费收入同比增长6.9%，缴费人数稳中有升",
+            "c": "公积金个税",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-16/doc-inkehuky1324060.shtml"
+          },
           {
             "t": "银行板块逆市走高，齐鲁银行、交通银行涨超2%",
             "c": "信贷政策",
