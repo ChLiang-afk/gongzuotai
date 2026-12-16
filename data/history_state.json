@@ -1,48 +1,5 @@
 [
   {
-    "timestamp": "2026-12-16 16:20",
-    "pinned": [],
-    "fin": [
-      {
-        "name": "新浪财经",
-        "rank": "7×24快讯",
-        "color": "#f26522",
-        "live": true,
-        "fin": true,
-        "updated": "2026-12-16 16:20",
-        "source_updated": null,
-        "stale": false,
-        "items": [
-          {
-            "t": "光大证券：短期公司债券发行获证监会注册批复，面值余额不超150亿元",
-            "c": "监管处罚",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-16/doc-inkeimhm1838069.shtml"
-          },
-          {
-            "t": "韩国央行行长公开反对央行迁出首尔",
-            "c": "信贷政策",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-16/doc-inkeimhm1832108.shtml"
-          },
-          {
-            "t": "美国银行和摩根大通将参与日本对美半导体投资项目融资",
-            "c": "信贷政策",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-16/doc-inkeimhs7982831.shtml"
-          },
-          {
-            "t": "中银证券：公开发行不超20亿元短期公司债券获证监会同意注册批复",
-            "c": "监管处罚",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-16/doc-inkeimhs1228331.shtml"
-          },
-          {
-            "t": "美国银行和摩根大通将为日本在美国的芯片工厂提供贷款",
-            "c": "信贷政策",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-16/doc-inkeimhs1222360.shtml"
-          }
-        ]
-      }
-    ]
-  },
-  {
     "timestamp": "2026-12-16 16:50",
     "pinned": [],
     "fin": [
@@ -75,6 +32,29 @@
             "t": "瑞典央行：预计2027年第一季度政策利率平均为2.01%，此前预测为2.07%",
             "c": "信贷政策",
             "u": "https://finance.sina.com.cn/7x24/2026-12-16/doc-inkeimhs1251321.shtml"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "timestamp": "2026-12-16 17:20",
+    "pinned": [],
+    "fin": [
+      {
+        "name": "新浪财经",
+        "rank": "7×24快讯",
+        "color": "#f26522",
+        "live": true,
+        "fin": true,
+        "updated": "2026-12-16 17:20",
+        "source_updated": null,
+        "stale": false,
+        "items": [
+          {
+            "t": "国瓷材料：实控人张曦办理333万股质押延期购回",
+            "c": "经营贷实操",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-16/doc-inkeimhm1896081.shtml"
           }
         ]
       }
