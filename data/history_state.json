@@ -1,68 +1,5 @@
 [
   {
-    "timestamp": "2026-12-16 20:20",
-    "pinned": [],
-    "fin": [
-      {
-        "name": "新浪财经",
-        "rank": "7×24快讯",
-        "color": "#f26522",
-        "live": true,
-        "fin": true,
-        "updated": "2026-12-16 20:20",
-        "source_updated": null,
-        "stale": false,
-        "items": [
-          {
-            "t": "智利央行下调经济增长预测后，智利比索回吐涨幅",
-            "c": "信贷政策",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-16/doc-inkeivwn1178186.shtml"
-          },
-          {
-            "t": "智利央行预计，2027年经济增长率将在1.75%至2.75%之间",
-            "c": "信贷政策",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-16/doc-inkeirqi1896279.shtml"
-          },
-          {
-            "t": "智利央行预计今年经济萎缩0.5%",
-            "c": "信贷政策",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-16/doc-inkeirqi1895613.shtml"
-          },
-          {
-            "t": "智利央行将2027年CPI预测从2.8%上调至3.6%",
-            "c": "信贷政策",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-16/doc-inkeirqq1296334.shtml"
-          },
-          {
-            "t": "智利央行将2026年CPI预测从4.3%上调至5%",
-            "c": "信贷政策",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-16/doc-inkeirqq1296218.shtml"
-          },
-          {
-            "t": "印度证券交易委员会（SEBI）将金库管理人监管规定的适用范围扩大至合格金银...",
-            "c": "监管处罚",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-16/doc-inkeirqk6947931.shtml"
-          },
-          {
-            "t": "社保基金境内投资管理办法发布 托管人范围扩大至银行及其他金融机构",
-            "c": "信贷政策",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-16/doc-inkeirqi1889697.shtml"
-          },
-          {
-            "t": "欧元/英镑一日波动率在欧洲央行和英国央行会议前触及一年高点9.66%",
-            "c": "信贷政策",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-16/doc-inkeirqs4604521.shtml"
-          },
-          {
-            "t": "俄罗斯央行：12月家庭通胀预期为13.8%，上月为13.5%",
-            "c": "信贷政策",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-16/doc-inkeirqs4603614.shtml"
-          }
-        ]
-      }
-    ]
-  },
-  {
     "timestamp": "2026-12-16 20:50",
     "pinned": [],
     "fin": [
@@ -80,6 +17,29 @@
             "t": "国药集团董事长白忠泉与中国进出口银行行长王春英举行会谈",
             "c": "信贷政策",
             "u": "https://finance.sina.com.cn/7x24/2026-12-16/doc-inkeivwn1187814.shtml"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "timestamp": "2026-12-16 21:20",
+    "pinned": [],
+    "fin": [
+      {
+        "name": "新浪财经",
+        "rank": "7×24快讯",
+        "color": "#f26522",
+        "live": true,
+        "fin": true,
+        "updated": "2026-12-16 21:20",
+        "source_updated": null,
+        "stale": false,
+        "items": [
+          {
+            "t": "浙商银行：董事会补选杨朝晖、郑新刚为专门委员会委员",
+            "c": "信贷政策",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-16/doc-inkeivwf1811184.shtml"
           }
         ]
       }
