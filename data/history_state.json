@@ -1,63 +1,5 @@
 [
   {
-    "timestamp": "2026-12-16 14:50",
-    "pinned": [],
-    "fin": [
-      {
-        "name": "新浪财经",
-        "rank": "7×24快讯",
-        "color": "#f26522",
-        "live": true,
-        "fin": true,
-        "updated": "2026-12-16 14:50",
-        "source_updated": null,
-        "stale": false,
-        "items": [
-          {
-            "t": "德国商业银行高级经济学家Henry Hao预计，印度创纪录的贸易逆差将限制...",
-            "c": "信贷政策",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-16/doc-inkeieyq6975693.shtml"
-          },
-          {
-            "t": "日本IHI因飞机发动机零部件相关的质量违规行为，已暂停福岛工厂部分产品的生...",
-            "c": "监管处罚",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-16/doc-inkeieyp1859238.shtml"
-          },
-          {
-            "t": "印度国家银行股价下跌 3.1%",
-            "c": "信贷政策",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-16/doc-inkeieyp1853813.shtml"
-          },
-          {
-            "t": "网约车监管信息交互系统11月份共收到订单信息10.34亿单",
-            "c": "监管处罚",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-16/doc-inkeieyp1852451.shtml"
-          },
-          {
-            "t": "加拿大皇家银行将力拓的目标价从6400便士上调至6600便士",
-            "c": "信贷政策",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-16/doc-inkeieyp1851750.shtml"
-          },
-          {
-            "t": "星展银行分析师Radhika Rao：与美国达成的临时贸易协议使印度的处境...",
-            "c": "信贷政策",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-16/doc-inkeieyp1851286.shtml"
-          },
-          {
-            "t": "韩国央行行长表示，韩国央行搬迁可能对其国际信誉产生负面影响",
-            "c": "信贷政策",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-16/doc-inkeieyu1245249.shtml"
-          },
-          {
-            "t": "韩国央行行长表示，韩国央行迁址将损害其公信力",
-            "c": "信贷政策",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-16/doc-inkeieyp1843055.shtml"
-          }
-        ]
-      }
-    ]
-  },
-  {
     "timestamp": "2026-12-16 14:53",
     "pinned": [],
     "fin": [
@@ -100,6 +42,124 @@
             "t": "星展银行分析师Radhika Rao：与美国达成的临时贸易协议使印度的处境...",
             "c": "信贷政策",
             "u": "https://finance.sina.com.cn/7x24/2026-12-16/doc-inkeieyp1851286.shtml"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "timestamp": "2026-12-16 15:20",
+    "pinned": [],
+    "fin": [
+      {
+        "name": "新浪财经",
+        "rank": "7×24快讯",
+        "color": "#f26522",
+        "live": true,
+        "fin": true,
+        "updated": "2026-12-16 15:20",
+        "source_updated": null,
+        "stale": false,
+        "items": [
+          {
+            "t": "印尼央行行长：支付系统政策也将用于支持经济活动",
+            "c": "信贷政策",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-16/doc-inkeieyp1900150.shtml"
+          },
+          {
+            "t": "印度尼西亚央行行长表示，未来印尼央行准备采取进一步措施以确保卢比稳定，并将...",
+            "c": "信贷政策",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-16/doc-inkeieyu1301063.shtml"
+          },
+          {
+            "t": "印尼央行：已准备好采取进一步货币政策措施以维持印尼盾汇率和消费者价格指数稳定",
+            "c": "信贷政策",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-16/doc-inkeieyu1300843.shtml"
+          },
+          {
+            "t": "印尼央行：该决定符合加强印尼盾稳定性的努力",
+            "c": "信贷政策",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-16/doc-inkeieyu1300560.shtml"
+          },
+          {
+            "t": "印度 NIFTY 公共事业银行指数  跌幅扩大，最新下跌 4%",
+            "c": "信贷政策",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-16/doc-inkeieyp1899014.shtml"
+          },
+          {
+            "t": "印尼央行行长：利率决定是在全球不确定性背景下加强印尼盾稳定政策的进一步举措",
+            "c": "信贷政策",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-16/doc-inkeieyu8065784.shtml"
+          },
+          {
+            "t": "印尼上调基准利率，半数受访人士此前已预期此举",
+            "c": "信贷政策",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-16/doc-inkeieyq7005078.shtml"
+          },
+          {
+            "t": "印尼将基准利率上调25个基点至6.25%，此前为6%",
+            "c": "信贷政策",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-16/doc-inkeieyu8065248.shtml"
+          },
+          {
+            "t": "印尼央行行长称明年全球货币政策或将维持偏紧",
+            "c": "信贷政策",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-16/doc-inkeieyp1898101.shtml"
+          },
+          {
+            "t": "瑞典金融监管局对Folksam Liv和Folksam Sak处以5000...",
+            "c": "监管处罚",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-16/doc-inkeieyp1893800.shtml"
+          },
+          {
+            "t": "瑞典金融监管局还对KPA养老金处以5000万瑞典克朗罚款",
+            "c": "监管处罚",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-16/doc-inkeieyu1294819.shtml"
+          },
+          {
+            "t": "印尼央行：11月贷款增速为13.79%",
+            "c": "信贷政策",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-16/doc-inkeieyu1294251.shtml"
+          },
+          {
+            "t": "印尼央行行长：未来，印尼央行将加强货币政策，以确保2027年通胀保持在目标范围内",
+            "c": "信贷政策",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-16/doc-inkeieyu8060814.shtml"
+          },
+          {
+            "t": "印尼央行：鉴于印尼盾目前被低估，预计其将走强",
+            "c": "信贷政策",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-16/doc-inkeieyu1292931.shtml"
+          },
+          {
+            "t": "印尼央行：仍致力于维持印尼盾稳定",
+            "c": "信贷政策",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-16/doc-inkeieyu1290578.shtml"
+          },
+          {
+            "t": "印尼央行行长：2027年经常账户赤字预计占GDP的1.1%至1.9%，维持不变",
+            "c": "信贷政策",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-16/doc-inkeieyp1887597.shtml"
+          },
+          {
+            "t": "印尼央行行长：2027年GDP预期维持在+5.2%至+6.0%区间不变",
+            "c": "信贷政策",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-16/doc-inkeieyq6994976.shtml"
+          },
+          {
+            "t": "印尼央行：：联邦基金利率加息可能持续",
+            "c": "信贷政策",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-16/doc-inkeieyq6994131.shtml"
+          },
+          {
+            "t": "印尼央行行长：预计2027年全球能源价格将下降",
+            "c": "信贷政策",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-16/doc-inkeieyp1881362.shtml"
+          },
+          {
+            "t": "印尼央行：全球经济不确定性持续，市场波动加剧",
+            "c": "信贷政策",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-16/doc-inkeieyp1880601.shtml"
           }
         ]
       }
