@@ -1,98 +1,5 @@
 [
   {
-    "timestamp": "2026-12-16 15:50",
-    "pinned": [],
-    "fin": [
-      {
-        "name": "新浪财经",
-        "rank": "7×24快讯",
-        "color": "#f26522",
-        "live": true,
-        "fin": true,
-        "updated": "2026-12-16 15:50",
-        "source_updated": null,
-        "stale": false,
-        "items": [
-          {
-            "t": "印尼央行：持续优化对冲激励机制以吸引资金流入",
-            "c": "信贷政策",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-16/doc-inkeimhm1804056.shtml"
-          },
-          {
-            "t": "安联首席经济顾问Mohamed El-Erian表示，AI行业对高利率、低...",
-            "c": "信贷政策",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-16/doc-inkeimhs1202924.shtml"
-          },
-          {
-            "t": "印尼央行副行长艾达：潜在的燃油价格上涨未纳入印尼央行对2027年的基准通胀预测中",
-            "c": "信贷政策",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-16/doc-inkeimhm1796011.shtml"
-          },
-          {
-            "t": "印尼央行副行长 AIDA：我们已经计算了燃油价格上涨对通胀的直接和间接影响",
-            "c": "信贷政策",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-16/doc-inkeimhs1196945.shtml"
-          },
-          {
-            "t": "印尼央行副行长 AIDA：我们已就政府补贴燃料价格上调的情况进行了模拟",
-            "c": "信贷政策",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-16/doc-inkeimhs1195839.shtml"
-          },
-          {
-            "t": "印度尼西亚央行行长：相关政策旨在使印尼盾汇率回归反映其基本面的水平",
-            "c": "信贷政策",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-16/doc-inkeieyq7022189.shtml"
-          },
-          {
-            "t": "印尼央行行长：利率并非我们唯一依赖的政策，我们正在利用外汇对冲折扣、SRB...",
-            "c": "信贷政策",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-16/doc-inkeieyu1322975.shtml"
-          },
-          {
-            "t": "印尼央行行长：银行已从近期下调的存款准备金率中获得约180万亿印尼盾的额外流动性",
-            "c": "信贷政策",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-16/doc-inkeieyu1318882.shtml"
-          },
-          {
-            "t": "印尼央行行长：印尼盾被低估，与其基本面相比过于便宜",
-            "c": "信贷政策",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-16/doc-inkeieyu1317006.shtml"
-          },
-          {
-            "t": "印尼央行上调基准利率至6.25% 彰显稳定印尼盾决心",
-            "c": "信贷政策",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-16/doc-inkeieyp1914862.shtml"
-          },
-          {
-            "t": "印尼央行行长：2026年下半年印尼盾贬值幅度不及上半年",
-            "c": "信贷政策",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-16/doc-inkeieyu1315347.shtml"
-          },
-          {
-            "t": "以色列法院禁止Meta和WhatsApp进一步限制AI代理功能",
-            "c": "监管处罚",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-16/doc-inkeieyu8076622.shtml"
-          },
-          {
-            "t": "印尼央行行长：我们决定加息是为了稳定2027年的通胀",
-            "c": "信贷政策",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-16/doc-inkeieyu8076291.shtml"
-          },
-          {
-            "t": "印尼央行行长：美国货币政策非常鹰派，美联储主席对美国通胀问题显得非常担忧",
-            "c": "信贷政策",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-16/doc-inkeieyq7015831.shtml"
-          },
-          {
-            "t": "印尼央行行长：预计2027年美联储将再加息2次，但预测取决于数据",
-            "c": "信贷政策",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-16/doc-inkeieyu1313739.shtml"
-          }
-        ]
-      }
-    ]
-  },
-  {
     "timestamp": "2026-12-16 16:20",
     "pinned": [],
     "fin": [
@@ -130,6 +37,44 @@
             "t": "美国银行和摩根大通将为日本在美国的芯片工厂提供贷款",
             "c": "信贷政策",
             "u": "https://finance.sina.com.cn/7x24/2026-12-16/doc-inkeimhs1222360.shtml"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "timestamp": "2026-12-16 16:50",
+    "pinned": [],
+    "fin": [
+      {
+        "name": "新浪财经",
+        "rank": "7×24快讯",
+        "color": "#f26522",
+        "live": true,
+        "fin": true,
+        "updated": "2026-12-16 16:50",
+        "source_updated": null,
+        "stale": false,
+        "items": [
+          {
+            "t": "瑞典央行维持利率不变后，欧元兑瑞典克朗升至22个月高点11.3830",
+            "c": "信贷政策",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-16/doc-inkeimhn6942382.shtml"
+          },
+          {
+            "t": "瑞典央行：外汇出售将于2月1日启动，预计持续4至6个月",
+            "c": "信贷政策",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-16/doc-inkeimhn6940413.shtml"
+          },
+          {
+            "t": "瑞典央行：瑞典央行计划通过瑞典国债以外汇贷款的形式为部分外汇储备融资",
+            "c": "信贷政策",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-16/doc-inkeimhu4598506.shtml"
+          },
+          {
+            "t": "瑞典央行：预计2027年第一季度政策利率平均为2.01%，此前预测为2.07%",
+            "c": "信贷政策",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-16/doc-inkeimhs1251321.shtml"
           }
         ]
       }
