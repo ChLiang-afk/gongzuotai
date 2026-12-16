@@ -1,48 +1,5 @@
 [
   {
-    "timestamp": "2026-12-16 14:20",
-    "pinned": [],
-    "fin": [
-      {
-        "name": "新浪财经",
-        "rank": "7×24快讯",
-        "color": "#f26522",
-        "live": true,
-        "fin": true,
-        "updated": "2026-12-16 14:20",
-        "source_updated": null,
-        "stale": false,
-        "items": [
-          {
-            "t": "意大利在预算法中取消针对银行的额外企业税",
-            "c": "信贷政策",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-16/doc-inkeieyq6950985.shtml"
-          },
-          {
-            "t": "名创优品被曝基层员工无社保后税务介入",
-            "c": "公积金个税",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-16/doc-inkeieyp1826903.shtml"
-          },
-          {
-            "t": "阿里系传郡科技6亿元底价竞得杭州南湖5宗地块 两个月前经营范围新增房地产开发经营",
-            "c": "房抵贷",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-16/doc-inkeieyq6944838.shtml"
-          },
-          {
-            "t": "贝伦贝格银行将力拓的目标价从8700便士下调至8500便士",
-            "c": "信贷政策",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-16/doc-inkeieyu8004979.shtml"
-          },
-          {
-            "t": "乌兹别克斯坦央行将政策利率维持在14%",
-            "c": "信贷政策",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-16/doc-inkeieyp1808854.shtml"
-          }
-        ]
-      }
-    ]
-  },
-  {
     "timestamp": "2026-12-16 14:50",
     "pinned": [],
     "fin": [
@@ -95,6 +52,54 @@
             "t": "韩国央行行长表示，韩国央行迁址将损害其公信力",
             "c": "信贷政策",
             "u": "https://finance.sina.com.cn/7x24/2026-12-16/doc-inkeieyp1843055.shtml"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "timestamp": "2026-12-16 14:53",
+    "pinned": [],
+    "fin": [
+      {
+        "name": "新浪财经",
+        "rank": "7×24快讯",
+        "color": "#f26522",
+        "live": true,
+        "fin": true,
+        "updated": "2026-12-16 14:53",
+        "source_updated": null,
+        "stale": false,
+        "items": [
+          {
+            "t": "德国商业银行高级经济学家Henry Hao预计，印度创纪录的贸易逆差将限制...",
+            "c": "信贷政策",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-16/doc-inkeieyq6975693.shtml"
+          },
+          {
+            "t": "日本IHI因飞机发动机零部件相关的质量违规行为，已暂停福岛工厂部分产品的生...",
+            "c": "监管处罚",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-16/doc-inkeieyp1859238.shtml"
+          },
+          {
+            "t": "印度国家银行股价下跌 3.1%",
+            "c": "信贷政策",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-16/doc-inkeieyp1853813.shtml"
+          },
+          {
+            "t": "网约车监管信息交互系统11月份共收到订单信息10.34亿单",
+            "c": "监管处罚",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-16/doc-inkeieyp1852451.shtml"
+          },
+          {
+            "t": "加拿大皇家银行将力拓的目标价从6400便士上调至6600便士",
+            "c": "信贷政策",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-16/doc-inkeieyp1851750.shtml"
+          },
+          {
+            "t": "星展银行分析师Radhika Rao：与美国达成的临时贸易协议使印度的处境...",
+            "c": "信贷政策",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-16/doc-inkeieyp1851286.shtml"
           }
         ]
       }
