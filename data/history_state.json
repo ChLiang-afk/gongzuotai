@@ -1,43 +1,5 @@
 [
   {
-    "timestamp": "2026-12-17 19:50",
-    "pinned": [],
-    "fin": [
-      {
-        "name": "新浪财经",
-        "rank": "7×24快讯",
-        "color": "#f26522",
-        "live": true,
-        "fin": true,
-        "updated": "2026-12-17 19:50",
-        "source_updated": null,
-        "stale": false,
-        "items": [
-          {
-            "t": "立讯精密：拟向29家银行申请合计1857亿元综合授信额度",
-            "c": "信贷政策",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-17/doc-inkemyvx0321806.shtml"
-          },
-          {
-            "t": "央行数据显示，外国投资者净买入土耳其股票2.984亿美元",
-            "c": "信贷政策",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-17/doc-inkemyvx0316415.shtml"
-          },
-          {
-            "t": "土耳其央行数据显示，截至12月11日，土耳其央行外汇储备总额为567亿美元...",
-            "c": "信贷政策",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-17/doc-inkemyvn0918688.shtml"
-          },
-          {
-            "t": "富国银行将阿斯麦（ASML）的目标价从2400美元下调至2200美元",
-            "c": "信贷政策",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-17/doc-inkemyvf1516835.shtml"
-          }
-        ]
-      }
-    ]
-  },
-  {
     "timestamp": "2026-12-17 20:21",
     "pinned": [],
     "fin": [
@@ -100,6 +62,49 @@
             "t": "英国房屋建筑商股价上涨，此前英国央行将关键利率维持在4%不变",
             "c": "信贷政策",
             "u": "https://finance.sina.com.cn/7x24/2026-12-17/doc-inkemyvx0337259.shtml"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "timestamp": "2026-12-17 20:50",
+    "pinned": [],
+    "fin": [
+      {
+        "name": "新浪财经",
+        "rank": "7×24快讯",
+        "color": "#f26522",
+        "live": true,
+        "fin": true,
+        "updated": "2026-12-17 20:50",
+        "source_updated": null,
+        "stale": false,
+        "items": [
+          {
+            "t": "英国央行行长贝利警示：AI 网络攻击未必总能防范",
+            "c": "信贷政策",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-17/doc-inkemyvf1574170.shtml"
+          },
+          {
+            "t": "花旗银行预计，在其基准情景下，明年铜价将上涨至每吨 13,000 美元",
+            "c": "信贷政策",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-17/doc-inkemyvn0954223.shtml"
+          },
+          {
+            "t": "乌克兰央行行长表示，其第一副行长尼古拉丘克已提交辞呈",
+            "c": "信贷政策",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-17/doc-inkemyvf1552083.shtml"
+          },
+          {
+            "t": "招商银行：聘任杨盛担任公司董事会秘书",
+            "c": "信贷政策",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-17/doc-inkemyvh6436267.shtml"
+          },
+          {
+            "t": "宁波银行完成发行30亿元金融债 优化中长期负债来源",
+            "c": "信贷政策",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-17/doc-inkemyvh6436137.shtml"
           }
         ]
       }
