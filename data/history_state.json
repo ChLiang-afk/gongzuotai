@@ -1,28 +1,5 @@
 [
   {
-    "timestamp": "2026-12-17 13:50",
-    "pinned": [],
-    "fin": [
-      {
-        "name": "新浪财经",
-        "rank": "7×24快讯",
-        "color": "#f26522",
-        "live": true,
-        "fin": true,
-        "updated": "2026-12-17 13:50",
-        "source_updated": null,
-        "stale": false,
-        "items": [
-          {
-            "t": "韩国6人因使用智能设备作弊被禁止参加高考十年",
-            "c": "监管处罚",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-17/doc-inkemixu0988668.shtml"
-          }
-        ]
-      }
-    ]
-  },
-  {
     "timestamp": "2026-12-17 14:21",
     "pinned": [],
     "fin": [
@@ -40,6 +17,69 @@
             "t": "韩国6人因使用智能设备作弊被禁止参加高考十年",
             "c": "监管处罚",
             "u": "https://finance.sina.com.cn/7x24/2026-12-17/doc-inkemixu0988668.shtml"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "timestamp": "2026-12-17 14:50",
+    "pinned": [],
+    "fin": [
+      {
+        "name": "新浪财经",
+        "rank": "7×24快讯",
+        "color": "#f26522",
+        "live": true,
+        "fin": true,
+        "updated": "2026-12-17 14:50",
+        "source_updated": null,
+        "stale": false,
+        "items": [
+          {
+            "t": "韩国央行员工抗议拟搬迁计划 工会威胁罢工",
+            "c": "信贷政策",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-17/doc-inkemqfs0925079.shtml"
+          },
+          {
+            "t": "菲律宾比索在央行加息后持稳，最新报64.092比索兑1美元",
+            "c": "信贷政策",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-17/doc-inkemqfn6444330.shtml"
+          },
+          {
+            "t": "菲律宾央行：油价前景改善也将有助于缓解通胀",
+            "c": "信贷政策",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-17/doc-inkemqfn6444213.shtml"
+          },
+          {
+            "t": "菲律宾央行：将继续警惕通胀面临的进一步上行风险",
+            "c": "信贷政策",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-17/doc-inkemqfm1515698.shtml"
+          },
+          {
+            "t": "菲律宾央行：高企的能源和食品价格正传导至其他商品和服务",
+            "c": "信贷政策",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-17/doc-inkemqfs0917205.shtml"
+          },
+          {
+            "t": "菲律宾央行：预期的财政措施也将支持经济增长",
+            "c": "信贷政策",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-17/doc-inkemqfs0916978.shtml"
+          },
+          {
+            "t": "菲律宾央行：货币委员会认识到有必要采取审慎的货币政策收紧措施",
+            "c": "信贷政策",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-17/doc-inkemqfs0916725.shtml"
+          },
+          {
+            "t": "通胀压力优先于增长疲软，菲律宾再度上调基准利率",
+            "c": "信贷政策",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-17/doc-inkemqfm1515179.shtml"
+          },
+          {
+            "t": "菲律宾央行：货币政策委员会预计政策利率调整将有助于使总体通胀率回落至目标水平",
+            "c": "信贷政策",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-17/doc-inkemqfs0916504.shtml"
           }
         ]
       }
