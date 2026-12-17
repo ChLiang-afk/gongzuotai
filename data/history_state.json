@@ -1,33 +1,5 @@
 [
   {
-    "timestamp": "2026-12-17 08:50",
-    "pinned": [],
-    "fin": [
-      {
-        "name": "新浪财经",
-        "rank": "7×24快讯",
-        "color": "#f26522",
-        "live": true,
-        "fin": true,
-        "updated": "2026-12-17 08:50",
-        "source_updated": null,
-        "stale": false,
-        "items": [
-          {
-            "t": "互换数据显示，新西兰央行2月的下次会议上加息可能性为21%，3月加息的可能...",
-            "c": "信贷政策",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-17/doc-inkekxit1563388.shtml"
-          },
-          {
-            "t": "新西兰第三季度经济增速不及预期 预示央行未来加息步伐将缓慢",
-            "c": "信贷政策",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-17/doc-inkekxiy0964112.shtml"
-          }
-        ]
-      }
-    ]
-  },
-  {
     "timestamp": "2026-12-17 09:20",
     "pinned": [],
     "fin": [
@@ -55,6 +27,29 @@
             "t": "互换市场目前预计，澳大利亚央行明年5月实施两次预期降息中首次降息的概率为5...",
             "c": "信贷政策",
             "u": "https://finance.sina.com.cn/7x24/2026-12-17/doc-inkekxit1601755.shtml"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "timestamp": "2026-12-17 09:50",
+    "pinned": [],
+    "fin": [
+      {
+        "name": "新浪财经",
+        "rank": "7×24快讯",
+        "color": "#f26522",
+        "live": true,
+        "fin": true,
+        "updated": "2026-12-17 09:50",
+        "source_updated": null,
+        "stale": false,
+        "items": [
+          {
+            "t": "韩国央行各部门负责人呼吁停止迁址讨论",
+            "c": "信贷政策",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-17/doc-inkekxiy1041663.shtml"
           }
         ]
       }
