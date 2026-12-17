@@ -1,38 +1,5 @@
 [
   {
-    "timestamp": "2026-12-18 02:49",
-    "pinned": [],
-    "fin": [
-      {
-        "name": "新浪财经",
-        "rank": "7×24快讯",
-        "color": "#f26522",
-        "live": true,
-        "fin": true,
-        "updated": "2026-12-18 02:49",
-        "source_updated": null,
-        "stale": false,
-        "items": [
-          {
-            "t": "惠誉评级：北美私人信贷状况在2026年第三季度略有恶化",
-            "c": "信贷政策",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-18/doc-inkenrsy6233286.shtml"
-          },
-          {
-            "t": "两年期德债收益率涨13个基点，欧洲央行行长拉加德主持任期内最后一场加息会议",
-            "c": "信贷政策",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-18/doc-inkenrtu3300945.shtml"
-          },
-          {
-            "t": "英债收益率全面上涨，英国央行维持利率不变令投资者措手不及，但可能在2月采取行动",
-            "c": "信贷政策",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-18/doc-inkenmmh0894042.shtml"
-          }
-        ]
-      }
-    ]
-  },
-  {
     "timestamp": "2026-12-18 05:20",
     "pinned": [],
     "fin": [
@@ -75,6 +42,39 @@
             "t": "英国850亿英镑主权房地产面临重组潮",
             "c": "房抵贷",
             "u": "https://finance.sina.com.cn/7x24/2026-12-18/doc-inkenvza0709505.shtml"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "timestamp": "2026-12-18 05:50",
+    "pinned": [],
+    "fin": [
+      {
+        "name": "新浪财经",
+        "rank": "7×24快讯",
+        "color": "#f26522",
+        "live": true,
+        "fin": true,
+        "updated": "2026-12-18 05:50",
+        "source_updated": null,
+        "stale": false,
+        "items": [
+          {
+            "t": "穆迪就哥伦比亚评级发表观点：短期内，持续的高利率可能继续抑制投资，而经济增...",
+            "c": "信贷政策",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-18/doc-inkenvyv1349448.shtml"
+          },
+          {
+            "t": "富国银行下调美光科技评级 缺乏后续利好因素",
+            "c": "信贷政策",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-18/doc-inkenvyv1336914.shtml"
+          },
+          {
+            "t": "美光科技预计第二季度经调整毛利率大约87％，预估85.9％",
+            "c": "信贷政策",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-18/doc-inkenvza0729644.shtml"
           }
         ]
       }
