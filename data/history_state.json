@@ -1,63 +1,5 @@
 [
   {
-    "timestamp": "2026-12-17 17:50",
-    "pinned": [],
-    "fin": [
-      {
-        "name": "新浪财经",
-        "rank": "7×24快讯",
-        "color": "#f26522",
-        "live": true,
-        "fin": true,
-        "updated": "2026-12-17 17:50",
-        "source_updated": null,
-        "stale": false,
-        "items": [
-          {
-            "t": "江苏证监局发布对国浩律师（上海）事务所及有关人员采取出具警示函行政监管措施的决定",
-            "c": "监管处罚",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-17/doc-inkemupk6469085.shtml"
-          },
-          {
-            "t": "新晨科技：持股5%以上股东张燕生办理股份质押延期购回",
-            "c": "经营贷实操",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-17/doc-inkemupk6464690.shtml"
-          },
-          {
-            "t": "ST嘉澳：取得中国银行桐乡支行不超过9000万元回购专项贷款承诺",
-            "c": "信贷政策",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-17/doc-inkemupq0967575.shtml"
-          },
-          {
-            "t": "花园生物：取得邮储银行东阳市支行不超2000万元回购专项贷款承诺函",
-            "c": "信贷政策",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-17/doc-inkemupi1565199.shtml"
-          },
-          {
-            "t": "和晶科技：陈柏林所持2685.63万股司法拍卖流拍",
-            "c": "征信风控",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-17/doc-inkemupq0966670.shtml"
-          },
-          {
-            "t": "现代汽车 AI 项目获 13 亿美元贷款，用于采购芯片",
-            "c": "信贷政策",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-17/doc-inkemupi1562560.shtml"
-          },
-          {
-            "t": "中国电建：控股股东获增持专项贷款支持",
-            "c": "信贷政策",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-17/doc-inkemupq0961009.shtml"
-          },
-          {
-            "t": "挪威央行行长巴克：最新通胀数据高于9月预测",
-            "c": "信贷政策",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-17/doc-inkemupq0958188.shtml"
-          }
-        ]
-      }
-    ]
-  },
-  {
     "timestamp": "2026-12-17 18:20",
     "pinned": [],
     "fin": [
@@ -85,6 +27,59 @@
             "t": "阿曼10月传统银行贷款同比增长14.65%",
             "c": "信贷政策",
             "u": "https://finance.sina.com.cn/7x24/2026-12-17/doc-inkemupi1581062.shtml"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "timestamp": "2026-12-17 18:50",
+    "pinned": [],
+    "fin": [
+      {
+        "name": "新浪财经",
+        "rank": "7×24快讯",
+        "color": "#f26522",
+        "live": true,
+        "fin": true,
+        "updated": "2026-12-17 18:50",
+        "source_updated": null,
+        "stale": false,
+        "items": [
+          {
+            "t": "工行牵头主承销阿布扎比第一银行首笔熊猫债 全场认购倍数1.93倍",
+            "c": "信贷政策",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-17/doc-inkemupq1018248.shtml"
+          },
+          {
+            "t": "迅游科技：股东所持股份被司法拍卖 海朔天竞得",
+            "c": "征信风控",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-17/doc-inkemupi1613725.shtml"
+          },
+          {
+            "t": "*ST亚士：回复上交所三季报监管问询函部分事项",
+            "c": "监管处罚",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-17/doc-inkemupz0413898.shtml"
+          },
+          {
+            "t": "长安汽车或主动暂缓阿维塔10%股权转让项目 拟延期至2027年交易",
+            "c": "经营贷实操",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-17/doc-inkemupz0412965.shtml"
+          },
+          {
+            "t": "成都银行今起调降三年期、五年期定存利率15个BP",
+            "c": "信贷政策",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-17/doc-inkemupq1010907.shtml"
+          },
+          {
+            "t": "红相股份：公司及实控人杨成等因欺诈发行证券罪、违规披露重要信息罪被提起公诉",
+            "c": "监管处罚",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-17/doc-inkemupq1007330.shtml"
+          },
+          {
+            "t": "欧盟禁止与吉尔吉斯斯坦加密实体进行所有交易，理由是这些实体协助俄罗斯规避制裁",
+            "c": "监管处罚",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-17/doc-inkemupk6499177.shtml"
           }
         ]
       }
