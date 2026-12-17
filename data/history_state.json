@@ -1,33 +1,5 @@
 [
   {
-    "timestamp": "2026-12-17 11:20",
-    "pinned": [],
-    "fin": [
-      {
-        "name": "新浪财经",
-        "rank": "7×24快讯",
-        "color": "#f26522",
-        "live": true,
-        "fin": true,
-        "updated": "2026-12-17 11:20",
-        "source_updated": null,
-        "stale": false,
-        "items": [
-          {
-            "t": "美国联邦住房金融局局长普尔特：美联储应该降低利率",
-            "c": "信贷政策",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-17/doc-inkemcrw1001398.shtml"
-          },
-          {
-            "t": "前思科CEO警告：未来五年内恐将有半数AI企业倒下",
-            "c": "监管处罚",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-17/doc-inkemcrs6548211.shtml"
-          }
-        ]
-      }
-    ]
-  },
-  {
     "timestamp": "2026-12-17 11:50",
     "pinned": [],
     "fin": [
@@ -41,6 +13,49 @@
         "source_updated": null,
         "stale": false,
         "items": [
+          {
+            "t": "韩国央行官员：若总部迁出首尔 恐削弱货币和外汇政策公信力",
+            "c": "信贷政策",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-17/doc-inkemcrs6590514.shtml"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "timestamp": "2026-12-17 12:20",
+    "pinned": [],
+    "fin": [
+      {
+        "name": "新浪财经",
+        "rank": "7×24快讯",
+        "color": "#f26522",
+        "live": true,
+        "fin": true,
+        "updated": "2026-12-17 12:20",
+        "source_updated": null,
+        "stale": false,
+        "items": [
+          {
+            "t": "澳新银行：因AI热潮将韩国2027年GDP增长预测上调至4%",
+            "c": "信贷政策",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-17/doc-inkemixq6488417.shtml"
+          },
+          {
+            "t": "澳新银行：预计韩国央行将在2027年第一季度再加息25个基点，将政策利率上...",
+            "c": "信贷政策",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-17/doc-inkemixu0948661.shtml"
+          },
+          {
+            "t": "澳新银行：因AI热潮将韩国2027年GDP增长预期上调至4%",
+            "c": "信贷政策",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-17/doc-inkemixp1546386.shtml"
+          },
+          {
+            "t": "经济学家预计日本利率明年或升破2%",
+            "c": "信贷政策",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-17/doc-inkemcrr1662300.shtml"
+          },
           {
             "t": "韩国央行官员：若总部迁出首尔 恐削弱货币和外汇政策公信力",
             "c": "信贷政策",
