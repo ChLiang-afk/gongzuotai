@@ -1,33 +1,5 @@
 [
   {
-    "timestamp": "2026-12-17 07:20",
-    "pinned": [],
-    "fin": [
-      {
-        "name": "新浪财经",
-        "rank": "7×24快讯",
-        "color": "#f26522",
-        "live": true,
-        "fin": true,
-        "updated": "2026-12-17 07:20",
-        "source_updated": null,
-        "stale": false,
-        "items": [
-          {
-            "t": "中国裁军大使：应坚持多边主义理念 全面平衡加强《禁止生物武器公约》",
-            "c": "监管处罚",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-17/doc-inkekszv1647564.shtml"
-          },
-          {
-            "t": "白宫：哥伦比亚承诺简化美国药品和医疗器械出口的监管审批流程",
-            "c": "监管处罚",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-17/doc-inkektaa1030091.shtml"
-          }
-        ]
-      }
-    ]
-  },
-  {
     "timestamp": "2026-12-17 07:50",
     "pinned": [],
     "fin": [
@@ -60,6 +32,44 @@
             "t": "中国裁军大使：应坚持多边主义理念 全面平衡加强《禁止生物武器公约》",
             "c": "监管处罚",
             "u": "https://finance.sina.com.cn/7x24/2026-12-17/doc-inkekszv1647564.shtml"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "timestamp": "2026-12-17 08:20",
+    "pinned": [],
+    "fin": [
+      {
+        "name": "新浪财经",
+        "rank": "7×24快讯",
+        "color": "#f26522",
+        "live": true,
+        "fin": true,
+        "updated": "2026-12-17 08:20",
+        "source_updated": null,
+        "stale": false,
+        "items": [
+          {
+            "t": "互换数据显示，新西兰央行2月的下次会议上加息可能性为21%，3月加息的可能...",
+            "c": "信贷政策",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-17/doc-inkekxit1563388.shtml"
+          },
+          {
+            "t": "新西兰第三季度经济增速不及预期 预示央行未来加息步伐将缓慢",
+            "c": "信贷政策",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-17/doc-inkekxiy0964112.shtml"
+          },
+          {
+            "t": "加拿大总理卡尼因未披露与Telesat首席执行官的友谊被罚款69美元",
+            "c": "监管处罚",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-17/doc-inkekxiy0937027.shtml"
+          },
+          {
+            "t": "谷歌同意支付10亿美元和解罚款，允许学校禁用搜索AI功能",
+            "c": "监管处罚",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-17/doc-inkekxkf7326333.shtml"
           }
         ]
       }
