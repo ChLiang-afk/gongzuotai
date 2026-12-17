@@ -1,28 +1,5 @@
 [
   {
-    "timestamp": "2026-12-17 10:50",
-    "pinned": [],
-    "fin": [
-      {
-        "name": "新浪财经",
-        "rank": "7×24快讯",
-        "color": "#f26522",
-        "live": true,
-        "fin": true,
-        "updated": "2026-12-17 10:50",
-        "source_updated": null,
-        "stale": false,
-        "items": [
-          {
-            "t": "前思科CEO警告：未来五年内恐将有半数AI企业倒下",
-            "c": "监管处罚",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-17/doc-inkemcrs6548211.shtml"
-          }
-        ]
-      }
-    ]
-  },
-  {
     "timestamp": "2026-12-17 11:20",
     "pinned": [],
     "fin": [
@@ -45,6 +22,29 @@
             "t": "前思科CEO警告：未来五年内恐将有半数AI企业倒下",
             "c": "监管处罚",
             "u": "https://finance.sina.com.cn/7x24/2026-12-17/doc-inkemcrs6548211.shtml"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "timestamp": "2026-12-17 11:50",
+    "pinned": [],
+    "fin": [
+      {
+        "name": "新浪财经",
+        "rank": "7×24快讯",
+        "color": "#f26522",
+        "live": true,
+        "fin": true,
+        "updated": "2026-12-17 11:50",
+        "source_updated": null,
+        "stale": false,
+        "items": [
+          {
+            "t": "韩国央行官员：若总部迁出首尔 恐削弱货币和外汇政策公信力",
+            "c": "信贷政策",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-17/doc-inkemcrs6590514.shtml"
           }
         ]
       }
