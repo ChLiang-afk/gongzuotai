@@ -1,38 +1,5 @@
 [
   {
-    "timestamp": "2026-12-18 05:50",
-    "pinned": [],
-    "fin": [
-      {
-        "name": "新浪财经",
-        "rank": "7×24快讯",
-        "color": "#f26522",
-        "live": true,
-        "fin": true,
-        "updated": "2026-12-18 05:50",
-        "source_updated": null,
-        "stale": false,
-        "items": [
-          {
-            "t": "穆迪就哥伦比亚评级发表观点：短期内，持续的高利率可能继续抑制投资，而经济增...",
-            "c": "信贷政策",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-18/doc-inkenvyv1349448.shtml"
-          },
-          {
-            "t": "富国银行下调美光科技评级 缺乏后续利好因素",
-            "c": "信贷政策",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-18/doc-inkenvyv1336914.shtml"
-          },
-          {
-            "t": "美光科技预计第二季度经调整毛利率大约87％，预估85.9％",
-            "c": "信贷政策",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-18/doc-inkenvza0729644.shtml"
-          }
-        ]
-      }
-    ]
-  },
-  {
     "timestamp": "2026-12-18 06:20",
     "pinned": [],
     "fin": [
@@ -60,6 +27,39 @@
             "t": "富国银行下调美光科技评级 缺乏后续利好因素",
             "c": "信贷政策",
             "u": "https://finance.sina.com.cn/7x24/2026-12-18/doc-inkenvyv1336914.shtml"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "timestamp": "2026-12-18 06:50",
+    "pinned": [],
+    "fin": [
+      {
+        "name": "新浪财经",
+        "rank": "7×24快讯",
+        "color": "#f26522",
+        "live": true,
+        "fin": true,
+        "updated": "2026-12-18 06:50",
+        "source_updated": null,
+        "stale": false,
+        "items": [
+          {
+            "t": "美光科技首席执行官： 出口管制、数据中心监管规则以及消费端需求走弱，将造成...",
+            "c": "监管处罚",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-18/doc-inkepaht1248221.shtml"
+          },
+          {
+            "t": "澳大利亚审慎监管局（APRA）发布2026年银行业压力测试报告：澳大利亚银...",
+            "c": "监管处罚",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-18/doc-inkenvyv1362458.shtml"
+          },
+          {
+            "t": "穆迪就哥伦比亚评级发表观点：短期内，持续的高利率可能继续抑制投资，而经济增...",
+            "c": "信贷政策",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-18/doc-inkenvyv1349448.shtml"
           }
         ]
       }
