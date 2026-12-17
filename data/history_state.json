@@ -1,43 +1,5 @@
 [
   {
-    "timestamp": "2026-12-17 13:20",
-    "pinned": [],
-    "fin": [
-      {
-        "name": "新浪财经",
-        "rank": "7×24快讯",
-        "color": "#f26522",
-        "live": true,
-        "fin": true,
-        "updated": "2026-12-17 13:20",
-        "source_updated": null,
-        "stale": false,
-        "items": [
-          {
-            "t": "韩国6人因使用智能设备作弊被禁止参加高考十年",
-            "c": "监管处罚",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-17/doc-inkemixu0988668.shtml"
-          },
-          {
-            "t": "土耳其央行将再贴现率从38.75%下调至36.75%",
-            "c": "信贷政策",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-17/doc-inkemixu0971876.shtml"
-          },
-          {
-            "t": "澳新银行将马来西亚2027年GDP增长预期上调至5.1%，理由是科技繁荣",
-            "c": "信贷政策",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-17/doc-inkemixp1557064.shtml"
-          },
-          {
-            "t": "加拿大皇家银行将雅保公司目标价从119美元下调至89美元",
-            "c": "信贷政策",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-17/doc-inkemixu0957121.shtml"
-          }
-        ]
-      }
-    ]
-  },
-  {
     "timestamp": "2026-12-17 13:50",
     "pinned": [],
     "fin": [
@@ -50,6 +12,29 @@
         "updated": "2026-12-17 13:50",
         "source_updated": null,
         "stale": false,
+        "items": [
+          {
+            "t": "韩国6人因使用智能设备作弊被禁止参加高考十年",
+            "c": "监管处罚",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-17/doc-inkemixu0988668.shtml"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "timestamp": "2026-12-17 14:21",
+    "pinned": [],
+    "fin": [
+      {
+        "name": "新浪财经",
+        "rank": "7×24快讯",
+        "color": "#f26522",
+        "live": true,
+        "fin": true,
+        "updated": "2026-12-17 13:50",
+        "source_updated": null,
+        "stale": true,
         "items": [
           {
             "t": "韩国6人因使用智能设备作弊被禁止参加高考十年",
