@@ -1,63 +1,5 @@
 [
   {
-    "timestamp": "2026-12-17 21:50",
-    "pinned": [],
-    "fin": [
-      {
-        "name": "新浪财经",
-        "rank": "7×24快讯",
-        "color": "#f26522",
-        "live": true,
-        "fin": true,
-        "updated": "2026-12-17 21:50",
-        "source_updated": null,
-        "stale": false,
-        "items": [
-          {
-            "t": "美联储古尔斯比：在美联储内部，对长期低利率前景持“最乐观”看法的人之一",
-            "c": "信贷政策",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-17/doc-inkenfcw6833592.shtml"
-          },
-          {
-            "t": "美联储古尔斯比：美联储不应承诺利率路径，而应聚焦于数据",
-            "c": "信贷政策",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-17/doc-inkenfcw6832265.shtml"
-          },
-          {
-            "t": "拉加德重申欧洲央行的政策决定",
-            "c": "信贷政策",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-17/doc-inkenfce6361617.shtml"
-          },
-          {
-            "t": "美联储古尔斯比：利率路径取决于通胀回落进展",
-            "c": "信贷政策",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-17/doc-inkenfck0887579.shtml"
-          },
-          {
-            "t": "龙蟠科技：使用1.50亿元闲置募集资金购买银行理财产品",
-            "c": "信贷政策",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-17/doc-inkenfck0885418.shtml"
-          },
-          {
-            "t": "捷克央行维持关键利率在4%不变，预期为4.00%",
-            "c": "信贷政策",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-17/doc-inkenfcc1472930.shtml"
-          },
-          {
-            "t": "欧洲央行上调通胀预期，德国国债收益率上涨空间更大",
-            "c": "信贷政策",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-17/doc-inkenfce6350392.shtml"
-          },
-          {
-            "t": "英镑兑美元GBP/USD已收复英国央行意外维持利率不变后的所有跌幅，现报1...",
-            "c": "信贷政策",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-17/doc-inkenfcw6817450.shtml"
-          }
-        ]
-      }
-    ]
-  },
-  {
     "timestamp": "2026-12-17 22:52",
     "pinned": [],
     "fin": [
@@ -100,6 +42,39 @@
             "t": "欧洲央行行长拉加德：看到有更多银行参与主要再融资操作和长期再融资操作",
             "c": "信贷政策",
             "u": "https://finance.sina.com.cn/7x24/2026-12-17/doc-inkenfck0920166.shtml"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "timestamp": "2026-12-18 02:49",
+    "pinned": [],
+    "fin": [
+      {
+        "name": "新浪财经",
+        "rank": "7×24快讯",
+        "color": "#f26522",
+        "live": true,
+        "fin": true,
+        "updated": "2026-12-18 02:49",
+        "source_updated": null,
+        "stale": false,
+        "items": [
+          {
+            "t": "惠誉评级：北美私人信贷状况在2026年第三季度略有恶化",
+            "c": "信贷政策",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-18/doc-inkenrsy6233286.shtml"
+          },
+          {
+            "t": "两年期德债收益率涨13个基点，欧洲央行行长拉加德主持任期内最后一场加息会议",
+            "c": "信贷政策",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-18/doc-inkenrtu3300945.shtml"
+          },
+          {
+            "t": "英债收益率全面上涨，英国央行维持利率不变令投资者措手不及，但可能在2月采取行动",
+            "c": "信贷政策",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-18/doc-inkenmmh0894042.shtml"
           }
         ]
       }
