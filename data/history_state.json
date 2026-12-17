@@ -1,38 +1,5 @@
 [
   {
-    "timestamp": "2026-12-17 18:20",
-    "pinned": [],
-    "fin": [
-      {
-        "name": "新浪财经",
-        "rank": "7×24快讯",
-        "color": "#f26522",
-        "live": true,
-        "fin": true,
-        "updated": "2026-12-17 18:20",
-        "source_updated": null,
-        "stale": false,
-        "items": [
-          {
-            "t": "上海国际能源交易中心：对部分客户采取限制开仓监管措施",
-            "c": "监管处罚",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-17/doc-inkemupq0990462.shtml"
-          },
-          {
-            "t": "土耳其主要 BIST-100 指数  上涨 2%，主要银行指数  上涨 1.7%",
-            "c": "信贷政策",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-17/doc-inkemupk6482522.shtml"
-          },
-          {
-            "t": "阿曼10月传统银行贷款同比增长14.65%",
-            "c": "信贷政策",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-17/doc-inkemupi1581062.shtml"
-          }
-        ]
-      }
-    ]
-  },
-  {
     "timestamp": "2026-12-17 18:50",
     "pinned": [],
     "fin": [
@@ -80,6 +47,89 @@
             "t": "欧盟禁止与吉尔吉斯斯坦加密实体进行所有交易，理由是这些实体协助俄罗斯规避制裁",
             "c": "监管处罚",
             "u": "https://finance.sina.com.cn/7x24/2026-12-17/doc-inkemupk6499177.shtml"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "timestamp": "2026-12-17 19:20",
+    "pinned": [],
+    "fin": [
+      {
+        "name": "新浪财经",
+        "rank": "7×24快讯",
+        "color": "#f26522",
+        "live": true,
+        "fin": true,
+        "updated": "2026-12-17 19:20",
+        "source_updated": null,
+        "stale": false,
+        "items": [
+          {
+            "t": "建设银行：建行优1每股派发现金股息3.57元",
+            "c": "信贷政策",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-17/doc-inkemyvf1510915.shtml"
+          },
+          {
+            "t": "巴西央行预计2028年第二季度产出缺口为-0.6%",
+            "c": "信贷政策",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-17/doc-inkemyvn0912293.shtml"
+          },
+          {
+            "t": "巴西央行表示，产出缺口仍为正值，但正在收窄",
+            "c": "信贷政策",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-17/doc-inkemyvh6400195.shtml"
+          },
+          {
+            "t": "巴西央行：通胀预期上升，尤其是2027年的通胀预期",
+            "c": "信贷政策",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-17/doc-inkemyvx0309252.shtml"
+          },
+          {
+            "t": "巴西央行：大多数分析师认为财政前景更具挑战性",
+            "c": "信贷政策",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-17/doc-inkemyvf1509309.shtml"
+          },
+          {
+            "t": "巴西中央银行表示，正规就业岗位的增长速度普遍放缓",
+            "c": "信贷政策",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-17/doc-inkemyvn0908186.shtml"
+          },
+          {
+            "t": "巴西央行：劳动力市场依然紧张，并出现降温迹象",
+            "c": "信贷政策",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-17/doc-inkemyvn0907631.shtml"
+          },
+          {
+            "t": "巴西央行认为全球经济和金融风险日益增加",
+            "c": "信贷政策",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-17/doc-inkemyvn0906692.shtml"
+          },
+          {
+            "t": "宇信科技：董事会审议通过募投项目建设期延期等议案",
+            "c": "经营贷实操",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-17/doc-inkemyvn0906300.shtml"
+          },
+          {
+            "t": "巴西中央银行预测2026年经常账户余额为-650亿美元（此前预测为-600...",
+            "c": "信贷政策",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-17/doc-inkemyvf1500802.shtml"
+          },
+          {
+            "t": "土耳其央行：通胀放缓仍是主要趋势",
+            "c": "信贷政策",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-17/doc-inkemyvf1500205.shtml"
+          },
+          {
+            "t": "土耳其央行：预计12月年度通胀率将下降",
+            "c": "信贷政策",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-17/doc-inkemyvh6391335.shtml"
+          },
+          {
+            "t": "安迪苏：董事会审议通过部分募投项目延期等6项议案",
+            "c": "经营贷实操",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-17/doc-inkemyvn0900083.shtml"
           }
         ]
       }
