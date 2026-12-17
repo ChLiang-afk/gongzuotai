@@ -1,28 +1,5 @@
 [
   {
-    "timestamp": "2026-12-17 09:57",
-    "pinned": [],
-    "fin": [
-      {
-        "name": "新浪财经",
-        "rank": "7×24快讯",
-        "color": "#f26522",
-        "live": true,
-        "fin": true,
-        "updated": "2026-12-17 09:50",
-        "source_updated": null,
-        "stale": true,
-        "items": [
-          {
-            "t": "韩国央行各部门负责人呼吁停止迁址讨论",
-            "c": "信贷政策",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-17/doc-inkekxiy1041663.shtml"
-          }
-        ]
-      }
-    ]
-  },
-  {
     "timestamp": "2026-12-17 10:20",
     "pinned": [],
     "fin": [
@@ -50,6 +27,29 @@
             "t": "航行警告！东海海域军事训练",
             "c": "监管处罚",
             "u": "https://finance.sina.com.cn/7x24/2026-12-17/doc-inkemcrw0955643.shtml"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "timestamp": "2026-12-17 10:50",
+    "pinned": [],
+    "fin": [
+      {
+        "name": "新浪财经",
+        "rank": "7×24快讯",
+        "color": "#f26522",
+        "live": true,
+        "fin": true,
+        "updated": "2026-12-17 10:50",
+        "source_updated": null,
+        "stale": false,
+        "items": [
+          {
+            "t": "前思科CEO警告：未来五年内恐将有半数AI企业倒下",
+            "c": "监管处罚",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-17/doc-inkemcrs6548211.shtml"
           }
         ]
       }
