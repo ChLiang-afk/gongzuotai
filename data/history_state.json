@@ -1,128 +1,5 @@
 [
   {
-    "timestamp": "2026-12-17 21:20",
-    "pinned": [],
-    "fin": [
-      {
-        "name": "新浪财经",
-        "rank": "7×24快讯",
-        "color": "#f26522",
-        "live": true,
-        "fin": true,
-        "updated": "2026-12-17 21:20",
-        "source_updated": null,
-        "stale": false,
-        "items": [
-          {
-            "t": "德国国债在欧洲央行政策公布后延续跌势，2年期国债收益率上涨8个基点至2.99%",
-            "c": "信贷政策",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-17/doc-inkenfck0867811.shtml"
-          },
-          {
-            "t": "欧洲央行加息后，欧元  小幅上涨，最新报 1.0718 美元，日内上涨 0.5%",
-            "c": "信贷政策",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-17/doc-inkenfck0867727.shtml"
-          },
-          {
-            "t": "欧洲央行上调未来两年的通胀预期",
-            "c": "信贷政策",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-17/doc-inkenfck0867375.shtml"
-          },
-          {
-            "t": "欧洲央行表示，通胀风险已变得更加平衡",
-            "c": "信贷政策",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-17/doc-inkenfck0867313.shtml"
-          },
-          {
-            "t": "交易员增持欧洲央行加息押注，市场已充分消化加息25个基点的预期",
-            "c": "信贷政策",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-17/doc-inkenfcw6815409.shtml"
-          },
-          {
-            "t": "欧洲央行：加息将使长期通胀预期保持良好锚定",
-            "c": "信贷政策",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-17/doc-inkenfcw6815376.shtml"
-          },
-          {
-            "t": "欧洲央行表示，不会预先承诺特定的利率路径",
-            "c": "信贷政策",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-17/doc-inkenfce6344858.shtml"
-          },
-          {
-            "t": "欧洲央行：这一决定将有助于收紧融资条件",
-            "c": "信贷政策",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-17/doc-inkenfcw6815055.shtml"
-          },
-          {
-            "t": "欧洲央行预计，2027年剔除食品和能源后的通胀率为2.8%，此前预期为2.6%",
-            "c": "信贷政策",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-17/doc-inkenfck0866662.shtml"
-          },
-          {
-            "t": "欧洲央行：前景仍高度不确定，今日的决定纳入了对通胀和增长路径相关风险的全面评估",
-            "c": "信贷政策",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-17/doc-inkenfck0866558.shtml"
-          },
-          {
-            "t": "欧洲央行：经济增长前景的风险仍偏向下行，尤其是在短期内",
-            "c": "信贷政策",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-17/doc-inkenfce6344258.shtml"
-          },
-          {
-            "t": "欧洲央行：今日的决定将有助于遏制能源价格上涨对更广泛通胀的传导，因为它有助...",
-            "c": "信贷政策",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-17/doc-inkenfcc1464775.shtml"
-          },
-          {
-            "t": "欧洲央行最新增长预测：2026 年为 1.1%，2027 年、2028 年...",
-            "c": "信贷政策",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-17/doc-inkenfcc1464738.shtml"
-          },
-          {
-            "t": "欧洲央行：管理委员会随时准备调整所有工具",
-            "c": "信贷政策",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-17/doc-inkenfcc1464704.shtml"
-          },
-          {
-            "t": "欧洲央行：能源冲击将带来更强的通胀压力",
-            "c": "信贷政策",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-17/doc-inkenfce6343978.shtml"
-          },
-          {
-            "t": "欧洲央行：自3月开始的能源冲击在最近几个月表现得更为持久",
-            "c": "信贷政策",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-17/doc-inkenfce6343895.shtml"
-          },
-          {
-            "t": "欧洲央行加息25个基点，符合预期",
-            "c": "信贷政策",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-17/doc-inkenfcc1464147.shtml"
-          },
-          {
-            "t": "银行通过英格兰银行短期回购操作借入1644亿英镑",
-            "c": "信贷政策",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-17/doc-inkemyvy6942089.shtml"
-          },
-          {
-            "t": "波兰央行：货币政策委员会6名委员投票反对11月加息",
-            "c": "信贷政策",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-17/doc-inkemyvn0989539.shtml"
-          },
-          {
-            "t": "波兰央行：4名货币政策委员会成员支持11月加息25个基点",
-            "c": "信贷政策",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-17/doc-inkemyvy6939009.shtml"
-          },
-          {
-            "t": "TikTok回应欧盟委员会罚款19.1亿欧元",
-            "c": "监管处罚",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-17/doc-inkemyvh6466974.shtml"
-          }
-        ]
-      }
-    ]
-  },
-  {
     "timestamp": "2026-12-17 21:50",
     "pinned": [],
     "fin": [
@@ -175,6 +52,54 @@
             "t": "英镑兑美元GBP/USD已收复英国央行意外维持利率不变后的所有跌幅，现报1...",
             "c": "信贷政策",
             "u": "https://finance.sina.com.cn/7x24/2026-12-17/doc-inkenfcw6817450.shtml"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "timestamp": "2026-12-17 22:52",
+    "pinned": [],
+    "fin": [
+      {
+        "name": "新浪财经",
+        "rank": "7×24快讯",
+        "color": "#f26522",
+        "live": true,
+        "fin": true,
+        "updated": "2026-12-17 22:52",
+        "source_updated": null,
+        "stale": false,
+        "items": [
+          {
+            "t": "渣打银行预计英国央行将于2027年2月加息25个基点",
+            "c": "信贷政策",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-17/doc-inkenfck0934061.shtml"
+          },
+          {
+            "t": "小摩为财富顾问推出全新AI平台：模仿最优秀银行家工作",
+            "c": "信贷政策",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-17/doc-inkenfce6397010.shtml"
+          },
+          {
+            "t": "欧洲央行行长拉加德结束新闻发布会",
+            "c": "信贷政策",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-17/doc-inkenfck0926045.shtml"
+          },
+          {
+            "t": "国家能源局2027年监管工作会议在京举行",
+            "c": "监管处罚",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-17/doc-inkenfcc1521576.shtml"
+          },
+          {
+            "t": "欧洲央行行长拉加德：向非银行金融机构开放资产负债表一事未进行讨论",
+            "c": "信贷政策",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-17/doc-inkenfcc1518800.shtml"
+          },
+          {
+            "t": "欧洲央行行长拉加德：看到有更多银行参与主要再融资操作和长期再融资操作",
+            "c": "信贷政策",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-17/doc-inkenfck0920166.shtml"
           }
         ]
       }
