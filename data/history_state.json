@@ -1,48 +1,5 @@
 [
   {
-    "timestamp": "2026-12-17 20:50",
-    "pinned": [],
-    "fin": [
-      {
-        "name": "新浪财经",
-        "rank": "7×24快讯",
-        "color": "#f26522",
-        "live": true,
-        "fin": true,
-        "updated": "2026-12-17 20:50",
-        "source_updated": null,
-        "stale": false,
-        "items": [
-          {
-            "t": "英国央行行长贝利警示：AI 网络攻击未必总能防范",
-            "c": "信贷政策",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-17/doc-inkemyvf1574170.shtml"
-          },
-          {
-            "t": "花旗银行预计，在其基准情景下，明年铜价将上涨至每吨 13,000 美元",
-            "c": "信贷政策",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-17/doc-inkemyvn0954223.shtml"
-          },
-          {
-            "t": "乌克兰央行行长表示，其第一副行长尼古拉丘克已提交辞呈",
-            "c": "信贷政策",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-17/doc-inkemyvf1552083.shtml"
-          },
-          {
-            "t": "招商银行：聘任杨盛担任公司董事会秘书",
-            "c": "信贷政策",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-17/doc-inkemyvh6436267.shtml"
-          },
-          {
-            "t": "宁波银行完成发行30亿元金融债 优化中长期负债来源",
-            "c": "信贷政策",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-17/doc-inkemyvh6436137.shtml"
-          }
-        ]
-      }
-    ]
-  },
-  {
     "timestamp": "2026-12-17 21:20",
     "pinned": [],
     "fin": [
@@ -160,6 +117,64 @@
             "t": "TikTok回应欧盟委员会罚款19.1亿欧元",
             "c": "监管处罚",
             "u": "https://finance.sina.com.cn/7x24/2026-12-17/doc-inkemyvh6466974.shtml"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "timestamp": "2026-12-17 21:50",
+    "pinned": [],
+    "fin": [
+      {
+        "name": "新浪财经",
+        "rank": "7×24快讯",
+        "color": "#f26522",
+        "live": true,
+        "fin": true,
+        "updated": "2026-12-17 21:50",
+        "source_updated": null,
+        "stale": false,
+        "items": [
+          {
+            "t": "美联储古尔斯比：在美联储内部，对长期低利率前景持“最乐观”看法的人之一",
+            "c": "信贷政策",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-17/doc-inkenfcw6833592.shtml"
+          },
+          {
+            "t": "美联储古尔斯比：美联储不应承诺利率路径，而应聚焦于数据",
+            "c": "信贷政策",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-17/doc-inkenfcw6832265.shtml"
+          },
+          {
+            "t": "拉加德重申欧洲央行的政策决定",
+            "c": "信贷政策",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-17/doc-inkenfce6361617.shtml"
+          },
+          {
+            "t": "美联储古尔斯比：利率路径取决于通胀回落进展",
+            "c": "信贷政策",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-17/doc-inkenfck0887579.shtml"
+          },
+          {
+            "t": "龙蟠科技：使用1.50亿元闲置募集资金购买银行理财产品",
+            "c": "信贷政策",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-17/doc-inkenfck0885418.shtml"
+          },
+          {
+            "t": "捷克央行维持关键利率在4%不变，预期为4.00%",
+            "c": "信贷政策",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-17/doc-inkenfcc1472930.shtml"
+          },
+          {
+            "t": "欧洲央行上调通胀预期，德国国债收益率上涨空间更大",
+            "c": "信贷政策",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-17/doc-inkenfce6350392.shtml"
+          },
+          {
+            "t": "英镑兑美元GBP/USD已收复英国央行意外维持利率不变后的所有跌幅，现报1...",
+            "c": "信贷政策",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-17/doc-inkenfcw6817450.shtml"
           }
         ]
       }
