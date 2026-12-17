@@ -1,28 +1,5 @@
 [
   {
-    "timestamp": "2026-12-17 17:20",
-    "pinned": [],
-    "fin": [
-      {
-        "name": "新浪财经",
-        "rank": "7×24快讯",
-        "color": "#f26522",
-        "live": true,
-        "fin": true,
-        "updated": "2026-12-17 17:20",
-        "source_updated": null,
-        "stale": false,
-        "items": [
-          {
-            "t": "五洋自控：取得招商银行徐州分行不超2.7亿元回购专项贷款承诺函",
-            "c": "信贷政策",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-17/doc-inkemupz0353144.shtml"
-          }
-        ]
-      }
-    ]
-  },
-  {
     "timestamp": "2026-12-17 17:50",
     "pinned": [],
     "fin": [
@@ -75,6 +52,39 @@
             "t": "挪威央行行长巴克：最新通胀数据高于9月预测",
             "c": "信贷政策",
             "u": "https://finance.sina.com.cn/7x24/2026-12-17/doc-inkemupq0958188.shtml"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "timestamp": "2026-12-17 18:20",
+    "pinned": [],
+    "fin": [
+      {
+        "name": "新浪财经",
+        "rank": "7×24快讯",
+        "color": "#f26522",
+        "live": true,
+        "fin": true,
+        "updated": "2026-12-17 18:20",
+        "source_updated": null,
+        "stale": false,
+        "items": [
+          {
+            "t": "上海国际能源交易中心：对部分客户采取限制开仓监管措施",
+            "c": "监管处罚",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-17/doc-inkemupq0990462.shtml"
+          },
+          {
+            "t": "土耳其主要 BIST-100 指数  上涨 2%，主要银行指数  上涨 1.7%",
+            "c": "信贷政策",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-17/doc-inkemupk6482522.shtml"
+          },
+          {
+            "t": "阿曼10月传统银行贷款同比增长14.65%",
+            "c": "信贷政策",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-17/doc-inkemupi1581062.shtml"
           }
         ]
       }
