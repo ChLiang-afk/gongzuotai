@@ -1,38 +1,5 @@
 [
   {
-    "timestamp": "2026-12-18 13:21",
-    "pinned": [],
-    "fin": [
-      {
-        "name": "新浪财经",
-        "rank": "7×24快讯",
-        "color": "#f26522",
-        "live": true,
-        "fin": true,
-        "updated": "2026-12-18 13:21",
-        "source_updated": null,
-        "stale": false,
-        "items": [
-          {
-            "t": "日本国际协力银行：第一轮融资总额约为4.12亿美元",
-            "c": "信贷政策",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-18/doc-inkepnwu0754556.shtml"
-          },
-          {
-            "t": "日本国际协力银行：摩根大通、美国银行将加入日本国有贷款机构，为在纽约州建设...",
-            "c": "信贷政策",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-18/doc-inkepnwp1352127.shtml"
-          },
-          {
-            "t": "波兰监管机构宣布2027年家庭用电价格保持不变",
-            "c": "监管处罚",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-18/doc-inkepnxm9564785.shtml"
-          }
-        ]
-      }
-    ]
-  },
-  {
     "timestamp": "2026-12-18 13:50",
     "pinned": [],
     "fin": [
@@ -50,6 +17,69 @@
             "t": "摩根大通和美国银行将协助为日本支持的210亿美元美国芯片项目提供融资",
             "c": "信贷政策",
             "u": "https://finance.sina.com.cn/7x24/2026-12-18/doc-inkeptem1243567.shtml"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "timestamp": "2026-12-18 14:20",
+    "pinned": [],
+    "fin": [
+      {
+        "name": "新浪财经",
+        "rank": "7×24快讯",
+        "color": "#f26522",
+        "live": true,
+        "fin": true,
+        "updated": "2026-12-18 14:20",
+        "source_updated": null,
+        "stale": false,
+        "items": [
+          {
+            "t": "市场监管总局批准发布新版《商品经营服务质量管理规范》国标",
+            "c": "监管处罚",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-18/doc-inkeptem1267867.shtml"
+          },
+          {
+            "t": "全国首单Token碳足迹贷款落地",
+            "c": "信贷政策",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-18/doc-inkeptes0669334.shtml"
+          },
+          {
+            "t": "售电市场风险提示密集落地，监管严打“阴阳合同”",
+            "c": "监管处罚",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-18/doc-inkeptem1266713.shtml"
+          },
+          {
+            "t": "欧洲央行管委希姆库斯：能源通胀正逐步扩散",
+            "c": "信贷政策",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-18/doc-inkeptem1266432.shtml"
+          },
+          {
+            "t": "欧洲央行管委希姆库斯表示，通胀回落速度远慢于预期",
+            "c": "信贷政策",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-18/doc-inkeptes0667475.shtml"
+          },
+          {
+            "t": "欧洲央行官员卡西克：通胀可能持续更长时间",
+            "c": "信贷政策",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-18/doc-inkeptes0666814.shtml"
+          },
+          {
+            "t": "欧洲央行官员卡西克：前景已变得更加令人担忧",
+            "c": "信贷政策",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-18/doc-inkeptem1264822.shtml"
+          },
+          {
+            "t": "年末银行理财有点“卖不动” 新发产品募集频频折戟",
+            "c": "信贷政策",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-18/doc-inkeptes0660211.shtml"
+          },
+          {
+            "t": "事关能源计量审查 市场监管总局发布新规",
+            "c": "监管处罚",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-18/doc-inkeptem1257480.shtml"
           }
         ]
       }
