@@ -1,33 +1,5 @@
 [
   {
-    "timestamp": "2026-12-18 09:03",
-    "pinned": [],
-    "fin": [
-      {
-        "name": "新浪财经",
-        "rank": "7×24快讯",
-        "color": "#f26522",
-        "live": true,
-        "fin": true,
-        "updated": "2026-12-18 09:03",
-        "source_updated": null,
-        "stale": false,
-        "items": [
-          {
-            "t": "日本10年期国债收益率在日本央行决议前上涨6个基点",
-            "c": "信贷政策",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-18/doc-inkepaht1344263.shtml"
-          },
-          {
-            "t": "历史规律显示日本央行可能于东京时间中午12:12左右公布利率决定",
-            "c": "信贷政策",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-18/doc-inkepaiq3222837.shtml"
-          }
-        ]
-      }
-    ]
-  },
-  {
     "timestamp": "2026-12-18 09:21",
     "pinned": [],
     "fin": [
@@ -50,6 +22,29 @@
             "t": "德马科技获浙江首单制造业Token贷款",
             "c": "信贷政策",
             "u": "https://finance.sina.com.cn/7x24/2026-12-18/doc-inkephqs6054159.shtml"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "timestamp": "2026-12-18 09:50",
+    "pinned": [],
+    "fin": [
+      {
+        "name": "新浪财经",
+        "rank": "7×24快讯",
+        "color": "#f26522",
+        "live": true,
+        "fin": true,
+        "updated": "2026-12-18 09:50",
+        "source_updated": null,
+        "stale": false,
+        "items": [
+          {
+            "t": "美国监管机构称反向人才收购交易须接受反垄断审查",
+            "c": "监管处罚",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-18/doc-inkephqr1289641.shtml"
           }
         ]
       }
