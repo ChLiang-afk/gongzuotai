@@ -1,58 +1,5 @@
 [
   {
-    "timestamp": "2026-12-18 15:50",
-    "pinned": [],
-    "fin": [
-      {
-        "name": "新浪财经",
-        "rank": "7×24快讯",
-        "color": "#f26522",
-        "live": true,
-        "fin": true,
-        "updated": "2026-12-18 15:50",
-        "source_updated": null,
-        "stale": false,
-        "items": [
-          {
-            "t": "雷尔伟：部分募投项目延期至2027年12月31日",
-            "c": "经营贷实操",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-18/doc-inkepxpf9424633.shtml"
-          },
-          {
-            "t": "日本央行利率决议及植田和男新闻发布会重点一览",
-            "c": "信贷政策",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-18/doc-inkepxpf9423725.shtml"
-          },
-          {
-            "t": "厦钨新能：取得中信银行厦门分行最高9000万元股票回购专项贷款承诺",
-            "c": "信贷政策",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-18/doc-inkepxpf9423138.shtml"
-          },
-          {
-            "t": "香港银行同业结算公司：网站已恢复正常 支付系统服务不受影响",
-            "c": "信贷政策",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-18/doc-inkepxni1217404.shtml"
-          },
-          {
-            "t": "日本央行行长植田和男：我们将在2027年及以后努力将潜在通胀率稳定在2%",
-            "c": "信贷政策",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-18/doc-inkepxni1216750.shtml"
-          },
-          {
-            "t": "欧洲央行管委欧洲央行管委雷恩：不确定性过大，无法就明年加息发表评论",
-            "c": "信贷政策",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-18/doc-inkepxni1216482.shtml"
-          },
-          {
-            "t": "日本央行行长植田和男：2026年是潜在通胀达到2%的年份",
-            "c": "信贷政策",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-18/doc-inkepxpf9414018.shtml"
-          }
-        ]
-      }
-    ]
-  },
-  {
     "timestamp": "2026-12-18 16:20",
     "pinned": [],
     "fin": [
@@ -90,6 +37,79 @@
             "t": "中原地产：香港二手房价格按周上涨0.5%",
             "c": "房抵贷",
             "u": "https://finance.sina.com.cn/7x24/2026-12-18/doc-inkepxnq0643532.shtml"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "timestamp": "2026-12-18 16:50",
+    "pinned": [],
+    "fin": [
+      {
+        "name": "新浪财经",
+        "rank": "7×24快讯",
+        "color": "#f26522",
+        "live": true,
+        "fin": true,
+        "updated": "2026-12-18 16:50",
+        "source_updated": null,
+        "stale": false,
+        "items": [
+          {
+            "t": "印度准备提交法案，将政府银行外资持股上限提高至49%",
+            "c": "信贷政策",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-18/doc-inkepxpf9472177.shtml"
+          },
+          {
+            "t": "欧洲央行管委科赫尔表示，根据当前模型，未来一年应该还会再加息一次",
+            "c": "信贷政策",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-18/doc-inkepxpf9471391.shtml"
+          },
+          {
+            "t": "ST三木：部分债务逾期 逾期担保占净资产1178.87%",
+            "c": "征信风控",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-18/doc-inkepxnk6016092.shtml"
+          },
+          {
+            "t": "证监会上海监管局发布关于对创元期货股份有限公司上海第二分公司采取出具警示函...",
+            "c": "监管处罚",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-18/doc-inkepxnq0679953.shtml"
+          },
+          {
+            "t": "通达电气：取得农行4500万元股票回购专项贷款承诺函",
+            "c": "信贷政策",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-18/doc-inkepxni1277828.shtml"
+          },
+          {
+            "t": "欧洲央行官员科赫尔表示，大多数人会认同，目前中性利率（R*）处于中性或限制性区间",
+            "c": "信贷政策",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-18/doc-inkepxni1277665.shtml"
+          },
+          {
+            "t": "欧洲央行管委科赫尔表示，能源价格冲击持续的时间越长，间接效应和第二轮效应出...",
+            "c": "信贷政策",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-18/doc-inkepxpf9466510.shtml"
+          },
+          {
+            "t": "欧洲央行官员科赫尔：正在寻找能源价格引发第二轮效应的迹象",
+            "c": "信贷政策",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-18/doc-inkepxni1274879.shtml"
+          },
+          {
+            "t": "南非储备银行撤回对津巴布韦CBZ银行的批准",
+            "c": "信贷政策",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-18/doc-inkepxnk6011043.shtml"
+          },
+          {
+            "t": "欧洲央行管委科赫尔：昨日的决议保留了我们在未来数月必要时采取行动的能力，货...",
+            "c": "信贷政策",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-18/doc-inkepxni1269985.shtml"
+          },
+          {
+            "t": "【市场监管总局：保时捷（中国）汽车销售有限公司召回部分进口911、Pana...",
+            "c": "监管处罚",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-18/doc-inkepxpf9459135.shtml"
           }
         ]
       }
