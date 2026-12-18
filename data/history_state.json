@@ -1,6 +1,6 @@
 [
   {
-    "timestamp": "2026-12-18 14:20",
+    "timestamp": "2026-12-18 14:51",
     "pinned": [],
     "fin": [
       {
@@ -9,54 +9,99 @@
         "color": "#f26522",
         "live": true,
         "fin": true,
-        "updated": "2026-12-18 14:20",
+        "updated": "2026-12-18 14:51",
         "source_updated": null,
         "stale": false,
         "items": [
           {
-            "t": "市场监管总局批准发布新版《商品经营服务质量管理规范》国标",
+            "t": "日本央行行长植田和男：今后将通胀锚定在2%的难度将进一步加大",
+            "c": "信贷政策",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-18/doc-inkeptes0695627.shtml"
+          },
+          {
+            "t": "日本央行行长植田和男：恰逢需要加息的时期担任行长",
+            "c": "信贷政策",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-18/doc-inkeptfi9500625.shtml"
+          },
+          {
+            "t": "日本央行行长植田和男：由于潜在通胀已接近2%，我们已适当加息",
+            "c": "信贷政策",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-18/doc-inkeptem1293551.shtml"
+          },
+          {
+            "t": "山东：鼓励银行机构强化磁悬浮节能装备产业信贷支持",
+            "c": "信贷政策",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-18/doc-inkeptes0694062.shtml"
+          },
+          {
+            "t": "日本央行行长植田和男：将继续关注物价形势，为1月展望报告做准备，无法就加息...",
+            "c": "信贷政策",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-18/doc-inkeptem1290920.shtml"
+          },
+          {
+            "t": "日本央行行长植田和男：自10月以来，价格超调的风险没有改变",
+            "c": "信贷政策",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-18/doc-inkeptem1290200.shtml"
+          },
+          {
+            "t": "日本央行行长植田和男：通胀仍有超调风险",
+            "c": "信贷政策",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-18/doc-inkeptes0691383.shtml"
+          },
+          {
+            "t": "日本央行行长植田和男表示，外汇走势是判断货币政策、经济及物价状况的重要因素",
+            "c": "信贷政策",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-18/doc-inkepten6042725.shtml"
+          },
+          {
+            "t": "日本央行行长植田和男表示，将仔细评估美国经济、外汇市场及其对日本经济和物价的影响",
+            "c": "信贷政策",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-18/doc-inkepten6042449.shtml"
+          },
+          {
+            "t": "日本央行行长植田和男表示，目前心中没有具体的加息节奏",
+            "c": "信贷政策",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-18/doc-inkeptem1287032.shtml"
+          },
+          {
+            "t": "日本央行行长植田和男：薪资谈判是决定未来加息时需要考虑的重要因素之一",
+            "c": "信贷政策",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-18/doc-inkeptfi9494597.shtml"
+          },
+          {
+            "t": "海南金融监管局：封关以来，境外贷款、EF账户、跨境资产管理试点三项指标全面提速",
             "c": "监管处罚",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-18/doc-inkeptem1267867.shtml"
+            "u": "https://finance.sina.com.cn/7x24/2026-12-18/doc-inkeptem1284909.shtml"
           },
           {
-            "t": "全国首单Token碳足迹贷款落地",
+            "t": "中国人民银行海南省分行：海南自贸港金融开放政策从制度设计走向企业账本",
             "c": "信贷政策",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-18/doc-inkeptes0669334.shtml"
+            "u": "https://finance.sina.com.cn/7x24/2026-12-18/doc-inkepten6040454.shtml"
           },
           {
-            "t": "售电市场风险提示密集落地，监管严打“阴阳合同”",
-            "c": "监管处罚",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-18/doc-inkeptem1266713.shtml"
-          },
-          {
-            "t": "欧洲央行管委希姆库斯：能源通胀正逐步扩散",
+            "t": "日本央行行长上田和男：日本央行将继续提高政策利率，根据经济活动、物价和金融...",
             "c": "信贷政策",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-18/doc-inkeptem1266432.shtml"
+            "u": "https://finance.sina.com.cn/7x24/2026-12-18/doc-inkeptem1283229.shtml"
           },
           {
-            "t": "欧洲央行管委希姆库斯表示，通胀回落速度远慢于预期",
+            "t": "日本央行行长植田和男：预计在政策利率变动后，宽松的金融环境将得以维持",
             "c": "信贷政策",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-18/doc-inkeptes0667475.shtml"
+            "u": "https://finance.sina.com.cn/7x24/2026-12-18/doc-inkepten6039029.shtml"
           },
           {
-            "t": "欧洲央行官员卡西克：通胀可能持续更长时间",
+            "t": "日本央行行长植田和男：日本金融环境一直较为宽松",
             "c": "信贷政策",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-18/doc-inkeptes0666814.shtml"
+            "u": "https://finance.sina.com.cn/7x24/2026-12-18/doc-inkeptes0683853.shtml"
           },
           {
-            "t": "欧洲央行官员卡西克：前景已变得更加令人担忧",
+            "t": "日本央行行长植田和男：中长期通胀预期存在上升风险，潜在CPI通胀将超过2%...",
             "c": "信贷政策",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-18/doc-inkeptem1264822.shtml"
+            "u": "https://finance.sina.com.cn/7x24/2026-12-18/doc-inkeptem1281817.shtml"
           },
           {
-            "t": "年末银行理财有点“卖不动” 新发产品募集频频折戟",
+            "t": "日本央行行长植田和男表示，日本央行基础通胀水平与价格目标相符，需要持续关注...",
             "c": "信贷政策",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-18/doc-inkeptes0660211.shtml"
-          },
-          {
-            "t": "事关能源计量审查 市场监管总局发布新规",
-            "c": "监管处罚",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-18/doc-inkeptem1257480.shtml"
+            "u": "https://finance.sina.com.cn/7x24/2026-12-18/doc-inkeptfi9490209.shtml"
           }
         ]
       }
