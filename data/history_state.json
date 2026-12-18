@@ -1,58 +1,5 @@
 [
   {
-    "timestamp": "2026-12-18 07:20",
-    "pinned": [],
-    "fin": [
-      {
-        "name": "新浪财经",
-        "rank": "7×24快讯",
-        "color": "#f26522",
-        "live": true,
-        "fin": true,
-        "updated": "2026-12-18 07:20",
-        "source_updated": null,
-        "stale": false,
-        "items": [
-          {
-            "t": "美国得克萨斯传统国民银行（Texas Heritage National ...",
-            "c": "信贷政策",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-18/doc-inkepaht1284219.shtml"
-          },
-          {
-            "t": "澳大利亚国民银行（NAB）：部分客户通过网上银行（桌面端和移动端）查看 A...",
-            "c": "信贷政策",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-18/doc-inkepaiq3179335.shtml"
-          },
-          {
-            "t": "澳大利亚国民银行：部分用户无法查看账户余额和交易数据",
-            "c": "信贷政策",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-18/doc-inkepaht1280358.shtml"
-          },
-          {
-            "t": "年内银行二永债发行规模突破2.2万亿元",
-            "c": "信贷政策",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-18/doc-inkepaht1267347.shtml"
-          },
-          {
-            "t": "并购贷款成上市公司产业整合重要融资选项",
-            "c": "信贷政策",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-18/doc-inkepahy0667647.shtml"
-          },
-          {
-            "t": "国际货币基金组织：完成对玻利维亚36个月中期贷款工具的首次审查，可立即发放...",
-            "c": "信贷政策",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-18/doc-inkepahu6092123.shtml"
-          },
-          {
-            "t": "美光科技首席执行官： 出口管制、数据中心监管规则以及消费端需求走弱，将造成...",
-            "c": "监管处罚",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-18/doc-inkepaht1248221.shtml"
-          }
-        ]
-      }
-    ]
-  },
-  {
     "timestamp": "2026-12-18 07:50",
     "pinned": [],
     "fin": [
@@ -100,6 +47,64 @@
             "t": "澳大利亚国民银行（NAB）：部分客户通过网上银行（桌面端和移动端）查看 A...",
             "c": "信贷政策",
             "u": "https://finance.sina.com.cn/7x24/2026-12-18/doc-inkepaiq3179335.shtml"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "timestamp": "2026-12-18 08:20",
+    "pinned": [],
+    "fin": [
+      {
+        "name": "新浪财经",
+        "rank": "7×24快讯",
+        "color": "#f26522",
+        "live": true,
+        "fin": true,
+        "updated": "2026-12-18 08:20",
+        "source_updated": null,
+        "stale": false,
+        "items": [
+          {
+            "t": "航行警告 南海海域军事训练",
+            "c": "监管处罚",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-18/doc-inkepahy0732255.shtml"
+          },
+          {
+            "t": "澳新银行调查显示，新西兰12月商业信心指数为54.3%，此前调查为57%",
+            "c": "信贷政策",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-18/doc-inkepahu6133184.shtml"
+          },
+          {
+            "t": "日本经济财政大臣城内实：已决定由我的副手出席今天的日本央行会议",
+            "c": "信贷政策",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-18/doc-inkepaht1313668.shtml"
+          },
+          {
+            "t": "日本经济大臣城内：希望日本央行继续与政府密切合作和沟通，努力稳定且可持续地...",
+            "c": "信贷政策",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-18/doc-inkepaiq3202458.shtml"
+          },
+          {
+            "t": "日本经济财政大臣城内实：不会就日本央行的政策及其对经济的影响置评",
+            "c": "信贷政策",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-18/doc-inkepaht1311363.shtml"
+          },
+          {
+            "t": "美国得州监管机构批准新规，以重新分摊电网升级成本",
+            "c": "监管处罚",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-18/doc-inkepaht1310302.shtml"
+          },
+          {
+            "t": "澳大利亚国民银行（NAB）：通过NAB网上银行和NAB应用程序查询账户余额...",
+            "c": "信贷政策",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-18/doc-inkepaht1305657.shtml"
+          },
+          {
+            "t": "韩国金融服务委员会将就黑客攻击事件会见大型银行",
+            "c": "信贷政策",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-18/doc-inkepahu6121865.shtml"
           }
         ]
       }
