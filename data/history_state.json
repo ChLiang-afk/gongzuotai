@@ -1,83 +1,5 @@
 [
   {
-    "timestamp": "2026-12-18 20:20",
-    "pinned": [],
-    "fin": [
-      {
-        "name": "新浪财经",
-        "rank": "7×24快讯",
-        "color": "#f26522",
-        "live": true,
-        "fin": true,
-        "updated": "2026-12-18 20:20",
-        "source_updated": null,
-        "stale": false,
-        "items": [
-          {
-            "t": "俄罗斯央行行长纳比乌琳娜：在2月会议上仍没有降息的可能性",
-            "c": "信贷政策",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-18/doc-inkeqkcc5908856.shtml"
-          },
-          {
-            "t": "泰禾集团：公司及并表公司逾期债务664.51亿元 公司及实控人被列失信",
-            "c": "征信风控",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-18/doc-inkeqkak0584561.shtml"
-          },
-          {
-            "t": "俄罗斯央行行长纳比乌琳娜：今天讨论了两种选择——维持或提高关键利率",
-            "c": "信贷政策",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-18/doc-inkeqkak0583586.shtml"
-          },
-          {
-            "t": "俄罗斯央行行长纳比乌琳娜：现在讨论是否再任行长一职为时过早",
-            "c": "信贷政策",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-18/doc-inkeqkac1181575.shtml"
-          },
-          {
-            "t": "俄罗斯央行行长纳比乌琳娜：如果通胀持续，可能考虑加息",
-            "c": "信贷政策",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-18/doc-inkeqkac1180994.shtml"
-          },
-          {
-            "t": "俄罗斯央行行长纳比乌琳娜：自上次会议以来，通胀上行风险有所上升",
-            "c": "信贷政策",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-18/doc-inkeqkak0582116.shtml"
-          },
-          {
-            "t": "俄罗斯央行行长纳比乌琳娜表示，全球石油市场正恢复平衡",
-            "c": "信贷政策",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-18/doc-inkeqkcc5905970.shtml"
-          },
-          {
-            "t": "BMO将道富银行评级从“跑赢大盘”下调至“与大盘持平”",
-            "c": "信贷政策",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-18/doc-inkeqkak0580647.shtml"
-          },
-          {
-            "t": "比利时央行警告，政府垮台可能危及市场信任",
-            "c": "监管处罚",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-18/doc-inkeqkak0580102.shtml"
-          },
-          {
-            "t": "俄罗斯央行行长纳比乌琳娜：预计俄罗斯2026年经济增长在1%以内",
-            "c": "信贷政策",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-18/doc-inkeqkae5892853.shtml"
-          },
-          {
-            "t": "俄罗斯央行行长纳比乌琳娜：今日的信号是适度紧缩",
-            "c": "信贷政策",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-18/doc-inkeqkak0576478.shtml"
-          },
-          {
-            "t": "杭州银行：三季度末房地产贷款余额环比下降 占比低于3%",
-            "c": "房抵贷",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-18/doc-inkeqkae5890192.shtml"
-          }
-        ]
-      }
-    ]
-  },
-  {
     "timestamp": "2026-12-18 20:50",
     "pinned": [],
     "fin": [
@@ -125,6 +47,39 @@
             "t": "*ST赛为：控股股东102万股股份司法拍卖流拍",
             "c": "征信风控",
             "u": "https://finance.sina.com.cn/7x24/2026-12-18/doc-inkeqkak0588219.shtml"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "timestamp": "2026-12-18 21:20",
+    "pinned": [],
+    "fin": [
+      {
+        "name": "新浪财经",
+        "rank": "7×24快讯",
+        "color": "#f26522",
+        "live": true,
+        "fin": true,
+        "updated": "2026-12-18 21:20",
+        "source_updated": null,
+        "stale": false,
+        "items": [
+          {
+            "t": "白宫国家经济委员会主任哈塞特：美联储按兵不动、降息或加息都有其理由",
+            "c": "信贷政策",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-18/doc-inkeqkcc5938127.shtml"
+          },
+          {
+            "t": "沃尔沃汽车表示，毛利率受到折扣水平上升的影响",
+            "c": "信贷政策",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-18/doc-inkeqkak0616157.shtml"
+          },
+          {
+            "t": "俄罗斯央行：截至12月1日，俄罗斯黄金储备为7240万金衡盎司",
+            "c": "信贷政策",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-18/doc-inkeqkac1208109.shtml"
           }
         ]
       }
