@@ -1,108 +1,5 @@
 [
   {
-    "timestamp": "2026-12-18 19:50",
-    "pinned": [],
-    "fin": [
-      {
-        "name": "新浪财经",
-        "rank": "7×24快讯",
-        "color": "#f26522",
-        "live": true,
-        "fin": true,
-        "updated": "2026-12-18 19:50",
-        "source_updated": null,
-        "stale": false,
-        "items": [
-          {
-            "t": "美国银行全球研究将好时的目标价从170美元上调至180美元",
-            "c": "信贷政策",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-18/doc-inkeqcuf1297516.shtml"
-          },
-          {
-            "t": "国海证券：获证监会同意发行不超120亿元公司债券",
-            "c": "监管处罚",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-18/doc-inkeqcuf1294909.shtml"
-          },
-          {
-            "t": "印度央行货币政策委员会成员库马尔：虽然通胀主要由供应侧因素驱动，但已开始出...",
-            "c": "信贷政策",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-18/doc-inkeqcun0692536.shtml"
-          },
-          {
-            "t": "印度货币政策委员会成员辛格：中立立场并不意味着即将转向降息",
-            "c": "信贷政策",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-18/doc-inkeqcvf6018863.shtml"
-          },
-          {
-            "t": "印度货币政策委员会成员索加塔·巴塔查里亚：回购利率对通胀预期具有高度弹性",
-            "c": "信贷政策",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-18/doc-inkeqcuh6006846.shtml"
-          },
-          {
-            "t": "印度央行副行长古普塔：在未来几个月观察数据，以评估加息在多大程度上在系统中...",
-            "c": "信贷政策",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-18/doc-inkeqcun0688874.shtml"
-          },
-          {
-            "t": "印度央行货币政策委员会成员辛格表示，该委员会应暂停行动，以评估政策传导效果",
-            "c": "信贷政策",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-18/doc-inkeqcun0688813.shtml"
-          },
-          {
-            "t": "印度央行官员因德拉尼尔·巴塔查里亚：通胀已超过 6% 的上限，令人担忧",
-            "c": "信贷政策",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-18/doc-inkeqcuf1286994.shtml"
-          },
-          {
-            "t": "巴西央行：11月份经常账户余额为-44亿美元",
-            "c": "信贷政策",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-18/doc-inkeqcuf1286748.shtml"
-          },
-          {
-            "t": "印度央行副行长古普塔：难以预见未来是否需要加息以及加息幅度",
-            "c": "信贷政策",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-18/doc-inkeqcuf1286667.shtml"
-          },
-          {
-            "t": "印度央行行长：由于仍存在诸多不确定性，我们并未预设政策利率路径",
-            "c": "信贷政策",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-18/doc-inkeqcun0688198.shtml"
-          },
-          {
-            "t": "印度央行：由于增长依然强劲，预计加息不会导致增长势头显著放缓",
-            "c": "信贷政策",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-18/doc-inkeqcvf6016427.shtml"
-          },
-          {
-            "t": "印度央行官员因德拉尼尔·巴塔查里亚：在政策紧缩周期中，对终端利率的前瞻性指...",
-            "c": "信贷政策",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-18/doc-inkeqcuf1286294.shtml"
-          },
-          {
-            "t": "印度央行副行长古普塔：印度经济能够承受50个基点的集中加息，而不会对经济增...",
-            "c": "信贷政策",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-18/doc-inkeqcuf1286237.shtml"
-          },
-          {
-            "t": "印度央行官员因德拉尼尔·巴塔查里亚：未来宏观经济的发展和新出现的通胀数据将...",
-            "c": "信贷政策",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-18/doc-inkeqcuf1286012.shtml"
-          },
-          {
-            "t": "印度央行官员因德拉尼尔·巴塔查里亚：MPC 会议纪要显示，在以视情况而定的...",
-            "c": "信贷政策",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-18/doc-inkeqcun0687304.shtml"
-          },
-          {
-            "t": "印度央行副行长古普塔：通胀可能会进一步上升，且可能要到2027年1-2月左...",
-            "c": "信贷政策",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-18/doc-inkeqcuf1285671.shtml"
-          }
-        ]
-      }
-    ]
-  },
-  {
     "timestamp": "2026-12-18 20:20",
     "pinned": [],
     "fin": [
@@ -175,6 +72,59 @@
             "t": "杭州银行：三季度末房地产贷款余额环比下降 占比低于3%",
             "c": "房抵贷",
             "u": "https://finance.sina.com.cn/7x24/2026-12-18/doc-inkeqkae5890192.shtml"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "timestamp": "2026-12-18 20:50",
+    "pinned": [],
+    "fin": [
+      {
+        "name": "新浪财经",
+        "rank": "7×24快讯",
+        "color": "#f26522",
+        "live": true,
+        "fin": true,
+        "updated": "2026-12-18 20:50",
+        "source_updated": null,
+        "stale": false,
+        "items": [
+          {
+            "t": "日本房贷利率涨至4.8%，购房者月供涨17% ，中国买家购房骤降80%",
+            "c": "房抵贷",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-18/doc-inkeqkak0597339.shtml"
+          },
+          {
+            "t": "美国银行全球研究将美光科技的目标价从950美元上调至1100美元",
+            "c": "信贷政策",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-18/doc-inkeqkak0595832.shtml"
+          },
+          {
+            "t": "摩洛哥从阿拉伯货币基金组织获得5.67亿美元贷款",
+            "c": "信贷政策",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-18/doc-inkeqkcc5915200.shtml"
+          },
+          {
+            "t": "德意志银行将美光科技的目标价从1000美元上调至1040美元",
+            "c": "信贷政策",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-18/doc-inkeqkcc5913033.shtml"
+          },
+          {
+            "t": "开山股份：取得平安银行1亿元股票回购专项贷款承诺函",
+            "c": "信贷政策",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-18/doc-inkeqkac1187082.shtml"
+          },
+          {
+            "t": "扬帆新材：控股股东因涉嫌信披违法违规被证监会立案",
+            "c": "监管处罚",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-18/doc-inkeqkak0588347.shtml"
+          },
+          {
+            "t": "*ST赛为：控股股东102万股股份司法拍卖流拍",
+            "c": "征信风控",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-18/doc-inkeqkak0588219.shtml"
           }
         ]
       }
