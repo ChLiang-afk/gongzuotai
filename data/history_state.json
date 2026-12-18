@@ -1,63 +1,5 @@
 [
   {
-    "timestamp": "2026-12-18 15:20",
-    "pinned": [],
-    "fin": [
-      {
-        "name": "新浪财经",
-        "rank": "7×24快讯",
-        "color": "#f26522",
-        "live": true,
-        "fin": true,
-        "updated": "2026-12-18 15:20",
-        "source_updated": null,
-        "stale": false,
-        "items": [
-          {
-            "t": "日本央行行长植田和男：我们的政策变动后，不会立即对外汇市场波动发表评论",
-            "c": "信贷政策",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-18/doc-inkeptem1327719.shtml"
-          },
-          {
-            "t": "日本央行行长植田和男：我们一直在密切关注供应链限制、战争等我们无法控制的因...",
-            "c": "信贷政策",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-18/doc-inkepten6076056.shtml"
-          },
-          {
-            "t": "日本央行行长植田和男：网络安全风险正在上升，需保持高度警惕",
-            "c": "信贷政策",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-18/doc-inkeptem1323996.shtml"
-          },
-          {
-            "t": "日本央行行长植田和男：我们关注美国经济及市场，这些因素曾促使美联储加息",
-            "c": "信贷政策",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-18/doc-inkeptes0724403.shtml"
-          },
-          {
-            "t": "德意志银行将博柏利集团的目标价从1370便士下调至1240便士",
-            "c": "信贷政策",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-18/doc-inkeptes0719497.shtml"
-          },
-          {
-            "t": "日本央行行长：2027财年薪资增速大概率与今年持平",
-            "c": "信贷政策",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-18/doc-inkeptes0717557.shtml"
-          },
-          {
-            "t": "欧洲央行管委穆兰表示，政策利率仍处于“非常温和”的水平",
-            "c": "信贷政策",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-18/doc-inkeptfi9515376.shtml"
-          },
-          {
-            "t": "日本央行行长植田和男：预计下一财年的工资谈判将带来与本财年大致相当的工资涨幅",
-            "c": "信贷政策",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-18/doc-inkeptem1305058.shtml"
-          }
-        ]
-      }
-    ]
-  },
-  {
     "timestamp": "2026-12-18 15:50",
     "pinned": [],
     "fin": [
@@ -105,6 +47,49 @@
             "t": "日本央行行长植田和男：2026年是潜在通胀达到2%的年份",
             "c": "信贷政策",
             "u": "https://finance.sina.com.cn/7x24/2026-12-18/doc-inkepxpf9414018.shtml"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "timestamp": "2026-12-18 16:20",
+    "pinned": [],
+    "fin": [
+      {
+        "name": "新浪财经",
+        "rank": "7×24快讯",
+        "color": "#f26522",
+        "live": true,
+        "fin": true,
+        "updated": "2026-12-18 16:20",
+        "source_updated": null,
+        "stale": false,
+        "items": [
+          {
+            "t": "豪威集团：申请延期回复上交所购买资产监管问询函",
+            "c": "监管处罚",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-18/doc-inkepxnq0651591.shtml"
+          },
+          {
+            "t": "市场监管总局：“质量强链”填补61项质量基础设施空白",
+            "c": "监管处罚",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-18/doc-inkepxnq0647162.shtml"
+          },
+          {
+            "t": "蓝佛安会见新开发银行行长罗塞芙",
+            "c": "信贷政策",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-18/doc-inkepxnk5985186.shtml"
+          },
+          {
+            "t": "河南首个水运类海关监管作业场所通过验收",
+            "c": "监管处罚",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-18/doc-inkepxnk5983624.shtml"
+          },
+          {
+            "t": "中原地产：香港二手房价格按周上涨0.5%",
+            "c": "房抵贷",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-18/doc-inkepxnq0643532.shtml"
           }
         ]
       }
