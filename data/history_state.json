@@ -1,43 +1,5 @@
 [
   {
-    "timestamp": "2026-12-19 06:20",
-    "pinned": [],
-    "fin": [
-      {
-        "name": "新浪财经",
-        "rank": "7×24快讯",
-        "color": "#f26522",
-        "live": true,
-        "fin": true,
-        "updated": "2026-12-19 06:20",
-        "source_updated": null,
-        "stale": false,
-        "items": [
-          {
-            "t": "美国上诉法院驳回特朗普政府的请求，该请求旨在推翻一项禁止其阻止国际学生进入...",
-            "c": "监管处罚",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-19/doc-inkerfhw8932557.shtml"
-          },
-          {
-            "t": "国际货币基金组织：董事会完成了对刚果民主共和国的扩展信贷安排（ECF）和中...",
-            "c": "信贷政策",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-19/doc-inkerfft0947147.shtml"
-          },
-          {
-            "t": "DOORDASH：认为采用税务员的方法将“惩罚”旧金山的就业增长和投资",
-            "c": "公积金个税",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-19/doc-inkerfhw8924481.shtml"
-          },
-          {
-            "t": "DOORDASH：已在旧金山提起诉讼，质疑税务部门如何征收该市的总营收税",
-            "c": "公积金个税",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-19/doc-inkerffy0340451.shtml"
-          }
-        ]
-      }
-    ]
-  },
-  {
     "timestamp": "2026-12-19 06:50",
     "pinned": [],
     "fin": [
@@ -80,6 +42,49 @@
             "t": "DOORDASH：认为采用税务员的方法将“惩罚”旧金山的就业增长和投资",
             "c": "公积金个税",
             "u": "https://finance.sina.com.cn/7x24/2026-12-19/doc-inkerfhw8924481.shtml"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "timestamp": "2026-12-19 07:20",
+    "pinned": [],
+    "fin": [
+      {
+        "name": "新浪财经",
+        "rank": "7×24快讯",
+        "color": "#f26522",
+        "live": true,
+        "fin": true,
+        "updated": "2026-12-19 07:20",
+        "source_updated": null,
+        "stale": false,
+        "items": [
+          {
+            "t": "国际货币基金组织（IMF）就洪都拉斯发表声明：将拨付约1.2亿美元贷款",
+            "c": "信贷政策",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-19/doc-inkerfft0967462.shtml"
+          },
+          {
+            "t": "【15年内禁止引入中国汽车，美保护主义禁令被广泛批评，美国网民直言：美国人...",
+            "c": "监管处罚",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-19/doc-inkerffy0361242.shtml"
+          },
+          {
+            "t": "高盛私募信贷公司提交给美国证券交易委员会的文件显示，截至2026年11月3...",
+            "c": "信贷政策",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-19/doc-inkerffu5624935.shtml"
+          },
+          {
+            "t": "美国上诉法院驳回特朗普政府的请求，该请求旨在推翻一项禁止其阻止国际学生进入...",
+            "c": "监管处罚",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-19/doc-inkerfhw8932557.shtml"
+          },
+          {
+            "t": "国际货币基金组织：董事会完成了对刚果民主共和国的扩展信贷安排（ECF）和中...",
+            "c": "信贷政策",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-19/doc-inkerfft0947147.shtml"
           }
         ]
       }
