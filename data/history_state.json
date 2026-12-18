@@ -1,123 +1,5 @@
 [
   {
-    "timestamp": "2026-12-18 11:20",
-    "pinned": [],
-    "fin": [
-      {
-        "name": "新浪财经",
-        "rank": "7×24快讯",
-        "color": "#f26522",
-        "live": true,
-        "fin": true,
-        "updated": "2026-12-18 11:20",
-        "source_updated": null,
-        "stale": false,
-        "items": [
-          {
-            "t": "日经指数期货在央行如预期加息后维持涨幅",
-            "c": "信贷政策",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-18/doc-inkepnwu0635013.shtml"
-          },
-          {
-            "t": "日本央行将政策利率上调至1.5%左右",
-            "c": "信贷政策",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-18/doc-inkepnwu0634636.shtml"
-          },
-          {
-            "t": "日本央行决议公布后，美元兑日元跌幅维持，最新报161.30",
-            "c": "信贷政策",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-18/doc-inkepnwp1232694.shtml"
-          },
-          {
-            "t": "日本央行：将密切关注中东冲突、日元及人工智能需求",
-            "c": "信贷政策",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-18/doc-inkepnwu0634016.shtml"
-          },
-          {
-            "t": "日本央行审议委员佐藤绫野认为，为仔细审视过去调整金融条件宽松程度所产生的累...",
-            "c": "信贷政策",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-18/doc-inkepnwp1232323.shtml"
-          },
-          {
-            "t": "日本央行：将根据经济、物价和金融状况继续加息",
-            "c": "信贷政策",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-18/doc-inkepnwp1232113.shtml"
-          },
-          {
-            "t": "日本央行委员浅田：此次日本央行维持货币市场操作指引是可取的",
-            "c": "信贷政策",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-18/doc-inkepnwu0632772.shtml"
-          },
-          {
-            "t": "日本央行：尽管存在一些疲软，日本经济已温和复苏",
-            "c": "信贷政策",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-18/doc-inkepnwp1231109.shtml"
-          },
-          {
-            "t": "日本央行：中长期通胀预期存在上升风险，潜在CPI通胀率将向上偏离2%的物价...",
-            "c": "信贷政策",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-18/doc-inkepnwq6017797.shtml"
-          },
-          {
-            "t": "日本央行加息25个基点，符合预期",
-            "c": "信贷政策",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-18/doc-inkepnwp1230918.shtml"
-          },
-          {
-            "t": "日本央行审议委员浅田认为：需要进一步研究过去加息对经济活动的累积影响，以及...",
-            "c": "信贷政策",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-18/doc-inkepnwq6017722.shtml"
-          },
-          {
-            "t": "日本央行决议后，日元兑美元涨幅收窄",
-            "c": "信贷政策",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-18/doc-inkepnxk3088838.shtml"
-          },
-          {
-            "t": "日本央行：价格走势存在偏离目标线的风险",
-            "c": "信贷政策",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-18/doc-inkepnwu0632082.shtml"
-          },
-          {
-            "t": "日本央行：日本实际利率处于低位",
-            "c": "信贷政策",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-18/doc-inkepnwu0631982.shtml"
-          },
-          {
-            "t": "日本央行：将潜在通胀稳定在2%左右至关重要",
-            "c": "信贷政策",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-18/doc-inkepnwu0631847.shtml"
-          },
-          {
-            "t": "日本央行：监测中东局势、人工智能需求和外汇的影响",
-            "c": "信贷政策",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-18/doc-inkepnxk3088385.shtml"
-          },
-          {
-            "t": "日本央行：实际利率一直处于低位，主要在短期区间",
-            "c": "信贷政策",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-18/doc-inkepnwp1230168.shtml"
-          },
-          {
-            "t": "日本央行：企业资金需求增加，金融机构放贷态度保持积极",
-            "c": "信贷政策",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-18/doc-inkepnwu0631624.shtml"
-          },
-          {
-            "t": "日本央行：日本经济可能继续温和增长",
-            "c": "信贷政策",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-18/doc-inkepnwu0631562.shtml"
-          },
-          {
-            "t": "日本央行：金融环境将保持宽松",
-            "c": "信贷政策",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-18/doc-inkepnwu0631354.shtml"
-          }
-        ]
-      }
-    ]
-  },
-  {
     "timestamp": "2026-12-18 11:50",
     "pinned": [],
     "fin": [
@@ -150,6 +32,44 @@
             "t": "AMP表示，一起数据泄露事件暴露了住房贷款客户的数据",
             "c": "房抵贷",
             "u": "https://finance.sina.com.cn/7x24/2026-12-18/doc-inkepnwq6039814.shtml"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "timestamp": "2026-12-18 12:20",
+    "pinned": [],
+    "fin": [
+      {
+        "name": "新浪财经",
+        "rank": "7×24快讯",
+        "color": "#f26522",
+        "live": true,
+        "fin": true,
+        "updated": "2026-12-18 12:20",
+        "source_updated": null,
+        "stale": false,
+        "items": [
+          {
+            "t": "高盛预计英国央行将在2027年2月加息25个基点，此前预测为利率维持不变",
+            "c": "信贷政策",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-18/doc-inkepnwu0694817.shtml"
+          },
+          {
+            "t": "港元1个月期银行间同业拆息（HIBOR）升至2025年5月以来最高水平",
+            "c": "信贷政策",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-18/doc-inkepnwu0692934.shtml"
+          },
+          {
+            "t": "菲律宾央行：2026年11月国际收支顺差为42亿美元",
+            "c": "信贷政策",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-18/doc-inkepnxk3135876.shtml"
+          },
+          {
+            "t": "日本央行决议公布后，基准10年期日本国债期货跌幅扩大，最新下跌0.32点，...",
+            "c": "信贷政策",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-18/doc-inkepnwp1270102.shtml"
           }
         ]
       }
