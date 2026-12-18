@@ -1,93 +1,5 @@
 [
   {
-    "timestamp": "2026-12-18 19:20",
-    "pinned": [],
-    "fin": [
-      {
-        "name": "新浪财经",
-        "rank": "7×24快讯",
-        "color": "#f26522",
-        "live": true,
-        "fin": true,
-        "updated": "2026-12-18 19:20",
-        "source_updated": null,
-        "stale": false,
-        "items": [
-          {
-            "t": "欧洲央行马赫卢夫：中期前景面临的风险是双向的",
-            "c": "信贷政策",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-18/doc-inkeqcun0678918.shtml"
-          },
-          {
-            "t": "欧洲央行管委马赫卢夫表示，如果通胀预期上升，他将支持加息",
-            "c": "信贷政策",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-18/doc-inkeqcuf1275213.shtml"
-          },
-          {
-            "t": "欧洲央行管委马赫鲁夫：能源价格稳定可能削弱收紧政策的理由",
-            "c": "信贷政策",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-18/doc-inkeqcuf1275088.shtml"
-          },
-          {
-            "t": "市场监管总局公开征求直播电商领域广告监督管理系列指南意见",
-            "c": "监管处罚",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-18/doc-inkeqcun0676101.shtml"
-          },
-          {
-            "t": "农业银行：拟以自有资金向中国互联网投资基金出资50亿元",
-            "c": "信贷政策",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-18/doc-inkeqcvf6002157.shtml"
-          },
-          {
-            "t": "克罗地亚央行已开始投资黄金，央行行长齐格曼表示",
-            "c": "信贷政策",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-18/doc-inkeqcuf1267667.shtml"
-          },
-          {
-            "t": "证监会：持续完善资本市场稳市机制，加强输入性风险防范应对",
-            "c": "监管处罚",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-18/doc-inkeqcun0668702.shtml"
-          },
-          {
-            "t": "高盛私人信贷公司：最低利用率从 45.0% 升至 55.0%，随后在循环期...",
-            "c": "信贷政策",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-18/doc-inkeqcuf1266908.shtml"
-          },
-          {
-            "t": "高盛私人信贷公司：将未使用费用从每年 0.60% 降至 0.50%",
-            "c": "信贷政策",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-18/doc-inkeqcun0668436.shtml"
-          },
-          {
-            "t": "欧盟整治英国“规则漏洞” 奈飞等成为重点监管对象",
-            "c": "监管处罚",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-18/doc-inkeqcuh5987713.shtml"
-          },
-          {
-            "t": "德国央行预计明年德国经济复苏势头强劲 但通胀将居高不下",
-            "c": "信贷政策",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-18/doc-inkeqcuf1266587.shtml"
-          },
-          {
-            "t": "中国证监会贯彻中央经济工作会议精神 召开专家企业家座谈会",
-            "c": "监管处罚",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-18/doc-inkeqcuf1266321.shtml"
-          },
-          {
-            "t": "裕太微：向特定对象发行A股股票申请获证监会同意注册批复",
-            "c": "监管处罚",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-18/doc-inkeqcuh5986000.shtml"
-          },
-          {
-            "t": "西班牙央行维持经济增长预测不变，2026年为2.6%，2027年为2.2%",
-            "c": "信贷政策",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-18/doc-inkeqcuf1264404.shtml"
-          }
-        ]
-      }
-    ]
-  },
-  {
     "timestamp": "2026-12-18 19:50",
     "pinned": [],
     "fin": [
@@ -185,6 +97,84 @@
             "t": "印度央行副行长古普塔：通胀可能会进一步上升，且可能要到2027年1-2月左...",
             "c": "信贷政策",
             "u": "https://finance.sina.com.cn/7x24/2026-12-18/doc-inkeqcuf1285671.shtml"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "timestamp": "2026-12-18 20:20",
+    "pinned": [],
+    "fin": [
+      {
+        "name": "新浪财经",
+        "rank": "7×24快讯",
+        "color": "#f26522",
+        "live": true,
+        "fin": true,
+        "updated": "2026-12-18 20:20",
+        "source_updated": null,
+        "stale": false,
+        "items": [
+          {
+            "t": "俄罗斯央行行长纳比乌琳娜：在2月会议上仍没有降息的可能性",
+            "c": "信贷政策",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-18/doc-inkeqkcc5908856.shtml"
+          },
+          {
+            "t": "泰禾集团：公司及并表公司逾期债务664.51亿元 公司及实控人被列失信",
+            "c": "征信风控",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-18/doc-inkeqkak0584561.shtml"
+          },
+          {
+            "t": "俄罗斯央行行长纳比乌琳娜：今天讨论了两种选择——维持或提高关键利率",
+            "c": "信贷政策",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-18/doc-inkeqkak0583586.shtml"
+          },
+          {
+            "t": "俄罗斯央行行长纳比乌琳娜：现在讨论是否再任行长一职为时过早",
+            "c": "信贷政策",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-18/doc-inkeqkac1181575.shtml"
+          },
+          {
+            "t": "俄罗斯央行行长纳比乌琳娜：如果通胀持续，可能考虑加息",
+            "c": "信贷政策",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-18/doc-inkeqkac1180994.shtml"
+          },
+          {
+            "t": "俄罗斯央行行长纳比乌琳娜：自上次会议以来，通胀上行风险有所上升",
+            "c": "信贷政策",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-18/doc-inkeqkak0582116.shtml"
+          },
+          {
+            "t": "俄罗斯央行行长纳比乌琳娜表示，全球石油市场正恢复平衡",
+            "c": "信贷政策",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-18/doc-inkeqkcc5905970.shtml"
+          },
+          {
+            "t": "BMO将道富银行评级从“跑赢大盘”下调至“与大盘持平”",
+            "c": "信贷政策",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-18/doc-inkeqkak0580647.shtml"
+          },
+          {
+            "t": "比利时央行警告，政府垮台可能危及市场信任",
+            "c": "监管处罚",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-18/doc-inkeqkak0580102.shtml"
+          },
+          {
+            "t": "俄罗斯央行行长纳比乌琳娜：预计俄罗斯2026年经济增长在1%以内",
+            "c": "信贷政策",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-18/doc-inkeqkae5892853.shtml"
+          },
+          {
+            "t": "俄罗斯央行行长纳比乌琳娜：今日的信号是适度紧缩",
+            "c": "信贷政策",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-18/doc-inkeqkak0576478.shtml"
+          },
+          {
+            "t": "杭州银行：三季度末房地产贷款余额环比下降 占比低于3%",
+            "c": "房抵贷",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-18/doc-inkeqkae5890192.shtml"
           }
         ]
       }
