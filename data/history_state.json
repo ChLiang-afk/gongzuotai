@@ -1,63 +1,5 @@
 [
   {
-    "timestamp": "2026-12-18 08:20",
-    "pinned": [],
-    "fin": [
-      {
-        "name": "新浪财经",
-        "rank": "7×24快讯",
-        "color": "#f26522",
-        "live": true,
-        "fin": true,
-        "updated": "2026-12-18 08:20",
-        "source_updated": null,
-        "stale": false,
-        "items": [
-          {
-            "t": "航行警告 南海海域军事训练",
-            "c": "监管处罚",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-18/doc-inkepahy0732255.shtml"
-          },
-          {
-            "t": "澳新银行调查显示，新西兰12月商业信心指数为54.3%，此前调查为57%",
-            "c": "信贷政策",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-18/doc-inkepahu6133184.shtml"
-          },
-          {
-            "t": "日本经济财政大臣城内实：已决定由我的副手出席今天的日本央行会议",
-            "c": "信贷政策",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-18/doc-inkepaht1313668.shtml"
-          },
-          {
-            "t": "日本经济大臣城内：希望日本央行继续与政府密切合作和沟通，努力稳定且可持续地...",
-            "c": "信贷政策",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-18/doc-inkepaiq3202458.shtml"
-          },
-          {
-            "t": "日本经济财政大臣城内实：不会就日本央行的政策及其对经济的影响置评",
-            "c": "信贷政策",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-18/doc-inkepaht1311363.shtml"
-          },
-          {
-            "t": "美国得州监管机构批准新规，以重新分摊电网升级成本",
-            "c": "监管处罚",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-18/doc-inkepaht1310302.shtml"
-          },
-          {
-            "t": "澳大利亚国民银行（NAB）：通过NAB网上银行和NAB应用程序查询账户余额...",
-            "c": "信贷政策",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-18/doc-inkepaht1305657.shtml"
-          },
-          {
-            "t": "韩国金融服务委员会将就黑客攻击事件会见大型银行",
-            "c": "信贷政策",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-18/doc-inkepahu6121865.shtml"
-          }
-        ]
-      }
-    ]
-  },
-  {
     "timestamp": "2026-12-18 08:50",
     "pinned": [],
     "fin": [
@@ -95,6 +37,34 @@
             "t": "日本经济财政大臣城内实：已决定由我的副手出席今天的日本央行会议",
             "c": "信贷政策",
             "u": "https://finance.sina.com.cn/7x24/2026-12-18/doc-inkepaht1313668.shtml"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "timestamp": "2026-12-18 09:03",
+    "pinned": [],
+    "fin": [
+      {
+        "name": "新浪财经",
+        "rank": "7×24快讯",
+        "color": "#f26522",
+        "live": true,
+        "fin": true,
+        "updated": "2026-12-18 09:03",
+        "source_updated": null,
+        "stale": false,
+        "items": [
+          {
+            "t": "日本10年期国债收益率在日本央行决议前上涨6个基点",
+            "c": "信贷政策",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-18/doc-inkepaht1344263.shtml"
+          },
+          {
+            "t": "历史规律显示日本央行可能于东京时间中午12:12左右公布利率决定",
+            "c": "信贷政策",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-18/doc-inkepaiq3222837.shtml"
           }
         ]
       }
