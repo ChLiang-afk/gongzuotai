@@ -1,58 +1,5 @@
 [
   {
-    "timestamp": "2026-12-18 17:51",
-    "pinned": [],
-    "fin": [
-      {
-        "name": "新浪财经",
-        "rank": "7×24快讯",
-        "color": "#f26522",
-        "live": true,
-        "fin": true,
-        "updated": "2026-12-18 17:51",
-        "source_updated": null,
-        "stale": false,
-        "items": [
-          {
-            "t": "翼华科技港股IPO获中国证监会备案",
-            "c": "监管处罚",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-18/doc-inkeqcvf5940161.shtml"
-          },
-          {
-            "t": "凯因科技：调整回购股份资金来源 获2360万元回购专项贷款承诺",
-            "c": "信贷政策",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-18/doc-inkepxnq0726025.shtml"
-          },
-          {
-            "t": "龙迅股份港股上市获中国证监会备案",
-            "c": "监管处罚",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-18/doc-inkepxnq0724640.shtml"
-          },
-          {
-            "t": "消息人士称，部分欧洲央行决策者在周四的会议上对大幅上调通胀预测提出质疑",
-            "c": "信贷政策",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-18/doc-inkepxpi6061875.shtml"
-          },
-          {
-            "t": "欧洲央行政策制定者同意表示，经济预测因不确定性而变得模糊，风险已更加平衡",
-            "c": "信贷政策",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-18/doc-inkepxnq0721125.shtml"
-          },
-          {
-            "t": "新加坡三大银行市值缩水440亿美元 数据中心贷款敞口引发担忧",
-            "c": "信贷政策",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-18/doc-inkepxnq0721007.shtml"
-          },
-          {
-            "t": "欧洲央行管委卡齐米尔表示，应对通胀之路尚未走到尽头",
-            "c": "信贷政策",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-18/doc-inkepxni1314327.shtml"
-          }
-        ]
-      }
-    ]
-  },
-  {
     "timestamp": "2026-12-18 18:20",
     "pinned": [],
     "fin": [
@@ -95,6 +42,69 @@
             "t": "广东省支持小微企业融资协调工作机制专题培训在广州举办",
             "c": "经营贷实操",
             "u": "https://finance.sina.com.cn/7x24/2026-12-18/doc-inkeqcun0611919.shtml"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "timestamp": "2026-12-18 18:50",
+    "pinned": [],
+    "fin": [
+      {
+        "name": "新浪财经",
+        "rank": "7×24快讯",
+        "color": "#f26522",
+        "live": true,
+        "fin": true,
+        "updated": "2026-12-18 18:50",
+        "source_updated": null,
+        "stale": false,
+        "items": [
+          {
+            "t": "ST西王：收到证监会行政处罚事先告知书",
+            "c": "监管处罚",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-18/doc-inkeqcun0657427.shtml"
+          },
+          {
+            "t": "宇顺电子：持股5%以上股东一致行动人部分股份将被司法拍卖",
+            "c": "征信风控",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-18/doc-inkeqcun0657314.shtml"
+          },
+          {
+            "t": "惠誉预计，挪威央行到2027年底前不会加息",
+            "c": "信贷政策",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-18/doc-inkeqcun0656161.shtml"
+          },
+          {
+            "t": "中国证监会严肃查处中昊芯英、天普股份及相关主体重大违法案件",
+            "c": "监管处罚",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-18/doc-inkeqcun0653138.shtml"
+          },
+          {
+            "t": "香港金管局通过贴现窗口向银行投放15.3亿港元流动性",
+            "c": "监管处罚",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-18/doc-inkeqcuf1249290.shtml"
+          },
+          {
+            "t": "自然人华乐、李雪市场操纵获利超5316万 被证监会罚没合计2.12亿元",
+            "c": "监管处罚",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-18/doc-inkeqcuf1245990.shtml"
+          },
+          {
+            "t": "工商银行：拟以自有资金100亿元向中国互联网投资基金出资",
+            "c": "信贷政策",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-18/doc-inkeqcun0647170.shtml"
+          },
+          {
+            "t": "香港禁止智能眼镜进入文凭试考场",
+            "c": "监管处罚",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-18/doc-inkeqcuf1245107.shtml"
+          },
+          {
+            "t": "特发信息：董事会审议通过向宁波银行深圳分行申请5亿元授信额度等议案",
+            "c": "信贷政策",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-18/doc-inkeqcvf5979809.shtml"
           }
         ]
       }
