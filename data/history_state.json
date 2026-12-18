@@ -1,43 +1,5 @@
 [
   {
-    "timestamp": "2026-12-18 11:50",
-    "pinned": [],
-    "fin": [
-      {
-        "name": "新浪财经",
-        "rank": "7×24快讯",
-        "color": "#f26522",
-        "live": true,
-        "fin": true,
-        "updated": "2026-12-18 11:50",
-        "source_updated": null,
-        "stale": false,
-        "items": [
-          {
-            "t": "日本央行决议公布后，基准10年期日本国债期货跌幅扩大，最新下跌0.32点，...",
-            "c": "信贷政策",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-18/doc-inkepnwp1270102.shtml"
-          },
-          {
-            "t": "日经225指数在日本央行决议后扩大涨幅，最新上涨1.2%",
-            "c": "信贷政策",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-18/doc-inkepnwp1267660.shtml"
-          },
-          {
-            "t": "上金所：同意吸收中国建设银行（亚洲）和中国民生银行香港分行为国际会员",
-            "c": "信贷政策",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-18/doc-inkepnwu0665659.shtml"
-          },
-          {
-            "t": "AMP表示，一起数据泄露事件暴露了住房贷款客户的数据",
-            "c": "房抵贷",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-18/doc-inkepnwq6039814.shtml"
-          }
-        ]
-      }
-    ]
-  },
-  {
     "timestamp": "2026-12-18 12:20",
     "pinned": [],
     "fin": [
@@ -50,6 +12,44 @@
         "updated": "2026-12-18 12:20",
         "source_updated": null,
         "stale": false,
+        "items": [
+          {
+            "t": "高盛预计英国央行将在2027年2月加息25个基点，此前预测为利率维持不变",
+            "c": "信贷政策",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-18/doc-inkepnwu0694817.shtml"
+          },
+          {
+            "t": "港元1个月期银行间同业拆息（HIBOR）升至2025年5月以来最高水平",
+            "c": "信贷政策",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-18/doc-inkepnwu0692934.shtml"
+          },
+          {
+            "t": "菲律宾央行：2026年11月国际收支顺差为42亿美元",
+            "c": "信贷政策",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-18/doc-inkepnxk3135876.shtml"
+          },
+          {
+            "t": "日本央行决议公布后，基准10年期日本国债期货跌幅扩大，最新下跌0.32点，...",
+            "c": "信贷政策",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-18/doc-inkepnwp1270102.shtml"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "timestamp": "2026-12-18 12:50",
+    "pinned": [],
+    "fin": [
+      {
+        "name": "新浪财经",
+        "rank": "7×24快讯",
+        "color": "#f26522",
+        "live": true,
+        "fin": true,
+        "updated": "2026-12-18 12:20",
+        "source_updated": null,
+        "stale": true,
         "items": [
           {
             "t": "高盛预计英国央行将在2027年2月加息25个基点，此前预测为利率维持不变",
