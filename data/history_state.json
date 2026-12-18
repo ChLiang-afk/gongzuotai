@@ -1,48 +1,5 @@
 [
   {
-    "timestamp": "2026-12-18 16:20",
-    "pinned": [],
-    "fin": [
-      {
-        "name": "新浪财经",
-        "rank": "7×24快讯",
-        "color": "#f26522",
-        "live": true,
-        "fin": true,
-        "updated": "2026-12-18 16:20",
-        "source_updated": null,
-        "stale": false,
-        "items": [
-          {
-            "t": "豪威集团：申请延期回复上交所购买资产监管问询函",
-            "c": "监管处罚",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-18/doc-inkepxnq0651591.shtml"
-          },
-          {
-            "t": "市场监管总局：“质量强链”填补61项质量基础设施空白",
-            "c": "监管处罚",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-18/doc-inkepxnq0647162.shtml"
-          },
-          {
-            "t": "蓝佛安会见新开发银行行长罗塞芙",
-            "c": "信贷政策",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-18/doc-inkepxnk5985186.shtml"
-          },
-          {
-            "t": "河南首个水运类海关监管作业场所通过验收",
-            "c": "监管处罚",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-18/doc-inkepxnk5983624.shtml"
-          },
-          {
-            "t": "中原地产：香港二手房价格按周上涨0.5%",
-            "c": "房抵贷",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-18/doc-inkepxnq0643532.shtml"
-          }
-        ]
-      }
-    ]
-  },
-  {
     "timestamp": "2026-12-18 16:50",
     "pinned": [],
     "fin": [
@@ -110,6 +67,49 @@
             "t": "【市场监管总局：保时捷（中国）汽车销售有限公司召回部分进口911、Pana...",
             "c": "监管处罚",
             "u": "https://finance.sina.com.cn/7x24/2026-12-18/doc-inkepxpf9459135.shtml"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "timestamp": "2026-12-18 17:20",
+    "pinned": [],
+    "fin": [
+      {
+        "name": "新浪财经",
+        "rank": "7×24快讯",
+        "color": "#f26522",
+        "live": true,
+        "fin": true,
+        "updated": "2026-12-18 17:20",
+        "source_updated": null,
+        "stale": false,
+        "items": [
+          {
+            "t": "图斯克表示，11月针对银行的网络攻击规模大于往年",
+            "c": "信贷政策",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-18/doc-inkepxnq0707351.shtml"
+          },
+          {
+            "t": "《银行保险机构金融消费投诉处理管理办法》印发",
+            "c": "信贷政策",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-18/doc-inkepxni1301339.shtml"
+          },
+          {
+            "t": "中国银行：2027年与中信金融资产系关联交易上限765亿元",
+            "c": "信贷政策",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-18/doc-inkepxni1300918.shtml"
+          },
+          {
+            "t": "斯洛伐克央行预计，2026年公共债务占GDP的比重为62.2%（此前预测为...",
+            "c": "信贷政策",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-18/doc-inkepxni1296455.shtml"
+          },
+          {
+            "t": "事关保健食品 市场监管总局最新消费提示",
+            "c": "监管处罚",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-18/doc-inkepxnq0697875.shtml"
           }
         ]
       }
