@@ -1,38 +1,5 @@
 [
   {
-    "timestamp": "2026-12-18 21:20",
-    "pinned": [],
-    "fin": [
-      {
-        "name": "新浪财经",
-        "rank": "7×24快讯",
-        "color": "#f26522",
-        "live": true,
-        "fin": true,
-        "updated": "2026-12-18 21:20",
-        "source_updated": null,
-        "stale": false,
-        "items": [
-          {
-            "t": "白宫国家经济委员会主任哈塞特：美联储按兵不动、降息或加息都有其理由",
-            "c": "信贷政策",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-18/doc-inkeqkcc5938127.shtml"
-          },
-          {
-            "t": "沃尔沃汽车表示，毛利率受到折扣水平上升的影响",
-            "c": "信贷政策",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-18/doc-inkeqkak0616157.shtml"
-          },
-          {
-            "t": "俄罗斯央行：截至12月1日，俄罗斯黄金储备为7240万金衡盎司",
-            "c": "信贷政策",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-18/doc-inkeqkac1208109.shtml"
-          }
-        ]
-      }
-    ]
-  },
-  {
     "timestamp": "2026-12-18 21:29",
     "pinned": [],
     "fin": [
@@ -60,6 +27,69 @@
             "t": "俄罗斯央行：截至12月1日，俄罗斯黄金储备为7240万金衡盎司",
             "c": "信贷政策",
             "u": "https://finance.sina.com.cn/7x24/2026-12-18/doc-inkeqkac1208109.shtml"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "timestamp": "2026-12-18 21:50",
+    "pinned": [],
+    "fin": [
+      {
+        "name": "新浪财经",
+        "rank": "7×24快讯",
+        "color": "#f26522",
+        "live": true,
+        "fin": true,
+        "updated": "2026-12-18 21:50",
+        "source_updated": null,
+        "stale": false,
+        "items": [
+          {
+            "t": "监管机构：10月份巴肯和Three Forks油田石油产量为每日115.5万桶",
+            "c": "监管处罚",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-18/doc-inkeqkak0641111.shtml"
+          },
+          {
+            "t": "北达科他州监管机构称，10 月份石油产量较 9 月份增加 4,000 桶/...",
+            "c": "监管处罚",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-18/doc-inkeqkak0640728.shtml"
+          },
+          {
+            "t": "美联储威廉姆斯表示，鉴于需求走强，他认为这确实意味着利率将有所上升",
+            "c": "信贷政策",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-18/doc-inkeqkac1238140.shtml"
+          },
+          {
+            "t": "消息人士：在监管机构审查后，帝亚吉欧将从其印度威士忌标签中删除“美国橡木桶...",
+            "c": "监管处罚",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-18/doc-inkeqkcc5956595.shtml"
+          },
+          {
+            "t": "威廉姆斯：人工智能将提高生产率和中性利率",
+            "c": "信贷政策",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-18/doc-inkeqkac1235012.shtml"
+          },
+          {
+            "t": "美联储威廉姆斯：当前前景确实意味着利率将上升",
+            "c": "信贷政策",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-18/doc-inkeqkae5942531.shtml"
+          },
+          {
+            "t": "美国债务集中到期叠加利率居高不下 “SaaS浩劫”恐卷土重来",
+            "c": "信贷政策",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-18/doc-inkeqkac1231367.shtml"
+          },
+          {
+            "t": "纽约联邦储备银行在12月18日接受了10亿美元的10亿美元提交给常设回购操作",
+            "c": "信贷政策",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-18/doc-inkeqkae5938986.shtml"
+          },
+          {
+            "t": "意大利电信与欧洲投资银行签署5亿欧元贷款协议，用于意大利5G、云和数据中心项目",
+            "c": "信贷政策",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-18/doc-inkeqkcc5949947.shtml"
           }
         ]
       }
