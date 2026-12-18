@@ -1,33 +1,5 @@
 [
   {
-    "timestamp": "2026-12-18 09:21",
-    "pinned": [],
-    "fin": [
-      {
-        "name": "新浪财经",
-        "rank": "7×24快讯",
-        "color": "#f26522",
-        "live": true,
-        "fin": true,
-        "updated": "2026-12-18 09:21",
-        "source_updated": null,
-        "stale": false,
-        "items": [
-          {
-            "t": "央行进行 2,465 亿元人民币隔夜逆回购操作 操作利率 1.25%",
-            "c": "信贷政策",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-18/doc-inkephqs6064096.shtml"
-          },
-          {
-            "t": "德马科技获浙江首单制造业Token贷款",
-            "c": "信贷政策",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-18/doc-inkephqs6054159.shtml"
-          }
-        ]
-      }
-    ]
-  },
-  {
     "timestamp": "2026-12-18 09:50",
     "pinned": [],
     "fin": [
@@ -45,6 +17,29 @@
             "t": "美国监管机构称反向人才收购交易须接受反垄断审查",
             "c": "监管处罚",
             "u": "https://finance.sina.com.cn/7x24/2026-12-18/doc-inkephqr1289641.shtml"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "timestamp": "2026-12-18 10:20",
+    "pinned": [],
+    "fin": [
+      {
+        "name": "新浪财经",
+        "rank": "7×24快讯",
+        "color": "#f26522",
+        "live": true,
+        "fin": true,
+        "updated": "2026-12-18 10:20",
+        "source_updated": null,
+        "stale": false,
+        "items": [
+          {
+            "t": "加油后在“交易即开票”模式下能否汇总开票？国家税务总局回应",
+            "c": "公积金个税",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-18/doc-inkephrn3183074.shtml"
           }
         ]
       }
