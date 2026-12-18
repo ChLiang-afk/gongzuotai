@@ -1,43 +1,5 @@
 [
   {
-    "timestamp": "2026-12-18 12:20",
-    "pinned": [],
-    "fin": [
-      {
-        "name": "新浪财经",
-        "rank": "7×24快讯",
-        "color": "#f26522",
-        "live": true,
-        "fin": true,
-        "updated": "2026-12-18 12:20",
-        "source_updated": null,
-        "stale": false,
-        "items": [
-          {
-            "t": "高盛预计英国央行将在2027年2月加息25个基点，此前预测为利率维持不变",
-            "c": "信贷政策",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-18/doc-inkepnwu0694817.shtml"
-          },
-          {
-            "t": "港元1个月期银行间同业拆息（HIBOR）升至2025年5月以来最高水平",
-            "c": "信贷政策",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-18/doc-inkepnwu0692934.shtml"
-          },
-          {
-            "t": "菲律宾央行：2026年11月国际收支顺差为42亿美元",
-            "c": "信贷政策",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-18/doc-inkepnxk3135876.shtml"
-          },
-          {
-            "t": "日本央行决议公布后，基准10年期日本国债期货跌幅扩大，最新下跌0.32点，...",
-            "c": "信贷政策",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-18/doc-inkepnwp1270102.shtml"
-          }
-        ]
-      }
-    ]
-  },
-  {
     "timestamp": "2026-12-18 12:50",
     "pinned": [],
     "fin": [
@@ -70,6 +32,39 @@
             "t": "日本央行决议公布后，基准10年期日本国债期货跌幅扩大，最新下跌0.32点，...",
             "c": "信贷政策",
             "u": "https://finance.sina.com.cn/7x24/2026-12-18/doc-inkepnwp1270102.shtml"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "timestamp": "2026-12-18 13:21",
+    "pinned": [],
+    "fin": [
+      {
+        "name": "新浪财经",
+        "rank": "7×24快讯",
+        "color": "#f26522",
+        "live": true,
+        "fin": true,
+        "updated": "2026-12-18 13:21",
+        "source_updated": null,
+        "stale": false,
+        "items": [
+          {
+            "t": "日本国际协力银行：第一轮融资总额约为4.12亿美元",
+            "c": "信贷政策",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-18/doc-inkepnwu0754556.shtml"
+          },
+          {
+            "t": "日本国际协力银行：摩根大通、美国银行将加入日本国有贷款机构，为在纽约州建设...",
+            "c": "信贷政策",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-18/doc-inkepnwp1352127.shtml"
+          },
+          {
+            "t": "波兰监管机构宣布2027年家庭用电价格保持不变",
+            "c": "监管处罚",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-18/doc-inkepnxm9564785.shtml"
           }
         ]
       }
