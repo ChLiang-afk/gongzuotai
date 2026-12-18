@@ -1,78 +1,5 @@
 [
   {
-    "timestamp": "2026-12-18 16:50",
-    "pinned": [],
-    "fin": [
-      {
-        "name": "新浪财经",
-        "rank": "7×24快讯",
-        "color": "#f26522",
-        "live": true,
-        "fin": true,
-        "updated": "2026-12-18 16:50",
-        "source_updated": null,
-        "stale": false,
-        "items": [
-          {
-            "t": "印度准备提交法案，将政府银行外资持股上限提高至49%",
-            "c": "信贷政策",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-18/doc-inkepxpf9472177.shtml"
-          },
-          {
-            "t": "欧洲央行管委科赫尔表示，根据当前模型，未来一年应该还会再加息一次",
-            "c": "信贷政策",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-18/doc-inkepxpf9471391.shtml"
-          },
-          {
-            "t": "ST三木：部分债务逾期 逾期担保占净资产1178.87%",
-            "c": "征信风控",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-18/doc-inkepxnk6016092.shtml"
-          },
-          {
-            "t": "证监会上海监管局发布关于对创元期货股份有限公司上海第二分公司采取出具警示函...",
-            "c": "监管处罚",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-18/doc-inkepxnq0679953.shtml"
-          },
-          {
-            "t": "通达电气：取得农行4500万元股票回购专项贷款承诺函",
-            "c": "信贷政策",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-18/doc-inkepxni1277828.shtml"
-          },
-          {
-            "t": "欧洲央行官员科赫尔表示，大多数人会认同，目前中性利率（R*）处于中性或限制性区间",
-            "c": "信贷政策",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-18/doc-inkepxni1277665.shtml"
-          },
-          {
-            "t": "欧洲央行管委科赫尔表示，能源价格冲击持续的时间越长，间接效应和第二轮效应出...",
-            "c": "信贷政策",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-18/doc-inkepxpf9466510.shtml"
-          },
-          {
-            "t": "欧洲央行官员科赫尔：正在寻找能源价格引发第二轮效应的迹象",
-            "c": "信贷政策",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-18/doc-inkepxni1274879.shtml"
-          },
-          {
-            "t": "南非储备银行撤回对津巴布韦CBZ银行的批准",
-            "c": "信贷政策",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-18/doc-inkepxnk6011043.shtml"
-          },
-          {
-            "t": "欧洲央行管委科赫尔：昨日的决议保留了我们在未来数月必要时采取行动的能力，货...",
-            "c": "信贷政策",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-18/doc-inkepxni1269985.shtml"
-          },
-          {
-            "t": "【市场监管总局：保时捷（中国）汽车销售有限公司召回部分进口911、Pana...",
-            "c": "监管处罚",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-18/doc-inkepxpf9459135.shtml"
-          }
-        ]
-      }
-    ]
-  },
-  {
     "timestamp": "2026-12-18 17:20",
     "pinned": [],
     "fin": [
@@ -110,6 +37,59 @@
             "t": "事关保健食品 市场监管总局最新消费提示",
             "c": "监管处罚",
             "u": "https://finance.sina.com.cn/7x24/2026-12-18/doc-inkepxnq0697875.shtml"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "timestamp": "2026-12-18 17:51",
+    "pinned": [],
+    "fin": [
+      {
+        "name": "新浪财经",
+        "rank": "7×24快讯",
+        "color": "#f26522",
+        "live": true,
+        "fin": true,
+        "updated": "2026-12-18 17:51",
+        "source_updated": null,
+        "stale": false,
+        "items": [
+          {
+            "t": "翼华科技港股IPO获中国证监会备案",
+            "c": "监管处罚",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-18/doc-inkeqcvf5940161.shtml"
+          },
+          {
+            "t": "凯因科技：调整回购股份资金来源 获2360万元回购专项贷款承诺",
+            "c": "信贷政策",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-18/doc-inkepxnq0726025.shtml"
+          },
+          {
+            "t": "龙迅股份港股上市获中国证监会备案",
+            "c": "监管处罚",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-18/doc-inkepxnq0724640.shtml"
+          },
+          {
+            "t": "消息人士称，部分欧洲央行决策者在周四的会议上对大幅上调通胀预测提出质疑",
+            "c": "信贷政策",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-18/doc-inkepxpi6061875.shtml"
+          },
+          {
+            "t": "欧洲央行政策制定者同意表示，经济预测因不确定性而变得模糊，风险已更加平衡",
+            "c": "信贷政策",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-18/doc-inkepxnq0721125.shtml"
+          },
+          {
+            "t": "新加坡三大银行市值缩水440亿美元 数据中心贷款敞口引发担忧",
+            "c": "信贷政策",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-18/doc-inkepxnq0721007.shtml"
+          },
+          {
+            "t": "欧洲央行管委卡齐米尔表示，应对通胀之路尚未走到尽头",
+            "c": "信贷政策",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-18/doc-inkepxni1314327.shtml"
           }
         ]
       }
