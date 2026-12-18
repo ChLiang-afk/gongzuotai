@@ -1,68 +1,5 @@
 [
   {
-    "timestamp": "2026-12-18 18:50",
-    "pinned": [],
-    "fin": [
-      {
-        "name": "新浪财经",
-        "rank": "7×24快讯",
-        "color": "#f26522",
-        "live": true,
-        "fin": true,
-        "updated": "2026-12-18 18:50",
-        "source_updated": null,
-        "stale": false,
-        "items": [
-          {
-            "t": "ST西王：收到证监会行政处罚事先告知书",
-            "c": "监管处罚",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-18/doc-inkeqcun0657427.shtml"
-          },
-          {
-            "t": "宇顺电子：持股5%以上股东一致行动人部分股份将被司法拍卖",
-            "c": "征信风控",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-18/doc-inkeqcun0657314.shtml"
-          },
-          {
-            "t": "惠誉预计，挪威央行到2027年底前不会加息",
-            "c": "信贷政策",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-18/doc-inkeqcun0656161.shtml"
-          },
-          {
-            "t": "中国证监会严肃查处中昊芯英、天普股份及相关主体重大违法案件",
-            "c": "监管处罚",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-18/doc-inkeqcun0653138.shtml"
-          },
-          {
-            "t": "香港金管局通过贴现窗口向银行投放15.3亿港元流动性",
-            "c": "监管处罚",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-18/doc-inkeqcuf1249290.shtml"
-          },
-          {
-            "t": "自然人华乐、李雪市场操纵获利超5316万 被证监会罚没合计2.12亿元",
-            "c": "监管处罚",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-18/doc-inkeqcuf1245990.shtml"
-          },
-          {
-            "t": "工商银行：拟以自有资金100亿元向中国互联网投资基金出资",
-            "c": "信贷政策",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-18/doc-inkeqcun0647170.shtml"
-          },
-          {
-            "t": "香港禁止智能眼镜进入文凭试考场",
-            "c": "监管处罚",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-18/doc-inkeqcuf1245107.shtml"
-          },
-          {
-            "t": "特发信息：董事会审议通过向宁波银行深圳分行申请5亿元授信额度等议案",
-            "c": "信贷政策",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-18/doc-inkeqcvf5979809.shtml"
-          }
-        ]
-      }
-    ]
-  },
-  {
     "timestamp": "2026-12-18 19:20",
     "pinned": [],
     "fin": [
@@ -145,6 +82,109 @@
             "t": "西班牙央行维持经济增长预测不变，2026年为2.6%，2027年为2.2%",
             "c": "信贷政策",
             "u": "https://finance.sina.com.cn/7x24/2026-12-18/doc-inkeqcuf1264404.shtml"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "timestamp": "2026-12-18 19:50",
+    "pinned": [],
+    "fin": [
+      {
+        "name": "新浪财经",
+        "rank": "7×24快讯",
+        "color": "#f26522",
+        "live": true,
+        "fin": true,
+        "updated": "2026-12-18 19:50",
+        "source_updated": null,
+        "stale": false,
+        "items": [
+          {
+            "t": "美国银行全球研究将好时的目标价从170美元上调至180美元",
+            "c": "信贷政策",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-18/doc-inkeqcuf1297516.shtml"
+          },
+          {
+            "t": "国海证券：获证监会同意发行不超120亿元公司债券",
+            "c": "监管处罚",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-18/doc-inkeqcuf1294909.shtml"
+          },
+          {
+            "t": "印度央行货币政策委员会成员库马尔：虽然通胀主要由供应侧因素驱动，但已开始出...",
+            "c": "信贷政策",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-18/doc-inkeqcun0692536.shtml"
+          },
+          {
+            "t": "印度货币政策委员会成员辛格：中立立场并不意味着即将转向降息",
+            "c": "信贷政策",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-18/doc-inkeqcvf6018863.shtml"
+          },
+          {
+            "t": "印度货币政策委员会成员索加塔·巴塔查里亚：回购利率对通胀预期具有高度弹性",
+            "c": "信贷政策",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-18/doc-inkeqcuh6006846.shtml"
+          },
+          {
+            "t": "印度央行副行长古普塔：在未来几个月观察数据，以评估加息在多大程度上在系统中...",
+            "c": "信贷政策",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-18/doc-inkeqcun0688874.shtml"
+          },
+          {
+            "t": "印度央行货币政策委员会成员辛格表示，该委员会应暂停行动，以评估政策传导效果",
+            "c": "信贷政策",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-18/doc-inkeqcun0688813.shtml"
+          },
+          {
+            "t": "印度央行官员因德拉尼尔·巴塔查里亚：通胀已超过 6% 的上限，令人担忧",
+            "c": "信贷政策",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-18/doc-inkeqcuf1286994.shtml"
+          },
+          {
+            "t": "巴西央行：11月份经常账户余额为-44亿美元",
+            "c": "信贷政策",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-18/doc-inkeqcuf1286748.shtml"
+          },
+          {
+            "t": "印度央行副行长古普塔：难以预见未来是否需要加息以及加息幅度",
+            "c": "信贷政策",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-18/doc-inkeqcuf1286667.shtml"
+          },
+          {
+            "t": "印度央行行长：由于仍存在诸多不确定性，我们并未预设政策利率路径",
+            "c": "信贷政策",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-18/doc-inkeqcun0688198.shtml"
+          },
+          {
+            "t": "印度央行：由于增长依然强劲，预计加息不会导致增长势头显著放缓",
+            "c": "信贷政策",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-18/doc-inkeqcvf6016427.shtml"
+          },
+          {
+            "t": "印度央行官员因德拉尼尔·巴塔查里亚：在政策紧缩周期中，对终端利率的前瞻性指...",
+            "c": "信贷政策",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-18/doc-inkeqcuf1286294.shtml"
+          },
+          {
+            "t": "印度央行副行长古普塔：印度经济能够承受50个基点的集中加息，而不会对经济增...",
+            "c": "信贷政策",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-18/doc-inkeqcuf1286237.shtml"
+          },
+          {
+            "t": "印度央行官员因德拉尼尔·巴塔查里亚：未来宏观经济的发展和新出现的通胀数据将...",
+            "c": "信贷政策",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-18/doc-inkeqcuf1286012.shtml"
+          },
+          {
+            "t": "印度央行官员因德拉尼尔·巴塔查里亚：MPC 会议纪要显示，在以视情况而定的...",
+            "c": "信贷政策",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-18/doc-inkeqcun0687304.shtml"
+          },
+          {
+            "t": "印度央行副行长古普塔：通胀可能会进一步上升，且可能要到2027年1-2月左...",
+            "c": "信贷政策",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-18/doc-inkeqcuf1285671.shtml"
           }
         ]
       }
