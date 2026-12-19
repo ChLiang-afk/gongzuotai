@@ -1,6 +1,6 @@
 [
   {
-    "timestamp": "2026-12-20 05:50",
+    "timestamp": "2026-12-20 06:20",
     "pinned": [],
     "fin": [
       {
@@ -9,7 +9,7 @@
         "color": "#f26522",
         "live": true,
         "fin": true,
-        "updated": "2026-12-20 05:50",
+        "updated": "2026-12-20 06:20",
         "source_updated": null,
         "stale": false,
         "items": [
@@ -32,18 +32,13 @@
             "t": "也门胡塞武装对沙特阿拉伯吉达港发出疏散警告",
             "c": "监管处罚",
             "u": "https://finance.sina.com.cn/7x24/2026-12-20/doc-inketcyk9384487.shtml"
-          },
-          {
-            "t": "美国商务部将数十家外国公司列入黑名单",
-            "c": "征信风控",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-20/doc-inkesxre0090617.shtml"
           }
         ]
       }
     ]
   },
   {
-    "timestamp": "2026-12-20 06:20",
+    "timestamp": "2026-12-20 06:50",
     "pinned": [],
     "fin": [
       {
@@ -52,7 +47,7 @@
         "color": "#f26522",
         "live": true,
         "fin": true,
-        "updated": "2026-12-20 06:20",
+        "updated": "2026-12-20 06:50",
         "source_updated": null,
         "stale": false,
         "items": [
