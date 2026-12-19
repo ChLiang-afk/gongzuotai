@@ -1,6 +1,6 @@
 [
   {
-    "timestamp": "2026-12-19 08:20",
+    "timestamp": "2026-12-19 08:50",
     "pinned": [],
     "fin": [
       {
@@ -9,7 +9,7 @@
         "color": "#f26522",
         "live": true,
         "fin": true,
-        "updated": "2026-12-19 08:20",
+        "updated": "2026-12-19 08:50",
         "source_updated": null,
         "stale": false,
         "items": [
@@ -22,18 +22,13 @@
             "t": "武汉出台住房公积金贷款还款纾困政策",
             "c": "公积金个税",
             "u": "https://finance.sina.com.cn/7x24/2026-12-19/doc-inkermpr0863970.shtml"
-          },
-          {
-            "t": "国际货币基金组织（IMF）就洪都拉斯发表声明：将拨付约1.2亿美元贷款",
-            "c": "信贷政策",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-19/doc-inkerfft0967462.shtml"
           }
         ]
       }
     ]
   },
   {
-    "timestamp": "2026-12-19 08:50",
+    "timestamp": "2026-12-19 08:57",
     "pinned": [],
     "fin": [
       {
@@ -42,7 +37,7 @@
         "color": "#f26522",
         "live": true,
         "fin": true,
-        "updated": "2026-12-19 08:50",
+        "updated": "2026-12-19 08:57",
         "source_updated": null,
         "stale": false,
         "items": [
