@@ -1,6 +1,6 @@
 [
   {
-    "timestamp": "2026-12-19 09:20",
+    "timestamp": "2026-12-19 09:50",
     "pinned": [],
     "fin": [
       {
@@ -11,7 +11,7 @@
         "fin": true,
         "updated": "2026-12-19 09:20",
         "source_updated": null,
-        "stale": false,
+        "stale": true,
         "items": [
           {
             "t": "甲骨文与OpenAI合作数据中心配套天然气管道延期三个月",
@@ -23,7 +23,7 @@
     ]
   },
   {
-    "timestamp": "2026-12-19 09:50",
+    "timestamp": "2026-12-19 10:20",
     "pinned": [],
     "fin": [
       {
