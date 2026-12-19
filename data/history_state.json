@@ -1,38 +1,5 @@
 [
   {
-    "timestamp": "2026-12-19 15:20",
-    "pinned": [],
-    "fin": [
-      {
-        "name": "新浪财经",
-        "rank": "7×24快讯",
-        "color": "#f26522",
-        "live": true,
-        "fin": true,
-        "updated": "2026-12-19 15:20",
-        "source_updated": null,
-        "stale": false,
-        "items": [
-          {
-            "t": "央行决定授权中国银行澳门分行担任葡语国家人民币清算行",
-            "c": "信贷政策",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-19/doc-inkesamk5436312.shtml"
-          },
-          {
-            "t": "麦格理在计提5亿英镑减值后，将KCOM移交给贷款方",
-            "c": "信贷政策",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-19/doc-inkerwcn5490138.shtml"
-          },
-          {
-            "t": "中国人民银行湖北省分行：增加再贷款额度26.2亿元 支持抗灾救灾",
-            "c": "信贷政策",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-19/doc-inkerwev8865449.shtml"
-          }
-        ]
-      }
-    ]
-  },
-  {
     "timestamp": "2026-12-19 15:50",
     "pinned": [],
     "fin": [
@@ -46,6 +13,34 @@
         "source_updated": null,
         "stale": false,
         "items": [
+          {
+            "t": "央行决定授权中国银行澳门分行担任葡语国家人民币清算行",
+            "c": "信贷政策",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-19/doc-inkesamk5436312.shtml"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "timestamp": "2026-12-19 16:20",
+    "pinned": [],
+    "fin": [
+      {
+        "name": "新浪财经",
+        "rank": "7×24快讯",
+        "color": "#f26522",
+        "live": true,
+        "fin": true,
+        "updated": "2026-12-19 16:20",
+        "source_updated": null,
+        "stale": false,
+        "items": [
+          {
+            "t": "金融监管总局党委书记、局长丁向群带队赴山东调研",
+            "c": "监管处罚",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-19/doc-inkesant8863158.shtml"
+          },
           {
             "t": "央行决定授权中国银行澳门分行担任葡语国家人民币清算行",
             "c": "信贷政策",
