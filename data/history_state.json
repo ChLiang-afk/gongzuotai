@@ -1,38 +1,5 @@
 [
   {
-    "timestamp": "2026-12-19 20:51",
-    "pinned": [],
-    "fin": [
-      {
-        "name": "新浪财经",
-        "rank": "7×24快讯",
-        "color": "#f26522",
-        "live": true,
-        "fin": true,
-        "updated": "2026-12-19 20:50",
-        "source_updated": null,
-        "stale": false,
-        "items": [
-          {
-            "t": "Anthropic将禁止在下一代Opus模型中进行大模型预训练研究，马斯克回应",
-            "c": "监管处罚",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-19/doc-inkesnzk0151347.shtml"
-          },
-          {
-            "t": "监管公布券商利益冲突管理调研情况 包括跨境管理、创新业务等方面",
-            "c": "监管处罚",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-19/doc-inkespas9512147.shtml"
-          },
-          {
-            "t": "美民主党拟在新一届国会优先推动AI监管立法",
-            "c": "监管处罚",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-19/doc-inkeshuu9600926.shtml"
-          }
-        ]
-      }
-    ]
-  },
-  {
     "timestamp": "2026-12-19 21:20",
     "pinned": [],
     "fin": [
@@ -46,6 +13,39 @@
         "source_updated": null,
         "stale": false,
         "items": [
+          {
+            "t": "Anthropic将禁止在下一代Opus模型中进行大模型预训练研究，马斯克回应",
+            "c": "监管处罚",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-19/doc-inkesnzk0151347.shtml"
+          },
+          {
+            "t": "监管公布券商利益冲突管理调研情况 包括跨境管理、创新业务等方面",
+            "c": "监管处罚",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-19/doc-inkespas9512147.shtml"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "timestamp": "2026-12-19 21:50",
+    "pinned": [],
+    "fin": [
+      {
+        "name": "新浪财经",
+        "rank": "7×24快讯",
+        "color": "#f26522",
+        "live": true,
+        "fin": true,
+        "updated": "2026-12-19 21:50",
+        "source_updated": null,
+        "stale": false,
+        "items": [
+          {
+            "t": "航行警告：南海海域实弹射击",
+            "c": "监管处罚",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-19/doc-inkestkq9465450.shtml"
+          },
           {
             "t": "Anthropic将禁止在下一代Opus模型中进行大模型预训练研究，马斯克回应",
             "c": "监管处罚",
