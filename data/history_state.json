@@ -1,6 +1,6 @@
 [
   {
-    "timestamp": "2026-12-20 10:51",
+    "timestamp": "2026-12-20 11:21",
     "pinned": [],
     "fin": [
       {
@@ -9,7 +9,7 @@
         "color": "#f26522",
         "live": true,
         "fin": true,
-        "updated": "2026-12-20 10:51",
+        "updated": "2026-12-20 11:21",
         "source_updated": null,
         "stale": false,
         "items": [
@@ -23,7 +23,7 @@
     ]
   },
   {
-    "timestamp": "2026-12-20 11:21",
+    "timestamp": "2026-12-20 11:50",
     "pinned": [],
     "fin": [
       {
@@ -34,7 +34,7 @@
         "fin": true,
         "updated": "2026-12-20 11:21",
         "source_updated": null,
-        "stale": false,
+        "stale": true,
         "items": [
           {
             "t": "沙特领导的联军：胡塞武装散布的有关联军发出学校撤离警告并开始袭击学校的说法...",
