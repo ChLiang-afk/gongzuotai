@@ -1,6 +1,6 @@
 [
   {
-    "timestamp": "2026-12-20 13:25",
+    "timestamp": "2026-12-20 13:50",
     "pinned": [],
     "fin": [
       {
@@ -9,7 +9,7 @@
         "color": "#f26522",
         "live": true,
         "fin": true,
-        "updated": "2026-12-20 13:25",
+        "updated": "2026-12-20 13:50",
         "source_updated": null,
         "stale": false,
         "items": [
@@ -43,7 +43,7 @@
     ]
   },
   {
-    "timestamp": "2026-12-20 13:50",
+    "timestamp": "2026-12-20 14:20",
     "pinned": [],
     "fin": [
       {
@@ -52,10 +52,20 @@
         "color": "#f26522",
         "live": true,
         "fin": true,
-        "updated": "2026-12-20 13:50",
+        "updated": "2026-12-20 14:20",
         "source_updated": null,
         "stale": false,
         "items": [
+          {
+            "t": "新版《上海市出租汽车条例》正式实施出租车、网约车一体化监管",
+            "c": "监管处罚",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-20/doc-inkeufmt8233288.shtml"
+          },
+          {
+            "t": "工商银行与兴业银行全面加强战略协作",
+            "c": "信贷政策",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-20/doc-inkeufkp9713310.shtml"
+          },
           {
             "t": "神州信息：数字人民币2.0为银行打开综合金融服务新赛道",
             "c": "信贷政策",
