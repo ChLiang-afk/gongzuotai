@@ -1,28 +1,5 @@
 [
   {
-    "timestamp": "2026-12-20 11:50",
-    "pinned": [],
-    "fin": [
-      {
-        "name": "新浪财经",
-        "rank": "7×24快讯",
-        "color": "#f26522",
-        "live": true,
-        "fin": true,
-        "updated": "2026-12-20 11:21",
-        "source_updated": null,
-        "stale": true,
-        "items": [
-          {
-            "t": "沙特领导的联军：胡塞武装散布的有关联军发出学校撤离警告并开始袭击学校的说法...",
-            "c": "监管处罚",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-20/doc-inketuut9772870.shtml"
-          }
-        ]
-      }
-    ]
-  },
-  {
     "timestamp": "2026-12-20 12:20",
     "pinned": [],
     "fin": [
@@ -36,6 +13,34 @@
         "source_updated": null,
         "stale": false,
         "items": [
+          {
+            "t": "明年国家将适当提高城乡居民基础养老金和退休人员基本养老金",
+            "c": "公积金个税",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-20/doc-inketzea3689081.shtml"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "timestamp": "2026-12-20 12:50",
+    "pinned": [],
+    "fin": [
+      {
+        "name": "新浪财经",
+        "rank": "7×24快讯",
+        "color": "#f26522",
+        "live": true,
+        "fin": true,
+        "updated": "2026-12-20 12:50",
+        "source_updated": null,
+        "stale": false,
+        "items": [
+          {
+            "t": "纽约州州长霍楚尔否决纽约禁止以 AI 取代记者的法案",
+            "c": "监管处罚",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-20/doc-inketzea3700604.shtml"
+          },
           {
             "t": "明年国家将适当提高城乡居民基础养老金和退休人员基本养老金",
             "c": "公积金个税",
