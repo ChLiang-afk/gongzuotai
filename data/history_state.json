@@ -1,43 +1,5 @@
 [
   {
-    "timestamp": "2026-12-20 07:20",
-    "pinned": [],
-    "fin": [
-      {
-        "name": "新浪财经",
-        "rank": "7×24快讯",
-        "color": "#f26522",
-        "live": true,
-        "fin": true,
-        "updated": "2026-12-20 07:20",
-        "source_updated": null,
-        "stale": false,
-        "items": [
-          {
-            "t": "也门胡塞武装对沙特吉达港等地发出袭击警告",
-            "c": "监管处罚",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-20/doc-inketkhh9299874.shtml"
-          },
-          {
-            "t": "消息人士：巴西燃料分销商Raízen将于下周初公布负责其分销部门出售业务的银行",
-            "c": "信贷政策",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-20/doc-inketkhc8457880.shtml"
-          },
-          {
-            "t": "英美资源集团：暂停智利铜矿的运营10天，与环境监管机构保持一致，致力于确保...",
-            "c": "监管处罚",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-20/doc-inketkhh9281976.shtml"
-          },
-          {
-            "t": "也门胡塞武装对沙特阿拉伯吉达港发出疏散警告",
-            "c": "监管处罚",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-20/doc-inketcyk9384487.shtml"
-          }
-        ]
-      }
-    ]
-  },
-  {
     "timestamp": "2026-12-20 07:51",
     "pinned": [],
     "fin": [
@@ -70,6 +32,39 @@
             "t": "也门胡塞武装对沙特阿拉伯吉达港发出疏散警告",
             "c": "监管处罚",
             "u": "https://finance.sina.com.cn/7x24/2026-12-20/doc-inketcyk9384487.shtml"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "timestamp": "2026-12-20 08:15",
+    "pinned": [],
+    "fin": [
+      {
+        "name": "新浪财经",
+        "rank": "7×24快讯",
+        "color": "#f26522",
+        "live": true,
+        "fin": true,
+        "updated": "2026-12-20 08:15",
+        "source_updated": null,
+        "stale": false,
+        "items": [
+          {
+            "t": "也门胡塞武装对沙特吉达港等地发出袭击警告",
+            "c": "监管处罚",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-20/doc-inketkhh9299874.shtml"
+          },
+          {
+            "t": "消息人士：巴西燃料分销商Raízen将于下周初公布负责其分销部门出售业务的银行",
+            "c": "信贷政策",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-20/doc-inketkhc8457880.shtml"
+          },
+          {
+            "t": "英美资源集团：暂停智利铜矿的运营10天，与环境监管机构保持一致，致力于确保...",
+            "c": "监管处罚",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-20/doc-inketkhh9281976.shtml"
           }
         ]
       }
