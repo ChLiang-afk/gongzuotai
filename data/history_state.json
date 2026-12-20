@@ -1,6 +1,6 @@
 [
   {
-    "timestamp": "2026-12-20 18:50",
+    "timestamp": "2026-12-20 18:58",
     "pinned": [],
     "fin": [
       {
@@ -23,7 +23,7 @@
     ]
   },
   {
-    "timestamp": "2026-12-20 18:58",
+    "timestamp": "2026-12-20 19:20",
     "pinned": [],
     "fin": [
       {
@@ -32,14 +32,19 @@
         "color": "#f26522",
         "live": true,
         "fin": true,
-        "updated": "2026-12-20 17:50",
+        "updated": "2026-12-20 19:20",
         "source_updated": null,
-        "stale": true,
+        "stale": false,
         "items": [
           {
-            "t": "心脉医疗：回复上交所监管问询函 说明收入等事项",
-            "c": "监管处罚",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-20/doc-inkeumtr8173045.shtml"
+            "t": "报道：OpenAI面临更严苛的融资条件，贷款期限由5年缩短至3年",
+            "c": "信贷政策",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-20/doc-inkeurzp8138752.shtml"
+          },
+          {
+            "t": "市场消息：随着外界对OpenAI未来前景的疑虑加剧，贷款方向其提出了更严苛的要求",
+            "c": "信贷政策",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-20/doc-inkeurzu3528943.shtml"
           }
         ]
       }
