@@ -1,6 +1,6 @@
 [
   {
-    "timestamp": "2026-12-21 06:50",
+    "timestamp": "2026-12-21 07:21",
     "pinned": [],
     "fin": [
       {
@@ -23,7 +23,7 @@
     ]
   },
   {
-    "timestamp": "2026-12-21 07:21",
+    "timestamp": "2026-12-21 07:50",
     "pinned": [],
     "fin": [
       {
@@ -32,14 +32,14 @@
         "color": "#f26522",
         "live": true,
         "fin": true,
-        "updated": "2026-12-21 05:50",
+        "updated": "2026-12-21 07:50",
         "source_updated": null,
-        "stale": true,
+        "stale": false,
         "items": [
           {
-            "t": "美国参议员杰克·里德警告称，未经国会授权对古巴采取任何军事行动都将违反宪法...",
+            "t": "香港金管局要求银行在遭遇攻击后审查网络安全",
             "c": "监管处罚",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-21/doc-inkevhxk8859604.shtml"
+            "u": "https://finance.sina.com.cn/7x24/2026-12-21/doc-inkevxva8600977.shtml"
           }
         ]
       }
