@@ -1,33 +1,5 @@
 [
   {
-    "timestamp": "2026-12-20 23:56",
-    "pinned": [],
-    "fin": [
-      {
-        "name": "新浪财经",
-        "rank": "7×24快讯",
-        "color": "#f26522",
-        "live": true,
-        "fin": true,
-        "updated": "2026-12-20 21:20",
-        "source_updated": null,
-        "stale": true,
-        "items": [
-          {
-            "t": "报道：OpenAI面临更严苛的融资条件，贷款期限由5年缩短至3年",
-            "c": "信贷政策",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-20/doc-inkeurzp8138752.shtml"
-          },
-          {
-            "t": "市场消息：随着外界对OpenAI未来前景的疑虑加剧，贷款方向其提出了更严苛的要求",
-            "c": "信贷政策",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-20/doc-inkeurzu3528943.shtml"
-          }
-        ]
-      }
-    ]
-  },
-  {
     "timestamp": "2026-12-21 02:08",
     "pinned": [],
     "fin": [
@@ -45,6 +17,29 @@
             "t": "伊朗方面：两艘违规油轮在霍尔木兹海峡以西、格什姆岛以北爆炸，海上警告并非形式",
             "c": "监管处罚",
             "u": "https://finance.sina.com.cn/7x24/2026-12-21/doc-inkevhxq1443850.shtml"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "timestamp": "2026-12-21 05:20",
+    "pinned": [],
+    "fin": [
+      {
+        "name": "新浪财经",
+        "rank": "7×24快讯",
+        "color": "#f26522",
+        "live": true,
+        "fin": true,
+        "updated": "2026-12-21 05:20",
+        "source_updated": null,
+        "stale": false,
+        "items": [
+          {
+            "t": "美国参议员杰克·里德警告称，未经国会授权对古巴采取任何军事行动都将违反宪法...",
+            "c": "监管处罚",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-21/doc-inkevhxk8859604.shtml"
           }
         ]
       }
