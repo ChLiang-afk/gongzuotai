@@ -1,6 +1,6 @@
 [
   {
-    "timestamp": "2026-12-20 20:50",
+    "timestamp": "2026-12-20 21:20",
     "pinned": [],
     "fin": [
       {
@@ -9,7 +9,7 @@
         "color": "#f26522",
         "live": true,
         "fin": true,
-        "updated": "2026-12-20 20:50",
+        "updated": "2026-12-20 21:20",
         "source_updated": null,
         "stale": false,
         "items": [
@@ -28,7 +28,7 @@
     ]
   },
   {
-    "timestamp": "2026-12-20 21:20",
+    "timestamp": "2026-12-20 21:50",
     "pinned": [],
     "fin": [
       {
@@ -39,7 +39,7 @@
         "fin": true,
         "updated": "2026-12-20 21:20",
         "source_updated": null,
-        "stale": false,
+        "stale": true,
         "items": [
           {
             "t": "报道：OpenAI面临更严苛的融资条件，贷款期限由5年缩短至3年",
