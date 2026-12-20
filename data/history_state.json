@@ -1,43 +1,5 @@
 [
   {
-    "timestamp": "2026-12-20 15:20",
-    "pinned": [],
-    "fin": [
-      {
-        "name": "新浪财经",
-        "rank": "7×24快讯",
-        "color": "#f26522",
-        "live": true,
-        "fin": true,
-        "updated": "2026-12-20 15:20",
-        "source_updated": null,
-        "stale": false,
-        "items": [
-          {
-            "t": "【开源社区推出“MIT+禁止Claude”许可证，限制Anthropic使...",
-            "c": "监管处罚",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-20/doc-inkeufkp9751628.shtml"
-          },
-          {
-            "t": "2026年村镇银行降至千家以下",
-            "c": "信贷政策",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-20/doc-inkeufmt8243738.shtml"
-          },
-          {
-            "t": "新版《上海市出租汽车条例》正式实施出租车、网约车一体化监管",
-            "c": "监管处罚",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-20/doc-inkeufmt8233288.shtml"
-          },
-          {
-            "t": "工商银行与兴业银行全面加强战略协作",
-            "c": "信贷政策",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-20/doc-inkeufkp9713310.shtml"
-          }
-        ]
-      }
-    ]
-  },
-  {
     "timestamp": "2026-12-20 15:51",
     "pinned": [],
     "fin": [
@@ -60,6 +22,34 @@
             "t": "2026年村镇银行降至千家以下",
             "c": "信贷政策",
             "u": "https://finance.sina.com.cn/7x24/2026-12-20/doc-inkeufmt8243738.shtml"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "timestamp": "2026-12-20 16:20",
+    "pinned": [],
+    "fin": [
+      {
+        "name": "新浪财经",
+        "rank": "7×24快讯",
+        "color": "#f26522",
+        "live": true,
+        "fin": true,
+        "updated": "2026-12-20 16:20",
+        "source_updated": null,
+        "stale": false,
+        "items": [
+          {
+            "t": "心脉医疗：回复上交所监管问询函 说明收入等事项",
+            "c": "监管处罚",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-20/doc-inkeumtr8173045.shtml"
+          },
+          {
+            "t": "微电生理：回复上交所半年报及三季报监管问询函",
+            "c": "监管处罚",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-20/doc-inkeumtu9036475.shtml"
           }
         ]
       }
