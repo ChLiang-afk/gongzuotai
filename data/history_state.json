@@ -1,28 +1,5 @@
 [
   {
-    "timestamp": "2026-12-21 10:20",
-    "pinned": [],
-    "fin": [
-      {
-        "name": "新浪财经",
-        "rank": "7×24快讯",
-        "color": "#f26522",
-        "live": true,
-        "fin": true,
-        "updated": "2026-12-21 10:20",
-        "source_updated": null,
-        "stale": false,
-        "items": [
-          {
-            "t": "新西兰储备银行数据显示，11月新西兰信用卡消费环比下降0.9%",
-            "c": "信贷政策",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-21/doc-inkeweca3074650.shtml"
-          }
-        ]
-      }
-    ]
-  },
-  {
     "timestamp": "2026-12-21 10:50",
     "pinned": [],
     "fin": [
@@ -55,6 +32,29 @@
             "t": "市场监管总局修订发布两项电子商务信用国家标准",
             "c": "监管处罚",
             "u": "https://finance.sina.com.cn/7x24/2026-12-21/doc-inkewece1265378.shtml"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "timestamp": "2026-12-21 11:20",
+    "pinned": [],
+    "fin": [
+      {
+        "name": "新浪财经",
+        "rank": "7×24快讯",
+        "color": "#f26522",
+        "live": true,
+        "fin": true,
+        "updated": "2026-12-21 11:20",
+        "source_updated": null,
+        "stale": false,
+        "items": [
+          {
+            "t": "韩国总统办公室：认为央行搬迁与国家信用评级之间没有关联",
+            "c": "信贷政策",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-21/doc-inkeweav7730652.shtml"
           }
         ]
       }
