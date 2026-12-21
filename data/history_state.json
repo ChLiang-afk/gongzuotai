@@ -1,28 +1,5 @@
 [
   {
-    "timestamp": "2026-12-21 11:20",
-    "pinned": [],
-    "fin": [
-      {
-        "name": "新浪财经",
-        "rank": "7×24快讯",
-        "color": "#f26522",
-        "live": true,
-        "fin": true,
-        "updated": "2026-12-21 11:20",
-        "source_updated": null,
-        "stale": false,
-        "items": [
-          {
-            "t": "韩国总统办公室：认为央行搬迁与国家信用评级之间没有关联",
-            "c": "信贷政策",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-21/doc-inkeweav7730652.shtml"
-          }
-        ]
-      }
-    ]
-  },
-  {
     "timestamp": "2026-12-21 11:50",
     "pinned": [],
     "fin": [
@@ -45,6 +22,29 @@
             "t": "菲律宾央行正与各银行协调处理数字银行服务中断问题",
             "c": "信贷政策",
             "u": "https://finance.sina.com.cn/7x24/2026-12-21/doc-inkeweca3148064.shtml"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "timestamp": "2026-12-21 12:20",
+    "pinned": [],
+    "fin": [
+      {
+        "name": "新浪财经",
+        "rank": "7×24快讯",
+        "color": "#f26522",
+        "live": true,
+        "fin": true,
+        "updated": "2026-12-21 12:20",
+        "source_updated": null,
+        "stale": false,
+        "items": [
+          {
+            "t": "Keystone与丸红达成协议，探索印度房地产市场",
+            "c": "房抵贷",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-21/doc-inkewkkw8597119.shtml"
           }
         ]
       }
