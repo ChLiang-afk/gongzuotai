@@ -1,38 +1,5 @@
 [
   {
-    "timestamp": "2026-12-21 20:50",
-    "pinned": [],
-    "fin": [
-      {
-        "name": "新浪财经",
-        "rank": "7×24快讯",
-        "color": "#f26522",
-        "live": true,
-        "fin": true,
-        "updated": "2026-12-21 20:50",
-        "source_updated": null,
-        "stale": false,
-        "items": [
-          {
-            "t": "安阳钢铁：拟以钢坯抵押开展不超3亿元进口铁矿石采购合作",
-            "c": "房抵贷",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-21/doc-inkewzhs3029494.shtml"
-          },
-          {
-            "t": "众生药业：控股子公司与AbbVie签署许可协议，首付款1.5亿美元",
-            "c": "房抵贷",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-21/doc-inkewzhq8637543.shtml"
-          },
-          {
-            "t": "葡萄牙央行上调今明两年经济增长预期",
-            "c": "信贷政策",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-21/doc-inkewzhs3024226.shtml"
-          }
-        ]
-      }
-    ]
-  },
-  {
     "timestamp": "2026-12-21 21:21",
     "pinned": [],
     "fin": [
@@ -90,6 +57,54 @@
             "t": "安阳钢铁：拟以钢坯抵押开展不超3亿元进口铁矿石采购合作",
             "c": "房抵贷",
             "u": "https://finance.sina.com.cn/7x24/2026-12-21/doc-inkewzhs3029494.shtml"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "timestamp": "2026-12-21 21:50",
+    "pinned": [],
+    "fin": [
+      {
+        "name": "新浪财经",
+        "rank": "7×24快讯",
+        "color": "#f26522",
+        "live": true,
+        "fin": true,
+        "updated": "2026-12-21 21:50",
+        "source_updated": null,
+        "stale": false,
+        "items": [
+          {
+            "t": "印度储备银行：印度储备银行将于2026年12月22日在流动性调节机制下进行...",
+            "c": "信贷政策",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-21/doc-inkexfqn8552119.shtml"
+          },
+          {
+            "t": "中新集团：控股子公司相关逾期担保责任已解除",
+            "c": "征信风控",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-21/doc-inkexfqs1175016.shtml"
+          },
+          {
+            "t": "航行警告：南海部分海域进行实弹射击",
+            "c": "监管处罚",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-21/doc-inkexfqs1167268.shtml"
+          },
+          {
+            "t": "*ST八钢：向特定对象发行A股股票申请获中国证监会同意注册批复",
+            "c": "监管处罚",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-21/doc-inkexfqs1165265.shtml"
+          },
+          {
+            "t": "证监会刘铁斌：构建行业人工智能应用健康生态 依法严打利用AI非法荐股等行为",
+            "c": "监管处罚",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-21/doc-inkexfqq2924210.shtml"
+          },
+          {
+            "t": "中国银行正式加入伦敦铂钯市场协会",
+            "c": "信贷政策",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-21/doc-inkexfqn8539424.shtml"
           }
         ]
       }
