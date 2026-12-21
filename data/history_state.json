@@ -1,53 +1,5 @@
 [
   {
-    "timestamp": "2026-12-21 14:50",
-    "pinned": [],
-    "fin": [
-      {
-        "name": "新浪财经",
-        "rank": "7×24快讯",
-        "color": "#f26522",
-        "live": true,
-        "fin": true,
-        "updated": "2026-12-21 14:50",
-        "source_updated": null,
-        "stale": false,
-        "items": [
-          {
-            "t": "香港金管局成立量子金融专家小组，蚂蚁集团作为科技企业代表加入",
-            "c": "监管处罚",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-21/doc-inkewqsu8594359.shtml"
-          },
-          {
-            "t": "国家能源局发布关于电力市场典型违规案件的通报",
-            "c": "监管处罚",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-21/doc-inkewqsu8586722.shtml"
-          },
-          {
-            "t": "日本显示器公司偿还了从Ichigo Trust借入的20亿日元贷款",
-            "c": "信贷政策",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-21/doc-inkewqsy1210631.shtml"
-          },
-          {
-            "t": "利嘉阁：2027年香港楼市将温和向上 料中小型住宅楼价升5%",
-            "c": "房抵贷",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-21/doc-inkewqsy1185038.shtml"
-          },
-          {
-            "t": "【美银策略师抛出一个她自己也承认“疯狂”的预测：美国新一轮房地产周期将至，...",
-            "c": "房抵贷",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-21/doc-inkewqsw2995393.shtml"
-          },
-          {
-            "t": "京北方中标某国内系统重要性银行新一代内部评级系统项目",
-            "c": "信贷政策",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-21/doc-inkewqsu8558052.shtml"
-          }
-        ]
-      }
-    ]
-  },
-  {
     "timestamp": "2026-12-21 15:20",
     "pinned": [],
     "fin": [
@@ -95,6 +47,44 @@
             "t": "日本显示器公司偿还了从Ichigo Trust借入的20亿日元贷款",
             "c": "信贷政策",
             "u": "https://finance.sina.com.cn/7x24/2026-12-21/doc-inkewqsy1210631.shtml"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "timestamp": "2026-12-21 15:50",
+    "pinned": [],
+    "fin": [
+      {
+        "name": "新浪财经",
+        "rank": "7×24快讯",
+        "color": "#f26522",
+        "live": true,
+        "fin": true,
+        "updated": "2026-12-21 15:50",
+        "source_updated": null,
+        "stale": false,
+        "items": [
+          {
+            "t": "新澳股份：向特定对象发行股票获证监会同意注册批复",
+            "c": "监管处罚",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-21/doc-inkewqsu8653445.shtml"
+          },
+          {
+            "t": "兴业银行与中国烟草开展165亿元人民币单位定期存款业务",
+            "c": "信贷政策",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-21/doc-inkewqsy1276922.shtml"
+          },
+          {
+            "t": "山东药玻：第二大股东2430万股股份质押延期购回",
+            "c": "经营贷实操",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-21/doc-inkewqsy1270987.shtml"
+          },
+          {
+            "t": "蓝佛安出席亚洲基础设施投资银行2027年新年招待会",
+            "c": "信贷政策",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-21/doc-inkewqsr7673547.shtml"
           }
         ]
       }
