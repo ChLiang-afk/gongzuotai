@@ -1,53 +1,5 @@
 [
   {
-    "timestamp": "2026-12-21 21:50",
-    "pinned": [],
-    "fin": [
-      {
-        "name": "新浪财经",
-        "rank": "7×24快讯",
-        "color": "#f26522",
-        "live": true,
-        "fin": true,
-        "updated": "2026-12-21 21:50",
-        "source_updated": null,
-        "stale": false,
-        "items": [
-          {
-            "t": "印度储备银行：印度储备银行将于2026年12月22日在流动性调节机制下进行...",
-            "c": "信贷政策",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-21/doc-inkexfqn8552119.shtml"
-          },
-          {
-            "t": "中新集团：控股子公司相关逾期担保责任已解除",
-            "c": "征信风控",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-21/doc-inkexfqs1175016.shtml"
-          },
-          {
-            "t": "航行警告：南海部分海域进行实弹射击",
-            "c": "监管处罚",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-21/doc-inkexfqs1167268.shtml"
-          },
-          {
-            "t": "*ST八钢：向特定对象发行A股股票申请获中国证监会同意注册批复",
-            "c": "监管处罚",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-21/doc-inkexfqs1165265.shtml"
-          },
-          {
-            "t": "证监会刘铁斌：构建行业人工智能应用健康生态 依法严打利用AI非法荐股等行为",
-            "c": "监管处罚",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-21/doc-inkexfqq2924210.shtml"
-          },
-          {
-            "t": "中国银行正式加入伦敦铂钯市场协会",
-            "c": "信贷政策",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-21/doc-inkexfqn8539424.shtml"
-          }
-        ]
-      }
-    ]
-  },
-  {
     "timestamp": "2026-12-22 00:25",
     "pinned": [],
     "fin": [
@@ -75,6 +27,29 @@
             "t": "以色列监管机构与Meta就WhatsApp人工智能代理达成协议，Insti...",
             "c": "监管处罚",
             "u": "https://finance.sina.com.cn/7x24/2026-12-22/doc-inkexmwq1138365.shtml"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "timestamp": "2026-12-22 05:20",
+    "pinned": [],
+    "fin": [
+      {
+        "name": "新浪财经",
+        "rank": "7×24快讯",
+        "color": "#f26522",
+        "live": true,
+        "fin": true,
+        "updated": "2026-12-22 05:20",
+        "source_updated": null,
+        "stale": false,
+        "items": [
+          {
+            "t": "美联储：摩根大通、美国银行将在2027年面临更高的全球系统重要性银行（GS...",
+            "c": "信贷政策",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-22/doc-inkexwmz7354280.shtml"
           }
         ]
       }
