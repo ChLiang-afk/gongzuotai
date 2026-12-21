@@ -1,28 +1,5 @@
 [
   {
-    "timestamp": "2026-12-21 12:20",
-    "pinned": [],
-    "fin": [
-      {
-        "name": "新浪财经",
-        "rank": "7×24快讯",
-        "color": "#f26522",
-        "live": true,
-        "fin": true,
-        "updated": "2026-12-21 12:20",
-        "source_updated": null,
-        "stale": false,
-        "items": [
-          {
-            "t": "Keystone与丸红达成协议，探索印度房地产市场",
-            "c": "房抵贷",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-21/doc-inkewkkw8597119.shtml"
-          }
-        ]
-      }
-    ]
-  },
-  {
     "timestamp": "2026-12-21 12:50",
     "pinned": [],
     "fin": [
@@ -40,6 +17,29 @@
             "t": "Keystone与丸红达成协议，探索印度房地产市场",
             "c": "房抵贷",
             "u": "https://finance.sina.com.cn/7x24/2026-12-21/doc-inkewkkw8597119.shtml"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "timestamp": "2026-12-21 13:20",
+    "pinned": [],
+    "fin": [
+      {
+        "name": "新浪财经",
+        "rank": "7×24快讯",
+        "color": "#f26522",
+        "live": true,
+        "fin": true,
+        "updated": "2026-12-21 13:20",
+        "source_updated": null,
+        "stale": false,
+        "items": [
+          {
+            "t": "房地产服务板块短线拉升",
+            "c": "房抵贷",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-21/doc-inkewkma1270055.shtml"
           }
         ]
       }
