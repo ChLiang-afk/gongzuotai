@@ -1,43 +1,5 @@
 [
   {
-    "timestamp": "2026-12-21 15:50",
-    "pinned": [],
-    "fin": [
-      {
-        "name": "新浪财经",
-        "rank": "7×24快讯",
-        "color": "#f26522",
-        "live": true,
-        "fin": true,
-        "updated": "2026-12-21 15:50",
-        "source_updated": null,
-        "stale": false,
-        "items": [
-          {
-            "t": "新澳股份：向特定对象发行股票获证监会同意注册批复",
-            "c": "监管处罚",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-21/doc-inkewqsu8653445.shtml"
-          },
-          {
-            "t": "兴业银行与中国烟草开展165亿元人民币单位定期存款业务",
-            "c": "信贷政策",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-21/doc-inkewqsy1276922.shtml"
-          },
-          {
-            "t": "山东药玻：第二大股东2430万股股份质押延期购回",
-            "c": "经营贷实操",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-21/doc-inkewqsy1270987.shtml"
-          },
-          {
-            "t": "蓝佛安出席亚洲基础设施投资银行2027年新年招待会",
-            "c": "信贷政策",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-21/doc-inkewqsr7673547.shtml"
-          }
-        ]
-      }
-    ]
-  },
-  {
     "timestamp": "2026-12-21 16:20",
     "pinned": [],
     "fin": [
@@ -70,6 +32,39 @@
             "t": "德意志银行计划将部分财富管理员工转入资产管理子公司",
             "c": "信贷政策",
             "u": "https://finance.sina.com.cn/7x24/2026-12-21/doc-inkewqsr7694718.shtml"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "timestamp": "2026-12-21 16:50",
+    "pinned": [],
+    "fin": [
+      {
+        "name": "新浪财经",
+        "rank": "7×24快讯",
+        "color": "#f26522",
+        "live": true,
+        "fin": true,
+        "updated": "2026-12-21 16:50",
+        "source_updated": null,
+        "stale": false,
+        "items": [
+          {
+            "t": "汇丰表示，恒生银行将继续作为一家在香港单独持牌的银行运营",
+            "c": "信贷政策",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-21/doc-inkewuys8574848.shtml"
+          },
+          {
+            "t": "汇丰表示，在完成监管和法定程序的前提下，该合并预计将于2027年完成",
+            "c": "监管处罚",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-21/doc-inkewuyw1198599.shtml"
+          },
+          {
+            "t": "土耳其主要银行指数上涨3.1%，主要BIST-100指数上涨0.9%",
+            "c": "信贷政策",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-21/doc-inkewuyw1197713.shtml"
           }
         ]
       }
