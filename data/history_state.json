@@ -1,53 +1,5 @@
 [
   {
-    "timestamp": "2026-12-21 14:20",
-    "pinned": [],
-    "fin": [
-      {
-        "name": "新浪财经",
-        "rank": "7×24快讯",
-        "color": "#f26522",
-        "live": true,
-        "fin": true,
-        "updated": "2026-12-21 14:20",
-        "source_updated": null,
-        "stale": false,
-        "items": [
-          {
-            "t": "利嘉阁：2027年香港楼市将温和向上 料中小型住宅楼价升5%",
-            "c": "房抵贷",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-21/doc-inkewqsy1185038.shtml"
-          },
-          {
-            "t": "【美银策略师抛出一个她自己也承认“疯狂”的预测：美国新一轮房地产周期将至，...",
-            "c": "房抵贷",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-21/doc-inkewqsw2995393.shtml"
-          },
-          {
-            "t": "京北方中标某国内系统重要性银行新一代内部评级系统项目",
-            "c": "信贷政策",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-21/doc-inkewqsu8558052.shtml"
-          },
-          {
-            "t": "香港金管局宣布成立量子金融专家小组",
-            "c": "监管处罚",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-21/doc-inkewqsw2989914.shtml"
-          },
-          {
-            "t": "市场消息：韩国市场监管机构负责人称，韩国股市稳定基金已启动，韩国正在讨论将...",
-            "c": "监管处罚",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-21/doc-inkewqsy1179319.shtml"
-          },
-          {
-            "t": "A股银行板块震荡走弱，南京银行、杭州银行跌超2%，渝农商行、沪农商行、江苏...",
-            "c": "信贷政策",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-21/doc-inkewqsu8553560.shtml"
-          }
-        ]
-      }
-    ]
-  },
-  {
     "timestamp": "2026-12-21 14:36",
     "pinned": [],
     "fin": [
@@ -90,6 +42,54 @@
             "t": "A股银行板块震荡走弱，南京银行、杭州银行跌超2%，渝农商行、沪农商行、江苏...",
             "c": "信贷政策",
             "u": "https://finance.sina.com.cn/7x24/2026-12-21/doc-inkewqsu8553560.shtml"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "timestamp": "2026-12-21 14:50",
+    "pinned": [],
+    "fin": [
+      {
+        "name": "新浪财经",
+        "rank": "7×24快讯",
+        "color": "#f26522",
+        "live": true,
+        "fin": true,
+        "updated": "2026-12-21 14:50",
+        "source_updated": null,
+        "stale": false,
+        "items": [
+          {
+            "t": "香港金管局成立量子金融专家小组，蚂蚁集团作为科技企业代表加入",
+            "c": "监管处罚",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-21/doc-inkewqsu8594359.shtml"
+          },
+          {
+            "t": "国家能源局发布关于电力市场典型违规案件的通报",
+            "c": "监管处罚",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-21/doc-inkewqsu8586722.shtml"
+          },
+          {
+            "t": "日本显示器公司偿还了从Ichigo Trust借入的20亿日元贷款",
+            "c": "信贷政策",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-21/doc-inkewqsy1210631.shtml"
+          },
+          {
+            "t": "利嘉阁：2027年香港楼市将温和向上 料中小型住宅楼价升5%",
+            "c": "房抵贷",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-21/doc-inkewqsy1185038.shtml"
+          },
+          {
+            "t": "【美银策略师抛出一个她自己也承认“疯狂”的预测：美国新一轮房地产周期将至，...",
+            "c": "房抵贷",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-21/doc-inkewqsw2995393.shtml"
+          },
+          {
+            "t": "京北方中标某国内系统重要性银行新一代内部评级系统项目",
+            "c": "信贷政策",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-21/doc-inkewqsu8558052.shtml"
           }
         ]
       }
