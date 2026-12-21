@@ -1,43 +1,5 @@
 [
   {
-    "timestamp": "2026-12-21 09:20",
-    "pinned": [],
-    "fin": [
-      {
-        "name": "新浪财经",
-        "rank": "7×24快讯",
-        "color": "#f26522",
-        "live": true,
-        "fin": true,
-        "updated": "2026-12-21 09:20",
-        "source_updated": null,
-        "stale": false,
-        "items": [
-          {
-            "t": "中国人民银行以1.25%的利率开展3960亿元隔夜逆回购操作",
-            "c": "信贷政策",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-21/doc-inkevxux7768161.shtml"
-          },
-          {
-            "t": "若羽臣：抖音保健品监管新规对公司整体影响可控",
-            "c": "监管处罚",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-21/doc-inkevxvh1315062.shtml"
-          },
-          {
-            "t": "中国农业发展银行总行专家委员会原委员杜晓力被“双开”",
-            "c": "信贷政策",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-21/doc-inkevxux7750919.shtml"
-          },
-          {
-            "t": "一年期、五年期LPR均维持不变",
-            "c": "信贷政策",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-21/doc-inkevxvh1292212.shtml"
-          }
-        ]
-      }
-    ]
-  },
-  {
     "timestamp": "2026-12-21 09:50",
     "pinned": [],
     "fin": [
@@ -60,6 +22,29 @@
             "t": "中国人民银行将在香港发行人民币央行票据",
             "c": "信贷政策",
             "u": "https://finance.sina.com.cn/7x24/2026-12-21/doc-inkeweav7646290.shtml"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "timestamp": "2026-12-21 10:20",
+    "pinned": [],
+    "fin": [
+      {
+        "name": "新浪财经",
+        "rank": "7×24快讯",
+        "color": "#f26522",
+        "live": true,
+        "fin": true,
+        "updated": "2026-12-21 10:20",
+        "source_updated": null,
+        "stale": false,
+        "items": [
+          {
+            "t": "新西兰储备银行数据显示，11月新西兰信用卡消费环比下降0.9%",
+            "c": "信贷政策",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-21/doc-inkeweca3074650.shtml"
           }
         ]
       }
