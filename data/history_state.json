@@ -1,53 +1,5 @@
 [
   {
-    "timestamp": "2026-12-21 19:20",
-    "pinned": [],
-    "fin": [
-      {
-        "name": "新浪财经",
-        "rank": "7×24快讯",
-        "color": "#f26522",
-        "live": true,
-        "fin": true,
-        "updated": "2026-12-21 19:20",
-        "source_updated": null,
-        "stale": false,
-        "items": [
-          {
-            "t": "英国12月零售销售明显转弱，央行政策陷入两难",
-            "c": "信贷政策",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-21/doc-inkewzhm7584258.shtml"
-          },
-          {
-            "t": "力诺药包：轻量药用模制玻璃瓶募投项目延期至2027年底",
-            "c": "经营贷实操",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-21/doc-inkewzhm7583796.shtml"
-          },
-          {
-            "t": "花旗银行将CAPSTONE铜业列入90天上涨催化剂观察名单",
-            "c": "信贷政策",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-21/doc-inkewzhu1201927.shtml"
-          },
-          {
-            "t": "欧洲央行：支持及早逐步建立可释放的资本缓冲",
-            "c": "信贷政策",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-21/doc-inkewzhu1193913.shtml"
-          },
-          {
-            "t": "欧洲央行：更新银行业宏观审慎政策战略，重点关注建立可释放的资本缓冲",
-            "c": "信贷政策",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-21/doc-inkewzhm7573738.shtml"
-          },
-          {
-            "t": "消息人士透露，美国监管机构已搁置改革银行流动性规则的计划",
-            "c": "监管处罚",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-21/doc-inkewzhu1192342.shtml"
-          }
-        ]
-      }
-    ]
-  },
-  {
     "timestamp": "2026-12-21 19:50",
     "pinned": [],
     "fin": [
@@ -85,6 +37,29 @@
             "t": "三菱日联银行分析师德里克·哈尔彭尼：美元可能在2027年第一季度触及峰值，...",
             "c": "信贷政策",
             "u": "https://finance.sina.com.cn/7x24/2026-12-21/doc-inkewzhu1214811.shtml"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "timestamp": "2026-12-21 20:20",
+    "pinned": [],
+    "fin": [
+      {
+        "name": "新浪财经",
+        "rank": "7×24快讯",
+        "color": "#f26522",
+        "live": true,
+        "fin": true,
+        "updated": "2026-12-21 20:20",
+        "source_updated": null,
+        "stale": false,
+        "items": [
+          {
+            "t": "信邦制药：持股5%以上股东所持全部股份拟被司法拍卖",
+            "c": "征信风控",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-21/doc-inkewzhs3012378.shtml"
           }
         ]
       }
