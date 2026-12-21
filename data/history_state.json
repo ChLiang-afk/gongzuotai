@@ -1,38 +1,5 @@
 [
   {
-    "timestamp": "2026-12-21 16:50",
-    "pinned": [],
-    "fin": [
-      {
-        "name": "新浪财经",
-        "rank": "7×24快讯",
-        "color": "#f26522",
-        "live": true,
-        "fin": true,
-        "updated": "2026-12-21 16:50",
-        "source_updated": null,
-        "stale": false,
-        "items": [
-          {
-            "t": "汇丰表示，恒生银行将继续作为一家在香港单独持牌的银行运营",
-            "c": "信贷政策",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-21/doc-inkewuys8574848.shtml"
-          },
-          {
-            "t": "汇丰表示，在完成监管和法定程序的前提下，该合并预计将于2027年完成",
-            "c": "监管处罚",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-21/doc-inkewuyw1198599.shtml"
-          },
-          {
-            "t": "土耳其主要银行指数上涨3.1%，主要BIST-100指数上涨0.9%",
-            "c": "信贷政策",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-21/doc-inkewuyw1197713.shtml"
-          }
-        ]
-      }
-    ]
-  },
-  {
     "timestamp": "2026-12-21 17:20",
     "pinned": [],
     "fin": [
@@ -90,6 +57,44 @@
             "t": "领先股份：公司部分银行账户已解除冻结",
             "c": "信贷政策",
             "u": "https://finance.sina.com.cn/7x24/2026-12-21/doc-inkewuyp7616268.shtml"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "timestamp": "2026-12-21 17:50",
+    "pinned": [],
+    "fin": [
+      {
+        "name": "新浪财经",
+        "rank": "7×24快讯",
+        "color": "#f26522",
+        "live": true,
+        "fin": true,
+        "updated": "2026-12-21 17:50",
+        "source_updated": null,
+        "stale": false,
+        "items": [
+          {
+            "t": "百克生物：冻干人用狂犬病疫苗募投项目延期至2027年12月",
+            "c": "经营贷实操",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-21/doc-inkewuys8626692.shtml"
+          },
+          {
+            "t": "万里股份：拟以子公司不动产抵押申请1600万元授信",
+            "c": "房抵贷",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-21/doc-inkewuys8625400.shtml"
+          },
+          {
+            "t": "人民银行上海总部：贺岁币、贺岁钞将自12月22日起网上预约登记",
+            "c": "信贷政策",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-21/doc-inkewuys8619953.shtml"
+          },
+          {
+            "t": "南网能源：取得工行1.35亿元股票回购专项贷款承诺",
+            "c": "信贷政策",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-21/doc-inkewuys8617587.shtml"
           }
         ]
       }
