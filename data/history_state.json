@@ -1,48 +1,5 @@
 [
   {
-    "timestamp": "2026-12-21 08:50",
-    "pinned": [],
-    "fin": [
-      {
-        "name": "新浪财经",
-        "rank": "7×24快讯",
-        "color": "#f26522",
-        "live": true,
-        "fin": true,
-        "updated": "2026-12-21 08:50",
-        "source_updated": null,
-        "stale": false,
-        "items": [
-          {
-            "t": "中信证券：预计2027年上市银行净息差降幅在4bps左右",
-            "c": "信贷政策",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-21/doc-inkevxux7727631.shtml"
-          },
-          {
-            "t": "【前CIA分析师警告，未来12至18个月美国或遭遇“网络AI领域的9·11...",
-            "c": "监管处罚",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-21/doc-inkevxvh1263629.shtml"
-          },
-          {
-            "t": "航行警告！黄海海域实弹射击",
-            "c": "监管处罚",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-21/doc-inkevxva8628414.shtml"
-          },
-          {
-            "t": "调查：泰国央行2027年将将维持关键利率维持在1%不变",
-            "c": "信贷政策",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-21/doc-inkevxvh1243560.shtml"
-          },
-          {
-            "t": "路透调查-经济学家表示，泰国央行将在2027年之前将关键利率维持在1%",
-            "c": "信贷政策",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-21/doc-inkevxve3094828.shtml"
-          }
-        ]
-      }
-    ]
-  },
-  {
     "timestamp": "2026-12-21 09:20",
     "pinned": [],
     "fin": [
@@ -75,6 +32,34 @@
             "t": "一年期、五年期LPR均维持不变",
             "c": "信贷政策",
             "u": "https://finance.sina.com.cn/7x24/2026-12-21/doc-inkevxvh1292212.shtml"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "timestamp": "2026-12-21 09:50",
+    "pinned": [],
+    "fin": [
+      {
+        "name": "新浪财经",
+        "rank": "7×24快讯",
+        "color": "#f26522",
+        "live": true,
+        "fin": true,
+        "updated": "2026-12-21 09:50",
+        "source_updated": null,
+        "stale": false,
+        "items": [
+          {
+            "t": "央行：将发行共计600亿元中央银行票据",
+            "c": "信贷政策",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-21/doc-inkewece1197921.shtml"
+          },
+          {
+            "t": "中国人民银行将在香港发行人民币央行票据",
+            "c": "信贷政策",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-21/doc-inkeweav7646290.shtml"
           }
         ]
       }
