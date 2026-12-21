@@ -1,58 +1,5 @@
 [
   {
-    "timestamp": "2026-12-21 15:20",
-    "pinned": [],
-    "fin": [
-      {
-        "name": "新浪财经",
-        "rank": "7×24快讯",
-        "color": "#f26522",
-        "live": true,
-        "fin": true,
-        "updated": "2026-12-21 15:20",
-        "source_updated": null,
-        "stale": false,
-        "items": [
-          {
-            "t": "【中国人民银行就《银行业金融机构承办人民币发行库和办理交取现金业务管理办法...",
-            "c": "信贷政策",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-21/doc-inkewqsu8620633.shtml"
-          },
-          {
-            "t": "印尼央行与香港金管局实施本币交易协议",
-            "c": "监管处罚",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-21/doc-inkewqsw3045315.shtml"
-          },
-          {
-            "t": "前央行政策制定者称，日本央行明年将加息至2.0%，随后暂停加息",
-            "c": "信贷政策",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-21/doc-inkewqsr7647659.shtml"
-          },
-          {
-            "t": "针对销售连锁企业 市场监管总局发布食品安全风险管控清单",
-            "c": "监管处罚",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-21/doc-inkewqsr7643809.shtml"
-          },
-          {
-            "t": "香港金管局成立量子金融专家小组，蚂蚁集团作为科技企业代表加入",
-            "c": "监管处罚",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-21/doc-inkewqsu8594359.shtml"
-          },
-          {
-            "t": "国家能源局发布关于电力市场典型违规案件的通报",
-            "c": "监管处罚",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-21/doc-inkewqsu8586722.shtml"
-          },
-          {
-            "t": "日本显示器公司偿还了从Ichigo Trust借入的20亿日元贷款",
-            "c": "信贷政策",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-21/doc-inkewqsy1210631.shtml"
-          }
-        ]
-      }
-    ]
-  },
-  {
     "timestamp": "2026-12-21 15:50",
     "pinned": [],
     "fin": [
@@ -85,6 +32,44 @@
             "t": "蓝佛安出席亚洲基础设施投资银行2027年新年招待会",
             "c": "信贷政策",
             "u": "https://finance.sina.com.cn/7x24/2026-12-21/doc-inkewqsr7673547.shtml"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "timestamp": "2026-12-21 16:20",
+    "pinned": [],
+    "fin": [
+      {
+        "name": "新浪财经",
+        "rank": "7×24快讯",
+        "color": "#f26522",
+        "live": true,
+        "fin": true,
+        "updated": "2026-12-21 16:20",
+        "source_updated": null,
+        "stale": false,
+        "items": [
+          {
+            "t": "弘宇股份：智能铸造车间募投项目延期至2027年10月",
+            "c": "经营贷实操",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-21/doc-inkewuyw1173403.shtml"
+          },
+          {
+            "t": "乌克兰央行理事会支持奥利尼克出任第一副行长",
+            "c": "信贷政策",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-21/doc-inkewqsw3095392.shtml"
+          },
+          {
+            "t": "金河生物：两个募投项目预计达到可使用状态日期延期",
+            "c": "经营贷实操",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-21/doc-inkewqsy1293067.shtml"
+          },
+          {
+            "t": "德意志银行计划将部分财富管理员工转入资产管理子公司",
+            "c": "信贷政策",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-21/doc-inkewqsr7694718.shtml"
           }
         ]
       }
