@@ -1,43 +1,5 @@
 [
   {
-    "timestamp": "2026-12-21 13:50",
-    "pinned": [],
-    "fin": [
-      {
-        "name": "新浪财经",
-        "rank": "7×24快讯",
-        "color": "#f26522",
-        "live": true,
-        "fin": true,
-        "updated": "2026-12-21 13:50",
-        "source_updated": null,
-        "stale": false,
-        "items": [
-          {
-            "t": "澳大利亚股市创三周最大涨幅，银行股领涨",
-            "c": "信贷政策",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-21/doc-inkewkky3112800.shtml"
-          },
-          {
-            "t": "杰富瑞将富国银行的目标价从100美元下调至95美元",
-            "c": "信贷政策",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-21/doc-inkewkma1289305.shtml"
-          },
-          {
-            "t": "杰富瑞将美国银行的目标价从60美元下调至55美元",
-            "c": "信贷政策",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-21/doc-inkewkma1289139.shtml"
-          },
-          {
-            "t": "澳交所200指数上涨1%，澳大利亚联邦银行领涨",
-            "c": "信贷政策",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-21/doc-inkewkma1283357.shtml"
-          }
-        ]
-      }
-    ]
-  },
-  {
     "timestamp": "2026-12-21 14:20",
     "pinned": [],
     "fin": [
@@ -48,6 +10,54 @@
         "live": true,
         "fin": true,
         "updated": "2026-12-21 14:20",
+        "source_updated": null,
+        "stale": false,
+        "items": [
+          {
+            "t": "利嘉阁：2027年香港楼市将温和向上 料中小型住宅楼价升5%",
+            "c": "房抵贷",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-21/doc-inkewqsy1185038.shtml"
+          },
+          {
+            "t": "【美银策略师抛出一个她自己也承认“疯狂”的预测：美国新一轮房地产周期将至，...",
+            "c": "房抵贷",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-21/doc-inkewqsw2995393.shtml"
+          },
+          {
+            "t": "京北方中标某国内系统重要性银行新一代内部评级系统项目",
+            "c": "信贷政策",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-21/doc-inkewqsu8558052.shtml"
+          },
+          {
+            "t": "香港金管局宣布成立量子金融专家小组",
+            "c": "监管处罚",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-21/doc-inkewqsw2989914.shtml"
+          },
+          {
+            "t": "市场消息：韩国市场监管机构负责人称，韩国股市稳定基金已启动，韩国正在讨论将...",
+            "c": "监管处罚",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-21/doc-inkewqsy1179319.shtml"
+          },
+          {
+            "t": "A股银行板块震荡走弱，南京银行、杭州银行跌超2%，渝农商行、沪农商行、江苏...",
+            "c": "信贷政策",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-21/doc-inkewqsu8553560.shtml"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "timestamp": "2026-12-21 14:36",
+    "pinned": [],
+    "fin": [
+      {
+        "name": "新浪财经",
+        "rank": "7×24快讯",
+        "color": "#f26522",
+        "live": true,
+        "fin": true,
+        "updated": "2026-12-21 14:36",
         "source_updated": null,
         "stale": false,
         "items": [
