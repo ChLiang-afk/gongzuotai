@@ -1,28 +1,5 @@
 [
   {
-    "timestamp": "2026-12-21 12:50",
-    "pinned": [],
-    "fin": [
-      {
-        "name": "新浪财经",
-        "rank": "7×24快讯",
-        "color": "#f26522",
-        "live": true,
-        "fin": true,
-        "updated": "2026-12-21 12:50",
-        "source_updated": null,
-        "stale": false,
-        "items": [
-          {
-            "t": "Keystone与丸红达成协议，探索印度房地产市场",
-            "c": "房抵贷",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-21/doc-inkewkkw8597119.shtml"
-          }
-        ]
-      }
-    ]
-  },
-  {
     "timestamp": "2026-12-21 13:20",
     "pinned": [],
     "fin": [
@@ -40,6 +17,44 @@
             "t": "房地产服务板块短线拉升",
             "c": "房抵贷",
             "u": "https://finance.sina.com.cn/7x24/2026-12-21/doc-inkewkma1270055.shtml"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "timestamp": "2026-12-21 13:50",
+    "pinned": [],
+    "fin": [
+      {
+        "name": "新浪财经",
+        "rank": "7×24快讯",
+        "color": "#f26522",
+        "live": true,
+        "fin": true,
+        "updated": "2026-12-21 13:50",
+        "source_updated": null,
+        "stale": false,
+        "items": [
+          {
+            "t": "澳大利亚股市创三周最大涨幅，银行股领涨",
+            "c": "信贷政策",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-21/doc-inkewkky3112800.shtml"
+          },
+          {
+            "t": "杰富瑞将富国银行的目标价从100美元下调至95美元",
+            "c": "信贷政策",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-21/doc-inkewkma1289305.shtml"
+          },
+          {
+            "t": "杰富瑞将美国银行的目标价从60美元下调至55美元",
+            "c": "信贷政策",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-21/doc-inkewkma1289139.shtml"
+          },
+          {
+            "t": "澳交所200指数上涨1%，澳大利亚联邦银行领涨",
+            "c": "信贷政策",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-21/doc-inkewkma1283357.shtml"
           }
         ]
       }
