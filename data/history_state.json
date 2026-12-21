@@ -1,38 +1,5 @@
 [
   {
-    "timestamp": "2026-12-22 00:25",
-    "pinned": [],
-    "fin": [
-      {
-        "name": "新浪财经",
-        "rank": "7×24快讯",
-        "color": "#f26522",
-        "live": true,
-        "fin": true,
-        "updated": "2026-12-22 00:25",
-        "source_updated": null,
-        "stale": false,
-        "items": [
-          {
-            "t": "桑坦德银行德国投资银行业务负责人将离职",
-            "c": "信贷政策",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-22/doc-inkexmwf7495917.shtml"
-          },
-          {
-            "t": "美国联邦通信委员会：美国联邦通信委员会宣布与美国电话电报公司就数据泄露违规...",
-            "c": "监管处罚",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-22/doc-inkexmwq1140401.shtml"
-          },
-          {
-            "t": "以色列监管机构与Meta就WhatsApp人工智能代理达成协议，Insti...",
-            "c": "监管处罚",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-22/doc-inkexmwq1138365.shtml"
-          }
-        ]
-      }
-    ]
-  },
-  {
     "timestamp": "2026-12-22 05:20",
     "pinned": [],
     "fin": [
@@ -43,6 +10,29 @@
         "live": true,
         "fin": true,
         "updated": "2026-12-22 05:20",
+        "source_updated": null,
+        "stale": false,
+        "items": [
+          {
+            "t": "美联储：摩根大通、美国银行将在2027年面临更高的全球系统重要性银行（GS...",
+            "c": "信贷政策",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-22/doc-inkexwmz7354280.shtml"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "timestamp": "2026-12-22 05:50",
+    "pinned": [],
+    "fin": [
+      {
+        "name": "新浪财经",
+        "rank": "7×24快讯",
+        "color": "#f26522",
+        "live": true,
+        "fin": true,
+        "updated": "2026-12-22 05:50",
         "source_updated": null,
         "stale": false,
         "items": [
