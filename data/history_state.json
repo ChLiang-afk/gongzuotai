@@ -1,43 +1,5 @@
 [
   {
-    "timestamp": "2026-12-21 18:50",
-    "pinned": [],
-    "fin": [
-      {
-        "name": "新浪财经",
-        "rank": "7×24快讯",
-        "color": "#f26522",
-        "live": true,
-        "fin": true,
-        "updated": "2026-12-21 18:50",
-        "source_updated": null,
-        "stale": false,
-        "items": [
-          {
-            "t": "北方国际：波黑科曼耶山光伏募投项目延期至2027年6月",
-            "c": "经营贷实操",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-21/doc-inkewzhs2951857.shtml"
-          },
-          {
-            "t": "*ST国中：回复三季报监管问询函 提示终止上市风险",
-            "c": "监管处罚",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-21/doc-inkewzhm7558303.shtml"
-          },
-          {
-            "t": "印度政府告知议员，航空监管机构于12月7日至10日对香料航空进行了审计",
-            "c": "监管处罚",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-21/doc-inkewzhu1166204.shtml"
-          },
-          {
-            "t": "市场监管总局遴选确定一批计量服务“一带一路”典型案例",
-            "c": "监管处罚",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-21/doc-inkewuyw1295101.shtml"
-          }
-        ]
-      }
-    ]
-  },
-  {
     "timestamp": "2026-12-21 19:20",
     "pinned": [],
     "fin": [
@@ -80,6 +42,49 @@
             "t": "消息人士透露，美国监管机构已搁置改革银行流动性规则的计划",
             "c": "监管处罚",
             "u": "https://finance.sina.com.cn/7x24/2026-12-21/doc-inkewzhu1192342.shtml"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "timestamp": "2026-12-21 19:50",
+    "pinned": [],
+    "fin": [
+      {
+        "name": "新浪财经",
+        "rank": "7×24快讯",
+        "color": "#f26522",
+        "live": true,
+        "fin": true,
+        "updated": "2026-12-21 19:50",
+        "source_updated": null,
+        "stale": false,
+        "items": [
+          {
+            "t": "承德露露：取得不超4.5亿元股票回购专项贷款承诺函",
+            "c": "信贷政策",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-21/doc-inkewzhu1224380.shtml"
+          },
+          {
+            "t": "欧洲央行的桑托斯·佩雷拉：通胀涨幅超出预期，但第二轮效应仍可控",
+            "c": "信贷政策",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-21/doc-inkewzhs2991796.shtml"
+          },
+          {
+            "t": "伊朗革命卫队称已对阿联酋实施报复，警告将进一步行动并准备打破美国海上封锁",
+            "c": "监管处罚",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-21/doc-inkewzhs2990573.shtml"
+          },
+          {
+            "t": "天阳科技：因信息披露违法违规拟被罚200万元",
+            "c": "监管处罚",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-21/doc-inkewzhs2988027.shtml"
+          },
+          {
+            "t": "三菱日联银行分析师德里克·哈尔彭尼：美元可能在2027年第一季度触及峰值，...",
+            "c": "信贷政策",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-21/doc-inkewzhu1214811.shtml"
           }
         ]
       }
