@@ -1,43 +1,5 @@
 [
   {
-    "timestamp": "2026-12-21 08:21",
-    "pinned": [],
-    "fin": [
-      {
-        "name": "新浪财经",
-        "rank": "7×24快讯",
-        "color": "#f26522",
-        "live": true,
-        "fin": true,
-        "updated": "2026-12-21 08:21",
-        "source_updated": null,
-        "stale": false,
-        "items": [
-          {
-            "t": "航行警告！黄海海域实弹射击",
-            "c": "监管处罚",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-21/doc-inkevxva8628414.shtml"
-          },
-          {
-            "t": "调查：泰国央行2027年将将维持关键利率维持在1%不变",
-            "c": "信贷政策",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-21/doc-inkevxvh1243560.shtml"
-          },
-          {
-            "t": "路透调查-经济学家表示，泰国央行将在2027年之前将关键利率维持在1%",
-            "c": "信贷政策",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-21/doc-inkevxve3094828.shtml"
-          },
-          {
-            "t": "香港金管局要求银行在遭遇攻击后审查网络安全",
-            "c": "监管处罚",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-21/doc-inkevxva8600977.shtml"
-          }
-        ]
-      }
-    ]
-  },
-  {
     "timestamp": "2026-12-21 08:50",
     "pinned": [],
     "fin": [
@@ -75,6 +37,44 @@
             "t": "路透调查-经济学家表示，泰国央行将在2027年之前将关键利率维持在1%",
             "c": "信贷政策",
             "u": "https://finance.sina.com.cn/7x24/2026-12-21/doc-inkevxve3094828.shtml"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "timestamp": "2026-12-21 09:20",
+    "pinned": [],
+    "fin": [
+      {
+        "name": "新浪财经",
+        "rank": "7×24快讯",
+        "color": "#f26522",
+        "live": true,
+        "fin": true,
+        "updated": "2026-12-21 09:20",
+        "source_updated": null,
+        "stale": false,
+        "items": [
+          {
+            "t": "中国人民银行以1.25%的利率开展3960亿元隔夜逆回购操作",
+            "c": "信贷政策",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-21/doc-inkevxux7768161.shtml"
+          },
+          {
+            "t": "若羽臣：抖音保健品监管新规对公司整体影响可控",
+            "c": "监管处罚",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-21/doc-inkevxvh1315062.shtml"
+          },
+          {
+            "t": "中国农业发展银行总行专家委员会原委员杜晓力被“双开”",
+            "c": "信贷政策",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-21/doc-inkevxux7750919.shtml"
+          },
+          {
+            "t": "一年期、五年期LPR均维持不变",
+            "c": "信贷政策",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-21/doc-inkevxvh1292212.shtml"
           }
         ]
       }
