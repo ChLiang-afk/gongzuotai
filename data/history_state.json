@@ -1,28 +1,5 @@
 [
   {
-    "timestamp": "2026-12-21 20:20",
-    "pinned": [],
-    "fin": [
-      {
-        "name": "新浪财经",
-        "rank": "7×24快讯",
-        "color": "#f26522",
-        "live": true,
-        "fin": true,
-        "updated": "2026-12-21 20:20",
-        "source_updated": null,
-        "stale": false,
-        "items": [
-          {
-            "t": "信邦制药：持股5%以上股东所持全部股份拟被司法拍卖",
-            "c": "征信风控",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-21/doc-inkewzhs3012378.shtml"
-          }
-        ]
-      }
-    ]
-  },
-  {
     "timestamp": "2026-12-21 20:50",
     "pinned": [],
     "fin": [
@@ -50,6 +27,69 @@
             "t": "葡萄牙央行上调今明两年经济增长预期",
             "c": "信贷政策",
             "u": "https://finance.sina.com.cn/7x24/2026-12-21/doc-inkewzhs3024226.shtml"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "timestamp": "2026-12-21 21:21",
+    "pinned": [],
+    "fin": [
+      {
+        "name": "新浪财经",
+        "rank": "7×24快讯",
+        "color": "#f26522",
+        "live": true,
+        "fin": true,
+        "updated": "2026-12-21 21:21",
+        "source_updated": null,
+        "stale": false,
+        "items": [
+          {
+            "t": "欧盟批准法国农业信贷银行收购IKB",
+            "c": "信贷政策",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-21/doc-inkexfqs1149790.shtml"
+          },
+          {
+            "t": "*ST宝馨：控股股东所持2300万股股份司法拍卖流拍",
+            "c": "征信风控",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-21/doc-inkexfqn8525372.shtml"
+          },
+          {
+            "t": "因贷款管理不审慎等违法违规行为 绍兴银行被罚495万元",
+            "c": "监管处罚",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-21/doc-inkexfqi7517801.shtml"
+          },
+          {
+            "t": "橡树资本战略信贷基金收到约占其股份4.9%的赎回请求",
+            "c": "信贷政策",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-21/doc-inkexfqi7515356.shtml"
+          },
+          {
+            "t": "大新银行成为首批推出全新23小时美股交易服务的银行之一",
+            "c": "信贷政策",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-21/doc-inkexfqn8520386.shtml"
+          },
+          {
+            "t": "12月18日担保隔夜融资利率为4.18%，12月17日为4.17%",
+            "c": "信贷政策",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-21/doc-inkexfqn8519898.shtml"
+          },
+          {
+            "t": "美联储走访了包括摩根大通、巴克莱银行、富国银行在内的20家银行",
+            "c": "信贷政策",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-21/doc-inkexfqn8519166.shtml"
+          },
+          {
+            "t": "纽约联储完成对银行私人信贷风险敞口的审查",
+            "c": "信贷政策",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-21/doc-inkexfqq2904443.shtml"
+          },
+          {
+            "t": "安阳钢铁：拟以钢坯抵押开展不超3亿元进口铁矿石采购合作",
+            "c": "房抵贷",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-21/doc-inkewzhs3029494.shtml"
           }
         ]
       }
