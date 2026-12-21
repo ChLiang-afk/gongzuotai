@@ -1,43 +1,5 @@
 [
   {
-    "timestamp": "2026-12-21 10:50",
-    "pinned": [],
-    "fin": [
-      {
-        "name": "新浪财经",
-        "rank": "7×24快讯",
-        "color": "#f26522",
-        "live": true,
-        "fin": true,
-        "updated": "2026-12-21 10:50",
-        "source_updated": null,
-        "stale": false,
-        "items": [
-          {
-            "t": "丸红将在印度设立规模高达730亿日元的房地产基金",
-            "c": "房抵贷",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-21/doc-inkeweca3101987.shtml"
-          },
-          {
-            "t": "大和证券在发生违规事件后暂停基金包装服务",
-            "c": "监管处罚",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-21/doc-inkeweca3099103.shtml"
-          },
-          {
-            "t": "中国人民银行以1.3%的利率招标发行1000亿元人民币1个月期财政部存款",
-            "c": "信贷政策",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-21/doc-inkeweay8641641.shtml"
-          },
-          {
-            "t": "市场监管总局修订发布两项电子商务信用国家标准",
-            "c": "监管处罚",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-21/doc-inkewece1265378.shtml"
-          }
-        ]
-      }
-    ]
-  },
-  {
     "timestamp": "2026-12-21 11:20",
     "pinned": [],
     "fin": [
@@ -55,6 +17,34 @@
             "t": "韩国总统办公室：认为央行搬迁与国家信用评级之间没有关联",
             "c": "信贷政策",
             "u": "https://finance.sina.com.cn/7x24/2026-12-21/doc-inkeweav7730652.shtml"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "timestamp": "2026-12-21 11:50",
+    "pinned": [],
+    "fin": [
+      {
+        "name": "新浪财经",
+        "rank": "7×24快讯",
+        "color": "#f26522",
+        "live": true,
+        "fin": true,
+        "updated": "2026-12-21 11:50",
+        "source_updated": null,
+        "stale": false,
+        "items": [
+          {
+            "t": "【LPR年内未调整 专家：未来广义降成本或通过结构性货币政策工具与贷款定价...",
+            "c": "信贷政策",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-21/doc-inkeweav7757468.shtml"
+          },
+          {
+            "t": "菲律宾央行正与各银行协调处理数字银行服务中断问题",
+            "c": "信贷政策",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-21/doc-inkeweca3148064.shtml"
           }
         ]
       }
