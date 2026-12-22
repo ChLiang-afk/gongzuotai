@@ -1,43 +1,5 @@
 [
   {
-    "timestamp": "2026-12-22 20:50",
-    "pinned": [],
-    "fin": [
-      {
-        "name": "新浪财经",
-        "rank": "7×24快讯",
-        "color": "#f26522",
-        "live": true,
-        "fin": true,
-        "updated": "2026-12-22 20:50",
-        "source_updated": null,
-        "stale": false,
-        "items": [
-          {
-            "t": "月内16家机构受罚，年内500余家机构注销，私募行业年末监管动作频频",
-            "c": "监管处罚",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-22/doc-inkezkps0909891.shtml"
-          },
-          {
-            "t": "艾芬达：年产100万套毛巾架生产线项目延期",
-            "c": "经营贷实操",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-22/doc-inkezkpv4963588.shtml"
-          },
-          {
-            "t": "朗高科技：中国证监会同意公司首次公开发行股票注册",
-            "c": "监管处罚",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-22/doc-inkezkpv4958347.shtml"
-          },
-          {
-            "t": "富国银行将AMD和博通列为2027年首选股，目标价分别为650美元和475美元",
-            "c": "信贷政策",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-22/doc-inkezkps0886587.shtml"
-          }
-        ]
-      }
-    ]
-  },
-  {
     "timestamp": "2026-12-22 21:20",
     "pinned": [],
     "fin": [
@@ -55,6 +17,44 @@
             "t": "英国金融行为监管局（FCA）：雷蒙德·菲尔德豪斯承认洗钱140万英镑，该资...",
             "c": "监管处罚",
             "u": "https://finance.sina.com.cn/7x24/2026-12-22/doc-inkezkps0925068.shtml"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "timestamp": "2026-12-22 21:50",
+    "pinned": [],
+    "fin": [
+      {
+        "name": "新浪财经",
+        "rank": "7×24快讯",
+        "color": "#f26522",
+        "live": true,
+        "fin": true,
+        "updated": "2026-12-22 21:50",
+        "source_updated": null,
+        "stale": false,
+        "items": [
+          {
+            "t": "【国家市场监督管理总局科技委员会第一次全体会议召开 研究部署市场监管科技创...",
+            "c": "监管处罚",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-22/doc-inkezkps0948749.shtml"
+          },
+          {
+            "t": "得州议员提议：禁止人工智能模型结婚",
+            "c": "监管处罚",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-22/doc-inkezkps1879100.shtml"
+          },
+          {
+            "t": "土耳其考虑在基金危机后禁止官员炒股",
+            "c": "监管处罚",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-22/doc-inkezkps1874489.shtml"
+          },
+          {
+            "t": "旭辉控股：收到汇丰银行提交的清盘呈请",
+            "c": "信贷政策",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-22/doc-inkezkps1866895.shtml"
           }
         ]
       }
