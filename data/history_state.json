@@ -1,58 +1,5 @@
 [
   {
-    "timestamp": "2026-12-22 08:50",
-    "pinned": [],
-    "fin": [
-      {
-        "name": "新浪财经",
-        "rank": "7×24快讯",
-        "color": "#f26522",
-        "live": true,
-        "fin": true,
-        "updated": "2026-12-22 08:50",
-        "source_updated": null,
-        "stale": false,
-        "items": [
-          {
-            "t": "澳大利亚国家网络安全协调员米歇尔·麦吉尼斯：澳大利亚的银行“极其安全”",
-            "c": "信贷政策",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-22/doc-inkeyiaa2623870.shtml"
-          },
-          {
-            "t": "澳洲联储：鉴于房地产市场低迷，经济也可能更快放缓的风险",
-            "c": "房抵贷",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-22/doc-inkeyhzy8295555.shtml"
-          },
-          {
-            "t": "澳大利亚联储：委员会在12月会议上考虑是否有必要调整现金利率",
-            "c": "信贷政策",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-22/doc-inkeyiaa2618680.shtml"
-          },
-          {
-            "t": "澳大利亚联储：董事会认为金融环境具有限制性，现金利率明显高于中性估计值",
-            "c": "信贷政策",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-22/doc-inkeyiae0919080.shtml"
-          },
-          {
-            "t": "澳大利亚央行：需要在一段时间内保持限制性政策，以确信通胀率已下降",
-            "c": "信贷政策",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-22/doc-inkeyiae0918935.shtml"
-          },
-          {
-            "t": "澳大利亚联储：市场对降息的定价表明，参与者认为政策已足够具有限制性",
-            "c": "信贷政策",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-22/doc-inkeyhzv7225499.shtml"
-          },
-          {
-            "t": "航行警告！北部湾军事训练",
-            "c": "监管处罚",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-22/doc-inkeyhzy8278571.shtml"
-          }
-        ]
-      }
-    ]
-  },
-  {
     "timestamp": "2026-12-22 09:21",
     "pinned": [],
     "fin": [
@@ -75,6 +22,44 @@
             "t": "澳大利亚国家网络安全协调员米歇尔·麦吉尼斯：澳大利亚的银行“极其安全”",
             "c": "信贷政策",
             "u": "https://finance.sina.com.cn/7x24/2026-12-22/doc-inkeyiaa2623870.shtml"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "timestamp": "2026-12-22 09:50",
+    "pinned": [],
+    "fin": [
+      {
+        "name": "新浪财经",
+        "rank": "7×24快讯",
+        "color": "#f26522",
+        "live": true,
+        "fin": true,
+        "updated": "2026-12-22 09:50",
+        "source_updated": null,
+        "stale": false,
+        "items": [
+          {
+            "t": "房地产板块盘初走低，金科股份等股跌停",
+            "c": "房抵贷",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-22/doc-inkeyiae0987662.shtml"
+          },
+          {
+            "t": "央行公开市场今日净回笼1,490.0亿元人民币",
+            "c": "信贷政策",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-22/doc-inkeyiae0974155.shtml"
+          },
+          {
+            "t": "央行进行 2,470 亿元人民币隔夜逆回购操作 操作利率 1.25%",
+            "c": "信贷政策",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-22/doc-inkeyhzy8349117.shtml"
+          },
+          {
+            "t": "【谷歌一位知名人工智能研究员于上周离职 并发出警告称：人工智能模型的能力正...",
+            "c": "监管处罚",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-22/doc-inkeyiaa2660807.shtml"
           }
         ]
       }
