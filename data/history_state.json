@@ -1,38 +1,5 @@
 [
   {
-    "timestamp": "2026-12-22 10:56",
-    "pinned": [],
-    "fin": [
-      {
-        "name": "新浪财经",
-        "rank": "7×24快讯",
-        "color": "#f26522",
-        "live": true,
-        "fin": true,
-        "updated": "2026-12-22 10:56",
-        "source_updated": null,
-        "stale": false,
-        "items": [
-          {
-            "t": "日本金融厅考虑解除同一集团内银行与证券公司联合销售活动的禁令",
-            "c": "信贷政策",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-22/doc-inkeypka1860317.shtml"
-          },
-          {
-            "t": "美国会禁止对战争及暗杀等事件下注",
-            "c": "监管处罚",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-22/doc-inkeypka1858061.shtml"
-          },
-          {
-            "t": "日本金融厅考虑放宽银行与券商之间的“防火墙”限制",
-            "c": "信贷政策",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-22/doc-inkeypka1857434.shtml"
-          }
-        ]
-      }
-    ]
-  },
-  {
     "timestamp": "2026-12-22 11:20",
     "pinned": [],
     "fin": [
@@ -60,6 +27,29 @@
             "t": "日本金融厅考虑放宽银行与券商之间的“防火墙”限制",
             "c": "信贷政策",
             "u": "https://finance.sina.com.cn/7x24/2026-12-22/doc-inkeypka1857434.shtml"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "timestamp": "2026-12-22 11:50",
+    "pinned": [],
+    "fin": [
+      {
+        "name": "新浪财经",
+        "rank": "7×24快讯",
+        "color": "#f26522",
+        "live": true,
+        "fin": true,
+        "updated": "2026-12-22 11:50",
+        "source_updated": null,
+        "stale": false,
+        "items": [
+          {
+            "t": "埃尔多安警告：“欧洲制造”若排除土耳其，必将反制",
+            "c": "监管处罚",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-22/doc-inkeypka1931856.shtml"
           }
         ]
       }
