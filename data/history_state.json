@@ -1,38 +1,5 @@
 [
   {
-    "timestamp": "2026-12-22 13:50",
-    "pinned": [],
-    "fin": [
-      {
-        "name": "新浪财经",
-        "rank": "7×24快讯",
-        "color": "#f26522",
-        "live": true,
-        "fin": true,
-        "updated": "2026-12-22 13:50",
-        "source_updated": null,
-        "stale": false,
-        "items": [
-          {
-            "t": "房地产板块局部回暖，我爱我家涨停，滨江集团、招商蛇口、保利发展、新城控股、...",
-            "c": "房抵贷",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-22/doc-inkeytry0945002.shtml"
-          },
-          {
-            "t": "印尼财政部、央行：同意2027年政府债券发行、央行在二级市场购买政府债券将...",
-            "c": "信贷政策",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-22/doc-inkeytry1868733.shtml"
-          },
-          {
-            "t": "青岛城投房地产开发有限公司于12月22日以9.59亿元底价（楼面价7370...",
-            "c": "房抵贷",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-22/doc-inkeytry0937040.shtml"
-          }
-        ]
-      }
-    ]
-  },
-  {
     "timestamp": "2026-12-22 14:20",
     "pinned": [],
     "fin": [
@@ -75,6 +42,49 @@
             "t": "欧洲央行管委卡扎克斯表示，未来可能需要进一步加息",
             "c": "信贷政策",
             "u": "https://finance.sina.com.cn/7x24/2026-12-22/doc-inkeytrr7231897.shtml"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "timestamp": "2026-12-22 14:50",
+    "pinned": [],
+    "fin": [
+      {
+        "name": "新浪财经",
+        "rank": "7×24快讯",
+        "color": "#f26522",
+        "live": true,
+        "fin": true,
+        "updated": "2026-12-22 14:50",
+        "source_updated": null,
+        "stale": false,
+        "items": [
+          {
+            "t": "欧洲央行管委卡扎克斯：可能仍需要进一步加息",
+            "c": "信贷政策",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-22/doc-inkeytrw2651157.shtml"
+          },
+          {
+            "t": "菲律宾证监会推出费用优惠 鼓励企业公开发行",
+            "c": "监管处罚",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-22/doc-inkeytrr7258278.shtml"
+          },
+          {
+            "t": "分析师警告：若大型企业持续外流，英国股市将失去“实质意义”",
+            "c": "监管处罚",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-22/doc-inkeytry0990032.shtml"
+          },
+          {
+            "t": "看图：日本央行一项通胀趋势指标触及三年来最高水平",
+            "c": "信贷政策",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-22/doc-inkeytrr7240572.shtml"
+          },
+          {
+            "t": "印度NIFTY公共事业银行指数下跌1.45%",
+            "c": "信贷政策",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-22/doc-inkeytrr7239135.shtml"
           }
         ]
       }
