@@ -1,38 +1,5 @@
 [
   {
-    "timestamp": "2026-12-22 17:20",
-    "pinned": [],
-    "fin": [
-      {
-        "name": "新浪财经",
-        "rank": "7×24快讯",
-        "color": "#f26522",
-        "live": true,
-        "fin": true,
-        "updated": "2026-12-22 17:20",
-        "source_updated": null,
-        "stale": false,
-        "items": [
-          {
-            "t": "双塔食品：董事长杨君敏办理1200万股质押延期购回",
-            "c": "经营贷实操",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-22/doc-inkezefu0882599.shtml"
-          },
-          {
-            "t": "【中国证券业协会：要持续完善政策制度，扩大企业年金覆盖面，提高个人养老金制...",
-            "c": "公积金个税",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-22/doc-inkeyxxw1942492.shtml"
-          },
-          {
-            "t": "中国证券业协会召开公募基金养老金业务专业委员会换届会议",
-            "c": "公积金个税",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-22/doc-inkeyxxp7246875.shtml"
-          }
-        ]
-      }
-    ]
-  },
-  {
     "timestamp": "2026-12-22 17:42",
     "pinned": [],
     "fin": [
@@ -46,6 +13,39 @@
         "source_updated": null,
         "stale": false,
         "items": [
+          {
+            "t": "宁波港：向专业投资者公开发行公司债券获证监会注册批复",
+            "c": "监管处罚",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-22/doc-inkezefu1835377.shtml"
+          },
+          {
+            "t": "北京市场监管局：已指导京东、抖音、快手3家平台率先推进产品赋码核验试点工作",
+            "c": "监管处罚",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-22/doc-inkezefu0894738.shtml"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "timestamp": "2026-12-22 17:50",
+    "pinned": [],
+    "fin": [
+      {
+        "name": "新浪财经",
+        "rank": "7×24快讯",
+        "color": "#f26522",
+        "live": true,
+        "fin": true,
+        "updated": "2026-12-22 17:50",
+        "source_updated": null,
+        "stale": false,
+        "items": [
+          {
+            "t": "宁波港：向专业投资者公开发行不超过30亿元公司债券获证监会注册批复",
+            "c": "监管处罚",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-22/doc-inkezefm7139237.shtml"
+          },
           {
             "t": "宁波港：向专业投资者公开发行公司债券获证监会注册批复",
             "c": "监管处罚",
