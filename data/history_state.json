@@ -1,43 +1,5 @@
 [
   {
-    "timestamp": "2026-12-22 10:21",
-    "pinned": [],
-    "fin": [
-      {
-        "name": "新浪财经",
-        "rank": "7×24快讯",
-        "color": "#f26522",
-        "live": true,
-        "fin": true,
-        "updated": "2026-12-22 09:50",
-        "source_updated": null,
-        "stale": true,
-        "items": [
-          {
-            "t": "房地产板块盘初走低，金科股份等股跌停",
-            "c": "房抵贷",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-22/doc-inkeyiae0987662.shtml"
-          },
-          {
-            "t": "央行公开市场今日净回笼1,490.0亿元人民币",
-            "c": "信贷政策",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-22/doc-inkeyiae0974155.shtml"
-          },
-          {
-            "t": "央行进行 2,470 亿元人民币隔夜逆回购操作 操作利率 1.25%",
-            "c": "信贷政策",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-22/doc-inkeyhzy8349117.shtml"
-          },
-          {
-            "t": "【谷歌一位知名人工智能研究员于上周离职 并发出警告称：人工智能模型的能力正...",
-            "c": "监管处罚",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-22/doc-inkeyiaa2660807.shtml"
-          }
-        ]
-      }
-    ]
-  },
-  {
     "timestamp": "2026-12-22 10:51",
     "pinned": [],
     "fin": [
@@ -48,6 +10,39 @@
         "live": true,
         "fin": true,
         "updated": "2026-12-22 10:51",
+        "source_updated": null,
+        "stale": false,
+        "items": [
+          {
+            "t": "日本金融厅考虑解除同一集团内银行与证券公司联合销售活动的禁令",
+            "c": "信贷政策",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-22/doc-inkeypka1860317.shtml"
+          },
+          {
+            "t": "美国会禁止对战争及暗杀等事件下注",
+            "c": "监管处罚",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-22/doc-inkeypka1858061.shtml"
+          },
+          {
+            "t": "日本金融厅考虑放宽银行与券商之间的“防火墙”限制",
+            "c": "信贷政策",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-22/doc-inkeypka1857434.shtml"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "timestamp": "2026-12-22 10:56",
+    "pinned": [],
+    "fin": [
+      {
+        "name": "新浪财经",
+        "rank": "7×24快讯",
+        "color": "#f26522",
+        "live": true,
+        "fin": true,
+        "updated": "2026-12-22 10:56",
         "source_updated": null,
         "stale": false,
         "items": [
