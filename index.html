@@ -728,6 +728,44 @@
         .lf-card img { width: 100%; height: 170px; }
         .lf-algo-controls { grid-template-columns: 1fr; }
       }
+
+      /* ---------- 个贷日报 + 信贷搜索 ---------- */
+      .ks-panel { background: var(--panel); border: 1px solid var(--line-soft); border-radius: 20px; box-shadow: var(--shadow); padding: 16px 18px 14px; margin-bottom: 18px; }
+      .ks-head { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; margin-bottom: 12px; }
+      .ks-head h2 { font-family: "Noto Serif SC", serif; font-size: 19px; margin: 0; }
+      .ks-head .hint { color: var(--muted); font-size: 12.5px; }
+      .ks-row { display: flex; gap: 10px; }
+      .ks-row input { flex: 1; min-width: 0; border-radius: 999px; padding-left: 18px; }
+      .ks-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+      .ks-status { color: var(--muted); font-size: 13px; margin-top: 12px; line-height: 1.7; }
+      .ks-status:empty { display: none; }
+      .ks-results { margin-top: 6px; }
+      .gd-toolbar { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; margin-bottom: 16px; }
+      .gd-toolbar .gd-date { font-family: "Noto Serif SC", serif; font-weight: 900; font-size: 17px; margin-right: auto; }
+      .gd-focus { background: var(--accent-ghost); border: 1px solid var(--line-soft); border-radius: 20px; padding: 18px 20px; margin-bottom: 16px; }
+      .gd-focus .gd-focus-tag { color: var(--accent); font-size: 12.5px; font-weight: 700; letter-spacing: .08em; }
+      .gd-focus h2 { font-family: "Noto Serif SC", serif; font-size: 21px; line-height: 1.45; margin: 6px 0 8px; }
+      .gd-focus p, .gd-summary { color: var(--ink-2); font-size: 14.5px; line-height: 1.8; margin: 0; overflow-wrap: anywhere; }
+      .gd-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 12px; margin-bottom: 16px; }
+      .gd-stat { background: var(--card); border: 1px solid var(--line-soft); border-radius: 16px; padding: 14px 16px; box-shadow: var(--shadow); }
+      .gd-stat b { font-family: "Noto Serif SC", serif; font-size: 24px; color: var(--accent-deep); }
+      .gd-stat b small { font-size: 13px; margin-left: 2px; }
+      .gd-stat span { display: block; color: var(--muted); font-size: 12.5px; margin-top: 4px; line-height: 1.6; }
+      .gd-list { background: var(--card); border: 1px solid var(--line-soft); border-radius: 20px; box-shadow: var(--shadow); padding: 6px 20px 12px; }
+      .gd-item { padding: 14px 0 12px; }
+      .gd-item + .gd-item { border-top: 1px solid var(--line-soft); }
+      .gd-title { font-size: 16.5px; font-weight: 700; line-height: 1.55; }
+      .gd-title a { color: var(--ink); text-decoration: none; overflow-wrap: anywhere; }
+      .gd-title a:hover { color: var(--accent); }
+      .gd-meta { display: flex; align-items: center; flex-wrap: wrap; gap: 6px 10px; margin: 6px 0; font-size: 12.5px; color: var(--muted); }
+      .gd-actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; align-items: center; }
+      .gd-actions a.btn { text-decoration: none; }
+      @media (max-width: 720px) {
+        .ks-panel { padding: 14px 14px 12px; }
+        .gd-list { padding: 4px 14px 10px; }
+        .gd-focus { padding: 16px; }
+        .gd-focus h2 { font-size: 19px; }
+      }
     </style>
   </head>
   <body>
@@ -925,6 +963,19 @@
             <p>浏览各平台热榜，找到值得写的下一篇。</p>
             <div class="hot-meta" id="hot-meta"></div>
           </div>
+          <div class="ks-panel" id="ks-panel">
+            <div class="ks-head">
+              <h2>信贷搜索</h2>
+              <span class="hint">按关键词当场搜近 7 天的信贷新闻，点预置词直接搜</span>
+            </div>
+            <div class="ks-row">
+              <input type="text" id="ks-input" placeholder="例如：深圳经营贷 / 公积金提取 / 助贷监管" aria-label="信贷搜索关键词" />
+              <button class="btn primary" id="ks-btn" type="button">搜索</button>
+            </div>
+            <div class="ks-chips" id="ks-chips"></div>
+            <div class="ks-status" id="ks-status" role="status"></div>
+            <div class="ks-results" id="ks-results"></div>
+          </div>
           <div class="hot-sticky">
             <div class="hot-search">
               <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4-4"/></svg>
@@ -938,6 +989,23 @@
           <div id="hot-list"></div>
         </section>
 
+
+
+        <!-- ===== 个贷日报 ===== -->
+        <section class="panel-view" id="view-gedai">
+          <div class="view-head">
+            <h1>个贷日报</h1>
+            <p>每天早上筛好的个贷热点，看中哪条直接带进写作台。</p>
+            <div class="hot-meta" id="gd-meta"></div>
+          </div>
+          <div class="gd-toolbar">
+            <span class="gd-date" id="gd-date">加载中…</span>
+            <button class="btn small" id="gd-prev" type="button">← 上一期</button>
+            <button class="btn small" id="gd-next" type="button">下一期 →</button>
+            <button class="btn small primary" id="gd-latest" type="button">回到最新一期</button>
+          </div>
+          <div id="gd-body"><div class="empty-note">正在拉取最新一期个贷日报…</div></div>
+        </section>
 
         <section class="panel-view" id="view-import">
           <div class="view-head">
@@ -1185,11 +1253,13 @@ lowfan: '<svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="r
 titles: '<svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7V5h16v2M9 20h6M12 5v15"/></svg>',
 draft: '<svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9Z"/><path d="M14 3v6h6M9 13h6M9 17h4"/></svg>',
 typeset: '<svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg>',
+gedai: '<svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h13v14H6a2 2 0 0 1-2-2Z"/><path d="M17 8h2a1 1 0 0 1 1 1v8a2 2 0 0 1-2 2"/><path d="M7 9h7M7 13h7M7 17h4"/></svg>',
 };
 var SIDE_NAV = [
 { id: "home", label: "首页", icon: "home" },
 { group: "选题灵感" },
 { id: "hot", label: "热点广场", icon: "hot", mobileGroup: "inspire" },
+{ id: "gedai", label: "个贷日报", icon: "gedai", mobileGroup: "inspire" },
 { id: "topics", label: "选题灵感库", icon: "topics", mobileGroup: "inspire" },
 { id: "lowfan", label: "低粉爆文与爆图", shortLabel: "低粉发现", icon: "lowfan", mobileGroup: "inspire" },
 { group: "创作" },
@@ -1211,7 +1281,7 @@ html += '<button type="button" class="nav-item" data-view="' + n.id + '">' + ICO
 side.innerHTML = html;
 markNav();
 }
-var BNAV_BY_VIEW = { home: "home", hot: "inspire", lowfan: "inspire", topics: "inspire", titles: "create", write: "create", cards: "create", import: "typeset", typeset: "typeset", mine: "mine" };
+var BNAV_BY_VIEW = { home: "home", hot: "inspire", gedai: "inspire", lowfan: "inspire", topics: "inspire", titles: "create", write: "create", cards: "create", import: "typeset", typeset: "typeset", mine: "mine" };
 function markNav() {
 var cur = BNAV_BY_VIEW[currentView] || "home";
 var mobile = $("#mobile-nav");
@@ -1247,6 +1317,7 @@ currentView = id;
 $$(".panel-view").forEach(function (v) { v.classList.toggle("show", v.id === "view-" + id);});
 markNav();
 if (id === "mine" && typeof renderMine === "function") renderMine();
+if (id === "gedai" && typeof loadGedai === "function") loadGedai();
 if (id === "import") {
   var frame = $("#wechat-import-frame");
   if (!frame.getAttribute("src")) frame.src = frame.dataset.src;
@@ -3656,7 +3727,7 @@ $("#tt-kw").addEventListener("keydown", function (e) { if (e.key === "Enter") ge
             item.className = "draft-item";
             item.innerHTML = '<div class="d-main"><div class="d-title"><a target="_blank" rel="noopener noreferrer"></a></div><div class="d-meta"></div></div>';
             var favLink = item.querySelector(".d-title a");
-            favLink.href = hotSearchUrl(plat, title);
+            favLink.href = (hotFavs[key] && hotFavs[key].url) ? hotFavs[key].url : hotSearchUrl(plat, title);
             favLink.textContent = title;
             favLink.title = "去" + plat + "看「" + title + "」";
             item.querySelector(".d-meta").textContent = plat + " · 已收藏 · 点标题去平台看";
@@ -3675,6 +3746,307 @@ $("#tt-kw").addEventListener("keydown", function (e) { if (e.key === "Enter") ge
           });
         }
       }
+
+
+      /* ---------- 个贷日报 + Keenable 信贷搜索 ---------- */
+      function escHtmlText(s) {
+        return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
+          return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+        });
+      }
+      function safeSummaryHtml(s) {
+        return escHtmlText(s).replace(/&lt;(\/?)b&gt;/g, "<$1b>");
+      }
+      function stripTagsText(s) {
+        return String(s == null ? "" : s).replace(/<[^>]*>/g, "").replace(/\s+/g, " ").trim();
+      }
+      function makeFavStar(plat, title, url, afterToggle) {
+        var key = plat + "|" + title;
+        var star = document.createElement("button");
+        star.type = "button";
+        star.className = "star-btn" + (hotFavs[key] ? " on" : "");
+        star.textContent = "★";
+        star.title = hotFavs[key] ? "取消收藏" : "收藏";
+        star.setAttribute("aria-label", hotFavs[key] ? "取消收藏" : "收藏");
+        star.addEventListener("click", function () {
+          if (hotFavs[key]) { delete hotFavs[key]; toast("已取消收藏"); }
+          else { hotFavs[key] = url ? { url: url } : true; toast("已收藏，去「我的」里能集中看"); }
+          persistHotFavs();
+          if (typeof renderHotChips === "function") renderHotChips();
+          if (afterToggle) afterToggle();
+          else { star.classList.toggle("on", !!hotFavs[key]); }
+        });
+        return star;
+      }
+      function makeGoCreateBtn(title, summary, sourceLabel) {
+        var go = document.createElement("button");
+        go.type = "button";
+        go.className = "btn small primary";
+        go.textContent = "去创作";
+        go.addEventListener("click", function () {
+          var body = "素材来源：" + sourceLabel + "\n\n" + (summary ? stripTagsText(summary) + "\n\n---\n\n" : "") + hotSkeleton();
+          bringWriterDraft(title, body, "已带入写作台");
+        });
+        return go;
+      }
+      function makeOrigLink(url) {
+        var a = document.createElement("a");
+        a.className = "btn small";
+        a.textContent = "原文";
+        a.href = url || "#";
+        a.target = "_blank";
+        a.rel = "noopener noreferrer";
+        return a;
+      }
+
+      var GEDAI_CATS = { macro: "宏观", policy: "政策", bank: "银行", product: "产品", risk: "风险", market: "市场", regulation: "监管", housing: "房贷", business: "经营贷", consumer: "消费贷", credit: "征信", sme: "小微", mortgage: "房贷" };
+      var gedaiDate = null;
+      var gedaiLoading = false;
+      function shanghaiToday() {
+        return new Intl.DateTimeFormat("sv-SE", { timeZone: "Asia/Shanghai" }).format(new Date());
+      }
+      function addDaysStr(dateStr, delta) {
+        var parts = dateStr.split("-");
+        var d = new Date(Date.UTC(+parts[0], +parts[1] - 1, +parts[2] + delta));
+        return d.toISOString().slice(0, 10);
+      }
+      function fetchGedaiDay(dateStr) {
+        return fetch("https://chliang-afk.github.io/gedai-hot/archive/" + dateStr + ".json", { cache: "no-store" })
+          .then(function (resp) {
+            if (resp.status === 404) return null;
+            if (!resp.ok) throw new Error("HTTP " + resp.status);
+            return resp.json();
+          });
+      }
+      function renderGedai(data) {
+        gedaiDate = data.date;
+        $("#gd-date").textContent = data.date + (data.weekday ? " " + data.weekday : "");
+        $("#gd-meta").textContent = "个贷HOT日报 · 共 " + (data.items || []).length + " 条";
+        $("#gd-next").disabled = gedaiDate >= shanghaiToday();
+        var box = $("#gd-body");
+        box.innerHTML = "";
+        if (data.focus && data.focus.title) {
+          var focus = document.createElement("div");
+          focus.className = "gd-focus";
+          focus.innerHTML = '<div class="gd-focus-tag">今日头条</div><h2></h2><p></p>';
+          focus.querySelector("h2").textContent = data.focus.title;
+          focus.querySelector("p").innerHTML = safeSummaryHtml(data.focus.summary || "");
+          box.appendChild(focus);
+        }
+        if (data.stats && data.stats.length) {
+          var stats = document.createElement("div");
+          stats.className = "gd-stats";
+          data.stats.forEach(function (st) {
+            var card = document.createElement("div");
+            card.className = "gd-stat";
+            var b = document.createElement("b");
+            b.textContent = st.num || "";
+            if (st.unit) { var small = document.createElement("small"); small.textContent = st.unit; b.appendChild(small); }
+            var span = document.createElement("span");
+            span.textContent = st.label || "";
+            card.appendChild(b); card.appendChild(span);
+            stats.appendChild(card);
+          });
+          box.appendChild(stats);
+        }
+        var list = document.createElement("div");
+        list.className = "gd-list";
+        (data.items || []).forEach(function (it) {
+          var row = document.createElement("div");
+          row.className = "gd-item";
+          var title = document.createElement("div");
+          title.className = "gd-title";
+          var a = document.createElement("a");
+          a.href = it.url || "#"; a.target = "_blank"; a.rel = "noopener noreferrer";
+          a.textContent = it.title || "";
+          title.appendChild(a);
+          row.appendChild(title);
+          var meta = document.createElement("div");
+          meta.className = "gd-meta";
+          var metaParts = [];
+          if (it.source) metaParts.push(it.source);
+          if (it.category) metaParts.push(GEDAI_CATS[it.category] || it.category);
+          if (it.tier) metaParts.push(it.tier);
+          meta.textContent = metaParts.join(" · ");
+          row.appendChild(meta);
+          if (it.summary) {
+            var sum = document.createElement("p");
+            sum.className = "gd-summary";
+            sum.innerHTML = safeSummaryHtml(it.summary);
+            row.appendChild(sum);
+          }
+          var acts = document.createElement("div");
+          acts.className = "gd-actions";
+          acts.appendChild(makeOrigLink(it.url));
+          acts.appendChild(makeGoCreateBtn(it.title || "", it.summary || "", "个贷日报 " + data.date + (it.source ? " · " + it.source : "")));
+          acts.appendChild(makeFavStar("个贷日报", it.title || "", it.url || ""));
+          row.appendChild(acts);
+          list.appendChild(row);
+        });
+        if (!(data.items || []).length) {
+          list.innerHTML = '<div class="empty-note">这一期没有条目，翻上一期看看。</div>';
+        }
+        box.appendChild(list);
+      }
+      function loadGedai(startDate, step) {
+        if (gedaiLoading) return;
+        gedaiLoading = true;
+        var today = shanghaiToday();
+        var cursor = startDate || today;
+        var dir = step || -1;
+        var tries = 0;
+        $("#gd-body").innerHTML = '<div class="empty-note">正在拉取个贷日报…</div>';
+        function attempt() {
+          if (cursor > today) { finish(null, "已经是最新一期了。"); return; }
+          fetchGedaiDay(cursor).then(function (data) {
+            if (data && data.date) { gedaiLoading = false; renderGedai(data); return; }
+            tries += 1;
+            if (tries > 7) { finish(null, "最近 7 天都没有找到个贷日报，可能还没出刊，稍后再来。"); return; }
+            cursor = addDaysStr(cursor, dir);
+            attempt();
+          }).catch(function () {
+            gedaiLoading = false;
+            var box = $("#gd-body");
+            box.innerHTML = "";
+            var note = document.createElement("div");
+            note.className = "empty-note";
+            note.textContent = "个贷日报拉取失败，检查网络后重试。";
+            var retry = document.createElement("button");
+            retry.type = "button"; retry.className = "btn small primary"; retry.textContent = "重试";
+            retry.style.marginLeft = "10px";
+            retry.addEventListener("click", function () { loadGedai(startDate, step); });
+            note.appendChild(retry);
+            box.appendChild(note);
+          });
+        }
+        function finish(_, msg) {
+          gedaiLoading = false;
+          $("#gd-body").innerHTML = "";
+          var note = document.createElement("div");
+          note.className = "empty-note";
+          note.textContent = msg;
+          $("#gd-body").appendChild(note);
+          if (gedaiDate) $("#gd-date").textContent = gedaiDate;
+        }
+        attempt();
+      }
+      $("#gd-prev").addEventListener("click", function () {
+        if (gedaiDate) loadGedai(addDaysStr(gedaiDate, -1), -1);
+      });
+      $("#gd-next").addEventListener("click", function () {
+        if (gedaiDate) loadGedai(addDaysStr(gedaiDate, 1), 1);
+      });
+      $("#gd-latest").addEventListener("click", function () { loadGedai(); });
+
+      var KS_CHIPS = ["经营贷", "房抵贷", "公积金", "征信", "LPR", "消费贷贴息", "助贷监管"];
+      var ksSearching = false;
+      function cleanSnippet(s) {
+        return String(s == null ? "" : s)
+          .replace(/!\[[^\]]*\]\([^)]*\)/g, "")
+          .replace(/\[([^\]]+)\]\([^)]*\)/g, "$1")
+          .replace(/[#>*`]/g, "")
+          .replace(/\*\*/g, "")
+          .replace(/\s+/g, " ")
+          .trim();
+      }
+      function ksDomain(url) {
+        try { return new URL(url).hostname.replace(/^www\./, ""); } catch (_) { return ""; }
+      }
+      function renderKsResults(results, query, widened) {
+        var box = $("#ks-results");
+        box.innerHTML = "";
+        var status = $("#ks-status");
+        if (!results.length) {
+          status.textContent = "「" + query + "」没有搜到结果，换个关键词试试。";
+          return;
+        }
+        status.textContent = "「" + query + "」" + (widened ? "近 7 天无结果，已放宽到不限日期，" : "近 7 天") + "共 " + results.length + " 条";
+        var list = document.createElement("div");
+        list.className = "gd-list";
+        results.forEach(function (r) {
+          var row = document.createElement("div");
+          row.className = "gd-item";
+          var title = document.createElement("div");
+          title.className = "gd-title";
+          var a = document.createElement("a");
+          a.href = r.url || "#"; a.target = "_blank"; a.rel = "noopener noreferrer";
+          a.textContent = r.title || r.url || "";
+          title.appendChild(a);
+          row.appendChild(title);
+          var meta = document.createElement("div");
+          meta.className = "gd-meta";
+          var dateLabel = r.published_at ? (r.published_at.slice(0, 10) + " 发布") : (r.acquired_at ? (r.acquired_at.slice(0, 10) + " 收录") : "");
+          meta.textContent = [ksDomain(r.url), dateLabel].filter(Boolean).join(" · ");
+          row.appendChild(meta);
+          var snippet = cleanSnippet(r.snippet);
+          if (snippet) {
+            var sum = document.createElement("p");
+            sum.className = "gd-summary";
+            sum.textContent = snippet;
+            row.appendChild(sum);
+          }
+          var acts = document.createElement("div");
+          acts.className = "gd-actions";
+          acts.appendChild(makeOrigLink(r.url));
+          acts.appendChild(makeGoCreateBtn(r.title || "", snippet, "信贷搜索「" + query + "」" + (ksDomain(r.url) ? " · " + ksDomain(r.url) : "")));
+          acts.appendChild(makeFavStar("信贷搜索", r.title || "", r.url || ""));
+          row.appendChild(acts);
+          list.appendChild(row);
+        });
+        box.appendChild(list);
+      }
+      function searchCredit(query, widened) {
+        var q = (query || "").trim();
+        if (!q || ksSearching) return;
+        ksSearching = true;
+        var btn = $("#ks-btn");
+        btn.disabled = true;
+        btn.textContent = "搜索中…";
+        $("#ks-status").textContent = "正在搜「" + q + "」" + (widened ? "（不限日期）" : "（近 7 天）") + "…";
+        var body = { query: q, max_results: 10, snippet_max_length: 400, disable_cards: true };
+        if (!widened) body.published_after = "7d";
+        fetch("https://api.keenable.ai/v1/search/public", {
+          method: "POST",
+          headers: { "Content-Type": "application/json", "X-Keenable-Title": "jjhbsai-gongzuotai" },
+          body: JSON.stringify(body)
+        }).then(function (resp) {
+          if (resp.status === 429) throw new Error("rate");
+          if (!resp.ok) throw new Error("HTTP " + resp.status);
+          return resp.json();
+        }).then(function (data) {
+          var results = (data && data.results) || [];
+          ksSearching = false;
+          btn.disabled = false;
+          btn.textContent = "搜索";
+          if (!results.length && !widened) { searchCredit(q, true); return; }
+          renderKsResults(results, q, widened);
+        }).catch(function (err) {
+          ksSearching = false;
+          btn.disabled = false;
+          btn.textContent = "搜索";
+          $("#ks-status").textContent = err && err.message === "rate"
+            ? "搜索太频繁被限流了，等一会儿再试。"
+            : "信贷搜索失败，检查网络后重试。";
+        });
+      }
+      (function initCreditSearch() {
+        var chips = $("#ks-chips");
+        KS_CHIPS.forEach(function (word) {
+          var b = document.createElement("button");
+          b.type = "button";
+          b.className = "chip-btn";
+          b.textContent = word;
+          b.addEventListener("click", function () {
+            $("#ks-input").value = word;
+            searchCredit(word, false);
+          });
+          chips.appendChild(b);
+        });
+        $("#ks-btn").addEventListener("click", function () { searchCredit($("#ks-input").value, false); });
+        $("#ks-input").addEventListener("keydown", function (e) {
+          if (e.key === "Enter") searchCredit(this.value, false);
+        });
+      })();
 
       /* ---------- 底部固定导航 ---------- */
       var BNAV_TARGET = { home: "home", inspire: "hot", create: "write", mine: "mine" };
