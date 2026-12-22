@@ -1,28 +1,5 @@
 [
   {
-    "timestamp": "2026-12-22 11:50",
-    "pinned": [],
-    "fin": [
-      {
-        "name": "新浪财经",
-        "rank": "7×24快讯",
-        "color": "#f26522",
-        "live": true,
-        "fin": true,
-        "updated": "2026-12-22 11:50",
-        "source_updated": null,
-        "stale": false,
-        "items": [
-          {
-            "t": "埃尔多安警告：“欧洲制造”若排除土耳其，必将反制",
-            "c": "监管处罚",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-22/doc-inkeypka1931856.shtml"
-          }
-        ]
-      }
-    ]
-  },
-  {
     "timestamp": "2026-12-22 12:20",
     "pinned": [],
     "fin": [
@@ -65,6 +42,54 @@
             "t": "埃尔多安警告：“欧洲制造”若排除土耳其，必将反制",
             "c": "监管处罚",
             "u": "https://finance.sina.com.cn/7x24/2026-12-22/doc-inkeypka1931856.shtml"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "timestamp": "2026-12-22 12:50",
+    "pinned": [],
+    "fin": [
+      {
+        "name": "新浪财经",
+        "rank": "7×24快讯",
+        "color": "#f26522",
+        "live": true,
+        "fin": true,
+        "updated": "2026-12-22 12:50",
+        "source_updated": null,
+        "stale": false,
+        "items": [
+          {
+            "t": "澳大利亚数据中心运营商NextDC股价下跌 因信息披露违规遭集体诉讼",
+            "c": "监管处罚",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-22/doc-inkeytry0919653.shtml"
+          },
+          {
+            "t": "国际货币基金组织和世界银行关于塞内加尔债务可持续性分析（DSA）的声明：当...",
+            "c": "信贷政策",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-22/doc-inkeypka1957891.shtml"
+          },
+          {
+            "t": "国际货币基金组织/世界银行债务可持续性分析：恢复塞内加尔的债务可持续性需要...",
+            "c": "信贷政策",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-22/doc-inkeypka1950619.shtml"
+          },
+          {
+            "t": "多地严查烟花爆竹非法生产、经营、储存等违法违规行为，多人被行拘",
+            "c": "监管处罚",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-22/doc-inkeypit7287081.shtml"
+          },
+          {
+            "t": "互金协会发布第二期金融产品网络营销违规活动自律通报，10款APP违规使用营销用语",
+            "c": "监管处罚",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-22/doc-inkeypka1948451.shtml"
+          },
+          {
+            "t": "国际货币基金组织：世界银行债务可持续性分析（DSA）发现，塞内加尔的外部债...",
+            "c": "信贷政策",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-22/doc-inkeypit7284215.shtml"
           }
         ]
       }
