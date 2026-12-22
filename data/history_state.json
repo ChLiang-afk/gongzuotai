@@ -1,6 +1,6 @@
 [
   {
-    "timestamp": "2026-12-23 05:20",
+    "timestamp": "2026-12-23 05:51",
     "pinned": [],
     "fin": [
       {
@@ -9,7 +9,7 @@
         "color": "#f26522",
         "live": true,
         "fin": true,
-        "updated": "2026-12-23 05:20",
+        "updated": "2026-12-23 05:50",
         "source_updated": null,
         "stale": false,
         "items": [
@@ -23,7 +23,7 @@
     ]
   },
   {
-    "timestamp": "2026-12-23 05:51",
+    "timestamp": "2026-12-23 06:20",
     "pinned": [],
     "fin": [
       {
@@ -34,7 +34,7 @@
         "fin": true,
         "updated": "2026-12-23 05:50",
         "source_updated": null,
-        "stale": false,
+        "stale": true,
         "items": [
           {
             "t": "塞内加尔财政部表示，世界银行批准了4亿美元的预算支持，以促进经济复苏和创造就业",
