@@ -1,58 +1,5 @@
 [
   {
-    "timestamp": "2026-12-22 18:20",
-    "pinned": [],
-    "fin": [
-      {
-        "name": "新浪财经",
-        "rank": "7×24快讯",
-        "color": "#f26522",
-        "live": true,
-        "fin": true,
-        "updated": "2026-12-22 18:20",
-        "source_updated": null,
-        "stale": false,
-        "items": [
-          {
-            "t": "*ST起步：回复上交所三季报监管问询函 提示多项风险",
-            "c": "监管处罚",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-22/doc-inkezefu0930425.shtml"
-          },
-          {
-            "t": "建设机械：拟申请6亿元流动资金贷款，利率不高于年化3%",
-            "c": "信贷政策",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-22/doc-inkezefu0928458.shtml"
-          },
-          {
-            "t": "亚虹医药：收到Theramex独家授权许可协议1500万美元首付款",
-            "c": "房抵贷",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-22/doc-inkezefu1858016.shtml"
-          },
-          {
-            "t": "沙特阿拉伯批准花旗银行开设分行的许可",
-            "c": "信贷政策",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-22/doc-inkezefu1855208.shtml"
-          },
-          {
-            "t": "兴业银行：董事会审议通过核销单笔损失大于3亿元呆账项目",
-            "c": "信贷政策",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-22/doc-inkezefu0922401.shtml"
-          },
-          {
-            "t": "北京银行：拟49.61亿元购买北京城市副中心办公楼",
-            "c": "信贷政策",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-22/doc-inkezefu1850963.shtml"
-          },
-          {
-            "t": "中国建设银行广东省分行原资深副经理李宝生被开除党籍",
-            "c": "信贷政策",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-22/doc-inkezefu0920135.shtml"
-          }
-        ]
-      }
-    ]
-  },
-  {
     "timestamp": "2026-12-22 18:50",
     "pinned": [],
     "fin": [
@@ -80,6 +27,54 @@
             "t": "德国商业银行首席执行官在致员工的讲话中表示，预计在2月初特别股东大会之后，...",
             "c": "信贷政策",
             "u": "https://finance.sina.com.cn/7x24/2026-12-22/doc-inkezefu0956686.shtml"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "timestamp": "2026-12-22 19:20",
+    "pinned": [],
+    "fin": [
+      {
+        "name": "新浪财经",
+        "rank": "7×24快讯",
+        "color": "#f26522",
+        "live": true,
+        "fin": true,
+        "updated": "2026-12-22 19:20",
+        "source_updated": null,
+        "stale": false,
+        "items": [
+          {
+            "t": "乌克兰总理表示，根据‘乌克兰支持贷款’金融工具，乌克兰已从欧盟额外获得近1...",
+            "c": "信贷政策",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-22/doc-inkezefu1907029.shtml"
+          },
+          {
+            "t": "成都：住房公积金贷款支持政策延长至2027年12月31日",
+            "c": "公积金个税",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-22/doc-inkezefx5030707.shtml"
+          },
+          {
+            "t": "拉加德获欧洲央行批准加入世界经济论坛并出席达沃斯论坛",
+            "c": "信贷政策",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-22/doc-inkezefu1894874.shtml"
+          },
+          {
+            "t": "世界银行：黎巴嫩欧元债券受不确定性影响面临逆转风险",
+            "c": "信贷政策",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-22/doc-inkezefu1893474.shtml"
+          },
+          {
+            "t": "世界银行：黎巴嫩欧元债券收益“脆弱”，与国际货币基金组织达成协议“难以实现”",
+            "c": "信贷政策",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-22/doc-inkezefu1893218.shtml"
+          },
+          {
+            "t": "世界银行预计黎巴嫩2026年实际GDP将萎缩7.2%",
+            "c": "信贷政策",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-22/doc-inkezefu1893154.shtml"
           }
         ]
       }
