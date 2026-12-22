@@ -1,6 +1,6 @@
 [
   {
-    "timestamp": "2026-12-22 21:20",
+    "timestamp": "2026-12-23 05:20",
     "pinned": [],
     "fin": [
       {
@@ -9,21 +9,21 @@
         "color": "#f26522",
         "live": true,
         "fin": true,
-        "updated": "2026-12-22 21:20",
+        "updated": "2026-12-23 05:20",
         "source_updated": null,
         "stale": false,
         "items": [
           {
-            "t": "英国金融行为监管局（FCA）：雷蒙德·菲尔德豪斯承认洗钱140万英镑，该资...",
-            "c": "监管处罚",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-22/doc-inkezkps0925068.shtml"
+            "t": "塞内加尔财政部表示，世界银行批准了4亿美元的预算支持，以促进经济复苏和创造就业",
+            "c": "信贷政策",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-23/doc-inkezzmr1333851.shtml"
           }
         ]
       }
     ]
   },
   {
-    "timestamp": "2026-12-22 21:50",
+    "timestamp": "2026-12-23 05:51",
     "pinned": [],
     "fin": [
       {
@@ -32,29 +32,14 @@
         "color": "#f26522",
         "live": true,
         "fin": true,
-        "updated": "2026-12-22 21:50",
+        "updated": "2026-12-23 05:50",
         "source_updated": null,
         "stale": false,
         "items": [
           {
-            "t": "【国家市场监督管理总局科技委员会第一次全体会议召开 研究部署市场监管科技创...",
-            "c": "监管处罚",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-22/doc-inkezkps0948749.shtml"
-          },
-          {
-            "t": "得州议员提议：禁止人工智能模型结婚",
-            "c": "监管处罚",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-22/doc-inkezkps1879100.shtml"
-          },
-          {
-            "t": "土耳其考虑在基金危机后禁止官员炒股",
-            "c": "监管处罚",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-22/doc-inkezkps1874489.shtml"
-          },
-          {
-            "t": "旭辉控股：收到汇丰银行提交的清盘呈请",
+            "t": "塞内加尔财政部表示，世界银行批准了4亿美元的预算支持，以促进经济复苏和创造就业",
             "c": "信贷政策",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-22/doc-inkezkps1866895.shtml"
+            "u": "https://finance.sina.com.cn/7x24/2026-12-23/doc-inkezzmr1333851.shtml"
           }
         ]
       }
