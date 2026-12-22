@@ -1,38 +1,5 @@
 [
   {
-    "timestamp": "2026-12-22 18:50",
-    "pinned": [],
-    "fin": [
-      {
-        "name": "新浪财经",
-        "rank": "7×24快讯",
-        "color": "#f26522",
-        "live": true,
-        "fin": true,
-        "updated": "2026-12-22 18:50",
-        "source_updated": null,
-        "stale": false,
-        "items": [
-          {
-            "t": "*ST西旅：重整计划资本公积金转增股本实施，每10股转增14.6股",
-            "c": "公积金个税",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-22/doc-inkezefu1889660.shtml"
-          },
-          {
-            "t": "*ST西旅：资本公积金转增股本实施后首个交易日开盘参考价调整事项提示",
-            "c": "公积金个税",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-22/doc-inkezefx5024627.shtml"
-          },
-          {
-            "t": "德国商业银行首席执行官在致员工的讲话中表示，预计在2月初特别股东大会之后，...",
-            "c": "信贷政策",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-22/doc-inkezefu0956686.shtml"
-          }
-        ]
-      }
-    ]
-  },
-  {
     "timestamp": "2026-12-22 19:20",
     "pinned": [],
     "fin": [
@@ -75,6 +42,49 @@
             "t": "世界银行预计黎巴嫩2026年实际GDP将萎缩7.2%",
             "c": "信贷政策",
             "u": "https://finance.sina.com.cn/7x24/2026-12-22/doc-inkezefu1893154.shtml"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "timestamp": "2026-12-22 19:50",
+    "pinned": [],
+    "fin": [
+      {
+        "name": "新浪财经",
+        "rank": "7×24快讯",
+        "color": "#f26522",
+        "live": true,
+        "fin": true,
+        "updated": "2026-12-22 19:50",
+        "source_updated": null,
+        "stale": false,
+        "items": [
+          {
+            "t": "汇丰旗下最后3家村镇银行启动业务转让，外资银行近20年县域金融探索接近尾声",
+            "c": "信贷政策",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-22/doc-inkezkps0864692.shtml"
+          },
+          {
+            "t": "瑞穗银行将AMD目标价从610美元上调至620美元",
+            "c": "信贷政策",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-22/doc-inkezkps0862431.shtml"
+          },
+          {
+            "t": "瑞穗银行将超微电脑目标价从 36 美元下调至 28 美元",
+            "c": "信贷政策",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-22/doc-inkezkps0861786.shtml"
+          },
+          {
+            "t": "美元定存年利率超4%",
+            "c": "信贷政策",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-22/doc-inkezkps1789238.shtml"
+          },
+          {
+            "t": "通威股份：取得不超过人民币18亿元股票回购专项贷款承诺",
+            "c": "信贷政策",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-22/doc-inkezefu1917021.shtml"
           }
         ]
       }
