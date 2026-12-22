@@ -1,58 +1,5 @@
 [
   {
-    "timestamp": "2026-12-22 15:20",
-    "pinned": [],
-    "fin": [
-      {
-        "name": "新浪财经",
-        "rank": "7×24快讯",
-        "color": "#f26522",
-        "live": true,
-        "fin": true,
-        "updated": "2026-12-22 15:20",
-        "source_updated": null,
-        "stale": false,
-        "items": [
-          {
-            "t": "十大投行预计美联储明年1月将加息 韩国央行预计美联储将加息两次",
-            "c": "信贷政策",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-22/doc-inkeyxxw0897292.shtml"
-          },
-          {
-            "t": "印度银行业因缴税资金流出 遭遇2010年以来最严重现金紧张",
-            "c": "信贷政策",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-22/doc-inkeyxxp7148583.shtml"
-          },
-          {
-            "t": "前11个月中国进出口银行发放外贸领域贷款1.2万亿元",
-            "c": "信贷政策",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-22/doc-inkeyxxu2535956.shtml"
-          },
-          {
-            "t": "微软CEO警告：AI降低网络攻击门槛",
-            "c": "监管处罚",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-22/doc-inkeyxxp7141750.shtml"
-          },
-          {
-            "t": "【美国国会通过法案 禁止Kalshi、Polymarket等平台开展战争、...",
-            "c": "监管处罚",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-22/doc-inkeyxxw0885764.shtml"
-          },
-          {
-            "t": "马来西亚央行：截至12月15日，马来西亚国际储备为1320亿美元，而11月...",
-            "c": "信贷政策",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-22/doc-inkeyxxw1815203.shtml"
-          },
-          {
-            "t": "市场监管总局发布招标投标领域系统整治典型案例（第三批）",
-            "c": "监管处罚",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-22/doc-inkeyxxu2530004.shtml"
-          }
-        ]
-      }
-    ]
-  },
-  {
     "timestamp": "2026-12-22 15:50",
     "pinned": [],
     "fin": [
@@ -80,6 +27,44 @@
             "t": "港股内银股尾盘走高 工商银行涨2.27%",
             "c": "信贷政策",
             "u": "https://finance.sina.com.cn/7x24/2026-12-22/doc-inkeyxxw0924702.shtml"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "timestamp": "2026-12-22 16:20",
+    "pinned": [],
+    "fin": [
+      {
+        "name": "新浪财经",
+        "rank": "7×24快讯",
+        "color": "#f26522",
+        "live": true,
+        "fin": true,
+        "updated": "2026-12-22 16:20",
+        "source_updated": null,
+        "stale": false,
+        "items": [
+          {
+            "t": "今飞凯达：定增申请获中国证监会同意注册批复",
+            "c": "监管处罚",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-22/doc-inkeyxxp7203145.shtml"
+          },
+          {
+            "t": "巨轮智能：收到广东证监局警示函 涉关联方资金占用违规",
+            "c": "监管处罚",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-22/doc-inkeyxxw0962318.shtml"
+          },
+          {
+            "t": "市场监管总局加快推进3种食品相关产品生产许可证实施细则的修订",
+            "c": "监管处罚",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-22/doc-inkeyxxw1881480.shtml"
+          },
+          {
+            "t": "中国人民银行发行2027年贺岁金银纪念币",
+            "c": "信贷政策",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-22/doc-inkeyxxp7192110.shtml"
           }
         ]
       }
