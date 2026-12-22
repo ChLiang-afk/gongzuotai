@@ -740,6 +740,9 @@
       .ks-status { color: var(--muted); font-size: 13px; margin-top: 12px; line-height: 1.7; }
       .ks-status:empty { display: none; }
       .ks-results { margin-top: 6px; }
+      .ks-summary { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+      .ks-summary.open { display: block; -webkit-line-clamp: unset; }
+      .ks-toggle { background: none; border: none; padding: 4px 0 0; color: var(--accent); font-size: 13px; font-weight: 700; cursor: pointer; }
       .gd-toolbar { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; margin-bottom: 16px; }
       .gd-toolbar .gd-date { font-family: "Noto Serif SC", serif; font-weight: 900; font-size: 17px; margin-right: auto; }
       .gd-focus { background: var(--accent-ghost); border: 1px solid var(--line-soft); border-radius: 20px; padding: 18px 20px; margin-bottom: 16px; }
@@ -3981,9 +3984,20 @@ $("#tt-kw").addEventListener("keydown", function (e) { if (e.key === "Enter") ge
           var snippet = cleanSnippet(r.snippet);
           if (snippet) {
             var sum = document.createElement("p");
-            sum.className = "gd-summary";
+            sum.className = "gd-summary ks-summary";
             sum.textContent = snippet;
             row.appendChild(sum);
+            if (snippet.length > 80) {
+              var tog = document.createElement("button");
+              tog.type = "button";
+              tog.className = "ks-toggle";
+              tog.textContent = "展开全文 ▾";
+              tog.addEventListener("click", function () {
+                var open = sum.classList.toggle("open");
+                tog.textContent = open ? "收起 ▴" : "展开全文 ▾";
+              });
+              row.appendChild(tog);
+            }
           }
           var acts = document.createElement("div");
           acts.className = "gd-actions";
