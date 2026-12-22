@@ -1,38 +1,5 @@
 [
   {
-    "timestamp": "2026-12-22 15:50",
-    "pinned": [],
-    "fin": [
-      {
-        "name": "新浪财经",
-        "rank": "7×24快讯",
-        "color": "#f26522",
-        "live": true,
-        "fin": true,
-        "updated": "2026-12-22 15:50",
-        "source_updated": null,
-        "stale": false,
-        "items": [
-          {
-            "t": "川大智胜：披露四川证监局监管措施整改报告",
-            "c": "监管处罚",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-22/doc-inkeyxxw0937199.shtml"
-          },
-          {
-            "t": "永悦科技：实控人陈翔因涉嫌违规披露等罪被公诉",
-            "c": "监管处罚",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-22/doc-inkeyxxw1862025.shtml"
-          },
-          {
-            "t": "港股内银股尾盘走高 工商银行涨2.27%",
-            "c": "信贷政策",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-22/doc-inkeyxxw0924702.shtml"
-          }
-        ]
-      }
-    ]
-  },
-  {
     "timestamp": "2026-12-22 16:20",
     "pinned": [],
     "fin": [
@@ -65,6 +32,54 @@
             "t": "中国人民银行发行2027年贺岁金银纪念币",
             "c": "信贷政策",
             "u": "https://finance.sina.com.cn/7x24/2026-12-22/doc-inkeyxxp7192110.shtml"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "timestamp": "2026-12-22 16:50",
+    "pinned": [],
+    "fin": [
+      {
+        "name": "新浪财经",
+        "rank": "7×24快讯",
+        "color": "#f26522",
+        "live": true,
+        "fin": true,
+        "updated": "2026-12-22 16:50",
+        "source_updated": null,
+        "stale": false,
+        "items": [
+          {
+            "t": "瑞典央行副行长塞姆称货币政策需逐步收紧",
+            "c": "信贷政策",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-22/doc-inkeyxxw1918673.shtml"
+          },
+          {
+            "t": "邵阳液压：发行股份购买资产并募资获证监会注册批复",
+            "c": "监管处罚",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-22/doc-inkeyxxw1917840.shtml"
+          },
+          {
+            "t": "歌力思：收到深圳证监局监管谈话措施决定",
+            "c": "监管处罚",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-22/doc-inkeyxxw1917760.shtml"
+          },
+          {
+            "t": "上金所：2027年1月1日起下调白银延期合约延期补偿费率",
+            "c": "经营贷实操",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-22/doc-inkeyxxp7220751.shtml"
+          },
+          {
+            "t": "Tradeweb数据显示，塞内加尔获得IMF执行董事会批准的22亿美元贷款...",
+            "c": "信贷政策",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-22/doc-inkeyxxw0981945.shtml"
+          },
+          {
+            "t": "瑞典央行副行长邦德：我们可以进一步保持耐心，等待更多信息",
+            "c": "信贷政策",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-22/doc-inkeyxxu2611498.shtml"
           }
         ]
       }
