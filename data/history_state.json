@@ -1,28 +1,5 @@
 [
   {
-    "timestamp": "2026-12-23 06:50",
-    "pinned": [],
-    "fin": [
-      {
-        "name": "新浪财经",
-        "rank": "7×24快讯",
-        "color": "#f26522",
-        "live": true,
-        "fin": true,
-        "updated": "2026-12-23 05:50",
-        "source_updated": null,
-        "stale": true,
-        "items": [
-          {
-            "t": "塞内加尔财政部表示，世界银行批准了4亿美元的预算支持，以促进经济复苏和创造就业",
-            "c": "信贷政策",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-23/doc-inkezzmr1333851.shtml"
-          }
-        ]
-      }
-    ]
-  },
-  {
     "timestamp": "2026-12-23 07:20",
     "pinned": [],
     "fin": [
@@ -35,6 +12,34 @@
         "updated": "2026-12-23 07:20",
         "source_updated": null,
         "stale": false,
+        "items": [
+          {
+            "t": "香港证监会敦促券商圣诞期间严防黑客攻击",
+            "c": "监管处罚",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-23/doc-inkfamze1549360.shtml"
+          },
+          {
+            "t": "年末扎堆“上新” 个人养老金基金增至355只",
+            "c": "公积金个税",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-23/doc-inkfamze1547892.shtml"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "timestamp": "2026-12-23 07:50",
+    "pinned": [],
+    "fin": [
+      {
+        "name": "新浪财经",
+        "rank": "7×24快讯",
+        "color": "#f26522",
+        "live": true,
+        "fin": true,
+        "updated": "2026-12-23 07:20",
+        "source_updated": null,
+        "stale": true,
         "items": [
           {
             "t": "香港证监会敦促券商圣诞期间严防黑客攻击",
