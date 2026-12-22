@@ -216,7 +216,7 @@
       use.type = "button";
       use.addEventListener("click", function () {
         if (typeof bringWriterDraft === "function") {
-          bringWriterDraft(item.title, "（一）话题背景\n先交代涉及的人群和已核实的事实。\n\n（二）关键影响\n分条说明对读者的影响。\n\n（三）实操建议\n列出可以核对的下一步。", "选题已带入写作台");
+          bringWriterDraft(item.title, item.url || "", "选题已带入运营中心", "低粉爆文");
         }
       });
       actions.appendChild(use);
