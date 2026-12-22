@@ -1,43 +1,5 @@
 [
   {
-    "timestamp": "2026-12-22 16:20",
-    "pinned": [],
-    "fin": [
-      {
-        "name": "新浪财经",
-        "rank": "7×24快讯",
-        "color": "#f26522",
-        "live": true,
-        "fin": true,
-        "updated": "2026-12-22 16:20",
-        "source_updated": null,
-        "stale": false,
-        "items": [
-          {
-            "t": "今飞凯达：定增申请获中国证监会同意注册批复",
-            "c": "监管处罚",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-22/doc-inkeyxxp7203145.shtml"
-          },
-          {
-            "t": "巨轮智能：收到广东证监局警示函 涉关联方资金占用违规",
-            "c": "监管处罚",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-22/doc-inkeyxxw0962318.shtml"
-          },
-          {
-            "t": "市场监管总局加快推进3种食品相关产品生产许可证实施细则的修订",
-            "c": "监管处罚",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-22/doc-inkeyxxw1881480.shtml"
-          },
-          {
-            "t": "中国人民银行发行2027年贺岁金银纪念币",
-            "c": "信贷政策",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-22/doc-inkeyxxp7192110.shtml"
-          }
-        ]
-      }
-    ]
-  },
-  {
     "timestamp": "2026-12-22 16:50",
     "pinned": [],
     "fin": [
@@ -80,6 +42,39 @@
             "t": "瑞典央行副行长邦德：我们可以进一步保持耐心，等待更多信息",
             "c": "信贷政策",
             "u": "https://finance.sina.com.cn/7x24/2026-12-22/doc-inkeyxxu2611498.shtml"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "timestamp": "2026-12-22 17:20",
+    "pinned": [],
+    "fin": [
+      {
+        "name": "新浪财经",
+        "rank": "7×24快讯",
+        "color": "#f26522",
+        "live": true,
+        "fin": true,
+        "updated": "2026-12-22 17:20",
+        "source_updated": null,
+        "stale": false,
+        "items": [
+          {
+            "t": "双塔食品：董事长杨君敏办理1200万股质押延期购回",
+            "c": "经营贷实操",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-22/doc-inkezefu0882599.shtml"
+          },
+          {
+            "t": "【中国证券业协会：要持续完善政策制度，扩大企业年金覆盖面，提高个人养老金制...",
+            "c": "公积金个税",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-22/doc-inkeyxxw1942492.shtml"
+          },
+          {
+            "t": "中国证券业协会召开公募基金养老金业务专业委员会换届会议",
+            "c": "公积金个税",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-22/doc-inkeyxxp7246875.shtml"
           }
         ]
       }
