@@ -1,38 +1,5 @@
 [
   {
-    "timestamp": "2026-12-22 08:20",
-    "pinned": [],
-    "fin": [
-      {
-        "name": "新浪财经",
-        "rank": "7×24快讯",
-        "color": "#f26522",
-        "live": true,
-        "fin": true,
-        "updated": "2026-12-22 08:20",
-        "source_updated": null,
-        "stale": false,
-        "items": [
-          {
-            "t": "航行警告！北部湾军事训练",
-            "c": "监管处罚",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-22/doc-inkeyhzy8278571.shtml"
-          },
-          {
-            "t": "受银行股上涨提振，澳大利亚股市有望实现四连涨",
-            "c": "信贷政策",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-22/doc-inkeyauh1006566.shtml"
-          },
-          {
-            "t": "中金：看好头部银行基本面稳定、资金持续流入",
-            "c": "信贷政策",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-22/doc-inkeyatx7318688.shtml"
-          }
-        ]
-      }
-    ]
-  },
-  {
     "timestamp": "2026-12-22 08:50",
     "pinned": [],
     "fin": [
@@ -80,6 +47,34 @@
             "t": "航行警告！北部湾军事训练",
             "c": "监管处罚",
             "u": "https://finance.sina.com.cn/7x24/2026-12-22/doc-inkeyhzy8278571.shtml"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "timestamp": "2026-12-22 09:21",
+    "pinned": [],
+    "fin": [
+      {
+        "name": "新浪财经",
+        "rank": "7×24快讯",
+        "color": "#f26522",
+        "live": true,
+        "fin": true,
+        "updated": "2026-12-22 09:21",
+        "source_updated": null,
+        "stale": false,
+        "items": [
+          {
+            "t": "【谷歌一位知名人工智能研究员于上周离职 并发出警告称：人工智能模型的能力正...",
+            "c": "监管处罚",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-22/doc-inkeyiaa2660807.shtml"
+          },
+          {
+            "t": "澳大利亚国家网络安全协调员米歇尔·麦吉尼斯：澳大利亚的银行“极其安全”",
+            "c": "信贷政策",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-22/doc-inkeyiaa2623870.shtml"
           }
         ]
       }
