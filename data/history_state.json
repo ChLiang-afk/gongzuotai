@@ -1,28 +1,5 @@
 [
   {
-    "timestamp": "2026-12-22 21:20",
-    "pinned": [],
-    "fin": [
-      {
-        "name": "新浪财经",
-        "rank": "7×24快讯",
-        "color": "#f26522",
-        "live": true,
-        "fin": true,
-        "updated": "2026-12-22 21:20",
-        "source_updated": null,
-        "stale": false,
-        "items": [
-          {
-            "t": "英国金融行为监管局（FCA）：雷蒙德·菲尔德豪斯承认洗钱140万英镑，该资...",
-            "c": "监管处罚",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-22/doc-inkezkps0925068.shtml"
-          }
-        ]
-      }
-    ]
-  },
-  {
     "timestamp": "2026-12-22 21:50",
     "pinned": [],
     "fin": [
@@ -55,6 +32,59 @@
             "t": "旭辉控股：收到汇丰银行提交的清盘呈请",
             "c": "信贷政策",
             "u": "https://finance.sina.com.cn/7x24/2026-12-22/doc-inkezkps1866895.shtml"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "timestamp": "2026-12-23 01:18",
+    "pinned": [],
+    "fin": [
+      {
+        "name": "新浪财经",
+        "rank": "7×24快讯",
+        "color": "#f26522",
+        "live": true,
+        "fin": true,
+        "updated": "2026-12-23 01:18",
+        "source_updated": null,
+        "stale": false,
+        "items": [
+          {
+            "t": "标普：英伟达识别和管理监管及国家安全风险的能力是否与其重要地位相称，仍存疑问",
+            "c": "监管处罚",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-23/doc-inkezvct1393637.shtml"
+          },
+          {
+            "t": "标普：英伟达的业务和财务基本面强劲，但潜在的出口管制违规及正在进行的调查构...",
+            "c": "监管处罚",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-23/doc-inkezvcn0818361.shtml"
+          },
+          {
+            "t": "美银首席执行官：尽管存在可负担性问题，信贷质量仍保持稳健",
+            "c": "信贷政策",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-23/doc-inkezvct1380274.shtml"
+          },
+          {
+            "t": "美国财政部拍卖六周期国债，得标利率4.22%，投标倍数2.76",
+            "c": "信贷政策",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-23/doc-inkezvct1377363.shtml"
+          },
+          {
+            "t": "国际刑事法院官员称，该法院的银行结算方案必须维护其司法独立性",
+            "c": "信贷政策",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-22/doc-inkezqvq1827945.shtml"
+          },
+          {
+            "t": "消息人士称，各国央行与政府正就国际刑事法院的银行结算方案持续磋商",
+            "c": "信贷政策",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-22/doc-inkezqvq0896752.shtml"
+          },
+          {
+            "t": "美国基金将向乌克兰国有房地产项目投资1亿美元",
+            "c": "房抵贷",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-22/doc-inkezqvq0892338.shtml"
           }
         ]
       }
