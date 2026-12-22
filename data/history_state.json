@@ -1,33 +1,5 @@
 [
   {
-    "timestamp": "2026-12-22 17:42",
-    "pinned": [],
-    "fin": [
-      {
-        "name": "新浪财经",
-        "rank": "7×24快讯",
-        "color": "#f26522",
-        "live": true,
-        "fin": true,
-        "updated": "2026-12-22 17:42",
-        "source_updated": null,
-        "stale": false,
-        "items": [
-          {
-            "t": "宁波港：向专业投资者公开发行公司债券获证监会注册批复",
-            "c": "监管处罚",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-22/doc-inkezefu1835377.shtml"
-          },
-          {
-            "t": "北京市场监管局：已指导京东、抖音、快手3家平台率先推进产品赋码核验试点工作",
-            "c": "监管处罚",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-22/doc-inkezefu0894738.shtml"
-          }
-        ]
-      }
-    ]
-  },
-  {
     "timestamp": "2026-12-22 17:50",
     "pinned": [],
     "fin": [
@@ -55,6 +27,59 @@
             "t": "北京市场监管局：已指导京东、抖音、快手3家平台率先推进产品赋码核验试点工作",
             "c": "监管处罚",
             "u": "https://finance.sina.com.cn/7x24/2026-12-22/doc-inkezefu0894738.shtml"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "timestamp": "2026-12-22 18:20",
+    "pinned": [],
+    "fin": [
+      {
+        "name": "新浪财经",
+        "rank": "7×24快讯",
+        "color": "#f26522",
+        "live": true,
+        "fin": true,
+        "updated": "2026-12-22 18:20",
+        "source_updated": null,
+        "stale": false,
+        "items": [
+          {
+            "t": "*ST起步：回复上交所三季报监管问询函 提示多项风险",
+            "c": "监管处罚",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-22/doc-inkezefu0930425.shtml"
+          },
+          {
+            "t": "建设机械：拟申请6亿元流动资金贷款，利率不高于年化3%",
+            "c": "信贷政策",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-22/doc-inkezefu0928458.shtml"
+          },
+          {
+            "t": "亚虹医药：收到Theramex独家授权许可协议1500万美元首付款",
+            "c": "房抵贷",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-22/doc-inkezefu1858016.shtml"
+          },
+          {
+            "t": "沙特阿拉伯批准花旗银行开设分行的许可",
+            "c": "信贷政策",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-22/doc-inkezefu1855208.shtml"
+          },
+          {
+            "t": "兴业银行：董事会审议通过核销单笔损失大于3亿元呆账项目",
+            "c": "信贷政策",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-22/doc-inkezefu0922401.shtml"
+          },
+          {
+            "t": "北京银行：拟49.61亿元购买北京城市副中心办公楼",
+            "c": "信贷政策",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-22/doc-inkezefu1850963.shtml"
+          },
+          {
+            "t": "中国建设银行广东省分行原资深副经理李宝生被开除党籍",
+            "c": "信贷政策",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-22/doc-inkezefu0920135.shtml"
           }
         ]
       }
