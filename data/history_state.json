@@ -1,38 +1,5 @@
 [
   {
-    "timestamp": "2026-12-22 17:50",
-    "pinned": [],
-    "fin": [
-      {
-        "name": "新浪财经",
-        "rank": "7×24快讯",
-        "color": "#f26522",
-        "live": true,
-        "fin": true,
-        "updated": "2026-12-22 17:50",
-        "source_updated": null,
-        "stale": false,
-        "items": [
-          {
-            "t": "宁波港：向专业投资者公开发行不超过30亿元公司债券获证监会注册批复",
-            "c": "监管处罚",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-22/doc-inkezefm7139237.shtml"
-          },
-          {
-            "t": "宁波港：向专业投资者公开发行公司债券获证监会注册批复",
-            "c": "监管处罚",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-22/doc-inkezefu1835377.shtml"
-          },
-          {
-            "t": "北京市场监管局：已指导京东、抖音、快手3家平台率先推进产品赋码核验试点工作",
-            "c": "监管处罚",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-22/doc-inkezefu0894738.shtml"
-          }
-        ]
-      }
-    ]
-  },
-  {
     "timestamp": "2026-12-22 18:20",
     "pinned": [],
     "fin": [
@@ -80,6 +47,39 @@
             "t": "中国建设银行广东省分行原资深副经理李宝生被开除党籍",
             "c": "信贷政策",
             "u": "https://finance.sina.com.cn/7x24/2026-12-22/doc-inkezefu0920135.shtml"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "timestamp": "2026-12-22 18:50",
+    "pinned": [],
+    "fin": [
+      {
+        "name": "新浪财经",
+        "rank": "7×24快讯",
+        "color": "#f26522",
+        "live": true,
+        "fin": true,
+        "updated": "2026-12-22 18:50",
+        "source_updated": null,
+        "stale": false,
+        "items": [
+          {
+            "t": "*ST西旅：重整计划资本公积金转增股本实施，每10股转增14.6股",
+            "c": "公积金个税",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-22/doc-inkezefu1889660.shtml"
+          },
+          {
+            "t": "*ST西旅：资本公积金转增股本实施后首个交易日开盘参考价调整事项提示",
+            "c": "公积金个税",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-22/doc-inkezefx5024627.shtml"
+          },
+          {
+            "t": "德国商业银行首席执行官在致员工的讲话中表示，预计在2月初特别股东大会之后，...",
+            "c": "信贷政策",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-22/doc-inkezefu0956686.shtml"
           }
         ]
       }
