@@ -1,43 +1,5 @@
 [
   {
-    "timestamp": "2026-12-23 17:21",
-    "pinned": [],
-    "fin": [
-      {
-        "name": "新浪财经",
-        "rank": "7×24快讯",
-        "color": "#f26522",
-        "live": true,
-        "fin": true,
-        "updated": "2026-12-23 17:20",
-        "source_updated": null,
-        "stale": false,
-        "items": [
-          {
-            "t": "港交所文件：汇丰银行于12月22日在其他交易所回购了75万股，总金额为90...",
-            "c": "信贷政策",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-23/doc-inkfcieu1579677.shtml"
-          },
-          {
-            "t": "彩虹集团：募投项目达到预定可使用状态日期延期至2027年11月30日",
-            "c": "经营贷实操",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-23/doc-inkfciem6734422.shtml"
-          },
-          {
-            "t": "土耳其主要银行指数上涨3%",
-            "c": "信贷政策",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-23/doc-inkfcifa7753789.shtml"
-          },
-          {
-            "t": "艾布鲁：股票交易异常波动，公司因涉嫌信息披露违法违规被中国证监会立案",
-            "c": "监管处罚",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-23/doc-inkfcieu1572796.shtml"
-          }
-        ]
-      }
-    ]
-  },
-  {
     "timestamp": "2026-12-23 17:51",
     "pinned": [],
     "fin": [
@@ -85,6 +47,54 @@
             "t": "中国证监会广东监管局发布关于对巨轮智能装备股份有限公司、吴潮忠、郑栩栩、喻...",
             "c": "监管处罚",
             "u": "https://finance.sina.com.cn/7x24/2026-12-23/doc-inkfcifa7772368.shtml"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "timestamp": "2026-12-23 18:20",
+    "pinned": [],
+    "fin": [
+      {
+        "name": "新浪财经",
+        "rank": "7×24快讯",
+        "color": "#f26522",
+        "live": true,
+        "fin": true,
+        "updated": "2026-12-23 18:20",
+        "source_updated": null,
+        "stale": false,
+        "items": [
+          {
+            "t": "哈铁科技：两项募投项目延期至2027年12月",
+            "c": "经营贷实操",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-23/doc-inkfcpny7678246.shtml"
+          },
+          {
+            "t": "央行：11月银行间市场人民币衍生品市场成交额9.2万亿元 同比增加94.6%",
+            "c": "信贷政策",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-23/doc-inkfcifa7806643.shtml"
+          },
+          {
+            "t": "伊朗央行行长在莫斯科讨论银行业关系",
+            "c": "信贷政策",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-23/doc-inkfcifa7800598.shtml"
+          },
+          {
+            "t": "财政部重庆监管局：三向发力 久久为功 扎实推动中央驻渝预算单位常态化过紧日子",
+            "c": "监管处罚",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-23/doc-inkfcieu1620755.shtml"
+          },
+          {
+            "t": "中国银行西藏区分行原副行长谢尔京被“双开”",
+            "c": "信贷政策",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-23/doc-inkfciem6770731.shtml"
+          },
+          {
+            "t": "【中国人民银行：11月银行间市场隔夜质押式回购（R001）月加权平均利率为...",
+            "c": "信贷政策",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-23/doc-inkfcieu1616710.shtml"
           }
         ]
       }
