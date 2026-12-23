@@ -1,6 +1,6 @@
 [
   {
-    "timestamp": "2026-12-24 05:50",
+    "timestamp": "2026-12-24 06:20",
     "pinned": [],
     "fin": [
       {
@@ -9,10 +9,15 @@
         "color": "#f26522",
         "live": true,
         "fin": true,
-        "updated": "2026-12-24 05:50",
+        "updated": "2026-12-24 06:20",
         "source_updated": null,
         "stale": false,
         "items": [
+          {
+            "t": "估值回归拥挤度降温 小微盘ETF份额逆市抬升",
+            "c": "经营贷实操",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-24/doc-inkfeqyn7426746.shtml"
+          },
           {
             "t": "特朗普：我们正在扩大对农民的信贷，将农业贷款上限提高至100%，并在美国农...",
             "c": "信贷政策",
@@ -33,7 +38,7 @@
     ]
   },
   {
-    "timestamp": "2026-12-24 06:20",
+    "timestamp": "2026-12-24 06:50",
     "pinned": [],
     "fin": [
       {
@@ -42,10 +47,15 @@
         "color": "#f26522",
         "live": true,
         "fin": true,
-        "updated": "2026-12-24 06:20",
+        "updated": "2026-12-24 06:50",
         "source_updated": null,
         "stale": false,
         "items": [
+          {
+            "t": "韩国央行工会宣布与政府“全面开战” 上千员工集会抗议搬迁",
+            "c": "信贷政策",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-24/doc-inkfeqye1280388.shtml"
+          },
           {
             "t": "估值回归拥挤度降温 小微盘ETF份额逆市抬升",
             "c": "经营贷实操",
