@@ -1,38 +1,5 @@
 [
   {
-    "timestamp": "2026-12-23 11:20",
-    "pinned": [],
-    "fin": [
-      {
-        "name": "新浪财经",
-        "rank": "7×24快讯",
-        "color": "#f26522",
-        "live": true,
-        "fin": true,
-        "updated": "2026-12-23 11:20",
-        "source_updated": null,
-        "stale": false,
-        "items": [
-          {
-            "t": "印尼央行：印尼 11 月份货币供应量 (M2) 同比增长 8.5%，10 ...",
-            "c": "信贷政策",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-23/doc-inkfasia1640190.shtml"
-          },
-          {
-            "t": "世界银行称，已向塞内加尔提供4亿美元预算支持",
-            "c": "信贷政策",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-23/doc-inkfasik7812107.shtml"
-          },
-          {
-            "t": "越南央行：正密切关注物价走势，并对通胀风险保持警惕",
-            "c": "信贷政策",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-23/doc-inkfasii1200624.shtml"
-          }
-        ]
-      }
-    ]
-  },
-  {
     "timestamp": "2026-12-23 11:50",
     "pinned": [],
     "fin": [
@@ -46,6 +13,64 @@
         "source_updated": null,
         "stale": false,
         "items": [
+          {
+            "t": "美国加州拟对Waymo处以250万美元罚款，原因涉及其搭载未成年人",
+            "c": "监管处罚",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-23/doc-inkfawrh7723120.shtml"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "timestamp": "2026-12-23 12:21",
+    "pinned": [],
+    "fin": [
+      {
+        "name": "新浪财经",
+        "rank": "7×24快讯",
+        "color": "#f26522",
+        "live": true,
+        "fin": true,
+        "updated": "2026-12-23 12:21",
+        "source_updated": null,
+        "stale": false,
+        "items": [
+          {
+            "t": "世茂集团：清盘呈请聆讯延期至2027年1月25日",
+            "c": "经营贷实操",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-23/doc-inkfawqy1575573.shtml"
+          },
+          {
+            "t": "交易热潮持续之际，瑞穗拟组建日本并购贷款基金",
+            "c": "信贷政策",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-23/doc-inkfawrh7753948.shtml"
+          },
+          {
+            "t": "世茂集团：香港高等法院将呈请聆讯延期至2027年1月25日",
+            "c": "经营贷实操",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-23/doc-inkfawrh7753634.shtml"
+          },
+          {
+            "t": "世茂集团：清盘呈请聆讯延期",
+            "c": "经营贷实操",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-23/doc-inkfawqy1574644.shtml"
+          },
+          {
+            "t": "市场消息：香港证监会与亚太地区监管机构合作探索共享网络安全情报",
+            "c": "监管处罚",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-23/doc-inkfawqr6758671.shtml"
+          },
+          {
+            "t": "香港证监会正与亚太地区五个司法管辖区的证券监管机构合作，探讨共享有关新兴网...",
+            "c": "监管处罚",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-23/doc-inkfawqy1564735.shtml"
+          },
+          {
+            "t": "韩国计划将央行等174家机构迁离首尔",
+            "c": "信贷政策",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-23/doc-inkfawqy1559478.shtml"
+          },
           {
             "t": "美国加州拟对Waymo处以250万美元罚款，原因涉及其搭载未成年人",
             "c": "监管处罚",
