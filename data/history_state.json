@@ -1,58 +1,5 @@
 [
   {
-    "timestamp": "2026-12-23 17:51",
-    "pinned": [],
-    "fin": [
-      {
-        "name": "新浪财经",
-        "rank": "7×24快讯",
-        "color": "#f26522",
-        "live": true,
-        "fin": true,
-        "updated": "2026-12-23 17:50",
-        "source_updated": null,
-        "stale": false,
-        "items": [
-          {
-            "t": "新莱福：发行股份及支付现金购买资产并募集配套资金获中国证监会同意注册批复",
-            "c": "监管处罚",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-23/doc-inkfcieu1602383.shtml"
-          },
-          {
-            "t": "塞尔维亚前央行行长被推举为总理候选人",
-            "c": "信贷政策",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-23/doc-inkfcifa7779531.shtml"
-          },
-          {
-            "t": "策略师对日元2027年反弹前景尚无共识 美国利率走向等因素是潜在阻力",
-            "c": "信贷政策",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-23/doc-inkfcifh0863002.shtml"
-          },
-          {
-            "t": "中国证监会广东监管局发布关于对刘某艺采取出具警示函措施的决定〔2026〕230号",
-            "c": "监管处罚",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-23/doc-inkfcifa7777129.shtml"
-          },
-          {
-            "t": "中国证监会广东监管局发布关于对中京电子、杨林等采取出具警示函措施的决定[2...",
-            "c": "监管处罚",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-23/doc-inkfcifa7773859.shtml"
-          },
-          {
-            "t": "中国证监会广东监管局发布关于对通宇通讯、吴中林、时桂清、黄华采取出具警示函...",
-            "c": "监管处罚",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-23/doc-inkfcifa7772638.shtml"
-          },
-          {
-            "t": "中国证监会广东监管局发布关于对巨轮智能装备股份有限公司、吴潮忠、郑栩栩、喻...",
-            "c": "监管处罚",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-23/doc-inkfcifa7772368.shtml"
-          }
-        ]
-      }
-    ]
-  },
-  {
     "timestamp": "2026-12-23 18:20",
     "pinned": [],
     "fin": [
@@ -95,6 +42,44 @@
             "t": "【中国人民银行：11月银行间市场隔夜质押式回购（R001）月加权平均利率为...",
             "c": "信贷政策",
             "u": "https://finance.sina.com.cn/7x24/2026-12-23/doc-inkfcieu1616710.shtml"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "timestamp": "2026-12-23 18:50",
+    "pinned": [],
+    "fin": [
+      {
+        "name": "新浪财经",
+        "rank": "7×24快讯",
+        "color": "#f26522",
+        "live": true,
+        "fin": true,
+        "updated": "2026-12-23 18:50",
+        "source_updated": null,
+        "stale": false,
+        "items": [
+          {
+            "t": "建研设计：拟向银行申请不超4.6亿元综合授信额度",
+            "c": "信贷政策",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-23/doc-inkfcpns1524849.shtml"
+          },
+          {
+            "t": "NEXFIBRE公司就英国竞争监管机构阻止其收购竞争对手NETOMNIA的...",
+            "c": "监管处罚",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-23/doc-inkfcpns1515471.shtml"
+          },
+          {
+            "t": "意大利航空提前偿还了意大利政府担保的9000万欧元贷款",
+            "c": "信贷政策",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-23/doc-inkfcpns1512315.shtml"
+          },
+          {
+            "t": "圣诺生物：回复上交所三季报信息披露监管问询函",
+            "c": "监管处罚",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-23/doc-inkfcpny7690139.shtml"
           }
         ]
       }
