@@ -1,38 +1,5 @@
 [
   {
-    "timestamp": "2026-12-23 19:20",
-    "pinned": [],
-    "fin": [
-      {
-        "name": "新浪财经",
-        "rank": "7×24快讯",
-        "color": "#f26522",
-        "live": true,
-        "fin": true,
-        "updated": "2026-12-23 19:20",
-        "source_updated": null,
-        "stale": false,
-        "items": [
-          {
-            "t": "*ST易录：重整资本公积金转增股本除权参考价格计算公式拟调整",
-            "c": "公积金个税",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-23/doc-inkfcpns1543303.shtml"
-          },
-          {
-            "t": "监管明确办公智能体运用规则 要求敏感数据不出域、最小必要授权",
-            "c": "监管处罚",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-23/doc-inkfcpny7722016.shtml"
-          },
-          {
-            "t": "巨力索具：拟向工商银行徐水支行申请2.88亿元综合授信",
-            "c": "信贷政策",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-23/doc-inkfcpns1538355.shtml"
-          }
-        ]
-      }
-    ]
-  },
-  {
     "timestamp": "2026-12-23 19:50",
     "pinned": [],
     "fin": [
@@ -115,6 +82,49 @@
             "t": "智利央行公布12月会议纪要，会上将利率上调至4.75%",
             "c": "信贷政策",
             "u": "https://finance.sina.com.cn/7x24/2026-12-23/doc-inkfcpni6701153.shtml"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "timestamp": "2026-12-23 20:20",
+    "pinned": [],
+    "fin": [
+      {
+        "name": "新浪财经",
+        "rank": "7×24快讯",
+        "color": "#f26522",
+        "live": true,
+        "fin": true,
+        "updated": "2026-12-23 20:20",
+        "source_updated": null,
+        "stale": false,
+        "items": [
+          {
+            "t": "据悉，Apollo即将达成协议，成为切尔西足球俱乐部的主要贷款方",
+            "c": "信贷政策",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-23/doc-inkfcpny7753355.shtml"
+          },
+          {
+            "t": "市场监管总局批准发布多重核酸分子检测国家标准",
+            "c": "监管处罚",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-23/doc-inkfcppf7467082.shtml"
+          },
+          {
+            "t": "美国12月18日当周MBA抵押贷款申请活动指数周环比 -6%，前值 -0.9%",
+            "c": "房抵贷",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-23/doc-inkfcpns1573671.shtml"
+          },
+          {
+            "t": "惠誉评级表示，欧盟推迟交易禁令对土库曼斯坦对外经济银行构成的风险有限",
+            "c": "信贷政策",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-23/doc-inkfcpny7751276.shtml"
+          },
+          {
+            "t": "江西银行获省金控集团15亿元认购 拟发行3.75亿股内资股",
+            "c": "信贷政策",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-23/doc-inkfcpns1571486.shtml"
           }
         ]
       }
