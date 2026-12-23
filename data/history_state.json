@@ -1,53 +1,5 @@
 [
   {
-    "timestamp": "2026-12-23 21:20",
-    "pinned": [],
-    "fin": [
-      {
-        "name": "新浪财经",
-        "rank": "7×24快讯",
-        "color": "#f26522",
-        "live": true,
-        "fin": true,
-        "updated": "2026-12-23 21:20",
-        "source_updated": null,
-        "stale": false,
-        "items": [
-          {
-            "t": "宁吉喆：房地产真正筑底，需要三个变量同时收敛，拐点信号则要盯四项硬指标",
-            "c": "房抵贷",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-23/doc-inkfctuq1493275.shtml"
-          },
-          {
-            "t": "印度银行：网上银行服务已恢复，自12月23日凌晨起正常运行",
-            "c": "信贷政策",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-23/doc-inkfctuf6634391.shtml"
-          },
-          {
-            "t": "印度银行：网上银行应用暂时停用，以便对来自多个海外国家和印度的多个IP地址...",
-            "c": "信贷政策",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-23/doc-inkfctuq1490217.shtml"
-          },
-          {
-            "t": "印度银行表示，监测到大量恶意流量请求，这些请求来自多个国家的多个IP地址以...",
-            "c": "信贷政策",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-23/doc-inkfctuq1489770.shtml"
-          },
-          {
-            "t": "法国巴黎银行考虑到2030年有形股本回报率目标超过15%，成本收入比目标为...",
-            "c": "信贷政策",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-23/doc-inkfctvc7371280.shtml"
-          },
-          {
-            "t": "法国巴黎银行计划在新战略下提高关键盈利目标，该战略将聚焦于资产收集和投资银...",
-            "c": "信贷政策",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-23/doc-inkfctuq1480574.shtml"
-          }
-        ]
-      }
-    ]
-  },
-  {
     "timestamp": "2026-12-23 21:50",
     "pinned": [],
     "fin": [
@@ -90,6 +42,44 @@
             "t": "宁吉喆：房地产真正筑底，需要三个变量同时收敛，拐点信号则要盯四项硬指标",
             "c": "房抵贷",
             "u": "https://finance.sina.com.cn/7x24/2026-12-23/doc-inkfctuq1493275.shtml"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "timestamp": "2026-12-23 23:31",
+    "pinned": [],
+    "fin": [
+      {
+        "name": "新浪财经",
+        "rank": "7×24快讯",
+        "color": "#f26522",
+        "live": true,
+        "fin": true,
+        "updated": "2026-12-23 23:31",
+        "source_updated": null,
+        "stale": false,
+        "items": [
+          {
+            "t": "法巴银行制定新战略 将有形股本回报率目标定在15%以上",
+            "c": "信贷政策",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-23/doc-inkfcyac6580502.shtml"
+          },
+          {
+            "t": "日本计划吸引更多零售国债买家，设置低至约6美元的最低购买门槛，同时提高利率",
+            "c": "信贷政策",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-23/doc-inkfcyan1444873.shtml"
+          },
+          {
+            "t": "俄罗斯央行：将12月24日官方卢布汇率定为1美元兑82.3316卢布（前值...",
+            "c": "信贷政策",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-23/doc-inkfcyau7616510.shtml"
+          },
+          {
+            "t": "美国拟向刚果（金）铜钴矿商Chemaf提供最高2.5亿美元贷款",
+            "c": "信贷政策",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-23/doc-inkfctuq1555824.shtml"
           }
         ]
       }
