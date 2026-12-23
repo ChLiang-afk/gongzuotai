@@ -1,58 +1,5 @@
 [
   {
-    "timestamp": "2026-12-23 15:50",
-    "pinned": [],
-    "fin": [
-      {
-        "name": "新浪财经",
-        "rank": "7×24快讯",
-        "color": "#f26522",
-        "live": true,
-        "fin": true,
-        "updated": "2026-12-23 15:50",
-        "source_updated": null,
-        "stale": false,
-        "items": [
-          {
-            "t": "伊朗伊斯兰革命卫队海军表示，两艘违反海上法规和警告的油轮在试图通过霍尔木兹...",
-            "c": "监管处罚",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-23/doc-inkfcawp6790746.shtml"
-          },
-          {
-            "t": "泰国央行：尽管经济持续增长，但仍显脆弱",
-            "c": "信贷政策",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-23/doc-inkfcaxe7804269.shtml"
-          },
-          {
-            "t": "泰国央行：泰铢汇率和资本流动保持稳定",
-            "c": "信贷政策",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-23/doc-inkfcaxe7802003.shtml"
-          },
-          {
-            "t": "打击违法违规行为 多口岸查获涉毒减肥药、金银制品等禁限物品",
-            "c": "监管处罚",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-23/doc-inkfcawp6788101.shtml"
-          },
-          {
-            "t": "泰国央行：劳动力市场依然脆弱",
-            "c": "信贷政策",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-23/doc-inkfcawp6785539.shtml"
-          },
-          {
-            "t": "中国企业联合会：坚决纠治违规办会 树牢正确政绩观",
-            "c": "监管处罚",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-23/doc-inkfcawp6784805.shtml"
-          },
-          {
-            "t": "意大利反垄断监管机构认定，三星、渤健与基因泰克、诺华在眼病治疗生物药物市场...",
-            "c": "监管处罚",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-23/doc-inkfcaxe7795181.shtml"
-          }
-        ]
-      }
-    ]
-  },
-  {
     "timestamp": "2026-12-23 15:59",
     "pinned": [],
     "fin": [
@@ -110,6 +57,64 @@
             "t": "中国企业联合会：坚决纠治违规办会 树牢正确政绩观",
             "c": "监管处罚",
             "u": "https://finance.sina.com.cn/7x24/2026-12-23/doc-inkfcawp6784805.shtml"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "timestamp": "2026-12-23 16:20",
+    "pinned": [],
+    "fin": [
+      {
+        "name": "新浪财经",
+        "rank": "7×24快讯",
+        "color": "#f26522",
+        "live": true,
+        "fin": true,
+        "updated": "2026-12-23 16:20",
+        "source_updated": null,
+        "stale": false,
+        "items": [
+          {
+            "t": "日本表示将采用3.9%的利率来计算偿债成本",
+            "c": "信贷政策",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-23/doc-inkfciem6689920.shtml"
+          },
+          {
+            "t": "立陶宛央行将2027年GDP增长预测下调至2.2%",
+            "c": "信贷政策",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-23/doc-inkfciem6687441.shtml"
+          },
+          {
+            "t": "税务部门为何公开点名潘张欣等人？",
+            "c": "公积金个税",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-23/doc-inkfciem6685900.shtml"
+          },
+          {
+            "t": "税务部门公告提醒潘张欣等5人办理离岸信托个税申报",
+            "c": "公积金个税",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-23/doc-inkfciem6681753.shtml"
+          },
+          {
+            "t": "凯投宏观分析师Jack Piper：泰国央行可能在2027年年中具备降息条件",
+            "c": "信贷政策",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-23/doc-inkfcifa7697641.shtml"
+          },
+          {
+            "t": "泰国央行：加息将取决于经济实力",
+            "c": "信贷政策",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-23/doc-inkfcieu1515350.shtml"
+          },
+          {
+            "t": "土耳其央行明日将进行价值20亿美元的一周期里拉买入侧掉期拍卖",
+            "c": "信贷政策",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-23/doc-inkfcaww1644360.shtml"
+          },
+          {
+            "t": "南网储能：获招商银行1.8亿元股票回购专项贷款承诺",
+            "c": "信贷政策",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-23/doc-inkfcawp6804633.shtml"
           }
         ]
       }
