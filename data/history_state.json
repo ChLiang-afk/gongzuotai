@@ -1,48 +1,5 @@
 [
   {
-    "timestamp": "2026-12-23 20:20",
-    "pinned": [],
-    "fin": [
-      {
-        "name": "新浪财经",
-        "rank": "7×24快讯",
-        "color": "#f26522",
-        "live": true,
-        "fin": true,
-        "updated": "2026-12-23 20:20",
-        "source_updated": null,
-        "stale": false,
-        "items": [
-          {
-            "t": "据悉，Apollo即将达成协议，成为切尔西足球俱乐部的主要贷款方",
-            "c": "信贷政策",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-23/doc-inkfcpny7753355.shtml"
-          },
-          {
-            "t": "市场监管总局批准发布多重核酸分子检测国家标准",
-            "c": "监管处罚",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-23/doc-inkfcppf7467082.shtml"
-          },
-          {
-            "t": "美国12月18日当周MBA抵押贷款申请活动指数周环比 -6%，前值 -0.9%",
-            "c": "房抵贷",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-23/doc-inkfcpns1573671.shtml"
-          },
-          {
-            "t": "惠誉评级表示，欧盟推迟交易禁令对土库曼斯坦对外经济银行构成的风险有限",
-            "c": "信贷政策",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-23/doc-inkfcpny7751276.shtml"
-          },
-          {
-            "t": "江西银行获省金控集团15亿元认购 拟发行3.75亿股内资股",
-            "c": "信贷政策",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-23/doc-inkfcpns1571486.shtml"
-          }
-        ]
-      }
-    ]
-  },
-  {
     "timestamp": "2026-12-23 20:50",
     "pinned": [],
     "fin": [
@@ -80,6 +37,54 @@
             "t": "江西银行获省金控集团15亿元认购 拟发行3.75亿股内资股",
             "c": "信贷政策",
             "u": "https://finance.sina.com.cn/7x24/2026-12-23/doc-inkfcpns1571486.shtml"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "timestamp": "2026-12-23 21:20",
+    "pinned": [],
+    "fin": [
+      {
+        "name": "新浪财经",
+        "rank": "7×24快讯",
+        "color": "#f26522",
+        "live": true,
+        "fin": true,
+        "updated": "2026-12-23 21:20",
+        "source_updated": null,
+        "stale": false,
+        "items": [
+          {
+            "t": "宁吉喆：房地产真正筑底，需要三个变量同时收敛，拐点信号则要盯四项硬指标",
+            "c": "房抵贷",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-23/doc-inkfctuq1493275.shtml"
+          },
+          {
+            "t": "印度银行：网上银行服务已恢复，自12月23日凌晨起正常运行",
+            "c": "信贷政策",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-23/doc-inkfctuf6634391.shtml"
+          },
+          {
+            "t": "印度银行：网上银行应用暂时停用，以便对来自多个海外国家和印度的多个IP地址...",
+            "c": "信贷政策",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-23/doc-inkfctuq1490217.shtml"
+          },
+          {
+            "t": "印度银行表示，监测到大量恶意流量请求，这些请求来自多个国家的多个IP地址以...",
+            "c": "信贷政策",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-23/doc-inkfctuq1489770.shtml"
+          },
+          {
+            "t": "法国巴黎银行考虑到2030年有形股本回报率目标超过15%，成本收入比目标为...",
+            "c": "信贷政策",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-23/doc-inkfctvc7371280.shtml"
+          },
+          {
+            "t": "法国巴黎银行计划在新战略下提高关键盈利目标，该战略将聚焦于资产收集和投资银...",
+            "c": "信贷政策",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-23/doc-inkfctuq1480574.shtml"
           }
         ]
       }
