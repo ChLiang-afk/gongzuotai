@@ -1,43 +1,5 @@
 [
   {
-    "timestamp": "2026-12-23 23:31",
-    "pinned": [],
-    "fin": [
-      {
-        "name": "新浪财经",
-        "rank": "7×24快讯",
-        "color": "#f26522",
-        "live": true,
-        "fin": true,
-        "updated": "2026-12-23 23:31",
-        "source_updated": null,
-        "stale": false,
-        "items": [
-          {
-            "t": "法巴银行制定新战略 将有形股本回报率目标定在15%以上",
-            "c": "信贷政策",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-23/doc-inkfcyac6580502.shtml"
-          },
-          {
-            "t": "日本计划吸引更多零售国债买家，设置低至约6美元的最低购买门槛，同时提高利率",
-            "c": "信贷政策",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-23/doc-inkfcyan1444873.shtml"
-          },
-          {
-            "t": "俄罗斯央行：将12月24日官方卢布汇率定为1美元兑82.3316卢布（前值...",
-            "c": "信贷政策",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-23/doc-inkfcyau7616510.shtml"
-          },
-          {
-            "t": "美国拟向刚果（金）铜钴矿商Chemaf提供最高2.5亿美元贷款",
-            "c": "信贷政策",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-23/doc-inkfctuq1555824.shtml"
-          }
-        ]
-      }
-    ]
-  },
-  {
     "timestamp": "2026-12-24 03:46",
     "pinned": [],
     "fin": [
@@ -105,6 +67,39 @@
             "t": "惠誉评级表示，加拿大金融机构监管办公室的资本减免措施对加拿大中小型银行的影...",
             "c": "监管处罚",
             "u": "https://finance.sina.com.cn/7x24/2026-12-24/doc-inkfeekk1400900.shtml"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "timestamp": "2026-12-24 05:20",
+    "pinned": [],
+    "fin": [
+      {
+        "name": "新浪财经",
+        "rank": "7×24快讯",
+        "color": "#f26522",
+        "live": true,
+        "fin": true,
+        "updated": "2026-12-24 05:20",
+        "source_updated": null,
+        "stale": false,
+        "items": [
+          {
+            "t": "韩国央行：12月消费者对未来12个月的中位通胀预期为2.7%，11月为2.6%",
+            "c": "信贷政策",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-24/doc-inkfeksh1335078.shtml"
+          },
+          {
+            "t": "韩国央行：12月消费者信心指数为102.0，11月为103.1",
+            "c": "信贷政策",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-24/doc-inkfeksh1334990.shtml"
+          },
+          {
+            "t": "乌拉圭央行将基准利率上调25个基点，由6%升至6.25%",
+            "c": "信贷政策",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-24/doc-inkfeksh1310421.shtml"
           }
         ]
       }
