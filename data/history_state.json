@@ -1,48 +1,5 @@
 [
   {
-    "timestamp": "2026-12-23 20:50",
-    "pinned": [],
-    "fin": [
-      {
-        "name": "新浪财经",
-        "rank": "7×24快讯",
-        "color": "#f26522",
-        "live": true,
-        "fin": true,
-        "updated": "2026-12-23 20:20",
-        "source_updated": null,
-        "stale": true,
-        "items": [
-          {
-            "t": "据悉，Apollo即将达成协议，成为切尔西足球俱乐部的主要贷款方",
-            "c": "信贷政策",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-23/doc-inkfcpny7753355.shtml"
-          },
-          {
-            "t": "市场监管总局批准发布多重核酸分子检测国家标准",
-            "c": "监管处罚",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-23/doc-inkfcppf7467082.shtml"
-          },
-          {
-            "t": "美国12月18日当周MBA抵押贷款申请活动指数周环比 -6%，前值 -0.9%",
-            "c": "房抵贷",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-23/doc-inkfcpns1573671.shtml"
-          },
-          {
-            "t": "惠誉评级表示，欧盟推迟交易禁令对土库曼斯坦对外经济银行构成的风险有限",
-            "c": "信贷政策",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-23/doc-inkfcpny7751276.shtml"
-          },
-          {
-            "t": "江西银行获省金控集团15亿元认购 拟发行3.75亿股内资股",
-            "c": "信贷政策",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-23/doc-inkfcpns1571486.shtml"
-          }
-        ]
-      }
-    ]
-  },
-  {
     "timestamp": "2026-12-23 21:20",
     "pinned": [],
     "fin": [
@@ -85,6 +42,54 @@
             "t": "法国巴黎银行计划在新战略下提高关键盈利目标，该战略将聚焦于资产收集和投资银...",
             "c": "信贷政策",
             "u": "https://finance.sina.com.cn/7x24/2026-12-23/doc-inkfctuq1480574.shtml"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "timestamp": "2026-12-23 21:50",
+    "pinned": [],
+    "fin": [
+      {
+        "name": "新浪财经",
+        "rank": "7×24快讯",
+        "color": "#f26522",
+        "live": true,
+        "fin": true,
+        "updated": "2026-12-23 21:50",
+        "source_updated": null,
+        "stale": false,
+        "items": [
+          {
+            "t": "高盛银行欧洲公司出售144万股Sillverton股票",
+            "c": "信贷政策",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-23/doc-inkfctuw7688829.shtml"
+          },
+          {
+            "t": "济高发展：新增银行账户冻结6.7亿元，累计冻结6.71亿元",
+            "c": "信贷政策",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-23/doc-inkfctuw7687754.shtml"
+          },
+          {
+            "t": "航行警告！南海海域军事训练",
+            "c": "监管处罚",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-23/doc-inkfctvc7391378.shtml"
+          },
+          {
+            "t": "经济数据公布后，美国短期利率期货变化不大，交易员继续押注美联储1月加息",
+            "c": "信贷政策",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-23/doc-inkfctvc7390885.shtml"
+          },
+          {
+            "t": "迪拜投资公司与阿联酋国民银行签署协议，阿联酋国民银行将收购迪拜投资公司所持...",
+            "c": "信贷政策",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-23/doc-inkfctuf6640189.shtml"
+          },
+          {
+            "t": "宁吉喆：房地产真正筑底，需要三个变量同时收敛，拐点信号则要盯四项硬指标",
+            "c": "房抵贷",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-23/doc-inkfctuq1493275.shtml"
           }
         ]
       }
