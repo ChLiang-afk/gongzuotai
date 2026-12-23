@@ -1,63 +1,5 @@
 [
   {
-    "timestamp": "2026-12-23 09:20",
-    "pinned": [],
-    "fin": [
-      {
-        "name": "新浪财经",
-        "rank": "7×24快讯",
-        "color": "#f26522",
-        "live": true,
-        "fin": true,
-        "updated": "2026-12-23 09:20",
-        "source_updated": null,
-        "stale": false,
-        "items": [
-          {
-            "t": "美国最大电网运营商警告明夏或将轮流停电",
-            "c": "监管处罚",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-23/doc-inkfasht6755321.shtml"
-          },
-          {
-            "t": "财政部部长助理常军红视频出席2026年第三次金砖国家财政和央行副手会议",
-            "c": "信贷政策",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-23/doc-inkfamze1651646.shtml"
-          },
-          {
-            "t": "韩国金融监管部门也将继续留在首尔",
-            "c": "监管处罚",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-23/doc-inkfamyv6876162.shtml"
-          },
-          {
-            "t": "韩国政府：韩国开发银行、韩国进出口银行和韩国产业银行将继续留在首尔",
-            "c": "信贷政策",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-23/doc-inkfamze1650933.shtml"
-          },
-          {
-            "t": "韩国不顾抗议决定将央行迁出首尔",
-            "c": "信贷政策",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-23/doc-inkfamzn7828015.shtml"
-          },
-          {
-            "t": "航行警告！黄海海域实弹射击",
-            "c": "监管处罚",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-23/doc-inkfamzn7823037.shtml"
-          },
-          {
-            "t": "韩国计划将中央银行迁出首尔，不顾反对声音",
-            "c": "信贷政策",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-23/doc-inkfamzn7822193.shtml"
-          },
-          {
-            "t": "日本央行会议纪要：部分委员敦促迅速将利率调整至中性水平",
-            "c": "信贷政策",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-23/doc-inkfamzn7799518.shtml"
-          }
-        ]
-      }
-    ]
-  },
-  {
     "timestamp": "2026-12-23 09:50",
     "pinned": [],
     "fin": [
@@ -100,6 +42,44 @@
             "t": "美国最大电网运营商警告明夏或将轮流停电",
             "c": "监管处罚",
             "u": "https://finance.sina.com.cn/7x24/2026-12-23/doc-inkfasht6755321.shtml"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "timestamp": "2026-12-23 10:20",
+    "pinned": [],
+    "fin": [
+      {
+        "name": "新浪财经",
+        "rank": "7×24快讯",
+        "color": "#f26522",
+        "live": true,
+        "fin": true,
+        "updated": "2026-12-23 10:20",
+        "source_updated": null,
+        "stale": false,
+        "items": [
+          {
+            "t": "截至12月21日，越南银行业信贷增长率为15.5%，2025年底为15.5%",
+            "c": "信贷政策",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-23/doc-inkfasia1599441.shtml"
+          },
+          {
+            "t": "韩国央行副行长表示，物理距离对韩国央行金融网络的运行很重要",
+            "c": "信贷政策",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-23/doc-inkfasia1581784.shtml"
+          },
+          {
+            "t": "韩国央行副行长：搬迁韩国央行需要修改法律",
+            "c": "信贷政策",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-23/doc-inkfasik7760271.shtml"
+          },
+          {
+            "t": "美媒爆料意大利计划援乌12架“台风”战斗机 意国防部断然否认并发出警告",
+            "c": "监管处罚",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-23/doc-inkfasia1576642.shtml"
           }
         ]
       }
