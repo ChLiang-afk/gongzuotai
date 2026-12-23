@@ -1,58 +1,5 @@
 [
   {
-    "timestamp": "2026-12-23 10:50",
-    "pinned": [],
-    "fin": [
-      {
-        "name": "新浪财经",
-        "rank": "7×24快讯",
-        "color": "#f26522",
-        "live": true,
-        "fin": true,
-        "updated": "2026-12-23 10:50",
-        "source_updated": null,
-        "stale": false,
-        "items": [
-          {
-            "t": "越南央行：正密切关注物价走势，并对通胀风险保持警惕",
-            "c": "信贷政策",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-23/doc-inkfasii1200624.shtml"
-          },
-          {
-            "t": "越南央行称将继续灵活管理货币政策",
-            "c": "信贷政策",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-23/doc-inkfasik7803195.shtml"
-          },
-          {
-            "t": "越南央行表示，将指示银行防止明年不良贷款上升",
-            "c": "征信风控",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-23/doc-inkfasik7791273.shtml"
-          },
-          {
-            "t": "日本央行警示AI热潮可能触发金融风险",
-            "c": "信贷政策",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-23/doc-inkfasik7790294.shtml"
-          },
-          {
-            "t": "越南央行：明年将重点关注通胀管理，同时支持经济增长",
-            "c": "信贷政策",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-23/doc-inkfasik7790101.shtml"
-          },
-          {
-            "t": "越南央行：在企业面临贷款偿还困难之际，重点关注处理不良贷款",
-            "c": "征信风控",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-23/doc-inkfasia1609710.shtml"
-          },
-          {
-            "t": "韩国央行工会计划举行剃发抗议活动反对搬迁计划",
-            "c": "信贷政策",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-23/doc-inkfasik7783592.shtml"
-          }
-        ]
-      }
-    ]
-  },
-  {
     "timestamp": "2026-12-23 11:20",
     "pinned": [],
     "fin": [
@@ -80,6 +27,29 @@
             "t": "越南央行：正密切关注物价走势，并对通胀风险保持警惕",
             "c": "信贷政策",
             "u": "https://finance.sina.com.cn/7x24/2026-12-23/doc-inkfasii1200624.shtml"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "timestamp": "2026-12-23 11:50",
+    "pinned": [],
+    "fin": [
+      {
+        "name": "新浪财经",
+        "rank": "7×24快讯",
+        "color": "#f26522",
+        "live": true,
+        "fin": true,
+        "updated": "2026-12-23 11:50",
+        "source_updated": null,
+        "stale": false,
+        "items": [
+          {
+            "t": "美国加州拟对Waymo处以250万美元罚款，原因涉及其搭载未成年人",
+            "c": "监管处罚",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-23/doc-inkfawrh7723120.shtml"
           }
         ]
       }
