@@ -1,93 +1,5 @@
 [
   {
-    "timestamp": "2026-12-23 08:21",
-    "pinned": [],
-    "fin": [
-      {
-        "name": "新浪财经",
-        "rank": "7×24快讯",
-        "color": "#f26522",
-        "live": true,
-        "fin": true,
-        "updated": "2026-12-23 08:21",
-        "source_updated": null,
-        "stale": false,
-        "items": [
-          {
-            "t": "根据房地产咨询公司Cotality的报告，截至9月的三个月里，澳大利亚全国...",
-            "c": "房抵贷",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-23/doc-inkfamyv6829113.shtml"
-          },
-          {
-            "t": "澳大利亚楼市跌跌不休 亏本卖房者越来越多",
-            "c": "房抵贷",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-23/doc-inkfamzm1187911.shtml"
-          },
-          {
-            "t": "日本央行会议纪要：多位委员表示，日本央行与市场沟通时，必须避免引发市场担忧...",
-            "c": "信贷政策",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-23/doc-inkfamze1583038.shtml"
-          },
-          {
-            "t": "日本央行会议纪要：一位委员表示，中性利率可能远高于1%",
-            "c": "信贷政策",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-23/doc-inkfamzn7759351.shtml"
-          },
-          {
-            "t": "日本央行会议纪要：一位委员表示，日本央行估计的中性利率区间可能存在向下的偏差",
-            "c": "信贷政策",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-23/doc-inkfamzn7759142.shtml"
-          },
-          {
-            "t": "日本央行会议纪要：部分委员表示，日本央行必须迅速将政策利率上调至中性水平",
-            "c": "信贷政策",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-23/doc-inkfamyv6818157.shtml"
-          },
-          {
-            "t": "日本央行会议纪要：委员们一致认为，日本央行必须致力于将潜在通胀稳定在目标水平附近",
-            "c": "信贷政策",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-23/doc-inkfamzm1184613.shtml"
-          },
-          {
-            "t": "日本央行会议纪要：委员们一致认为，未来加息的时机和节奏应通过仔细审查基准情...",
-            "c": "信贷政策",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-23/doc-inkfamze1579245.shtml"
-          },
-          {
-            "t": "日本央行会议纪要：一位委员表示，日本央行的政策利率目前处于其预估的中性利率...",
-            "c": "信贷政策",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-23/doc-inkfamzm1184088.shtml"
-          },
-          {
-            "t": "日本央行会议纪要：委员们一致认为日本央行应继续加息",
-            "c": "信贷政策",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-23/doc-inkfamze1578625.shtml"
-          },
-          {
-            "t": "日本央行会议纪要：部分委员表示，在本次会议上保持政策利率不变是合适的，以确...",
-            "c": "信贷政策",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-23/doc-inkfamze1578108.shtml"
-          },
-          {
-            "t": "日本央行会议纪要：几位委员表示，由于工资-通胀螺旋加速的风险较小，无需连续加息",
-            "c": "信贷政策",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-23/doc-inkfamzn7756714.shtml"
-          },
-          {
-            "t": "日本央行一位委员：如果可能的话，应该再次加息",
-            "c": "信贷政策",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-23/doc-inkfamze1577815.shtml"
-          },
-          {
-            "t": "日本央行10月会议纪要：多位委员表示，需要花更多时间仔细研究经济、价格风险...",
-            "c": "信贷政策",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-23/doc-inkfamzn7756370.shtml"
-          }
-        ]
-      }
-    ]
-  },
-  {
     "timestamp": "2026-12-23 08:50",
     "pinned": [],
     "fin": [
@@ -120,6 +32,64 @@
             "t": "日本央行会议纪要：多位委员表示，日本央行与市场沟通时，必须避免引发市场担忧...",
             "c": "信贷政策",
             "u": "https://finance.sina.com.cn/7x24/2026-12-23/doc-inkfamze1583038.shtml"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "timestamp": "2026-12-23 09:20",
+    "pinned": [],
+    "fin": [
+      {
+        "name": "新浪财经",
+        "rank": "7×24快讯",
+        "color": "#f26522",
+        "live": true,
+        "fin": true,
+        "updated": "2026-12-23 09:20",
+        "source_updated": null,
+        "stale": false,
+        "items": [
+          {
+            "t": "美国最大电网运营商警告明夏或将轮流停电",
+            "c": "监管处罚",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-23/doc-inkfasht6755321.shtml"
+          },
+          {
+            "t": "财政部部长助理常军红视频出席2026年第三次金砖国家财政和央行副手会议",
+            "c": "信贷政策",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-23/doc-inkfamze1651646.shtml"
+          },
+          {
+            "t": "韩国金融监管部门也将继续留在首尔",
+            "c": "监管处罚",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-23/doc-inkfamyv6876162.shtml"
+          },
+          {
+            "t": "韩国政府：韩国开发银行、韩国进出口银行和韩国产业银行将继续留在首尔",
+            "c": "信贷政策",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-23/doc-inkfamze1650933.shtml"
+          },
+          {
+            "t": "韩国不顾抗议决定将央行迁出首尔",
+            "c": "信贷政策",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-23/doc-inkfamzn7828015.shtml"
+          },
+          {
+            "t": "航行警告！黄海海域实弹射击",
+            "c": "监管处罚",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-23/doc-inkfamzn7823037.shtml"
+          },
+          {
+            "t": "韩国计划将中央银行迁出首尔，不顾反对声音",
+            "c": "信贷政策",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-23/doc-inkfamzn7822193.shtml"
+          },
+          {
+            "t": "日本央行会议纪要：部分委员敦促迅速将利率调整至中性水平",
+            "c": "信贷政策",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-23/doc-inkfamzn7799518.shtml"
           }
         ]
       }
