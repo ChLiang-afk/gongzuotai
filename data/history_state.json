@@ -1,43 +1,5 @@
 [
   {
-    "timestamp": "2026-12-23 10:20",
-    "pinned": [],
-    "fin": [
-      {
-        "name": "新浪财经",
-        "rank": "7×24快讯",
-        "color": "#f26522",
-        "live": true,
-        "fin": true,
-        "updated": "2026-12-23 10:20",
-        "source_updated": null,
-        "stale": false,
-        "items": [
-          {
-            "t": "截至12月21日，越南银行业信贷增长率为15.5%，2025年底为15.5%",
-            "c": "信贷政策",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-23/doc-inkfasia1599441.shtml"
-          },
-          {
-            "t": "韩国央行副行长表示，物理距离对韩国央行金融网络的运行很重要",
-            "c": "信贷政策",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-23/doc-inkfasia1581784.shtml"
-          },
-          {
-            "t": "韩国央行副行长：搬迁韩国央行需要修改法律",
-            "c": "信贷政策",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-23/doc-inkfasik7760271.shtml"
-          },
-          {
-            "t": "美媒爆料意大利计划援乌12架“台风”战斗机 意国防部断然否认并发出警告",
-            "c": "监管处罚",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-23/doc-inkfasia1576642.shtml"
-          }
-        ]
-      }
-    ]
-  },
-  {
     "timestamp": "2026-12-23 10:50",
     "pinned": [],
     "fin": [
@@ -85,6 +47,39 @@
             "t": "韩国央行工会计划举行剃发抗议活动反对搬迁计划",
             "c": "信贷政策",
             "u": "https://finance.sina.com.cn/7x24/2026-12-23/doc-inkfasik7783592.shtml"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "timestamp": "2026-12-23 11:20",
+    "pinned": [],
+    "fin": [
+      {
+        "name": "新浪财经",
+        "rank": "7×24快讯",
+        "color": "#f26522",
+        "live": true,
+        "fin": true,
+        "updated": "2026-12-23 11:20",
+        "source_updated": null,
+        "stale": false,
+        "items": [
+          {
+            "t": "印尼央行：印尼 11 月份货币供应量 (M2) 同比增长 8.5%，10 ...",
+            "c": "信贷政策",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-23/doc-inkfasia1640190.shtml"
+          },
+          {
+            "t": "世界银行称，已向塞内加尔提供4亿美元预算支持",
+            "c": "信贷政策",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-23/doc-inkfasik7812107.shtml"
+          },
+          {
+            "t": "越南央行：正密切关注物价走势，并对通胀风险保持警惕",
+            "c": "信贷政策",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-23/doc-inkfasii1200624.shtml"
           }
         ]
       }
