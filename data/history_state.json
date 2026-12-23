@@ -1,53 +1,5 @@
 [
   {
-    "timestamp": "2026-12-23 21:50",
-    "pinned": [],
-    "fin": [
-      {
-        "name": "新浪财经",
-        "rank": "7×24快讯",
-        "color": "#f26522",
-        "live": true,
-        "fin": true,
-        "updated": "2026-12-23 21:50",
-        "source_updated": null,
-        "stale": false,
-        "items": [
-          {
-            "t": "高盛银行欧洲公司出售144万股Sillverton股票",
-            "c": "信贷政策",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-23/doc-inkfctuw7688829.shtml"
-          },
-          {
-            "t": "济高发展：新增银行账户冻结6.7亿元，累计冻结6.71亿元",
-            "c": "信贷政策",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-23/doc-inkfctuw7687754.shtml"
-          },
-          {
-            "t": "航行警告！南海海域军事训练",
-            "c": "监管处罚",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-23/doc-inkfctvc7391378.shtml"
-          },
-          {
-            "t": "经济数据公布后，美国短期利率期货变化不大，交易员继续押注美联储1月加息",
-            "c": "信贷政策",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-23/doc-inkfctvc7390885.shtml"
-          },
-          {
-            "t": "迪拜投资公司与阿联酋国民银行签署协议，阿联酋国民银行将收购迪拜投资公司所持...",
-            "c": "信贷政策",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-23/doc-inkfctuf6640189.shtml"
-          },
-          {
-            "t": "宁吉喆：房地产真正筑底，需要三个变量同时收敛，拐点信号则要盯四项硬指标",
-            "c": "房抵贷",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-23/doc-inkfctuq1493275.shtml"
-          }
-        ]
-      }
-    ]
-  },
-  {
     "timestamp": "2026-12-23 23:31",
     "pinned": [],
     "fin": [
@@ -80,6 +32,79 @@
             "t": "美国拟向刚果（金）铜钴矿商Chemaf提供最高2.5亿美元贷款",
             "c": "信贷政策",
             "u": "https://finance.sina.com.cn/7x24/2026-12-23/doc-inkfctuq1555824.shtml"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "timestamp": "2026-12-24 03:46",
+    "pinned": [],
+    "fin": [
+      {
+        "name": "新浪财经",
+        "rank": "7×24快讯",
+        "color": "#f26522",
+        "live": true,
+        "fin": true,
+        "updated": "2026-12-24 03:46",
+        "source_updated": null,
+        "stale": false,
+        "items": [
+          {
+            "t": "塞尔维亚央行前行长绍什基奇被提名为总理候选人",
+            "c": "信贷政策",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-24/doc-inkfeekk1416823.shtml"
+          },
+          {
+            "t": "加拿大央行发布12月利率决定的审议摘要",
+            "c": "信贷政策",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-24/doc-inkfeeks7584640.shtml"
+          },
+          {
+            "t": "加拿大央行预计，在第四季度表现疲软后，经济增长将在2027年回升",
+            "c": "信贷政策",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-24/doc-inkfeekx7278650.shtml"
+          },
+          {
+            "t": "加拿大央行将在考虑利率调整前评估即将公布的CPI数据",
+            "c": "信贷政策",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-24/doc-inkfeeiz6532796.shtml"
+          },
+          {
+            "t": "加拿大央行表示，自10月货币政策报告发布以来，近期通胀前景有所改善",
+            "c": "信贷政策",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-24/doc-inkfeeiz6532766.shtml"
+          },
+          {
+            "t": "加拿大央行讨论了成本向价格传导的程度",
+            "c": "信贷政策",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-24/doc-inkfeeks7584416.shtml"
+          },
+          {
+            "t": "加拿大央行不再预计通胀将在2026年继续上升",
+            "c": "信贷政策",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-24/doc-inkfeekx7278490.shtml"
+          },
+          {
+            "t": "加拿大央行表示，加拿大经济表现出的韧性超出预期",
+            "c": "信贷政策",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-24/doc-inkfeekk1405530.shtml"
+          },
+          {
+            "t": "加拿大央行：前三季度平均增长率为2.4%，高于潜在水平",
+            "c": "信贷政策",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-24/doc-inkfeekk1405483.shtml"
+          },
+          {
+            "t": "美国财政部就各州稳定币监管制度发布最终规则",
+            "c": "监管处罚",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-24/doc-inkfeekk1405421.shtml"
+          },
+          {
+            "t": "惠誉评级表示，加拿大金融机构监管办公室的资本减免措施对加拿大中小型银行的影...",
+            "c": "监管处罚",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-24/doc-inkfeekk1400900.shtml"
           }
         ]
       }
