@@ -1,43 +1,5 @@
 [
   {
-    "timestamp": "2026-12-23 08:50",
-    "pinned": [],
-    "fin": [
-      {
-        "name": "新浪财经",
-        "rank": "7×24快讯",
-        "color": "#f26522",
-        "live": true,
-        "fin": true,
-        "updated": "2026-12-23 08:50",
-        "source_updated": null,
-        "stale": false,
-        "items": [
-          {
-            "t": "日本央行会议纪要：部分委员敦促迅速将利率调整至中性水平",
-            "c": "信贷政策",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-23/doc-inkfamzn7799518.shtml"
-          },
-          {
-            "t": "根据房地产咨询公司Cotality的报告，截至9月的三个月里，澳大利亚全国...",
-            "c": "房抵贷",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-23/doc-inkfamyv6829113.shtml"
-          },
-          {
-            "t": "澳大利亚楼市跌跌不休 亏本卖房者越来越多",
-            "c": "房抵贷",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-23/doc-inkfamzm1187911.shtml"
-          },
-          {
-            "t": "日本央行会议纪要：多位委员表示，日本央行与市场沟通时，必须避免引发市场担忧...",
-            "c": "信贷政策",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-23/doc-inkfamze1583038.shtml"
-          }
-        ]
-      }
-    ]
-  },
-  {
     "timestamp": "2026-12-23 09:20",
     "pinned": [],
     "fin": [
@@ -90,6 +52,54 @@
             "t": "日本央行会议纪要：部分委员敦促迅速将利率调整至中性水平",
             "c": "信贷政策",
             "u": "https://finance.sina.com.cn/7x24/2026-12-23/doc-inkfamzn7799518.shtml"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "timestamp": "2026-12-23 09:50",
+    "pinned": [],
+    "fin": [
+      {
+        "name": "新浪财经",
+        "rank": "7×24快讯",
+        "color": "#f26522",
+        "live": true,
+        "fin": true,
+        "updated": "2026-12-23 09:50",
+        "source_updated": null,
+        "stale": false,
+        "items": [
+          {
+            "t": "房地产板块震荡走低，福星股份、荣盛发展触及跌停",
+            "c": "房抵贷",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-23/doc-inkfasia1559033.shtml"
+          },
+          {
+            "t": "韩国央行工会负责人：就世宗搬迁计划向政府宣布“全面开战”",
+            "c": "信贷政策",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-23/doc-inkfasht6766466.shtml"
+          },
+          {
+            "t": "韩国央行工会誓言全力反对政府的搬迁计划",
+            "c": "信贷政策",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-23/doc-inkfasia1539567.shtml"
+          },
+          {
+            "t": "央行公开市场今日净回笼1,300.0亿元人民币",
+            "c": "信贷政策",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-23/doc-inkfasht6757438.shtml"
+          },
+          {
+            "t": "央行进行 1,170 亿元人民币隔夜逆回购操作 操作利率 1.25%",
+            "c": "信贷政策",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-23/doc-inkfasia1535766.shtml"
+          },
+          {
+            "t": "美国最大电网运营商警告明夏或将轮流停电",
+            "c": "监管处罚",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-23/doc-inkfasht6755321.shtml"
           }
         ]
       }
