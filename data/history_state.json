@@ -1,33 +1,5 @@
 [
   {
-    "timestamp": "2026-12-23 14:50",
-    "pinned": [],
-    "fin": [
-      {
-        "name": "新浪财经",
-        "rank": "7×24快讯",
-        "color": "#f26522",
-        "live": true,
-        "fin": true,
-        "updated": "2026-12-23 14:50",
-        "source_updated": null,
-        "stale": false,
-        "items": [
-          {
-            "t": "沃达丰Idea公司被处以330万卢比税务罚款",
-            "c": "监管处罚",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-23/doc-inkfcaww1553553.shtml"
-          },
-          {
-            "t": "珠海拟联合48家银行签署战略合作协议",
-            "c": "信贷政策",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-23/doc-inkfcaxe7731403.shtml"
-          }
-        ]
-      }
-    ]
-  },
-  {
     "timestamp": "2026-12-23 15:20",
     "pinned": [],
     "fin": [
@@ -135,6 +107,59 @@
             "t": "泰国央行：当前政策利率已助力支撑经济复苏",
             "c": "信贷政策",
             "u": "https://finance.sina.com.cn/7x24/2026-12-23/doc-inkfcawp6751597.shtml"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "timestamp": "2026-12-23 15:50",
+    "pinned": [],
+    "fin": [
+      {
+        "name": "新浪财经",
+        "rank": "7×24快讯",
+        "color": "#f26522",
+        "live": true,
+        "fin": true,
+        "updated": "2026-12-23 15:50",
+        "source_updated": null,
+        "stale": false,
+        "items": [
+          {
+            "t": "伊朗伊斯兰革命卫队海军表示，两艘违反海上法规和警告的油轮在试图通过霍尔木兹...",
+            "c": "监管处罚",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-23/doc-inkfcawp6790746.shtml"
+          },
+          {
+            "t": "泰国央行：尽管经济持续增长，但仍显脆弱",
+            "c": "信贷政策",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-23/doc-inkfcaxe7804269.shtml"
+          },
+          {
+            "t": "泰国央行：泰铢汇率和资本流动保持稳定",
+            "c": "信贷政策",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-23/doc-inkfcaxe7802003.shtml"
+          },
+          {
+            "t": "打击违法违规行为 多口岸查获涉毒减肥药、金银制品等禁限物品",
+            "c": "监管处罚",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-23/doc-inkfcawp6788101.shtml"
+          },
+          {
+            "t": "泰国央行：劳动力市场依然脆弱",
+            "c": "信贷政策",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-23/doc-inkfcawp6785539.shtml"
+          },
+          {
+            "t": "中国企业联合会：坚决纠治违规办会 树牢正确政绩观",
+            "c": "监管处罚",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-23/doc-inkfcawp6784805.shtml"
+          },
+          {
+            "t": "意大利反垄断监管机构认定，三星、渤健与基因泰克、诺华在眼病治疗生物药物市场...",
+            "c": "监管处罚",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-23/doc-inkfcaxe7795181.shtml"
           }
         ]
       }
