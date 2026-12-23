@@ -1,68 +1,5 @@
 [
   {
-    "timestamp": "2026-12-23 15:59",
-    "pinned": [],
-    "fin": [
-      {
-        "name": "新浪财经",
-        "rank": "7×24快讯",
-        "color": "#f26522",
-        "live": true,
-        "fin": true,
-        "updated": "2026-12-23 15:59",
-        "source_updated": null,
-        "stale": false,
-        "items": [
-          {
-            "t": "南网储能：获招商银行1.8亿元股票回购专项贷款承诺",
-            "c": "信贷政策",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-23/doc-inkfcawp6804633.shtml"
-          },
-          {
-            "t": "泰国央行：根据数据，2027年有可能调整利率",
-            "c": "信贷政策",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-23/doc-inkfcawp6802875.shtml"
-          },
-          {
-            "t": "泰国央行：泰铢贬值符合基本面",
-            "c": "信贷政策",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-23/doc-inkfcaxe7818787.shtml"
-          },
-          {
-            "t": "伊朗伊斯兰革命卫队海军表示，两艘违反海上法规和警告的油轮在试图通过霍尔木兹...",
-            "c": "监管处罚",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-23/doc-inkfcawp6790746.shtml"
-          },
-          {
-            "t": "泰国央行：尽管经济持续增长，但仍显脆弱",
-            "c": "信贷政策",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-23/doc-inkfcaxe7804269.shtml"
-          },
-          {
-            "t": "泰国央行：泰铢汇率和资本流动保持稳定",
-            "c": "信贷政策",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-23/doc-inkfcaxe7802003.shtml"
-          },
-          {
-            "t": "打击违法违规行为 多口岸查获涉毒减肥药、金银制品等禁限物品",
-            "c": "监管处罚",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-23/doc-inkfcawp6788101.shtml"
-          },
-          {
-            "t": "泰国央行：劳动力市场依然脆弱",
-            "c": "信贷政策",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-23/doc-inkfcawp6785539.shtml"
-          },
-          {
-            "t": "中国企业联合会：坚决纠治违规办会 树牢正确政绩观",
-            "c": "监管处罚",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-23/doc-inkfcawp6784805.shtml"
-          }
-        ]
-      }
-    ]
-  },
-  {
     "timestamp": "2026-12-23 16:20",
     "pinned": [],
     "fin": [
@@ -115,6 +52,44 @@
             "t": "南网储能：获招商银行1.8亿元股票回购专项贷款承诺",
             "c": "信贷政策",
             "u": "https://finance.sina.com.cn/7x24/2026-12-23/doc-inkfcawp6804633.shtml"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "timestamp": "2026-12-23 16:50",
+    "pinned": [],
+    "fin": [
+      {
+        "name": "新浪财经",
+        "rank": "7×24快讯",
+        "color": "#f26522",
+        "live": true,
+        "fin": true,
+        "updated": "2026-12-23 16:50",
+        "source_updated": null,
+        "stale": false,
+        "items": [
+          {
+            "t": "欧洲央行管委希姆库斯表示，对欧元区通胀率感到担忧",
+            "c": "信贷政策",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-23/doc-inkfcifa7720027.shtml"
+          },
+          {
+            "t": "欧洲央行管委希姆库斯表示，进一步收紧政策的时机将取决于数据",
+            "c": "信贷政策",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-23/doc-inkfcifa7718941.shtml"
+          },
+          {
+            "t": "欧洲央行管委希姆库斯：我认为加息并未结束",
+            "c": "信贷政策",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-23/doc-inkfcifh0808476.shtml"
+          },
+          {
+            "t": "市场监管总局批准发布自测用体外诊断仪器国家标准",
+            "c": "监管处罚",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-23/doc-inkfcifa7716638.shtml"
           }
         ]
       }
