@@ -1,43 +1,5 @@
 [
   {
-    "timestamp": "2026-12-23 18:50",
-    "pinned": [],
-    "fin": [
-      {
-        "name": "新浪财经",
-        "rank": "7×24快讯",
-        "color": "#f26522",
-        "live": true,
-        "fin": true,
-        "updated": "2026-12-23 18:50",
-        "source_updated": null,
-        "stale": false,
-        "items": [
-          {
-            "t": "建研设计：拟向银行申请不超4.6亿元综合授信额度",
-            "c": "信贷政策",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-23/doc-inkfcpns1524849.shtml"
-          },
-          {
-            "t": "NEXFIBRE公司就英国竞争监管机构阻止其收购竞争对手NETOMNIA的...",
-            "c": "监管处罚",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-23/doc-inkfcpns1515471.shtml"
-          },
-          {
-            "t": "意大利航空提前偿还了意大利政府担保的9000万欧元贷款",
-            "c": "信贷政策",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-23/doc-inkfcpns1512315.shtml"
-          },
-          {
-            "t": "圣诺生物：回复上交所三季报信息披露监管问询函",
-            "c": "监管处罚",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-23/doc-inkfcpny7690139.shtml"
-          }
-        ]
-      }
-    ]
-  },
-  {
     "timestamp": "2026-12-23 19:20",
     "pinned": [],
     "fin": [
@@ -65,6 +27,94 @@
             "t": "巨力索具：拟向工商银行徐水支行申请2.88亿元综合授信",
             "c": "信贷政策",
             "u": "https://finance.sina.com.cn/7x24/2026-12-23/doc-inkfcpns1538355.shtml"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "timestamp": "2026-12-23 19:50",
+    "pinned": [],
+    "fin": [
+      {
+        "name": "新浪财经",
+        "rank": "7×24快讯",
+        "color": "#f26522",
+        "live": true,
+        "fin": true,
+        "updated": "2026-12-23 19:50",
+        "source_updated": null,
+        "stale": false,
+        "items": [
+          {
+            "t": "孟加拉国央行表示，新利率将于1月3日生效",
+            "c": "信贷政策",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-23/doc-inkfcpny7746098.shtml"
+          },
+          {
+            "t": "孟加拉国央行将回购利率下调50个基点至9%",
+            "c": "信贷政策",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-23/doc-inkfcpns1567228.shtml"
+          },
+          {
+            "t": "世界银行集团旗下机构与波兰军方签署18亿兹罗提协议",
+            "c": "信贷政策",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-23/doc-inkfcpny7745657.shtml"
+          },
+          {
+            "t": "加拿大帝国商业银行美股盘前涨超20%",
+            "c": "信贷政策",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-23/doc-inkfcpny7740753.shtml"
+          },
+          {
+            "t": "智利央行一名委员表示，加息50个基点将有力锚定CPI",
+            "c": "信贷政策",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-23/doc-inkfcpns1560840.shtml"
+          },
+          {
+            "t": "几位智利政策制定者曾考虑在12月维持利率不变",
+            "c": "信贷政策",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-23/doc-inkfcpns1559323.shtml"
+          },
+          {
+            "t": "智利央行表示，汇率波动不应令人意外",
+            "c": "信贷政策",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-23/doc-inkfcpns1557318.shtml"
+          },
+          {
+            "t": "智利央行表示，需求疲软是经济前景不佳的原因",
+            "c": "信贷政策",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-23/doc-inkfcpny7736039.shtml"
+          },
+          {
+            "t": "智利央行董事会成员表示，一系列冲击显著延长了通胀偏离目标的时间",
+            "c": "信贷政策",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-23/doc-inkfcpns1557168.shtml"
+          },
+          {
+            "t": "欧洲投资银行与芬坎蒂尼宣布4000万欧元融资，以加速造船业数字化转型与技术创新",
+            "c": "信贷政策",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-23/doc-inkfcpns1556114.shtml"
+          },
+          {
+            "t": "智利央行表示，商定的宏观情景已发生显著变化",
+            "c": "信贷政策",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-23/doc-inkfcpni6704022.shtml"
+          },
+          {
+            "t": "智利央行董事会副主席在最近一次会议上投票支持加息50个基点",
+            "c": "信贷政策",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-23/doc-inkfcpny7734245.shtml"
+          },
+          {
+            "t": "智利央行在最新一次会议上，董事会考虑过加息25个基点或维持利率不变",
+            "c": "信贷政策",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-23/doc-inkfcppf7447467.shtml"
+          },
+          {
+            "t": "智利央行公布12月会议纪要，会上将利率上调至4.75%",
+            "c": "信贷政策",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-23/doc-inkfcpni6701153.shtml"
           }
         ]
       }
