@@ -1,63 +1,5 @@
 [
   {
-    "timestamp": "2026-12-23 16:20",
-    "pinned": [],
-    "fin": [
-      {
-        "name": "新浪财经",
-        "rank": "7×24快讯",
-        "color": "#f26522",
-        "live": true,
-        "fin": true,
-        "updated": "2026-12-23 16:20",
-        "source_updated": null,
-        "stale": false,
-        "items": [
-          {
-            "t": "日本表示将采用3.9%的利率来计算偿债成本",
-            "c": "信贷政策",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-23/doc-inkfciem6689920.shtml"
-          },
-          {
-            "t": "立陶宛央行将2027年GDP增长预测下调至2.2%",
-            "c": "信贷政策",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-23/doc-inkfciem6687441.shtml"
-          },
-          {
-            "t": "税务部门为何公开点名潘张欣等人？",
-            "c": "公积金个税",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-23/doc-inkfciem6685900.shtml"
-          },
-          {
-            "t": "税务部门公告提醒潘张欣等5人办理离岸信托个税申报",
-            "c": "公积金个税",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-23/doc-inkfciem6681753.shtml"
-          },
-          {
-            "t": "凯投宏观分析师Jack Piper：泰国央行可能在2027年年中具备降息条件",
-            "c": "信贷政策",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-23/doc-inkfcifa7697641.shtml"
-          },
-          {
-            "t": "泰国央行：加息将取决于经济实力",
-            "c": "信贷政策",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-23/doc-inkfcieu1515350.shtml"
-          },
-          {
-            "t": "土耳其央行明日将进行价值20亿美元的一周期里拉买入侧掉期拍卖",
-            "c": "信贷政策",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-23/doc-inkfcaww1644360.shtml"
-          },
-          {
-            "t": "南网储能：获招商银行1.8亿元股票回购专项贷款承诺",
-            "c": "信贷政策",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-23/doc-inkfcawp6804633.shtml"
-          }
-        ]
-      }
-    ]
-  },
-  {
     "timestamp": "2026-12-23 16:50",
     "pinned": [],
     "fin": [
@@ -90,6 +32,44 @@
             "t": "市场监管总局批准发布自测用体外诊断仪器国家标准",
             "c": "监管处罚",
             "u": "https://finance.sina.com.cn/7x24/2026-12-23/doc-inkfcifa7716638.shtml"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "timestamp": "2026-12-23 17:21",
+    "pinned": [],
+    "fin": [
+      {
+        "name": "新浪财经",
+        "rank": "7×24快讯",
+        "color": "#f26522",
+        "live": true,
+        "fin": true,
+        "updated": "2026-12-23 17:20",
+        "source_updated": null,
+        "stale": false,
+        "items": [
+          {
+            "t": "港交所文件：汇丰银行于12月22日在其他交易所回购了75万股，总金额为90...",
+            "c": "信贷政策",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-23/doc-inkfcieu1579677.shtml"
+          },
+          {
+            "t": "彩虹集团：募投项目达到预定可使用状态日期延期至2027年11月30日",
+            "c": "经营贷实操",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-23/doc-inkfciem6734422.shtml"
+          },
+          {
+            "t": "土耳其主要银行指数上涨3%",
+            "c": "信贷政策",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-23/doc-inkfcifa7753789.shtml"
+          },
+          {
+            "t": "艾布鲁：股票交易异常波动，公司因涉嫌信息披露违法违规被中国证监会立案",
+            "c": "监管处罚",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-23/doc-inkfcieu1572796.shtml"
           }
         ]
       }
