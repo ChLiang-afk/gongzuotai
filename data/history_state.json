@@ -1,43 +1,5 @@
 [
   {
-    "timestamp": "2026-12-23 13:20",
-    "pinned": [],
-    "fin": [
-      {
-        "name": "新浪财经",
-        "rank": "7×24快讯",
-        "color": "#f26522",
-        "live": true,
-        "fin": true,
-        "updated": "2026-12-23 13:20",
-        "source_updated": null,
-        "stale": false,
-        "items": [
-          {
-            "t": "澳大利亚反垄断监管机构出台网络攻击集体豁免，免除企业联合应对合规顾虑",
-            "c": "监管处罚",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-23/doc-inkfawqy1621387.shtml"
-          },
-          {
-            "t": "美国加州拟罚Waymo 250万美元 涉违规搭载未成年人",
-            "c": "监管处罚",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-23/doc-inkfawqy1606442.shtml"
-          },
-          {
-            "t": "香港与亚太五地监管机构开展合作 探索共享网络威胁相关信息情报",
-            "c": "监管处罚",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-23/doc-inkfawrh7774498.shtml"
-          },
-          {
-            "t": "花旗承诺出资4亿美元，参与印度NaBFID 10亿美元贷款计划",
-            "c": "信贷政策",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-23/doc-inkfawqr6784477.shtml"
-          }
-        ]
-      }
-    ]
-  },
-  {
     "timestamp": "2026-12-23 13:50",
     "pinned": [],
     "fin": [
@@ -65,6 +27,44 @@
             "t": "澳大利亚反垄断监管机构出台网络攻击集体豁免，免除企业联合应对合规顾虑",
             "c": "监管处罚",
             "u": "https://finance.sina.com.cn/7x24/2026-12-23/doc-inkfawqy1621387.shtml"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "timestamp": "2026-12-23 14:20",
+    "pinned": [],
+    "fin": [
+      {
+        "name": "新浪财经",
+        "rank": "7×24快讯",
+        "color": "#f26522",
+        "live": true,
+        "fin": true,
+        "updated": "2026-12-23 14:20",
+        "source_updated": null,
+        "stale": false,
+        "items": [
+          {
+            "t": "塞舌尔央行将第一季度关键利率维持在1.75%不变",
+            "c": "信贷政策",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-23/doc-inkfcaww1529720.shtml"
+          },
+          {
+            "t": "人民银行于本周三（12月23日）通过香港金融管理局债务工具中央结算系统（C...",
+            "c": "信贷政策",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-23/doc-inkfcaww1527073.shtml"
+          },
+          {
+            "t": "据报道，塞尔维亚前央行行长德扬·索斯基奇（Dejan Soskic）已被选...",
+            "c": "信贷政策",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-23/doc-inkfcaxe7698369.shtml"
+          },
+          {
+            "t": "银行板块震荡上扬，长沙银行涨近3%",
+            "c": "信贷政策",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-23/doc-inkfawrh7822659.shtml"
           }
         ]
       }
