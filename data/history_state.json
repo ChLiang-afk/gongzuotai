@@ -1,53 +1,5 @@
 [
   {
-    "timestamp": "2026-12-23 09:50",
-    "pinned": [],
-    "fin": [
-      {
-        "name": "新浪财经",
-        "rank": "7×24快讯",
-        "color": "#f26522",
-        "live": true,
-        "fin": true,
-        "updated": "2026-12-23 09:50",
-        "source_updated": null,
-        "stale": false,
-        "items": [
-          {
-            "t": "房地产板块震荡走低，福星股份、荣盛发展触及跌停",
-            "c": "房抵贷",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-23/doc-inkfasia1559033.shtml"
-          },
-          {
-            "t": "韩国央行工会负责人：就世宗搬迁计划向政府宣布“全面开战”",
-            "c": "信贷政策",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-23/doc-inkfasht6766466.shtml"
-          },
-          {
-            "t": "韩国央行工会誓言全力反对政府的搬迁计划",
-            "c": "信贷政策",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-23/doc-inkfasia1539567.shtml"
-          },
-          {
-            "t": "央行公开市场今日净回笼1,300.0亿元人民币",
-            "c": "信贷政策",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-23/doc-inkfasht6757438.shtml"
-          },
-          {
-            "t": "央行进行 1,170 亿元人民币隔夜逆回购操作 操作利率 1.25%",
-            "c": "信贷政策",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-23/doc-inkfasia1535766.shtml"
-          },
-          {
-            "t": "美国最大电网运营商警告明夏或将轮流停电",
-            "c": "监管处罚",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-23/doc-inkfasht6755321.shtml"
-          }
-        ]
-      }
-    ]
-  },
-  {
     "timestamp": "2026-12-23 10:20",
     "pinned": [],
     "fin": [
@@ -80,6 +32,59 @@
             "t": "美媒爆料意大利计划援乌12架“台风”战斗机 意国防部断然否认并发出警告",
             "c": "监管处罚",
             "u": "https://finance.sina.com.cn/7x24/2026-12-23/doc-inkfasia1576642.shtml"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "timestamp": "2026-12-23 10:50",
+    "pinned": [],
+    "fin": [
+      {
+        "name": "新浪财经",
+        "rank": "7×24快讯",
+        "color": "#f26522",
+        "live": true,
+        "fin": true,
+        "updated": "2026-12-23 10:50",
+        "source_updated": null,
+        "stale": false,
+        "items": [
+          {
+            "t": "越南央行：正密切关注物价走势，并对通胀风险保持警惕",
+            "c": "信贷政策",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-23/doc-inkfasii1200624.shtml"
+          },
+          {
+            "t": "越南央行称将继续灵活管理货币政策",
+            "c": "信贷政策",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-23/doc-inkfasik7803195.shtml"
+          },
+          {
+            "t": "越南央行表示，将指示银行防止明年不良贷款上升",
+            "c": "征信风控",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-23/doc-inkfasik7791273.shtml"
+          },
+          {
+            "t": "日本央行警示AI热潮可能触发金融风险",
+            "c": "信贷政策",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-23/doc-inkfasik7790294.shtml"
+          },
+          {
+            "t": "越南央行：明年将重点关注通胀管理，同时支持经济增长",
+            "c": "信贷政策",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-23/doc-inkfasik7790101.shtml"
+          },
+          {
+            "t": "越南央行：在企业面临贷款偿还困难之际，重点关注处理不良贷款",
+            "c": "征信风控",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-23/doc-inkfasia1609710.shtml"
+          },
+          {
+            "t": "韩国央行工会计划举行剃发抗议活动反对搬迁计划",
+            "c": "信贷政策",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-23/doc-inkfasik7783592.shtml"
           }
         ]
       }
