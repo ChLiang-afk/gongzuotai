@@ -1,43 +1,5 @@
 [
   {
-    "timestamp": "2026-12-24 17:50",
-    "pinned": [],
-    "fin": [
-      {
-        "name": "新浪财经",
-        "rank": "7×24快讯",
-        "color": "#f26522",
-        "live": true,
-        "fin": true,
-        "updated": "2026-12-24 17:50",
-        "source_updated": null,
-        "stale": false,
-        "items": [
-          {
-            "t": "天晟新材：收到证监会江苏监管局行政处罚决定书",
-            "c": "监管处罚",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-24/doc-inkffsmy7391342.shtml"
-          },
-          {
-            "t": "中国人民银行行长潘功胜会见香港金融管理局总裁余伟文",
-            "c": "信贷政策",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-24/doc-inkffsmy7383640.shtml"
-          },
-          {
-            "t": "金隅集团：取得工行北京分行股票回购专项贷款承诺",
-            "c": "信贷政策",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-24/doc-inkffsmy7382359.shtml"
-          },
-          {
-            "t": "中国人民银行：2026年12月25日，中国人民银行将以固定数量、利率招标、...",
-            "c": "信贷政策",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-24/doc-inkffsms1195677.shtml"
-          }
-        ]
-      }
-    ]
-  },
-  {
     "timestamp": "2026-12-24 18:20",
     "pinned": [],
     "fin": [
@@ -65,6 +27,39 @@
             "t": "中国人民银行行长潘功胜与中国证监会主席吴清举行会谈",
             "c": "监管处罚",
             "u": "https://finance.sina.com.cn/7x24/2026-12-24/doc-inkffsms1225277.shtml"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "timestamp": "2026-12-24 18:50",
+    "pinned": [],
+    "fin": [
+      {
+        "name": "新浪财经",
+        "rank": "7×24快讯",
+        "color": "#f26522",
+        "live": true,
+        "fin": true,
+        "updated": "2026-12-24 18:50",
+        "source_updated": null,
+        "stale": false,
+        "items": [
+          {
+            "t": "俄罗斯央行：俄罗斯银行1-11月净利润达4.3万亿卢布，同比增长27%",
+            "c": "信贷政策",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-24/doc-inkffsnf7009901.shtml"
+          },
+          {
+            "t": "韩国国民年金公团将把与韩国央行的外汇互换协议延长至2027年底",
+            "c": "信贷政策",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-24/doc-inkffsni7587607.shtml"
+          },
+          {
+            "t": "欧洲央行管委斯图纳拉斯：下次会议很可能暂停加息",
+            "c": "信贷政策",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-24/doc-inkffsnf7002582.shtml"
           }
         ]
       }
