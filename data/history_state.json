@@ -1,48 +1,5 @@
 [
   {
-    "timestamp": "2026-12-24 20:50",
-    "pinned": [],
-    "fin": [
-      {
-        "name": "新浪财经",
-        "rank": "7×24快讯",
-        "color": "#f26522",
-        "live": true,
-        "fin": true,
-        "updated": "2026-12-24 20:50",
-        "source_updated": null,
-        "stale": false,
-        "items": [
-          {
-            "t": "消息人士称，印度税务机构就电视零部件税务调查传唤三星西南亚区首席执行官及高管",
-            "c": "公积金个税",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-24/doc-inkffwtw7389920.shtml"
-          },
-          {
-            "t": "乌克兰总理：乌克兰已从世界银行获得约12亿美元，由英国政府提供担保",
-            "c": "信贷政策",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-24/doc-inkffwtw7388360.shtml"
-          },
-          {
-            "t": "泽连斯基：圣诞新年停火期间俄方仍有前线违规袭击 要求全境实现全面停火",
-            "c": "监管处罚",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-24/doc-inkffwtw7372800.shtml"
-          },
-          {
-            "t": "辽宁省委书记许昆林、省长王新伟会见中国银行董事长葛海蛟",
-            "c": "信贷政策",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-24/doc-inkffwtw7370293.shtml"
-          },
-          {
-            "t": "裕信银行：董事会批准了2027-2029年换届的董事会概况",
-            "c": "信贷政策",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-24/doc-inkffwtq1190543.shtml"
-          }
-        ]
-      }
-    ]
-  },
-  {
     "timestamp": "2026-12-24 21:21",
     "pinned": [],
     "fin": [
@@ -95,6 +52,44 @@
             "t": "乌克兰总理：乌克兰已从世界银行获得约12亿美元，由英国政府提供担保",
             "c": "信贷政策",
             "u": "https://finance.sina.com.cn/7x24/2026-12-24/doc-inkffwtw7388360.shtml"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "timestamp": "2026-12-24 21:50",
+    "pinned": [],
+    "fin": [
+      {
+        "name": "新浪财经",
+        "rank": "7×24快讯",
+        "color": "#f26522",
+        "live": true,
+        "fin": true,
+        "updated": "2026-12-24 21:50",
+        "source_updated": null,
+        "stale": false,
+        "items": [
+          {
+            "t": "香港金管局：正与业界制订全新“网络韧性测试框架”，为银行提供系统性测试方法",
+            "c": "监管处罚",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-24/doc-inkfhazu7305341.shtml"
+          },
+          {
+            "t": "生态环境部：要加强一般工业固体废物污染防治监管",
+            "c": "监管处罚",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-24/doc-inkfhazz6858050.shtml"
+          },
+          {
+            "t": "新组建的云南农村商业银行揭牌开业",
+            "c": "信贷政策",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-24/doc-inkffwtq1228787.shtml"
+          },
+          {
+            "t": "印度银行通过私募发行长期基础设施债券筹集500亿卢比",
+            "c": "信贷政策",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-24/doc-inkffwtq1228494.shtml"
           }
         ]
       }
