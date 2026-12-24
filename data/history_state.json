@@ -1,58 +1,5 @@
 [
   {
-    "timestamp": "2026-12-24 15:50",
-    "pinned": [],
-    "fin": [
-      {
-        "name": "新浪财经",
-        "rank": "7×24快讯",
-        "color": "#f26522",
-        "live": true,
-        "fin": true,
-        "updated": "2026-12-24 15:50",
-        "source_updated": null,
-        "stale": false,
-        "items": [
-          {
-            "t": "耐普矿机：智利子公司年产4000吨矿用耐磨备件项目延期至2028年12月",
-            "c": "经营贷实操",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-24/doc-inkffnei7010762.shtml"
-          },
-          {
-            "t": "市场监管总局公布“AB货”“霸王条款”等典型案例",
-            "c": "监管处罚",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-24/doc-inkffnei7007955.shtml"
-          },
-          {
-            "t": "商务部谈中美吉隆坡经贸磋商联合安排延期：符合两国人民期待",
-            "c": "经营贷实操",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-24/doc-inkffncu1229792.shtml"
-          },
-          {
-            "t": "日本相关部门在NTT DoCoMo发生3起5G网络故障后对其发出警告",
-            "c": "监管处罚",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-24/doc-inkffnea7405590.shtml"
-          },
-          {
-            "t": "华夏银行：选举俞华军为第九届董事会副董事长",
-            "c": "信贷政策",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-24/doc-inkffnem7579079.shtml"
-          },
-          {
-            "t": "中国人民银行与哈萨克斯坦国家银行举行中哈合作委员会金融合作分委会第十四次会议",
-            "c": "信贷政策",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-24/doc-inkffncu1216668.shtml"
-          },
-          {
-            "t": "不法分子以发放高额养老金名义诱导下载APP骗取钱财，人社部提醒",
-            "c": "公积金个税",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-24/doc-inkffnea7394016.shtml"
-          }
-        ]
-      }
-    ]
-  },
-  {
     "timestamp": "2026-12-24 16:20",
     "pinned": [],
     "fin": [
@@ -70,6 +17,34 @@
             "t": "香港金管局要求节假日期间银行配备充足人手，以应对网络安全风险",
             "c": "监管处罚",
             "u": "https://finance.sina.com.cn/7x24/2026-12-24/doc-inkffnea7439412.shtml"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "timestamp": "2026-12-24 16:50",
+    "pinned": [],
+    "fin": [
+      {
+        "name": "新浪财经",
+        "rank": "7×24快讯",
+        "color": "#f26522",
+        "live": true,
+        "fin": true,
+        "updated": "2026-12-24 16:50",
+        "source_updated": null,
+        "stale": false,
+        "items": [
+          {
+            "t": "国务院食安办要求加强元旦、春节期间食品安全监管",
+            "c": "监管处罚",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-24/doc-inkffnea7464211.shtml"
+          },
+          {
+            "t": "格尔软件：数据安全管理平台募投项目延期至2028年12月",
+            "c": "经营贷实操",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-24/doc-inkffncu1273339.shtml"
           }
         ]
       }
