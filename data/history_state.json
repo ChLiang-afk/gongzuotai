@@ -1,43 +1,5 @@
 [
   {
-    "timestamp": "2026-12-24 21:50",
-    "pinned": [],
-    "fin": [
-      {
-        "name": "新浪财经",
-        "rank": "7×24快讯",
-        "color": "#f26522",
-        "live": true,
-        "fin": true,
-        "updated": "2026-12-24 21:50",
-        "source_updated": null,
-        "stale": false,
-        "items": [
-          {
-            "t": "香港金管局：正与业界制订全新“网络韧性测试框架”，为银行提供系统性测试方法",
-            "c": "监管处罚",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-24/doc-inkfhazu7305341.shtml"
-          },
-          {
-            "t": "生态环境部：要加强一般工业固体废物污染防治监管",
-            "c": "监管处罚",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-24/doc-inkfhazz6858050.shtml"
-          },
-          {
-            "t": "新组建的云南农村商业银行揭牌开业",
-            "c": "信贷政策",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-24/doc-inkffwtq1228787.shtml"
-          },
-          {
-            "t": "印度银行通过私募发行长期基础设施债券筹集500亿卢比",
-            "c": "信贷政策",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-24/doc-inkffwtq1228494.shtml"
-          }
-        ]
-      }
-    ]
-  },
-  {
     "timestamp": "2026-12-25 00:40",
     "pinned": [],
     "fin": [
@@ -60,6 +22,44 @@
             "t": "俄宣布无限期禁止15名日本人和1名英国人入境",
             "c": "监管处罚",
             "u": "https://finance.sina.com.cn/7x24/2026-12-24/doc-inkfhazu7382107.shtml"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "timestamp": "2026-12-25 03:46",
+    "pinned": [],
+    "fin": [
+      {
+        "name": "新浪财经",
+        "rank": "7×24快讯",
+        "color": "#f26522",
+        "live": true,
+        "fin": true,
+        "updated": "2026-12-25 03:46",
+        "source_updated": null,
+        "stale": false,
+        "items": [
+          {
+            "t": "纽约州州长霍楚尔签署纽约州数据中心综合监管法案",
+            "c": "监管处罚",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-25/doc-inkfhprh1057514.shtml"
+          },
+          {
+            "t": "墨西哥央行将官方比索汇率定为1美元兑19.8510比索",
+            "c": "信贷政策",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-25/doc-inkfhprh1045563.shtml"
+          },
+          {
+            "t": "阿根廷央行今日外汇储备为529.8亿美元",
+            "c": "信贷政策",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-25/doc-inkfhprq7216465.shtml"
+          },
+          {
+            "t": "土耳其财政部长：市场监管机构将于下周采取提高自由流通股比例的措施",
+            "c": "监管处罚",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-25/doc-inkfhprq7205405.shtml"
           }
         ]
       }
