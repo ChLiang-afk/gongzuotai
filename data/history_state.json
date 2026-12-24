@@ -1,58 +1,5 @@
 [
   {
-    "timestamp": "2026-12-24 17:20",
-    "pinned": [],
-    "fin": [
-      {
-        "name": "新浪财经",
-        "rank": "7×24快讯",
-        "color": "#f26522",
-        "live": true,
-        "fin": true,
-        "updated": "2026-12-24 17:20",
-        "source_updated": null,
-        "stale": false,
-        "items": [
-          {
-            "t": "欧洲央行管委兼希腊央行行长Stournaras：希腊需继续削减债务并推进结...",
-            "c": "信贷政策",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-24/doc-inkffsmy7367044.shtml"
-          },
-          {
-            "t": "央行公布2027年普通纪念币发行计划",
-            "c": "信贷政策",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-24/doc-inkffsms1187780.shtml"
-          },
-          {
-            "t": "欧洲央行管委斯图纳拉斯表示，我们的银行账户是安全的",
-            "c": "信贷政策",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-24/doc-inkffsnf6946535.shtml"
-          },
-          {
-            "t": "欧洲央行管委斯图纳拉斯：欧洲央行正在持续对其自身系统及其他银行的系统进行压...",
-            "c": "信贷政策",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-24/doc-inkffsmy7366188.shtml"
-          },
-          {
-            "t": "欧洲央行管委斯图纳拉斯表示，目前存在大量不确定性，因此无法预先承诺下一次或...",
-            "c": "信贷政策",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-24/doc-inkffsms1187255.shtml"
-          },
-          {
-            "t": "欧洲央行管委斯图纳拉斯表示，欧洲央行无需对当前通胀持续上升作出更强有力的回应",
-            "c": "信贷政策",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-24/doc-inkffsms1187077.shtml"
-          },
-          {
-            "t": "汇丰银行12月23日以130万港元回购10,400股股票",
-            "c": "信贷政策",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-24/doc-inkffsmy7360514.shtml"
-          }
-        ]
-      }
-    ]
-  },
-  {
     "timestamp": "2026-12-24 17:50",
     "pinned": [],
     "fin": [
@@ -85,6 +32,39 @@
             "t": "中国人民银行：2026年12月25日，中国人民银行将以固定数量、利率招标、...",
             "c": "信贷政策",
             "u": "https://finance.sina.com.cn/7x24/2026-12-24/doc-inkffsms1195677.shtml"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "timestamp": "2026-12-24 18:20",
+    "pinned": [],
+    "fin": [
+      {
+        "name": "新浪财经",
+        "rank": "7×24快讯",
+        "color": "#f26522",
+        "live": true,
+        "fin": true,
+        "updated": "2026-12-24 18:20",
+        "source_updated": null,
+        "stale": false,
+        "items": [
+          {
+            "t": "卓易信息：取得民生银行无锡分行不超过1.35亿元股票回购专项贷款承诺函",
+            "c": "信贷政策",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-24/doc-inkffsms1231693.shtml"
+          },
+          {
+            "t": "浦发银行：董事会提名田轩为独立董事候选人",
+            "c": "信贷政策",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-24/doc-inkffsmy7406329.shtml"
+          },
+          {
+            "t": "中国人民银行行长潘功胜与中国证监会主席吴清举行会谈",
+            "c": "监管处罚",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-24/doc-inkffsms1225277.shtml"
           }
         ]
       }
