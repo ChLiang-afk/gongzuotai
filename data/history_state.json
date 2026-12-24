@@ -1,28 +1,5 @@
 [
   {
-    "timestamp": "2026-12-24 16:20",
-    "pinned": [],
-    "fin": [
-      {
-        "name": "新浪财经",
-        "rank": "7×24快讯",
-        "color": "#f26522",
-        "live": true,
-        "fin": true,
-        "updated": "2026-12-24 16:20",
-        "source_updated": null,
-        "stale": false,
-        "items": [
-          {
-            "t": "香港金管局要求节假日期间银行配备充足人手，以应对网络安全风险",
-            "c": "监管处罚",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-24/doc-inkffnea7439412.shtml"
-          }
-        ]
-      }
-    ]
-  },
-  {
     "timestamp": "2026-12-24 16:50",
     "pinned": [],
     "fin": [
@@ -45,6 +22,39 @@
             "t": "格尔软件：数据安全管理平台募投项目延期至2028年12月",
             "c": "经营贷实操",
             "u": "https://finance.sina.com.cn/7x24/2026-12-24/doc-inkffncu1273339.shtml"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "timestamp": "2026-12-24 17:03",
+    "pinned": [],
+    "fin": [
+      {
+        "name": "新浪财经",
+        "rank": "7×24快讯",
+        "color": "#f26522",
+        "live": true,
+        "fin": true,
+        "updated": "2026-12-24 17:03",
+        "source_updated": null,
+        "stale": false,
+        "items": [
+          {
+            "t": "万泰生物：九价宫颈癌疫苗二期扩产项目延期至2027年12月",
+            "c": "经营贷实操",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-24/doc-inkffnea7481526.shtml"
+          },
+          {
+            "t": "进出口银行党委书记、董事长陈怀宇与股权董事座谈交流",
+            "c": "信贷政策",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-24/doc-inkffnea7476119.shtml"
+          },
+          {
+            "t": "印度央行出售262亿卢比票面利率6.20%、2029年到期的债券，原计划出...",
+            "c": "信贷政策",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-24/doc-inkffncu1297308.shtml"
           }
         ]
       }
