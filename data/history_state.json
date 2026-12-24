@@ -1,33 +1,5 @@
 [
   {
-    "timestamp": "2026-12-24 08:51",
-    "pinned": [],
-    "fin": [
-      {
-        "name": "新浪财经",
-        "rank": "7×24快讯",
-        "color": "#f26522",
-        "live": true,
-        "fin": true,
-        "updated": "2026-12-24 08:51",
-        "source_updated": null,
-        "stale": false,
-        "items": [
-          {
-            "t": "香港证监会：对从事虚拟资产相关活动的持牌人士订明考试规定",
-            "c": "监管处罚",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-24/doc-inkfevhk7422619.shtml"
-          },
-          {
-            "t": "中信证券银行板块2027年展望：预计全年信用风险预期波动中趋稳",
-            "c": "信贷政策",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-24/doc-inkfevft6311393.shtml"
-          }
-        ]
-      }
-    ]
-  },
-  {
     "timestamp": "2026-12-24 09:20",
     "pinned": [],
     "fin": [
@@ -50,6 +22,39 @@
             "t": "香港证监会：对从事虚拟资产相关活动的持牌人士订明考试规定",
             "c": "监管处罚",
             "u": "https://finance.sina.com.cn/7x24/2026-12-24/doc-inkfevhk7422619.shtml"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "timestamp": "2026-12-24 09:50",
+    "pinned": [],
+    "fin": [
+      {
+        "name": "新浪财经",
+        "rank": "7×24快讯",
+        "color": "#f26522",
+        "live": true,
+        "fin": true,
+        "updated": "2026-12-24 09:50",
+        "source_updated": null,
+        "stale": false,
+        "items": [
+          {
+            "t": "京东注资之外，追觅再获6000万美元贷款",
+            "c": "信贷政策",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-24/doc-inkfevhk7480230.shtml"
+          },
+          {
+            "t": "央行公开市场今日净回笼585.0亿元人民币",
+            "c": "信贷政策",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-24/doc-inkfevha1281704.shtml"
+          },
+          {
+            "t": "央行进行 585 亿元人民币隔夜逆回购操作 操作利率 1.25%",
+            "c": "信贷政策",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-24/doc-inkfevha1281490.shtml"
           }
         ]
       }
