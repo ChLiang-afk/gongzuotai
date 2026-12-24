@@ -1,33 +1,5 @@
 [
   {
-    "timestamp": "2026-12-24 11:21",
-    "pinned": [],
-    "fin": [
-      {
-        "name": "新浪财经",
-        "rank": "7×24快讯",
-        "color": "#f26522",
-        "live": true,
-        "fin": true,
-        "updated": "2026-12-24 11:21",
-        "source_updated": null,
-        "stale": false,
-        "items": [
-          {
-            "t": "倪立任云南农村商业银行股份有限公司董事长",
-            "c": "信贷政策",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-24/doc-inkfezqh7434622.shtml"
-          },
-          {
-            "t": "国家税务总局大连市税务局原一级巡视员谷兆春接受纪律审查和监察调查",
-            "c": "公积金个税",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-24/doc-inkfezqp7044279.shtml"
-          }
-        ]
-      }
-    ]
-  },
-  {
     "timestamp": "2026-12-24 11:50",
     "pinned": [],
     "fin": [
@@ -80,6 +52,94 @@
             "t": "倪立任云南农村商业银行股份有限公司董事长",
             "c": "信贷政策",
             "u": "https://finance.sina.com.cn/7x24/2026-12-24/doc-inkfezqh7434622.shtml"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "timestamp": "2026-12-24 12:21",
+    "pinned": [],
+    "fin": [
+      {
+        "name": "新浪财经",
+        "rank": "7×24快讯",
+        "color": "#f26522",
+        "live": true,
+        "fin": true,
+        "updated": "2026-12-24 12:21",
+        "source_updated": null,
+        "stale": false,
+        "items": [
+          {
+            "t": "全国住房城乡建设工作会议：努力稳住房地产市场",
+            "c": "房抵贷",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-24/doc-inkfezqh7499547.shtml"
+          },
+          {
+            "t": "日本央行行长植田和男：必须仔细研究人工智能如何通过经济和社会环境的变化，影...",
+            "c": "信贷政策",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-24/doc-inkfezpy1307689.shtml"
+          },
+          {
+            "t": "【日本央行行长植田和男：基本立场是根据经济、物价和金融状况加息 人工智能发...",
+            "c": "信贷政策",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-24/doc-inkfezqh7485519.shtml"
+          },
+          {
+            "t": "日本央行行长植田和男：需要落实基本的网络安全措施",
+            "c": "信贷政策",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-24/doc-inkfezqp7100298.shtml"
+          },
+          {
+            "t": "日本央行行长植田和男：人工智能也可能对劳动力市场产生重大影响",
+            "c": "信贷政策",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-24/doc-inkfezpy1301932.shtml"
+          },
+          {
+            "t": "日本央行行长植田和男：短期内，全球人工智能需求的上升将主要对日本耐用品价格...",
+            "c": "信贷政策",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-24/doc-inkfezqh7479172.shtml"
+          },
+          {
+            "t": "日本央行行长植田和男： 我们将根据经济、价格和金融状况调整加息和宽松的程度",
+            "c": "信贷政策",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-24/doc-inkfezqr7677351.shtml"
+          },
+          {
+            "t": "日本央行行长植田和男：央行认为，仔细评估经济和社会环境的重大变化将如何影响...",
+            "c": "信贷政策",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-24/doc-inkfezpy1300133.shtml"
+          },
+          {
+            "t": "日本央行行长植田和男：全球人工智能相关需求的增长已导致日本出口和企业固定投资扩大",
+            "c": "信贷政策",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-24/doc-inkfezpy1299616.shtml"
+          },
+          {
+            "t": "日本央行行长植田和男：全球人工智能需求推高了芯片及其他商品价格，再加上日元...",
+            "c": "信贷政策",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-24/doc-inkfezqh7478151.shtml"
+          },
+          {
+            "t": "日本央行行长植田和男：为有效应对人工智能相关问题并充分获取人工智能带来的经...",
+            "c": "信贷政策",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-24/doc-inkfezqr7676434.shtml"
+          },
+          {
+            "t": "日本央行行长植田和男：人工智能需求正向周边行业扩散",
+            "c": "信贷政策",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-24/doc-inkfezqh7475282.shtml"
+          },
+          {
+            "t": "日本央行行长植田和男表示，人工智能需求持续上升，正在影响日本出口和收益",
+            "c": "信贷政策",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-24/doc-inkfezqr7673626.shtml"
+          },
+          {
+            "t": "日本央行行长植田和男：日本经济已温和复苏",
+            "c": "信贷政策",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-24/doc-inkfezpy1294206.shtml"
           }
         ]
       }
