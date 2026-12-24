@@ -1,53 +1,5 @@
 [
   {
-    "timestamp": "2026-12-24 07:21",
-    "pinned": [],
-    "fin": [
-      {
-        "name": "新浪财经",
-        "rank": "7×24快讯",
-        "color": "#f26522",
-        "live": true,
-        "fin": true,
-        "updated": "2026-12-24 07:21",
-        "source_updated": null,
-        "stale": false,
-        "items": [
-          {
-            "t": "美国拟出台规定禁止进口部分电网设备",
-            "c": "监管处罚",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-24/doc-inkfeqyn7476813.shtml"
-          },
-          {
-            "t": "加拿大卫生部警告勿用未授权肽类产品",
-            "c": "监管处罚",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-24/doc-inkfeqxv6392165.shtml"
-          },
-          {
-            "t": "报道：香港金管局要求银行增派人手应对假期网络安全风险",
-            "c": "监管处罚",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-24/doc-inkfeqyn7463985.shtml"
-          },
-          {
-            "t": "韩国央行工会宣布与政府“全面开战” 上千员工集会抗议搬迁",
-            "c": "信贷政策",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-24/doc-inkfeqye1280388.shtml"
-          },
-          {
-            "t": "估值回归拥挤度降温 小微盘ETF份额逆市抬升",
-            "c": "经营贷实操",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-24/doc-inkfeqyn7426746.shtml"
-          },
-          {
-            "t": "特朗普：我们正在扩大对农民的信贷，将农业贷款上限提高至100%，并在美国农...",
-            "c": "信贷政策",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-24/doc-inkfeqye1233058.shtml"
-          }
-        ]
-      }
-    ]
-  },
-  {
     "timestamp": "2026-12-24 07:50",
     "pinned": [],
     "fin": [
@@ -85,6 +37,29 @@
             "t": "加拿大卫生部警告勿用未授权肽类产品",
             "c": "监管处罚",
             "u": "https://finance.sina.com.cn/7x24/2026-12-24/doc-inkfeqxv6392165.shtml"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "timestamp": "2026-12-24 08:20",
+    "pinned": [],
+    "fin": [
+      {
+        "name": "新浪财经",
+        "rank": "7×24快讯",
+        "color": "#f26522",
+        "live": true,
+        "fin": true,
+        "updated": "2026-12-24 08:20",
+        "source_updated": null,
+        "stale": false,
+        "items": [
+          {
+            "t": "经济日报金观平：稳住房地产市场的定盘星",
+            "c": "房抵贷",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-24/doc-inkfeqye1324227.shtml"
           }
         ]
       }
