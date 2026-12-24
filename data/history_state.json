@@ -1,33 +1,5 @@
 [
   {
-    "timestamp": "2026-12-24 14:50",
-    "pinned": [],
-    "fin": [
-      {
-        "name": "新浪财经",
-        "rank": "7×24快讯",
-        "color": "#f26522",
-        "live": true,
-        "fin": true,
-        "updated": "2026-12-24 14:50",
-        "source_updated": null,
-        "stale": false,
-        "items": [
-          {
-            "t": "泰国央行：要求各银行加强针对网络威胁和人工智能攻击的监控、防范和应对措施",
-            "c": "信贷政策",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-24/doc-inkfffwm7081878.shtml"
-          },
-          {
-            "t": "印度财政部长西塔拉曼在议会提出银行业改革法案",
-            "c": "信贷政策",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-24/doc-inkfffvw1292562.shtml"
-          }
-        ]
-      }
-    ]
-  },
-  {
     "timestamp": "2026-12-24 15:20",
     "pinned": [],
     "fin": [
@@ -60,6 +32,59 @@
             "t": "中国人民银行副行长宣昌能出席金砖国家财政和央行副手视频会",
             "c": "信贷政策",
             "u": "https://finance.sina.com.cn/7x24/2026-12-24/doc-inkffncu1180242.shtml"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "timestamp": "2026-12-24 15:50",
+    "pinned": [],
+    "fin": [
+      {
+        "name": "新浪财经",
+        "rank": "7×24快讯",
+        "color": "#f26522",
+        "live": true,
+        "fin": true,
+        "updated": "2026-12-24 15:50",
+        "source_updated": null,
+        "stale": false,
+        "items": [
+          {
+            "t": "耐普矿机：智利子公司年产4000吨矿用耐磨备件项目延期至2028年12月",
+            "c": "经营贷实操",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-24/doc-inkffnei7010762.shtml"
+          },
+          {
+            "t": "市场监管总局公布“AB货”“霸王条款”等典型案例",
+            "c": "监管处罚",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-24/doc-inkffnei7007955.shtml"
+          },
+          {
+            "t": "商务部谈中美吉隆坡经贸磋商联合安排延期：符合两国人民期待",
+            "c": "经营贷实操",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-24/doc-inkffncu1229792.shtml"
+          },
+          {
+            "t": "日本相关部门在NTT DoCoMo发生3起5G网络故障后对其发出警告",
+            "c": "监管处罚",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-24/doc-inkffnea7405590.shtml"
+          },
+          {
+            "t": "华夏银行：选举俞华军为第九届董事会副董事长",
+            "c": "信贷政策",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-24/doc-inkffnem7579079.shtml"
+          },
+          {
+            "t": "中国人民银行与哈萨克斯坦国家银行举行中哈合作委员会金融合作分委会第十四次会议",
+            "c": "信贷政策",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-24/doc-inkffncu1216668.shtml"
+          },
+          {
+            "t": "不法分子以发放高额养老金名义诱导下载APP骗取钱财，人社部提醒",
+            "c": "公积金个税",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-24/doc-inkffnea7394016.shtml"
           }
         ]
       }
