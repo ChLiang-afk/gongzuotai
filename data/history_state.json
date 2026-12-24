@@ -1,63 +1,5 @@
 [
   {
-    "timestamp": "2026-12-24 21:21",
-    "pinned": [],
-    "fin": [
-      {
-        "name": "新浪财经",
-        "rank": "7×24快讯",
-        "color": "#f26522",
-        "live": true,
-        "fin": true,
-        "updated": "2026-12-24 21:21",
-        "source_updated": null,
-        "stale": false,
-        "items": [
-          {
-            "t": "新组建的云南农村商业银行揭牌开业",
-            "c": "信贷政策",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-24/doc-inkffwtq1228787.shtml"
-          },
-          {
-            "t": "印度银行通过私募发行长期基础设施债券筹集500亿卢比",
-            "c": "信贷政策",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-24/doc-inkffwtq1228494.shtml"
-          },
-          {
-            "t": "俄罗斯至12月18日当周央行黄金和外汇储备 6825亿美元，前值6987亿美元",
-            "c": "信贷政策",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-24/doc-inkffwuc6964983.shtml"
-          },
-          {
-            "t": "印度储备银行表示，随着商品出口增长、经常账户赤字温和以及外国证券投资流入回...",
-            "c": "信贷政策",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-24/doc-inkffwuf7542276.shtml"
-          },
-          {
-            "t": "印度央行公报显示，10月份在即期外汇市场净卖出238.4亿美元",
-            "c": "信贷政策",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-24/doc-inkffwtw7399279.shtml"
-          },
-          {
-            "t": "印度央行：全球流动性正在收紧，导致借贷成本上升，同时公共债务仍处于高位",
-            "c": "信贷政策",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-24/doc-inkffwuf7541481.shtml"
-          },
-          {
-            "t": "消息人士称，印度税务机构就电视零部件税务调查传唤三星西南亚区首席执行官及高管",
-            "c": "公积金个税",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-24/doc-inkffwtw7389920.shtml"
-          },
-          {
-            "t": "乌克兰总理：乌克兰已从世界银行获得约12亿美元，由英国政府提供担保",
-            "c": "信贷政策",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-24/doc-inkffwtw7388360.shtml"
-          }
-        ]
-      }
-    ]
-  },
-  {
     "timestamp": "2026-12-24 21:50",
     "pinned": [],
     "fin": [
@@ -90,6 +32,34 @@
             "t": "印度银行通过私募发行长期基础设施债券筹集500亿卢比",
             "c": "信贷政策",
             "u": "https://finance.sina.com.cn/7x24/2026-12-24/doc-inkffwtq1228494.shtml"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "timestamp": "2026-12-25 00:40",
+    "pinned": [],
+    "fin": [
+      {
+        "name": "新浪财经",
+        "rank": "7×24快讯",
+        "color": "#f26522",
+        "live": true,
+        "fin": true,
+        "updated": "2026-12-25 00:40",
+        "source_updated": null,
+        "stale": false,
+        "items": [
+          {
+            "t": "俄罗斯经济发展部长马克西姆・列舍特尼科夫当选俄外贸银行（VTB）监事会主席",
+            "c": "信贷政策",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-25/doc-inkfhiik1101449.shtml"
+          },
+          {
+            "t": "俄宣布无限期禁止15名日本人和1名英国人入境",
+            "c": "监管处罚",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-24/doc-inkfhazu7382107.shtml"
           }
         ]
       }
