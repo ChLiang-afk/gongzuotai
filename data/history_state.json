@@ -1,33 +1,5 @@
 [
   {
-    "timestamp": "2026-12-24 13:50",
-    "pinned": [],
-    "fin": [
-      {
-        "name": "新浪财经",
-        "rank": "7×24快讯",
-        "color": "#f26522",
-        "live": true,
-        "fin": true,
-        "updated": "2026-12-24 13:50",
-        "source_updated": null,
-        "stale": false,
-        "items": [
-          {
-            "t": "住建部：明年要努力稳住房地产市场，“一项目一策”推动库存处置",
-            "c": "房抵贷",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-24/doc-inkfffwe7423133.shtml"
-          },
-          {
-            "t": "房地产板块探底回升 绿地控股逼近涨停",
-            "c": "房抵贷",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-24/doc-inkfffwm7029651.shtml"
-          }
-        ]
-      }
-    ]
-  },
-  {
     "timestamp": "2026-12-24 14:20",
     "pinned": [],
     "fin": [
@@ -45,6 +17,34 @@
             "t": "陈志军民泰银行行长任职资格获批 此前任平湖农商银行董事长",
             "c": "信贷政策",
             "u": "https://finance.sina.com.cn/7x24/2026-12-24/doc-inkfffwp7638466.shtml"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "timestamp": "2026-12-24 14:50",
+    "pinned": [],
+    "fin": [
+      {
+        "name": "新浪财经",
+        "rank": "7×24快讯",
+        "color": "#f26522",
+        "live": true,
+        "fin": true,
+        "updated": "2026-12-24 14:50",
+        "source_updated": null,
+        "stale": false,
+        "items": [
+          {
+            "t": "泰国央行：要求各银行加强针对网络威胁和人工智能攻击的监控、防范和应对措施",
+            "c": "信贷政策",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-24/doc-inkfffwm7081878.shtml"
+          },
+          {
+            "t": "印度财政部长西塔拉曼在议会提出银行业改革法案",
+            "c": "信贷政策",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-24/doc-inkfffvw1292562.shtml"
           }
         ]
       }
