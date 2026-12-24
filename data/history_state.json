@@ -1,33 +1,5 @@
 [
   {
-    "timestamp": "2026-12-24 16:50",
-    "pinned": [],
-    "fin": [
-      {
-        "name": "新浪财经",
-        "rank": "7×24快讯",
-        "color": "#f26522",
-        "live": true,
-        "fin": true,
-        "updated": "2026-12-24 16:50",
-        "source_updated": null,
-        "stale": false,
-        "items": [
-          {
-            "t": "国务院食安办要求加强元旦、春节期间食品安全监管",
-            "c": "监管处罚",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-24/doc-inkffnea7464211.shtml"
-          },
-          {
-            "t": "格尔软件：数据安全管理平台募投项目延期至2028年12月",
-            "c": "经营贷实操",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-24/doc-inkffncu1273339.shtml"
-          }
-        ]
-      }
-    ]
-  },
-  {
     "timestamp": "2026-12-24 17:03",
     "pinned": [],
     "fin": [
@@ -55,6 +27,59 @@
             "t": "印度央行出售262亿卢比票面利率6.20%、2029年到期的债券，原计划出...",
             "c": "信贷政策",
             "u": "https://finance.sina.com.cn/7x24/2026-12-24/doc-inkffncu1297308.shtml"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "timestamp": "2026-12-24 17:20",
+    "pinned": [],
+    "fin": [
+      {
+        "name": "新浪财经",
+        "rank": "7×24快讯",
+        "color": "#f26522",
+        "live": true,
+        "fin": true,
+        "updated": "2026-12-24 17:20",
+        "source_updated": null,
+        "stale": false,
+        "items": [
+          {
+            "t": "欧洲央行管委兼希腊央行行长Stournaras：希腊需继续削减债务并推进结...",
+            "c": "信贷政策",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-24/doc-inkffsmy7367044.shtml"
+          },
+          {
+            "t": "央行公布2027年普通纪念币发行计划",
+            "c": "信贷政策",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-24/doc-inkffsms1187780.shtml"
+          },
+          {
+            "t": "欧洲央行管委斯图纳拉斯表示，我们的银行账户是安全的",
+            "c": "信贷政策",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-24/doc-inkffsnf6946535.shtml"
+          },
+          {
+            "t": "欧洲央行管委斯图纳拉斯：欧洲央行正在持续对其自身系统及其他银行的系统进行压...",
+            "c": "信贷政策",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-24/doc-inkffsmy7366188.shtml"
+          },
+          {
+            "t": "欧洲央行管委斯图纳拉斯表示，目前存在大量不确定性，因此无法预先承诺下一次或...",
+            "c": "信贷政策",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-24/doc-inkffsms1187255.shtml"
+          },
+          {
+            "t": "欧洲央行管委斯图纳拉斯表示，欧洲央行无需对当前通胀持续上升作出更强有力的回应",
+            "c": "信贷政策",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-24/doc-inkffsms1187077.shtml"
+          },
+          {
+            "t": "汇丰银行12月23日以130万港元回购10,400股股票",
+            "c": "信贷政策",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-24/doc-inkffsmy7360514.shtml"
           }
         ]
       }
