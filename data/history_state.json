@@ -1,43 +1,5 @@
 [
   {
-    "timestamp": "2026-12-24 13:20",
-    "pinned": [],
-    "fin": [
-      {
-        "name": "新浪财经",
-        "rank": "7×24快讯",
-        "color": "#f26522",
-        "live": true,
-        "fin": true,
-        "updated": "2026-12-24 13:20",
-        "source_updated": null,
-        "stale": false,
-        "items": [
-          {
-            "t": "商务部新闻发言人就中美同意吉隆坡经贸磋商联合安排延期发表谈话",
-            "c": "经营贷实操",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-24/doc-inkfffvw1221999.shtml"
-          },
-          {
-            "t": "四川：要努力稳住房地产市场，推动房地产发展新模式基础制度平稳落地",
-            "c": "房抵贷",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-24/doc-inkfffvw1219692.shtml"
-          },
-          {
-            "t": "中美就吉隆坡经贸磋商联合安排延期达成共识",
-            "c": "经营贷实操",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-24/doc-inkfffwe7380586.shtml"
-          },
-          {
-            "t": "成都住房公积金缴存基数下限调整",
-            "c": "公积金个税",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-24/doc-inkfezqh7508897.shtml"
-          }
-        ]
-      }
-    ]
-  },
-  {
     "timestamp": "2026-12-24 13:50",
     "pinned": [],
     "fin": [
@@ -60,6 +22,29 @@
             "t": "房地产板块探底回升 绿地控股逼近涨停",
             "c": "房抵贷",
             "u": "https://finance.sina.com.cn/7x24/2026-12-24/doc-inkfffwm7029651.shtml"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "timestamp": "2026-12-24 14:20",
+    "pinned": [],
+    "fin": [
+      {
+        "name": "新浪财经",
+        "rank": "7×24快讯",
+        "color": "#f26522",
+        "live": true,
+        "fin": true,
+        "updated": "2026-12-24 14:20",
+        "source_updated": null,
+        "stale": false,
+        "items": [
+          {
+            "t": "陈志军民泰银行行长任职资格获批 此前任平湖农商银行董事长",
+            "c": "信贷政策",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-24/doc-inkfffwp7638466.shtml"
           }
         ]
       }
