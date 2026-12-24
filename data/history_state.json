@@ -1,48 +1,5 @@
 [
   {
-    "timestamp": "2026-12-24 07:50",
-    "pinned": [],
-    "fin": [
-      {
-        "name": "新浪财经",
-        "rank": "7×24快讯",
-        "color": "#f26522",
-        "live": true,
-        "fin": true,
-        "updated": "2026-12-24 07:50",
-        "source_updated": null,
-        "stale": false,
-        "items": [
-          {
-            "t": "经济日报金观平：稳住房地产市场的定盘星",
-            "c": "房抵贷",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-24/doc-inkfeqye1324227.shtml"
-          },
-          {
-            "t": "美国：审查后，可能会禁止联邦承包商将工作外包至海外",
-            "c": "监管处罚",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-24/doc-inkfeqyn7493534.shtml"
-          },
-          {
-            "t": "【三菱日联金融集团预测美联储将在 2027 年降息 2027年美国两年期国...",
-            "c": "信贷政策",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-24/doc-inkfeqxv6407875.shtml"
-          },
-          {
-            "t": "美国拟出台规定禁止进口部分电网设备",
-            "c": "监管处罚",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-24/doc-inkfeqyn7476813.shtml"
-          },
-          {
-            "t": "加拿大卫生部警告勿用未授权肽类产品",
-            "c": "监管处罚",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-24/doc-inkfeqxv6392165.shtml"
-          }
-        ]
-      }
-    ]
-  },
-  {
     "timestamp": "2026-12-24 08:20",
     "pinned": [],
     "fin": [
@@ -60,6 +17,34 @@
             "t": "经济日报金观平：稳住房地产市场的定盘星",
             "c": "房抵贷",
             "u": "https://finance.sina.com.cn/7x24/2026-12-24/doc-inkfeqye1324227.shtml"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "timestamp": "2026-12-24 08:51",
+    "pinned": [],
+    "fin": [
+      {
+        "name": "新浪财经",
+        "rank": "7×24快讯",
+        "color": "#f26522",
+        "live": true,
+        "fin": true,
+        "updated": "2026-12-24 08:51",
+        "source_updated": null,
+        "stale": false,
+        "items": [
+          {
+            "t": "香港证监会：对从事虚拟资产相关活动的持牌人士订明考试规定",
+            "c": "监管处罚",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-24/doc-inkfevhk7422619.shtml"
+          },
+          {
+            "t": "中信证券银行板块2027年展望：预计全年信用风险预期波动中趋稳",
+            "c": "信贷政策",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-24/doc-inkfevft6311393.shtml"
           }
         ]
       }
