@@ -1,33 +1,5 @@
 [
   {
-    "timestamp": "2026-12-25 00:40",
-    "pinned": [],
-    "fin": [
-      {
-        "name": "新浪财经",
-        "rank": "7×24快讯",
-        "color": "#f26522",
-        "live": true,
-        "fin": true,
-        "updated": "2026-12-25 00:40",
-        "source_updated": null,
-        "stale": false,
-        "items": [
-          {
-            "t": "俄罗斯经济发展部长马克西姆・列舍特尼科夫当选俄外贸银行（VTB）监事会主席",
-            "c": "信贷政策",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-25/doc-inkfhiik1101449.shtml"
-          },
-          {
-            "t": "俄宣布无限期禁止15名日本人和1名英国人入境",
-            "c": "监管处罚",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-24/doc-inkfhazu7382107.shtml"
-          }
-        ]
-      }
-    ]
-  },
-  {
     "timestamp": "2026-12-25 03:46",
     "pinned": [],
     "fin": [
@@ -60,6 +32,44 @@
             "t": "土耳其财政部长：市场监管机构将于下周采取提高自由流通股比例的措施",
             "c": "监管处罚",
             "u": "https://finance.sina.com.cn/7x24/2026-12-25/doc-inkfhprq7205405.shtml"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "timestamp": "2026-12-25 05:20",
+    "pinned": [],
+    "fin": [
+      {
+        "name": "新浪财经",
+        "rank": "7×24快讯",
+        "color": "#f26522",
+        "live": true,
+        "fin": true,
+        "updated": "2026-12-25 05:20",
+        "source_updated": null,
+        "stale": false,
+        "items": [
+          {
+            "t": "俄外交部无限期禁止16名外国人入境俄罗斯",
+            "c": "监管处罚",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-25/doc-inkfhtxn7160094.shtml"
+          },
+          {
+            "t": "伊朗方面消息：军方称数小时前，两艘隐匿行踪、在霍尔木兹海峡东部航行的违规油...",
+            "c": "监管处罚",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-25/doc-inkfhtxt6678108.shtml"
+          },
+          {
+            "t": "达美航空警告波士顿和纽约枢纽可能出现延误",
+            "c": "监管处罚",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-25/doc-inkfhprv6782869.shtml"
+          },
+          {
+            "t": "纽约州州长霍楚尔签署纽约州数据中心综合监管法案",
+            "c": "监管处罚",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-25/doc-inkfhprh1057514.shtml"
           }
         ]
       }
