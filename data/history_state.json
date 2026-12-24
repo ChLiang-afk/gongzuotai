@@ -1,43 +1,5 @@
 [
   {
-    "timestamp": "2026-12-24 15:20",
-    "pinned": [],
-    "fin": [
-      {
-        "name": "新浪财经",
-        "rank": "7×24快讯",
-        "color": "#f26522",
-        "live": true,
-        "fin": true,
-        "updated": "2026-12-24 15:20",
-        "source_updated": null,
-        "stale": false,
-        "items": [
-          {
-            "t": "泰国央行要求金融机构针对人工智能威胁强化网络安全举措",
-            "c": "信贷政策",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-24/doc-inkffnem7556155.shtml"
-          },
-          {
-            "t": "土耳其主要银行指数上涨2.1%",
-            "c": "信贷政策",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-24/doc-inkffnea7367314.shtml"
-          },
-          {
-            "t": "安徽：要推动房地产市场平稳健康发展，坚定不移控增量、分类施策去库存",
-            "c": "房抵贷",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-24/doc-inkffnea7362598.shtml"
-          },
-          {
-            "t": "中国人民银行副行长宣昌能出席金砖国家财政和央行副手视频会",
-            "c": "信贷政策",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-24/doc-inkffncu1180242.shtml"
-          }
-        ]
-      }
-    ]
-  },
-  {
     "timestamp": "2026-12-24 15:50",
     "pinned": [],
     "fin": [
@@ -85,6 +47,29 @@
             "t": "不法分子以发放高额养老金名义诱导下载APP骗取钱财，人社部提醒",
             "c": "公积金个税",
             "u": "https://finance.sina.com.cn/7x24/2026-12-24/doc-inkffnea7394016.shtml"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "timestamp": "2026-12-24 16:20",
+    "pinned": [],
+    "fin": [
+      {
+        "name": "新浪财经",
+        "rank": "7×24快讯",
+        "color": "#f26522",
+        "live": true,
+        "fin": true,
+        "updated": "2026-12-24 16:20",
+        "source_updated": null,
+        "stale": false,
+        "items": [
+          {
+            "t": "香港金管局要求节假日期间银行配备充足人手，以应对网络安全风险",
+            "c": "监管处罚",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-24/doc-inkffnea7439412.shtml"
           }
         ]
       }
