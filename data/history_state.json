@@ -1,43 +1,5 @@
 [
   {
-    "timestamp": "2026-12-25 05:50",
-    "pinned": [],
-    "fin": [
-      {
-        "name": "新浪财经",
-        "rank": "7×24快讯",
-        "color": "#f26522",
-        "live": true,
-        "fin": true,
-        "updated": "2026-12-25 05:50",
-        "source_updated": null,
-        "stale": false,
-        "items": [
-          {
-            "t": "俄外交部无限期禁止16名外国人入境俄罗斯",
-            "c": "监管处罚",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-25/doc-inkfhtxn7160094.shtml"
-          },
-          {
-            "t": "伊朗方面消息：军方称数小时前，两艘隐匿行踪、在霍尔木兹海峡东部航行的违规油...",
-            "c": "监管处罚",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-25/doc-inkfhtxt6678108.shtml"
-          },
-          {
-            "t": "达美航空警告波士顿和纽约枢纽可能出现延误",
-            "c": "监管处罚",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-25/doc-inkfhprv6782869.shtml"
-          },
-          {
-            "t": "纽约州州长霍楚尔签署纽约州数据中心综合监管法案",
-            "c": "监管处罚",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-25/doc-inkfhprh1057514.shtml"
-          }
-        ]
-      }
-    ]
-  },
-  {
     "timestamp": "2026-12-25 06:20",
     "pinned": [],
     "fin": [
@@ -70,6 +32,49 @@
             "t": "达美航空警告波士顿和纽约枢纽可能出现延误",
             "c": "监管处罚",
             "u": "https://finance.sina.com.cn/7x24/2026-12-25/doc-inkfhprv6782869.shtml"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "timestamp": "2026-12-25 06:51",
+    "pinned": [],
+    "fin": [
+      {
+        "name": "新浪财经",
+        "rank": "7×24快讯",
+        "color": "#f26522",
+        "live": true,
+        "fin": true,
+        "updated": "2026-12-25 06:50",
+        "source_updated": null,
+        "stale": false,
+        "items": [
+          {
+            "t": "俄乌节日停火首日互指违规 监督机制与停火安排仍存分歧",
+            "c": "监管处罚",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-25/doc-inkfhtxn7202436.shtml"
+          },
+          {
+            "t": "印度银行遭遇多次网络攻击，暂时暂停网上银行和手机应用交易",
+            "c": "信贷政策",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-25/doc-inkfhtxn7199610.shtml"
+          },
+          {
+            "t": "消息人士称，印度税务部门传唤三星西南亚区首席执行官及其他人员",
+            "c": "公积金个税",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-25/doc-inkfhtxn7183455.shtml"
+          },
+          {
+            "t": "俄外交部无限期禁止16名外国人入境俄罗斯",
+            "c": "监管处罚",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-25/doc-inkfhtxn7160094.shtml"
+          },
+          {
+            "t": "伊朗方面消息：军方称数小时前，两艘隐匿行踪、在霍尔木兹海峡东部航行的违规油...",
+            "c": "监管处罚",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-25/doc-inkfhtxt6678108.shtml"
           }
         ]
       }
