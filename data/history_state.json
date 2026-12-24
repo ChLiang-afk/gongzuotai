@@ -1,48 +1,5 @@
 [
   {
-    "timestamp": "2026-12-24 19:21",
-    "pinned": [],
-    "fin": [
-      {
-        "name": "新浪财经",
-        "rank": "7×24快讯",
-        "color": "#f26522",
-        "live": true,
-        "fin": true,
-        "updated": "2026-12-24 19:21",
-        "source_updated": null,
-        "stale": false,
-        "items": [
-          {
-            "t": "国际证监会组织（IOSCO）发布声明，敦促市场参与者加快推进向后量子密码学...",
-            "c": "监管处罚",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-24/doc-inkffwtq1155145.shtml"
-          },
-          {
-            "t": "美学者警告：美国下一届政府届时或发现，美国电动汽车技术落后中国十年",
-            "c": "监管处罚",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-24/doc-inkffsms1281678.shtml"
-          },
-          {
-            "t": "万辰集团：涉嫌信披违法违规 收到行政处罚事先告知书",
-            "c": "监管处罚",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-24/doc-inkffsnf7028199.shtml"
-          },
-          {
-            "t": "法院下令，如果Meta从1月18日起不执行裁决，将处以每天10万欧元的罚款...",
-            "c": "监管处罚",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-24/doc-inkffsmy7456665.shtml"
-          },
-          {
-            "t": "欧洲央行决策层将仅剩一名女性 即将卸任的执委Schnabel直言这是耻辱",
-            "c": "信贷政策",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-24/doc-inkffsni7603798.shtml"
-          }
-        ]
-      }
-    ]
-  },
-  {
     "timestamp": "2026-12-24 19:50",
     "pinned": [],
     "fin": [
@@ -110,6 +67,49 @@
             "t": "印度央行：所有系统提供商须确保其运营的支付系统相关数据仅存储在印度境内",
             "c": "信贷政策",
             "u": "https://finance.sina.com.cn/7x24/2026-12-24/doc-inkffwuc6906907.shtml"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "timestamp": "2026-12-24 20:21",
+    "pinned": [],
+    "fin": [
+      {
+        "name": "新浪财经",
+        "rank": "7×24快讯",
+        "color": "#f26522",
+        "live": true,
+        "fin": true,
+        "updated": "2026-12-24 20:21",
+        "source_updated": null,
+        "stale": false,
+        "items": [
+          {
+            "t": "泽连斯基：圣诞新年停火期间俄方仍有前线违规袭击 要求全境实现全面停火",
+            "c": "监管处罚",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-24/doc-inkffwtw7372800.shtml"
+          },
+          {
+            "t": "辽宁省委书记许昆林、省长王新伟会见中国银行董事长葛海蛟",
+            "c": "信贷政策",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-24/doc-inkffwtw7370293.shtml"
+          },
+          {
+            "t": "裕信银行：董事会批准了2027-2029年换届的董事会概况",
+            "c": "信贷政策",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-24/doc-inkffwtq1190543.shtml"
+          },
+          {
+            "t": "为回应欧盟制裁 俄罗斯禁止146名欧盟机构代表入境",
+            "c": "监管处罚",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-24/doc-inkffwtw7356311.shtml"
+          },
+          {
+            "t": "工商银行：向特定对象发行A股股票完成，募集资金总额1000亿元",
+            "c": "信贷政策",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-24/doc-inkffwtw7351982.shtml"
           }
         ]
       }
