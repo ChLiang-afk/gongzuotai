@@ -1,38 +1,5 @@
 [
   {
-    "timestamp": "2026-12-24 18:20",
-    "pinned": [],
-    "fin": [
-      {
-        "name": "新浪财经",
-        "rank": "7×24快讯",
-        "color": "#f26522",
-        "live": true,
-        "fin": true,
-        "updated": "2026-12-24 18:20",
-        "source_updated": null,
-        "stale": false,
-        "items": [
-          {
-            "t": "卓易信息：取得民生银行无锡分行不超过1.35亿元股票回购专项贷款承诺函",
-            "c": "信贷政策",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-24/doc-inkffsms1231693.shtml"
-          },
-          {
-            "t": "浦发银行：董事会提名田轩为独立董事候选人",
-            "c": "信贷政策",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-24/doc-inkffsmy7406329.shtml"
-          },
-          {
-            "t": "中国人民银行行长潘功胜与中国证监会主席吴清举行会谈",
-            "c": "监管处罚",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-24/doc-inkffsms1225277.shtml"
-          }
-        ]
-      }
-    ]
-  },
-  {
     "timestamp": "2026-12-24 18:50",
     "pinned": [],
     "fin": [
@@ -60,6 +27,49 @@
             "t": "欧洲央行管委斯图纳拉斯：下次会议很可能暂停加息",
             "c": "信贷政策",
             "u": "https://finance.sina.com.cn/7x24/2026-12-24/doc-inkffsnf7002582.shtml"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "timestamp": "2026-12-24 19:21",
+    "pinned": [],
+    "fin": [
+      {
+        "name": "新浪财经",
+        "rank": "7×24快讯",
+        "color": "#f26522",
+        "live": true,
+        "fin": true,
+        "updated": "2026-12-24 19:21",
+        "source_updated": null,
+        "stale": false,
+        "items": [
+          {
+            "t": "国际证监会组织（IOSCO）发布声明，敦促市场参与者加快推进向后量子密码学...",
+            "c": "监管处罚",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-24/doc-inkffwtq1155145.shtml"
+          },
+          {
+            "t": "美学者警告：美国下一届政府届时或发现，美国电动汽车技术落后中国十年",
+            "c": "监管处罚",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-24/doc-inkffsms1281678.shtml"
+          },
+          {
+            "t": "万辰集团：涉嫌信披违法违规 收到行政处罚事先告知书",
+            "c": "监管处罚",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-24/doc-inkffsnf7028199.shtml"
+          },
+          {
+            "t": "法院下令，如果Meta从1月18日起不执行裁决，将处以每天10万欧元的罚款...",
+            "c": "监管处罚",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-24/doc-inkffsmy7456665.shtml"
+          },
+          {
+            "t": "欧洲央行决策层将仅剩一名女性 即将卸任的执委Schnabel直言这是耻辱",
+            "c": "信贷政策",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-24/doc-inkffsni7603798.shtml"
           }
         ]
       }
