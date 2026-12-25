@@ -1,33 +1,5 @@
 [
   {
-    "timestamp": "2026-12-25 07:20",
-    "pinned": [],
-    "fin": [
-      {
-        "name": "新浪财经",
-        "rank": "7×24快讯",
-        "color": "#f26522",
-        "live": true,
-        "fin": true,
-        "updated": "2026-12-25 07:20",
-        "source_updated": null,
-        "stale": false,
-        "items": [
-          {
-            "t": "俄乌节日停火首日互指违规 监督机制与停火安排仍存分歧",
-            "c": "监管处罚",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-25/doc-inkfhtxn7202436.shtml"
-          },
-          {
-            "t": "印度银行遭遇多次网络攻击，暂时暂停网上银行和手机应用交易",
-            "c": "信贷政策",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-25/doc-inkfhtxn7199610.shtml"
-          }
-        ]
-      }
-    ]
-  },
-  {
     "timestamp": "2026-12-25 07:50",
     "pinned": [],
     "fin": [
@@ -55,6 +27,44 @@
             "t": "贵州银行29.12亿股定增方案获批，茅台集团拟认购不超过6.19亿股",
             "c": "信贷政策",
             "u": "https://finance.sina.com.cn/7x24/2026-12-25/doc-inkfhyfa0921138.shtml"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "timestamp": "2026-12-25 08:20",
+    "pinned": [],
+    "fin": [
+      {
+        "name": "新浪财经",
+        "rank": "7×24快讯",
+        "color": "#f26522",
+        "live": true,
+        "fin": true,
+        "updated": "2026-12-25 08:20",
+        "source_updated": null,
+        "stale": false,
+        "items": [
+          {
+            "t": "美金融公司Navient调查黑客组织声称窃取约110万条贷款记录事件",
+            "c": "信贷政策",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-25/doc-inkfhyfa0957186.shtml"
+          },
+          {
+            "t": "福特就一氧化碳泄露问题再发警告：所涉车型在行驶过程中也可能发生泄露",
+            "c": "监管处罚",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-25/doc-inkfhyfk7115776.shtml"
+          },
+          {
+            "t": "市场消息：根据12月24日在官方公报上公布的一项决定，巴西反垄断监管机构C...",
+            "c": "监管处罚",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-25/doc-inkfhyfr6618097.shtml"
+          },
+          {
+            "t": "东京通胀率突破3%，日本央行维持进一步加息轨道",
+            "c": "信贷政策",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-25/doc-inkfhyft7193421.shtml"
           }
         ]
       }
