@@ -1,28 +1,5 @@
 [
   {
-    "timestamp": "2026-12-25 13:21",
-    "pinned": [],
-    "fin": [
-      {
-        "name": "新浪财经",
-        "rank": "7×24快讯",
-        "color": "#f26522",
-        "live": true,
-        "fin": true,
-        "updated": "2026-12-25 13:21",
-        "source_updated": null,
-        "stale": false,
-        "items": [
-          {
-            "t": "2.3亿条客户记录暗网780美元被卖？招商银行暂未回应",
-            "c": "信贷政策",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-25/doc-inkfikvm6577206.shtml"
-          }
-        ]
-      }
-    ]
-  },
-  {
     "timestamp": "2026-12-25 13:50",
     "pinned": [],
     "fin": [
@@ -40,6 +17,34 @@
             "t": "银行板块涨幅居前 中信银行创历史新高",
             "c": "信贷政策",
             "u": "https://finance.sina.com.cn/7x24/2026-12-25/doc-inkfikve7144884.shtml"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "timestamp": "2026-12-25 14:20",
+    "pinned": [],
+    "fin": [
+      {
+        "name": "新浪财经",
+        "rank": "7×24快讯",
+        "color": "#f26522",
+        "live": true,
+        "fin": true,
+        "updated": "2026-12-25 14:20",
+        "source_updated": null,
+        "stale": false,
+        "items": [
+          {
+            "t": "广发证券：维持中国银行“买入”评级，全球化布局构筑盈利护城河",
+            "c": "信贷政策",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-25/doc-inkfirca7052130.shtml"
+          },
+          {
+            "t": "比特币明年Q1或反弹至9万美元 但加密老兵警告：只是死猫反弹",
+            "c": "监管处罚",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-25/doc-inkfirca7043116.shtml"
           }
         ]
       }
