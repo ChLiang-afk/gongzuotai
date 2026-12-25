@@ -1,38 +1,5 @@
 [
   {
-    "timestamp": "2026-12-25 11:20",
-    "pinned": [],
-    "fin": [
-      {
-        "name": "新浪财经",
-        "rank": "7×24快讯",
-        "color": "#f26522",
-        "live": true,
-        "fin": true,
-        "updated": "2026-12-25 11:20",
-        "source_updated": null,
-        "stale": false,
-        "items": [
-          {
-            "t": "印度银行表示，该事件对运营没有重大影响",
-            "c": "信贷政策",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-25/doc-inkfieph7144529.shtml"
-          },
-          {
-            "t": "印度银行暂停资金转账和添加收款人服务",
-            "c": "信贷政策",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-25/doc-inkfieph7144406.shtml"
-          },
-          {
-            "t": "印度银行称在其通用应用程序中发现网络事件企图",
-            "c": "信贷政策",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-25/doc-inkfieny0965474.shtml"
-          }
-        ]
-      }
-    ]
-  },
-  {
     "timestamp": "2026-12-25 11:50",
     "pinned": [],
     "fin": [
@@ -46,6 +13,39 @@
         "source_updated": null,
         "stale": false,
         "items": [
+          {
+            "t": "三井住友银行据悉寻求将印度Yes Bank持股比例提升至51%以上",
+            "c": "信贷政策",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-25/doc-inkfikuw0899741.shtml"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "timestamp": "2026-12-25 12:20",
+    "pinned": [],
+    "fin": [
+      {
+        "name": "新浪财经",
+        "rank": "7×24快讯",
+        "color": "#f26522",
+        "live": true,
+        "fin": true,
+        "updated": "2026-12-25 12:20",
+        "source_updated": null,
+        "stale": false,
+        "items": [
+          {
+            "t": "宇信科技：已在某股份制银行开展迁移试点验证工作",
+            "c": "信贷政策",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-25/doc-inkfikve7084691.shtml"
+          },
+          {
+            "t": "印度银行疑遭数据泄露暂停资金转账",
+            "c": "信贷政策",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-25/doc-inkfikve7081804.shtml"
+          },
           {
             "t": "三井住友银行据悉寻求将印度Yes Bank持股比例提升至51%以上",
             "c": "信贷政策",
