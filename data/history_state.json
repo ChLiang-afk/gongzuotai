@@ -1,33 +1,5 @@
 [
   {
-    "timestamp": "2026-12-25 16:31",
-    "pinned": [],
-    "fin": [
-      {
-        "name": "新浪财经",
-        "rank": "7×24快讯",
-        "color": "#f26522",
-        "live": true,
-        "fin": true,
-        "updated": "2026-12-25 16:31",
-        "source_updated": null,
-        "stale": false,
-        "items": [
-          {
-            "t": "南京医药：控股子公司拟公开挂牌出售评估值3972.96万元房地产",
-            "c": "房抵贷",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-25/doc-inkfivmf6480455.shtml"
-          },
-          {
-            "t": "徽商银行安庆分行授信评审部原总经理王新民接受纪律审查和监察调查",
-            "c": "信贷政策",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-25/doc-inkfivky7031462.shtml"
-          }
-        ]
-      }
-    ]
-  },
-  {
     "timestamp": "2026-12-25 16:51",
     "pinned": [],
     "fin": [
@@ -65,6 +37,49 @@
             "t": "康龙化成：实控人一致行动人延期购回1380万股质押股份",
             "c": "经营贷实操",
             "u": "https://finance.sina.com.cn/7x24/2026-12-25/doc-inkfivks0866418.shtml"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "timestamp": "2026-12-25 17:20",
+    "pinned": [],
+    "fin": [
+      {
+        "name": "新浪财经",
+        "rank": "7×24快讯",
+        "color": "#f26522",
+        "live": true,
+        "fin": true,
+        "updated": "2026-12-25 17:20",
+        "source_updated": null,
+        "stale": false,
+        "items": [
+          {
+            "t": "金融监管总局发布《国家金融监督管理总局行政复议办法》",
+            "c": "监管处罚",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-25/doc-inkfivks0900030.shtml"
+          },
+          {
+            "t": "【央行制定《储值账户运营Ⅱ类（预付卡发行与受理）业务管理办法》 自2027...",
+            "c": "信贷政策",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-25/doc-inkfivks0895087.shtml"
+          },
+          {
+            "t": "贵阳银行：董事会通过授予贵阳贵银金融租赁72.77亿元同业授信",
+            "c": "信贷政策",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-25/doc-inkfivky7072152.shtml"
+          },
+          {
+            "t": "天力锂能：实控人之一李雯30万股股份将被二次司法拍卖",
+            "c": "征信风控",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-25/doc-inkfivmf6511074.shtml"
+          },
+          {
+            "t": "中国工商银行河北分行原副行长李明海接受审查调查",
+            "c": "信贷政策",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-25/doc-inkfivmf6505477.shtml"
           }
         ]
       }
