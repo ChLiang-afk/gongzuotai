@@ -1,33 +1,5 @@
 [
   {
-    "timestamp": "2026-12-25 09:20",
-    "pinned": [],
-    "fin": [
-      {
-        "name": "新浪财经",
-        "rank": "7×24快讯",
-        "color": "#f26522",
-        "live": true,
-        "fin": true,
-        "updated": "2026-12-25 09:20",
-        "source_updated": null,
-        "stale": false,
-        "items": [
-          {
-            "t": "马斯克警告日本人口危机",
-            "c": "监管处罚",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-25/doc-inkfieph7051686.shtml"
-          },
-          {
-            "t": "两大银行补充资本金2600亿元 服务实体经济能力进一步增强",
-            "c": "信贷政策",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-25/doc-inkfhyfk7158776.shtml"
-          }
-        ]
-      }
-    ]
-  },
-  {
     "timestamp": "2026-12-25 09:50",
     "pinned": [],
     "fin": [
@@ -41,6 +13,39 @@
         "source_updated": null,
         "stale": false,
         "items": [
+          {
+            "t": "房地产板块继续走低，盈新发展等股跌停",
+            "c": "房抵贷",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-25/doc-inkfiepr7147633.shtml"
+          },
+          {
+            "t": "央行进行 180 亿元人民币隔夜逆回购操作 操作利率 1.25%",
+            "c": "信贷政策",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-25/doc-inkfiepr7140985.shtml"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "timestamp": "2026-12-25 09:58",
+    "pinned": [],
+    "fin": [
+      {
+        "name": "新浪财经",
+        "rank": "7×24快讯",
+        "color": "#f26522",
+        "live": true,
+        "fin": true,
+        "updated": "2026-12-25 09:58",
+        "source_updated": null,
+        "stale": false,
+        "items": [
+          {
+            "t": "央行上海总部：11月长三角地区人民币贷款增加573亿元，同比少增1429亿元",
+            "c": "信贷政策",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-25/doc-inkfiepr7171914.shtml"
+          },
           {
             "t": "房地产板块继续走低，盈新发展等股跌停",
             "c": "房抵贷",
