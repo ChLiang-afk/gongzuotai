@@ -1,43 +1,5 @@
 [
   {
-    "timestamp": "2026-12-25 16:20",
-    "pinned": [],
-    "fin": [
-      {
-        "name": "新浪财经",
-        "rank": "7×24快讯",
-        "color": "#f26522",
-        "live": true,
-        "fin": true,
-        "updated": "2026-12-25 16:20",
-        "source_updated": null,
-        "stale": false,
-        "items": [
-          {
-            "t": "日本央行按计划削减第一季度债券购买规模",
-            "c": "信贷政策",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-25/doc-inkfivmi7041578.shtml"
-          },
-          {
-            "t": "中原地产：香港二手房价格按周上涨0.2%",
-            "c": "房抵贷",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-25/doc-inkfivky7013618.shtml"
-          },
-          {
-            "t": "陇神戎发：董事会同意接受控股股东500万元委托贷款",
-            "c": "信贷政策",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-25/doc-inkfivks0833888.shtml"
-          },
-          {
-            "t": "伊朗革命卫队海军公共关系部门表示，自今天凌晨以来，两艘违规油轮先后发生爆炸并起火",
-            "c": "监管处罚",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-25/doc-inkfivks0832764.shtml"
-          }
-        ]
-      }
-    ]
-  },
-  {
     "timestamp": "2026-12-25 16:31",
     "pinned": [],
     "fin": [
@@ -60,6 +22,49 @@
             "t": "徽商银行安庆分行授信评审部原总经理王新民接受纪律审查和监察调查",
             "c": "信贷政策",
             "u": "https://finance.sina.com.cn/7x24/2026-12-25/doc-inkfivky7031462.shtml"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "timestamp": "2026-12-25 16:51",
+    "pinned": [],
+    "fin": [
+      {
+        "name": "新浪财经",
+        "rank": "7×24快讯",
+        "color": "#f26522",
+        "live": true,
+        "fin": true,
+        "updated": "2026-12-25 16:51",
+        "source_updated": null,
+        "stale": false,
+        "items": [
+          {
+            "t": "中国农业银行与中国旅游集团签署战略合作协议",
+            "c": "信贷政策",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-25/doc-inkfivks0877108.shtml"
+          },
+          {
+            "t": "协创数据：控股股东获4.50亿元增持专项贷款承诺",
+            "c": "信贷政策",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-25/doc-inkfivmf6494697.shtml"
+          },
+          {
+            "t": "珍宝岛：控股股东拟对1.13亿股股份办理质押延期一年",
+            "c": "经营贷实操",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-25/doc-inkfivks0872845.shtml"
+          },
+          {
+            "t": "丰原药业：公司及控股股东因涉嫌信息披露违法违规被中国证监会立案",
+            "c": "监管处罚",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-25/doc-inkfivks0868219.shtml"
+          },
+          {
+            "t": "康龙化成：实控人一致行动人延期购回1380万股质押股份",
+            "c": "经营贷实操",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-25/doc-inkfivks0866418.shtml"
           }
         ]
       }
