@@ -1,43 +1,5 @@
 [
   {
-    "timestamp": "2026-12-25 10:20",
-    "pinned": [],
-    "fin": [
-      {
-        "name": "新浪财经",
-        "rank": "7×24快讯",
-        "color": "#f26522",
-        "live": true,
-        "fin": true,
-        "updated": "2026-12-25 10:20",
-        "source_updated": null,
-        "stale": false,
-        "items": [
-          {
-            "t": "荷兰禁止销售美国元宇宙公司多款智能眼镜",
-            "c": "监管处罚",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-25/doc-inkfiepp6614001.shtml"
-          },
-          {
-            "t": "红利资产延续强势表现，中信银行、青岛港、招商港口、唐山港等创历史新高",
-            "c": "信贷政策",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-25/doc-inkfieny0940089.shtml"
-          },
-          {
-            "t": "银行板块震荡拉升 中信银行涨近3%创历史新高",
-            "c": "信贷政策",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-25/doc-inkfiepp6592666.shtml"
-          },
-          {
-            "t": "央行上海总部：11月长三角地区人民币贷款增加573亿元，同比少增1429亿元",
-            "c": "信贷政策",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-25/doc-inkfiepr7171914.shtml"
-          }
-        ]
-      }
-    ]
-  },
-  {
     "timestamp": "2026-12-25 10:50",
     "pinned": [],
     "fin": [
@@ -75,6 +37,39 @@
             "t": "荷兰禁止销售美国元宇宙公司多款智能眼镜",
             "c": "监管处罚",
             "u": "https://finance.sina.com.cn/7x24/2026-12-25/doc-inkfiepp6614001.shtml"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "timestamp": "2026-12-25 11:20",
+    "pinned": [],
+    "fin": [
+      {
+        "name": "新浪财经",
+        "rank": "7×24快讯",
+        "color": "#f26522",
+        "live": true,
+        "fin": true,
+        "updated": "2026-12-25 11:20",
+        "source_updated": null,
+        "stale": false,
+        "items": [
+          {
+            "t": "印度银行表示，该事件对运营没有重大影响",
+            "c": "信贷政策",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-25/doc-inkfieph7144529.shtml"
+          },
+          {
+            "t": "印度银行暂停资金转账和添加收款人服务",
+            "c": "信贷政策",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-25/doc-inkfieph7144406.shtml"
+          },
+          {
+            "t": "印度银行称在其通用应用程序中发现网络事件企图",
+            "c": "信贷政策",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-25/doc-inkfieny0965474.shtml"
           }
         ]
       }
