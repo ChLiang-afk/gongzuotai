@@ -1,48 +1,5 @@
 [
   {
-    "timestamp": "2026-12-25 17:20",
-    "pinned": [],
-    "fin": [
-      {
-        "name": "新浪财经",
-        "rank": "7×24快讯",
-        "color": "#f26522",
-        "live": true,
-        "fin": true,
-        "updated": "2026-12-25 17:20",
-        "source_updated": null,
-        "stale": false,
-        "items": [
-          {
-            "t": "金融监管总局发布《国家金融监督管理总局行政复议办法》",
-            "c": "监管处罚",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-25/doc-inkfivks0900030.shtml"
-          },
-          {
-            "t": "【央行制定《储值账户运营Ⅱ类（预付卡发行与受理）业务管理办法》 自2027...",
-            "c": "信贷政策",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-25/doc-inkfivks0895087.shtml"
-          },
-          {
-            "t": "贵阳银行：董事会通过授予贵阳贵银金融租赁72.77亿元同业授信",
-            "c": "信贷政策",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-25/doc-inkfivky7072152.shtml"
-          },
-          {
-            "t": "天力锂能：实控人之一李雯30万股股份将被二次司法拍卖",
-            "c": "征信风控",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-25/doc-inkfivmf6511074.shtml"
-          },
-          {
-            "t": "中国工商银行河北分行原副行长李明海接受审查调查",
-            "c": "信贷政策",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-25/doc-inkfivmf6505477.shtml"
-          }
-        ]
-      }
-    ]
-  },
-  {
     "timestamp": "2026-12-25 17:50",
     "pinned": [],
     "fin": [
@@ -75,6 +32,69 @@
             "t": "证监会同意深圳市华普微电子股份有限公司首次公开发行股票注册",
             "c": "监管处罚",
             "u": "https://finance.sina.com.cn/7x24/2026-12-25/doc-inkfivky7086652.shtml"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "timestamp": "2026-12-25 18:20",
+    "pinned": [],
+    "fin": [
+      {
+        "name": "新浪财经",
+        "rank": "7×24快讯",
+        "color": "#f26522",
+        "live": true,
+        "fin": true,
+        "updated": "2026-12-25 18:20",
+        "source_updated": null,
+        "stale": false,
+        "items": [
+          {
+            "t": "深交所本周共对162起证券异常交易行为采取了自律监管措施",
+            "c": "监管处罚",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-25/doc-inkfizsq0820354.shtml"
+          },
+          {
+            "t": "精艺股份：涉嫌信息披露违法违规 被证监会立案",
+            "c": "监管处罚",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-25/doc-inkfizsq0819646.shtml"
+          },
+          {
+            "t": "农业银行：2026年第五期TLAC非资本债券发行完毕",
+            "c": "信贷政策",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-25/doc-inkfiztc6426277.shtml"
+          },
+          {
+            "t": "【中国人民银行： 加大逆周期和跨周期调节力度，更好发挥货币政策工具的总量和...",
+            "c": "信贷政策",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-25/doc-inkfizsq0815156.shtml"
+          },
+          {
+            "t": "中国人民银行： 要引导大型银行发挥金融服务实体经济主力军作用",
+            "c": "信贷政策",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-25/doc-inkfiztc6425624.shtml"
+          },
+          {
+            "t": "中国人民银行：继续实施适度宽松的货币政策",
+            "c": "信贷政策",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-25/doc-inkfizsq0814099.shtml"
+          },
+          {
+            "t": "中国人民银行货币政策委员会召开2026年第四季度例会",
+            "c": "信贷政策",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-25/doc-inkfiztc6424339.shtml"
+          },
+          {
+            "t": "*ST华幸：重整计划资本公积金转增股本实施，每10股转增15股",
+            "c": "公积金个税",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-25/doc-inkfiztc6423349.shtml"
+          },
+          {
+            "t": "平高电气：拟接受控股股东委托贷款拨付1040万元国有资本经营预算资金",
+            "c": "信贷政策",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-25/doc-inkfizsq0811223.shtml"
           }
         ]
       }
