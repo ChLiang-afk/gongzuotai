@@ -1,33 +1,5 @@
 [
   {
-    "timestamp": "2026-12-25 21:20",
-    "pinned": [],
-    "fin": [
-      {
-        "name": "新浪财经",
-        "rank": "7×24快讯",
-        "color": "#f26522",
-        "live": true,
-        "fin": true,
-        "updated": "2026-12-25 21:20",
-        "source_updated": null,
-        "stale": false,
-        "items": [
-          {
-            "t": "京基智农：为孙公司贷款提供担保不涉及新增借款",
-            "c": "信贷政策",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-25/doc-inkfkfyn0799885.shtml"
-          },
-          {
-            "t": "伊朗革命卫队警告：若美国再次空袭，将让美AI数据中心化为灰烬",
-            "c": "监管处罚",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-25/doc-inkfkfyn0799640.shtml"
-          }
-        ]
-      }
-    ]
-  },
-  {
     "timestamp": "2026-12-25 21:50",
     "pinned": [],
     "fin": [
@@ -50,6 +22,39 @@
             "t": "伊朗革命卫队警告：若美国再次空袭，将让美AI数据中心化为灰烬",
             "c": "监管处罚",
             "u": "https://finance.sina.com.cn/7x24/2026-12-25/doc-inkfkfyn0799640.shtml"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "timestamp": "2026-12-26 00:04",
+    "pinned": [],
+    "fin": [
+      {
+        "name": "新浪财经",
+        "rank": "7×24快讯",
+        "color": "#f26522",
+        "live": true,
+        "fin": true,
+        "updated": "2026-12-26 00:04",
+        "source_updated": null,
+        "stale": false,
+        "items": [
+          {
+            "t": "俄罗斯外贸银行：增发股票总额达3749亿卢布",
+            "c": "信贷政策",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-26/doc-inkfknhs6954928.shtml"
+          },
+          {
+            "t": "ST联光：公司股票可能被叠加实施其他风险警示，违规担保本金余额20.29亿元",
+            "c": "监管处罚",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-25/doc-inkfknhz6914060.shtml"
+          },
+          {
+            "t": "俄罗斯央行将12月26日官方卢布汇率定为1美元兑81.9040卢布，前一日...",
+            "c": "信贷政策",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-25/doc-inkfkfyu7037209.shtml"
           }
         ]
       }
