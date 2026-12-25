@@ -1,48 +1,5 @@
 [
   {
-    "timestamp": "2026-12-25 10:50",
-    "pinned": [],
-    "fin": [
-      {
-        "name": "新浪财经",
-        "rank": "7×24快讯",
-        "color": "#f26522",
-        "live": true,
-        "fin": true,
-        "updated": "2026-12-25 10:50",
-        "source_updated": null,
-        "stale": false,
-        "items": [
-          {
-            "t": "印度银行表示，该事件对运营没有重大影响",
-            "c": "信贷政策",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-25/doc-inkfieph7144529.shtml"
-          },
-          {
-            "t": "印度银行暂停资金转账和添加收款人服务",
-            "c": "信贷政策",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-25/doc-inkfieph7144406.shtml"
-          },
-          {
-            "t": "印度银行称在其通用应用程序中发现网络事件企图",
-            "c": "信贷政策",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-25/doc-inkfieny0965474.shtml"
-          },
-          {
-            "t": "世界银行执董会批准中国贷款项目支持甘肃临夏绿色低碳发展",
-            "c": "信贷政策",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-25/doc-inkfieph7142747.shtml"
-          },
-          {
-            "t": "荷兰禁止销售美国元宇宙公司多款智能眼镜",
-            "c": "监管处罚",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-25/doc-inkfiepp6614001.shtml"
-          }
-        ]
-      }
-    ]
-  },
-  {
     "timestamp": "2026-12-25 11:20",
     "pinned": [],
     "fin": [
@@ -70,6 +27,29 @@
             "t": "印度银行称在其通用应用程序中发现网络事件企图",
             "c": "信贷政策",
             "u": "https://finance.sina.com.cn/7x24/2026-12-25/doc-inkfieny0965474.shtml"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "timestamp": "2026-12-25 11:50",
+    "pinned": [],
+    "fin": [
+      {
+        "name": "新浪财经",
+        "rank": "7×24快讯",
+        "color": "#f26522",
+        "live": true,
+        "fin": true,
+        "updated": "2026-12-25 11:50",
+        "source_updated": null,
+        "stale": false,
+        "items": [
+          {
+            "t": "三井住友银行据悉寻求将印度Yes Bank持股比例提升至51%以上",
+            "c": "信贷政策",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-25/doc-inkfikuw0899741.shtml"
           }
         ]
       }
