@@ -1,33 +1,5 @@
 [
   {
-    "timestamp": "2026-12-25 14:20",
-    "pinned": [],
-    "fin": [
-      {
-        "name": "新浪财经",
-        "rank": "7×24快讯",
-        "color": "#f26522",
-        "live": true,
-        "fin": true,
-        "updated": "2026-12-25 14:20",
-        "source_updated": null,
-        "stale": false,
-        "items": [
-          {
-            "t": "广发证券：维持中国银行“买入”评级，全球化布局构筑盈利护城河",
-            "c": "信贷政策",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-25/doc-inkfirca7052130.shtml"
-          },
-          {
-            "t": "比特币明年Q1或反弹至9万美元 但加密老兵警告：只是死猫反弹",
-            "c": "监管处罚",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-25/doc-inkfirca7043116.shtml"
-          }
-        ]
-      }
-    ]
-  },
-  {
     "timestamp": "2026-12-25 14:50",
     "pinned": [],
     "fin": [
@@ -50,6 +22,39 @@
             "t": "比特币明年Q1或反弹至9万美元 但加密老兵警告：只是死猫反弹",
             "c": "监管处罚",
             "u": "https://finance.sina.com.cn/7x24/2026-12-25/doc-inkfirca7043116.shtml"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "timestamp": "2026-12-25 15:20",
+    "pinned": [],
+    "fin": [
+      {
+        "name": "新浪财经",
+        "rank": "7×24快讯",
+        "color": "#f26522",
+        "live": true,
+        "fin": true,
+        "updated": "2026-12-25 15:20",
+        "source_updated": null,
+        "stale": false,
+        "items": [
+          {
+            "t": "花旗最新预测：AI投资放缓，美联储或在2027年下半年降息",
+            "c": "信贷政策",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-25/doc-inkfirau0915301.shtml"
+          },
+          {
+            "t": "这类保健产品不等于降脂药 市场监管总局发布消费提示",
+            "c": "监管处罚",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-25/doc-inkfirau0903485.shtml"
+          },
+          {
+            "t": "招商银行声明：不存在客户信息泄露的情况",
+            "c": "信贷政策",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-25/doc-inkfirau0898520.shtml"
           }
         ]
       }
