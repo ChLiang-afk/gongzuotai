@@ -1,38 +1,5 @@
 [
   {
-    "timestamp": "2026-12-25 09:58",
-    "pinned": [],
-    "fin": [
-      {
-        "name": "新浪财经",
-        "rank": "7×24快讯",
-        "color": "#f26522",
-        "live": true,
-        "fin": true,
-        "updated": "2026-12-25 09:58",
-        "source_updated": null,
-        "stale": false,
-        "items": [
-          {
-            "t": "央行上海总部：11月长三角地区人民币贷款增加573亿元，同比少增1429亿元",
-            "c": "信贷政策",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-25/doc-inkfiepr7171914.shtml"
-          },
-          {
-            "t": "房地产板块继续走低，盈新发展等股跌停",
-            "c": "房抵贷",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-25/doc-inkfiepr7147633.shtml"
-          },
-          {
-            "t": "央行进行 180 亿元人民币隔夜逆回购操作 操作利率 1.25%",
-            "c": "信贷政策",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-25/doc-inkfiepr7140985.shtml"
-          }
-        ]
-      }
-    ]
-  },
-  {
     "timestamp": "2026-12-25 10:20",
     "pinned": [],
     "fin": [
@@ -65,6 +32,49 @@
             "t": "央行上海总部：11月长三角地区人民币贷款增加573亿元，同比少增1429亿元",
             "c": "信贷政策",
             "u": "https://finance.sina.com.cn/7x24/2026-12-25/doc-inkfiepr7171914.shtml"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "timestamp": "2026-12-25 10:50",
+    "pinned": [],
+    "fin": [
+      {
+        "name": "新浪财经",
+        "rank": "7×24快讯",
+        "color": "#f26522",
+        "live": true,
+        "fin": true,
+        "updated": "2026-12-25 10:50",
+        "source_updated": null,
+        "stale": false,
+        "items": [
+          {
+            "t": "印度银行表示，该事件对运营没有重大影响",
+            "c": "信贷政策",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-25/doc-inkfieph7144529.shtml"
+          },
+          {
+            "t": "印度银行暂停资金转账和添加收款人服务",
+            "c": "信贷政策",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-25/doc-inkfieph7144406.shtml"
+          },
+          {
+            "t": "印度银行称在其通用应用程序中发现网络事件企图",
+            "c": "信贷政策",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-25/doc-inkfieny0965474.shtml"
+          },
+          {
+            "t": "世界银行执董会批准中国贷款项目支持甘肃临夏绿色低碳发展",
+            "c": "信贷政策",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-25/doc-inkfieph7142747.shtml"
+          },
+          {
+            "t": "荷兰禁止销售美国元宇宙公司多款智能眼镜",
+            "c": "监管处罚",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-25/doc-inkfiepp6614001.shtml"
           }
         ]
       }
