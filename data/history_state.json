@@ -1,38 +1,5 @@
 [
   {
-    "timestamp": "2026-12-26 05:50",
-    "pinned": [],
-    "fin": [
-      {
-        "name": "新浪财经",
-        "rank": "7×24快讯",
-        "color": "#f26522",
-        "live": true,
-        "fin": true,
-        "updated": "2026-12-26 05:50",
-        "source_updated": null,
-        "stale": false,
-        "items": [
-          {
-            "t": "意大利支付巨头Nexi遭黑客入侵：银行卡详情等交易数据外泄，事态已获控制",
-            "c": "信贷政策",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-26/doc-inkfksqq6852005.shtml"
-          },
-          {
-            "t": "证监会官网公布关于赛特威尔电子股份有限公司首次公开发行股票并上市辅导备案报...",
-            "c": "监管处罚",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-26/doc-inkfknhz6950878.shtml"
-          },
-          {
-            "t": "俄罗斯外贸银行：增发股票总额达3749亿卢布",
-            "c": "信贷政策",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-26/doc-inkfknhs6954928.shtml"
-          }
-        ]
-      }
-    ]
-  },
-  {
     "timestamp": "2026-12-26 06:20",
     "pinned": [],
     "fin": [
@@ -60,6 +27,34 @@
             "t": "俄罗斯外贸银行：增发股票总额达3749亿卢布",
             "c": "信贷政策",
             "u": "https://finance.sina.com.cn/7x24/2026-12-26/doc-inkfknhs6954928.shtml"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "timestamp": "2026-12-26 06:51",
+    "pinned": [],
+    "fin": [
+      {
+        "name": "新浪财经",
+        "rank": "7×24快讯",
+        "color": "#f26522",
+        "live": true,
+        "fin": true,
+        "updated": "2026-12-26 06:51",
+        "source_updated": null,
+        "stale": false,
+        "items": [
+          {
+            "t": "意大利支付巨头Nexi遭黑客入侵：银行卡详情等交易数据外泄，事态已获控制",
+            "c": "信贷政策",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-26/doc-inkfksqq6852005.shtml"
+          },
+          {
+            "t": "证监会官网公布关于赛特威尔电子股份有限公司首次公开发行股票并上市辅导备案报...",
+            "c": "监管处罚",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-26/doc-inkfknhz6950878.shtml"
           }
         ]
       }
