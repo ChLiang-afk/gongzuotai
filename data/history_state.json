@@ -1,43 +1,5 @@
 [
   {
-    "timestamp": "2026-12-25 08:20",
-    "pinned": [],
-    "fin": [
-      {
-        "name": "新浪财经",
-        "rank": "7×24快讯",
-        "color": "#f26522",
-        "live": true,
-        "fin": true,
-        "updated": "2026-12-25 08:20",
-        "source_updated": null,
-        "stale": false,
-        "items": [
-          {
-            "t": "美金融公司Navient调查黑客组织声称窃取约110万条贷款记录事件",
-            "c": "信贷政策",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-25/doc-inkfhyfa0957186.shtml"
-          },
-          {
-            "t": "福特就一氧化碳泄露问题再发警告：所涉车型在行驶过程中也可能发生泄露",
-            "c": "监管处罚",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-25/doc-inkfhyfk7115776.shtml"
-          },
-          {
-            "t": "市场消息：根据12月24日在官方公报上公布的一项决定，巴西反垄断监管机构C...",
-            "c": "监管处罚",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-25/doc-inkfhyfr6618097.shtml"
-          },
-          {
-            "t": "东京通胀率突破3%，日本央行维持进一步加息轨道",
-            "c": "信贷政策",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-25/doc-inkfhyft7193421.shtml"
-          }
-        ]
-      }
-    ]
-  },
-  {
     "timestamp": "2026-12-25 08:50",
     "pinned": [],
     "fin": [
@@ -60,6 +22,34 @@
             "t": "美金融公司Navient调查黑客组织声称窃取约110万条贷款记录事件",
             "c": "信贷政策",
             "u": "https://finance.sina.com.cn/7x24/2026-12-25/doc-inkfhyfa0957186.shtml"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "timestamp": "2026-12-25 09:20",
+    "pinned": [],
+    "fin": [
+      {
+        "name": "新浪财经",
+        "rank": "7×24快讯",
+        "color": "#f26522",
+        "live": true,
+        "fin": true,
+        "updated": "2026-12-25 09:20",
+        "source_updated": null,
+        "stale": false,
+        "items": [
+          {
+            "t": "马斯克警告日本人口危机",
+            "c": "监管处罚",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-25/doc-inkfieph7051686.shtml"
+          },
+          {
+            "t": "两大银行补充资本金2600亿元 服务实体经济能力进一步增强",
+            "c": "信贷政策",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-25/doc-inkfhyfk7158776.shtml"
           }
         ]
       }
