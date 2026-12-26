@@ -1,6 +1,6 @@
 [
   {
-    "timestamp": "2026-12-26 08:50",
+    "timestamp": "2026-12-26 09:20",
     "pinned": [],
     "fin": [
       {
@@ -9,10 +9,15 @@
         "color": "#f26522",
         "live": true,
         "fin": true,
-        "updated": "2026-12-26 08:50",
+        "updated": "2026-12-26 09:20",
         "source_updated": null,
         "stale": false,
         "items": [
+          {
+            "t": "日本邮政银行称国际汇款系统遭入侵 客户数据泄露",
+            "c": "信贷政策",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-26/doc-inkfmimy0536645.shtml"
+          },
           {
             "t": "北京：建设高水平证券业机构，支持打造一流投资银行和投资机构",
             "c": "信贷政策",
@@ -28,7 +33,7 @@
     ]
   },
   {
-    "timestamp": "2026-12-26 09:20",
+    "timestamp": "2026-12-26 09:50",
     "pinned": [],
     "fin": [
       {
@@ -37,7 +42,7 @@
         "color": "#f26522",
         "live": true,
         "fin": true,
-        "updated": "2026-12-26 09:20",
+        "updated": "2026-12-26 09:50",
         "source_updated": null,
         "stale": false,
         "items": [
