@@ -1,6 +1,6 @@
 [
   {
-    "timestamp": "2026-12-26 21:20",
+    "timestamp": "2026-12-26 21:50",
     "pinned": [],
     "fin": [
       {
@@ -9,7 +9,7 @@
         "color": "#f26522",
         "live": true,
         "fin": true,
-        "updated": "2026-12-26 21:20",
+        "updated": "2026-12-26 21:50",
         "source_updated": null,
         "stale": false,
         "items": [
@@ -23,7 +23,7 @@
     ]
   },
   {
-    "timestamp": "2026-12-26 21:50",
+    "timestamp": "2026-12-26 22:33",
     "pinned": [],
     "fin": [
       {
@@ -34,7 +34,7 @@
         "fin": true,
         "updated": "2026-12-26 21:50",
         "source_updated": null,
-        "stale": false,
+        "stale": true,
         "items": [
           {
             "t": "伊拉克真主党旅警告居住在巴格达美国大使馆附近的民众搬离",
