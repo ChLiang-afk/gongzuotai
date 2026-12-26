@@ -1,6 +1,6 @@
 [
   {
-    "timestamp": "2026-12-27 02:38",
+    "timestamp": "2026-12-27 05:20",
     "pinned": [],
     "fin": [
       {
@@ -9,7 +9,7 @@
         "color": "#f26522",
         "live": true,
         "fin": true,
-        "updated": "2026-12-27 02:38",
+        "updated": "2026-12-27 05:20",
         "source_updated": null,
         "stale": false,
         "items": [
@@ -22,18 +22,13 @@
             "t": "伊朗外长阿拉格齐：最高领袖穆杰塔巴迄今未改变其父亲禁止生产和使用核武器的法令",
             "c": "监管处罚",
             "u": "https://finance.sina.com.cn/7x24/2026-12-27/doc-inkfnvpx6252408.shtml"
-          },
-          {
-            "t": "乌克兰总统泽连斯基警告称，俄罗斯有可能在新年前发动大规模袭击",
-            "c": "监管处罚",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-26/doc-inkfnvpq6304535.shtml"
           }
         ]
       }
     ]
   },
   {
-    "timestamp": "2026-12-27 05:20",
+    "timestamp": "2026-12-27 05:50",
     "pinned": [],
     "fin": [
       {
@@ -42,7 +37,7 @@
         "color": "#f26522",
         "live": true,
         "fin": true,
-        "updated": "2026-12-27 05:20",
+        "updated": "2026-12-27 05:50",
         "source_updated": null,
         "stale": false,
         "items": [
