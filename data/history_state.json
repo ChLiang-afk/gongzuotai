@@ -1,28 +1,5 @@
 [
   {
-    "timestamp": "2026-12-26 07:50",
-    "pinned": [],
-    "fin": [
-      {
-        "name": "新浪财经",
-        "rank": "7×24快讯",
-        "color": "#f26522",
-        "live": true,
-        "fin": true,
-        "updated": "2026-12-26 07:20",
-        "source_updated": null,
-        "stale": true,
-        "items": [
-          {
-            "t": "意大利支付巨头Nexi遭黑客入侵：银行卡详情等交易数据外泄，事态已获控制",
-            "c": "信贷政策",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-26/doc-inkfksqq6852005.shtml"
-          }
-        ]
-      }
-    ]
-  },
-  {
     "timestamp": "2026-12-26 08:20",
     "pinned": [],
     "fin": [
@@ -36,6 +13,34 @@
         "source_updated": null,
         "stale": false,
         "items": [
+          {
+            "t": "航行警告 东海海域有火箭残骸掉落",
+            "c": "监管处罚",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-26/doc-inkfminh6673078.shtml"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "timestamp": "2026-12-26 08:50",
+    "pinned": [],
+    "fin": [
+      {
+        "name": "新浪财经",
+        "rank": "7×24快讯",
+        "color": "#f26522",
+        "live": true,
+        "fin": true,
+        "updated": "2026-12-26 08:50",
+        "source_updated": null,
+        "stale": false,
+        "items": [
+          {
+            "t": "北京：建设高水平证券业机构，支持打造一流投资银行和投资机构",
+            "c": "信贷政策",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-26/doc-inkfmimy0517281.shtml"
+          },
           {
             "t": "航行警告 东海海域有火箭残骸掉落",
             "c": "监管处罚",
