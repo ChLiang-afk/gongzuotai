@@ -770,6 +770,7 @@
         .gd-focus h2 { font-size: 19px; }
       }
     </style>
+    <link rel="stylesheet" href="operations/center.css?v=1" />
   </head>
   <body>
     <div class="layout">
@@ -846,8 +847,59 @@
 
         </section>
 
-        <!-- ===== 写作台 ===== -->
+        <!-- ===== 公众号运营中心 ===== -->
         <section class="panel-view" id="view-write">
+          <div class="view-head"><h1>公众号运营中心</h1><p>基于自己的运营数据筛选选题、复盘文章，管理创作指令。</p></div>
+          <div id="ops-center">
+            <nav class="ops-tabs" aria-label="运营中心功能">
+              <button type="button" class="btn" data-ops-tab="overview" aria-selected="true">数据总览</button>
+              <button type="button" class="btn" data-ops-tab="analysis" aria-selected="false">爆款分析</button>
+              <button type="button" class="btn" data-ops-tab="topics" aria-selected="false">智能选题</button>
+              <button type="button" class="btn" data-ops-tab="instructions" aria-selected="false">创作指令</button>
+            </nav>
+            <p id="ops-storage-status" class="ops-hint" role="status">正在打开本机运营数据库…</p>
+            <div class="ops-card" id="ops-period">
+              <div class="ops-toolbar" aria-label="日期范围">
+                <button class="btn small" data-ops-days="7" type="button">近7天</button><button class="btn small" data-ops-days="15" type="button">近15天</button><button class="btn small primary" data-ops-days="30" type="button">近30天</button><button class="btn small" data-ops-days="90" type="button">近90天</button>
+              </div>
+              <details><summary>自定义日期</summary><div class="ops-fields"><label>开始日期<input type="date" id="ops-start" /></label><label>结束日期<input type="date" id="ops-end" /></label><button class="btn small" id="ops-custom" type="button">查询</button></div></details>
+              <p class="ops-hint" id="ops-range-status"></p>
+            </div>
+            <div data-ops-panel="overview">
+              <div class="ops-fields"><label>总览统计口径<select id="ops-overview-kind"><option value="auto">自动（优先每日账号统计）</option><option value="daily">每日账号统计</option><option value="article">单篇文章统计</option></select></label></div>
+              <div class="ops-kpis" id="ops-kpis"></div>
+              <div class="ops-card" id="ops-import-card"><h2>运营数据导入</h2><p class="ops-hint">微信公众号后台可按日期区间集中导出 Excel（.xlsx、.xls）或 CSV，每周或每月批量导入。<a href="https://developers.weixin.qq.com/doc/subscription/api/wedata/news/api_getarticletotaldetail.html" target="_blank" rel="noopener noreferrer">官方统计接口</a>目前仅限已认证企业主体，个人主体暂不能自动同步。</p>
+                <input type="file" id="ops-file" accept=".xlsx,.xls,.csv" multiple aria-label="导入运营数据" />
+                <div id="ops-import-config" hidden>
+                  <div class="ops-fields"><label>工作表<select id="ops-sheet"></select></label><label id="ops-kind-label">数据类型<select id="ops-kind"><option value="article">单篇文章统计（发布日）</option><option value="daily">每日账号统计（统计日）</option></select></label><label id="ops-header-label">表头行<select id="ops-header"></select></label><label>无 % 的比例值<select id="ops-rate-unit"><option value="fraction">0.35 表示35%</option><option value="percent">35 表示35%</option></select></label></div>
+                  <details id="ops-map-details"><summary>检查或修改字段匹配</summary><div class="ops-map" id="ops-mapping"></div></details>
+                  <p id="ops-import-summary" class="ops-status" role="status"></p><div id="ops-import-preview" class="ops-table-wrap"></div>
+                  <div class="ops-actions"><button type="button" class="btn primary" id="ops-import-commit" disabled>确认导入数据</button></div>
+                </div>
+                <p id="ops-file-status" class="ops-hint" role="status"></p>
+                <details><summary>统计口径与本地备份</summary><p class="ops-hint">每日账号统计与单篇文章累计统计分别保存，不混加。重复导入仅更新已提供的指标；没有值的字段保留为缺失。可下载当前运营数据和指令版本备份。</p><div class="ops-actions"><button type="button" class="btn small" id="ops-export">导出运营数据备份</button><label class="btn small" for="ops-backup-file">导入运营备份</label><input type="file" id="ops-backup-file" accept=".json" hidden /></div></details>
+              </div>
+              <div class="ops-card"><h2>已导入数据</h2><div id="ops-data-coverage"></div></div>
+            </div>
+            <div data-ops-panel="analysis" hidden>
+              <p class="ops-hint" id="ops-analysis-note"></p><div class="ops-grid" id="ops-rankings"></div>
+              <div class="ops-card" style="margin-top:16px"><h2>选题分类效果</h2><div class="ops-table-wrap" id="ops-categories"></div></div>
+              <div class="ops-card"><h2>高低流量文章对比</h2><div class="ops-table-wrap" id="ops-comparison"></div></div>
+              <div class="ops-card"><h2>发布时段分析</h2><div class="ops-table-wrap" id="ops-times"></div></div>
+            </div>
+            <div data-ops-panel="topics" hidden>
+              <div class="ops-card"><h2>智能选题</h2><p id="ops-score-note" class="ops-hint"></p><div class="ops-actions"><button type="button" class="btn small" id="ops-refresh-topics">刷新热点评分</button><button type="button" class="btn small" data-ops-tab="instructions">评分规则</button></div><div id="ops-topic-list"></div></div>
+              <div class="ops-card" id="ops-selection"><h2>创作素材与指令</h2><label class="field-label" for="ops-selected-title">选题</label><input type="text" id="ops-selected-title" placeholder="选择热点或输入选题" /><label class="field-label" for="ops-selected-source">资料与原文线索</label><textarea id="ops-selected-source" placeholder="粘贴来源、链接、事实线索；GPT需先核实原始资料"></textarea><p id="ops-selected-rule" class="ops-hint"></p><div class="ops-actions"><button class="btn primary" type="button" id="ops-copy-prompt">一键复制创作指令</button><a class="btn small" href="https://chatgpt.com/" target="_blank" rel="noopener noreferrer">打开 ChatGPT</a><a class="btn small" href="https://gemini.google.com/" target="_blank" rel="noopener noreferrer">打开 Gemini</a></div><p class="ops-hint">选题、资料核实要求和当前规范一起复制。复制成功后加入14天选题记录。</p></div>
+            </div>
+            <div data-ops-panel="instructions" hidden>
+              <div class="ops-card"><h2>创作规范</h2><p id="ops-version-status" class="ops-hint"></p><label for="ops-version-name" class="field-label">版本名称</label><input type="text" id="ops-version-name" maxlength="60" placeholder="例如 V3.3（已确认）" /><label for="ops-instructions" class="field-label">完整创作指令</label><textarea id="ops-instructions"></textarea><div class="ops-actions"><button type="button" class="btn primary" id="ops-save-version">保存为新版本</button><button type="button" class="btn" id="ops-copy-version">复制当前启用规范</button></div><p id="ops-version-message" class="ops-hint" role="status"></p></div>
+              <div class="ops-card"><h2>百分制评分规则</h2><p class="ops-hint">优先选题：征信、负债、不良贷款、银行审批、监管案例。历史分使用近五个月同分类文章的实际平均阅读量（至少2篇有数据），新鲜度使用实际采集时间，资料分依据是否有原文链接；均不代表事实已核实。</p><div class="ops-fields" id="ops-rule-fields"><label>选题相关性<input type="number" min="0" max="100" id="ops-rule-relevance" /></label><label>历史运营效果<input type="number" min="0" max="100" id="ops-rule-history" /></label><label>热点时效<input type="number" min="0" max="100" id="ops-rule-freshness" /></label><label>原文线索<input type="number" min="0" max="100" id="ops-rule-source" /></label><label>14天标题相似度阈值<input type="number" min="0.1" max="1" step="0.05" id="ops-rule-similarity" /></label></div><p class="ops-hint">权重总和必须为100。随上方创作规范一起保存为新版本。相似度按标题字符二元组计算，提示相近题目，不声称语义精确识别。</p></div>
+              <div class="ops-card"><h2>历史版本</h2><div id="ops-versions"></div></div>
+            </div>
+          </div>
+        </section>
+        <!-- 保留旧写作台源码与 DOM，隐藏入口以便回退。 -->
+        <section class="panel-view" id="view-legacy-write" hidden>
           <div class="view-head">
             <h1>公众号写作台</h1>
             <p>手动编辑正文，或粘贴 ChatGPT 写好的文章。结构模板用于插入提纲，标题和配图可先在 ChatGPT 中完成。</p>
@@ -934,7 +986,7 @@
         <section class="panel-view" id="view-topics">
           <div class="view-head">
             <h1>选题灵感库</h1>
-            <p>看今日推荐，或按业务分类找选题。点「写这篇」可把切入角度带进写作台。</p>
+            <p>看今日推荐，或按业务分类找选题。将切入角度带进运营中心生成创作指令。</p>
           </div>
           <div class="filter-row" id="topic-filters"></div>
           <div class="action-row">
@@ -998,7 +1050,7 @@
         <section class="panel-view" id="view-gedai">
           <div class="view-head">
             <h1>个贷日报</h1>
-            <p>每天早上筛好的个贷热点，看中哪条直接带进写作台。</p>
+            <p>每天早上筛好的个贷热点，可带入运营中心核实资料并复制创作指令。</p>
             <div class="hot-meta" id="gd-meta"></div>
           </div>
           <div class="gd-toolbar">
@@ -1188,7 +1240,7 @@
             <h1>我的</h1>
             <p>草稿箱和收藏的热点已自动保存在本地浏览器，写完可随时导出 Markdown 或复制全文。</p>
           </div>
-          <h2 class="section-title">草稿箱 <span class="hint">点「打开」回写作台继续写</span></h2>
+          <h2 class="section-title">历史草稿 <span class="hint">查看和复制本地保存的旧稿</span></h2>
           <div class="draft-list" id="mine-draft-list"></div>
           <h2 class="section-title">收藏的热点 <span class="hint">在热点广场点条目右侧的星标收藏</span></h2>
           <div class="draft-list" id="mine-fav-list"></div>
@@ -1206,7 +1258,7 @@
       </button>
       <button class="bnav-item" data-bnav="create">
         <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
-        <span>创作</span>
+        <span>运营</span>
       </button>
       <button class="bnav-item" data-bnav="mine">
         <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 5-5.5 8-5.5s6.5 1.5 8 5.5"/></svg>
@@ -1266,7 +1318,7 @@ var SIDE_NAV = [
 { id: "topics", label: "选题灵感库", icon: "topics", mobileGroup: "inspire" },
 { id: "lowfan", label: "低粉爆文与爆图", shortLabel: "低粉发现", icon: "lowfan", mobileGroup: "inspire" },
 { group: "创作" },
-{ id: "write", label: "公众号写作台", shortLabel: "写作台", icon: "write", mobileGroup: "create" },
+{ id: "write", label: "公众号运营中心", shortLabel: "运营中心", icon: "write", mobileGroup: "create" },
 { id: "cards", label: "图卡制作", icon: "cards", mobileGroup: "create" },
 { id: "import", label: "公众号排版", icon: "typeset" },
 { id: "titles", label: "标题工坊", icon: "titles", mobileGroup: "create" },
@@ -1321,6 +1373,7 @@ $$(".panel-view").forEach(function (v) { v.classList.toggle("show", v.id === "vi
 markNav();
 if (id === "mine" && typeof renderMine === "function") renderMine();
 if (id === "gedai" && typeof loadGedai === "function") loadGedai();
+if (id === "write" && window.WorkbenchOperations) window.WorkbenchOperations.onOpen();
 if (id === "import") {
   var frame = $("#wechat-import-frame");
   if (!frame.getAttribute("src")) frame.src = frame.dataset.src;
@@ -1474,9 +1527,13 @@ function putIntoWriter(title, body) {
   gotoView("write");
   return saved === "saved" ? "saved" : true;
 }
-function bringWriterDraft(title, body, message) {
+function bringLegacyWriterDraft(title, body, message) {
   var result = putIntoWriter(title, body);
   if (result) toast((result === "saved" ? "原稿已存入本地草稿。 " : "") + message);
+}
+function bringWriterDraft(title, body, message, source) {
+  if (window.WorkbenchOperations) window.WorkbenchOperations.selectTopic({title:title,summary:body,source:source});
+  else toast("运营中心尚未加载，请稍后重试");
 }
 
 /* ---------- 写作台 ---------- */
@@ -1975,9 +2032,9 @@ $("#tt-kw").addEventListener("keydown", function (e) { if (e.key === "Enter") ge
         card.querySelector("h3").textContent = t.title;
         card.querySelector("p").textContent = t.angle;
         var write = document.createElement("button");
-        write.className = "btn small primary"; write.textContent = "带入写作台";
+        write.className = "btn small primary"; write.textContent = "选题创作";
         write.addEventListener("click", function () {
-          bringWriterDraft(t.title, topicSkeleton(t), "选题已带入写作台");
+          bringWriterDraft(t.title, t.angle, "选题已带入运营中心", "选题灵感库 · " + t.cat);
         });
         var tt = document.createElement("button");
         tt.className = "btn small"; tt.textContent = "套用标题句式";
@@ -3593,7 +3650,7 @@ $("#tt-kw").addEventListener("keydown", function (e) { if (e.key === "Enter") ge
             var go = document.createElement("button");
             go.className = "btn small primary"; go.textContent = "去创作";
             go.addEventListener("click", function () {
-              bringWriterDraft(it.title, hotSkeleton(), "热点已带入写作台");
+              bringWriterDraft(it.title, it.url || "", "热点已带入运营中心", it.src || p.name);
             });
             var star = document.createElement("button");
             star.className = "star-btn" + (hotFavs[it.key] ? " on" : "");
@@ -3695,7 +3752,7 @@ $("#tt-kw").addEventListener("keydown", function (e) { if (e.key === "Enter") ge
         if (dbox) {
           dbox.innerHTML = "";
           if (!drafts.length) {
-            dbox.innerHTML = '<div class="empty-note">还没有本地草稿。写作台里点「存入本地草稿」即可保存在当前浏览器。</div>';
+            dbox.innerHTML = '<div class="empty-note">当前浏览器没有历史草稿。新稿请在运营中心准备创作指令。</div>';
           }
           drafts.forEach(function (d, i) {
             var item = document.createElement("div");
@@ -3704,9 +3761,9 @@ $("#tt-kw").addEventListener("keydown", function (e) { if (e.key === "Enter") ge
             item.querySelector(".d-title").textContent = d.title || "（无标题）";
             item.querySelector(".d-meta").textContent = d.chars + " 字 · 存于 " + d.time;
             var open = document.createElement("button");
-            open.className = "btn small"; open.textContent = "打开";
+            open.className = "btn small"; open.textContent = "查看";
             open.addEventListener("click", function () {
-              bringWriterDraft(d.title || "", d.body || "", "已打开草稿");
+              if(window.WorkbenchOperations) window.WorkbenchOperations.showHistoricalDraft(d);
             });
             var del = document.createElement("button");
             del.className = "btn small"; del.textContent = "删除";
@@ -3742,7 +3799,7 @@ $("#tt-kw").addEventListener("keydown", function (e) { if (e.key === "Enter") ge
             var go = document.createElement("button");
             go.className = "btn small primary"; go.textContent = "去创作";
             go.addEventListener("click", function () {
-              bringWriterDraft(title, hotSkeleton(), "热点已带入写作台");
+              bringWriterDraft(title, favLink.href, "热点已带入运营中心", "本地收藏 · " + plat);
             });
             var un = document.createElement("button");
             un.className = "btn small"; un.textContent = "取消收藏";
@@ -3786,14 +3843,13 @@ $("#tt-kw").addEventListener("keydown", function (e) { if (e.key === "Enter") ge
         });
         return star;
       }
-      function makeGoCreateBtn(title, summary, sourceLabel) {
+      function makeGoCreateBtn(title, summary, sourceLabel, url) {
         var go = document.createElement("button");
         go.type = "button";
         go.className = "btn small primary";
         go.textContent = "去创作";
         go.addEventListener("click", function () {
-          var body = "素材来源：" + sourceLabel + "\n\n" + (summary ? stripTagsText(summary) + "\n\n---\n\n" : "") + hotSkeleton();
-          bringWriterDraft(title, body, "已带入写作台");
+          bringWriterDraft(title, [summary ? stripTagsText(summary) : "", url || ""].filter(Boolean).join("\n"), "已带入运营中心", sourceLabel);
         });
         return go;
       }
@@ -3886,7 +3942,7 @@ $("#tt-kw").addEventListener("keydown", function (e) { if (e.key === "Enter") ge
           var acts = document.createElement("div");
           acts.className = "gd-actions";
           acts.appendChild(makeOrigLink(it.url));
-          acts.appendChild(makeGoCreateBtn(it.title || "", it.summary || "", "个贷日报 " + data.date + (it.source ? " · " + it.source : "")));
+          acts.appendChild(makeGoCreateBtn(it.title || "", it.summary || "", "个贷日报 " + data.date + (it.source ? " · " + it.source : ""), it.url));
           acts.appendChild(makeFavStar("个贷日报", it.title || "", it.url || ""));
           row.appendChild(acts);
           list.appendChild(row);
@@ -4007,7 +4063,7 @@ $("#tt-kw").addEventListener("keydown", function (e) { if (e.key === "Enter") ge
           var acts = document.createElement("div");
           acts.className = "gd-actions";
           acts.appendChild(makeOrigLink(r.url));
-          acts.appendChild(makeGoCreateBtn(r.title || "", snippet, "信贷搜索「" + query + "」" + (ksDomain(r.url) ? " · " + ksDomain(r.url) : "")));
+          acts.appendChild(makeGoCreateBtn(r.title || "", snippet, "信贷搜索「" + query + "」" + (ksDomain(r.url) ? " · " + ksDomain(r.url) : ""), r.url));
           acts.appendChild(makeFavStar("信贷搜索", r.title || "", r.url || ""));
           row.appendChild(acts);
           list.appendChild(row);
@@ -4612,5 +4668,7 @@ function tsFormatSelection(input, format) {
 
 </script>
 <script src="lowfan.js?v=20261212-3"></script>
+<script src="operations/model.js?v=1"></script>
+<script src="operations/center.js?v=1"></script>
 </body>
 </html>
