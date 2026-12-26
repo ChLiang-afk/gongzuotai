@@ -1,28 +1,5 @@
 [
   {
-    "timestamp": "2026-12-27 06:20",
-    "pinned": [],
-    "fin": [
-      {
-        "name": "新浪财经",
-        "rank": "7×24快讯",
-        "color": "#f26522",
-        "live": true,
-        "fin": true,
-        "updated": "2026-12-27 06:20",
-        "source_updated": null,
-        "stale": false,
-        "items": [
-          {
-            "t": "美国财长贝森特：2018年，总统特朗普曾多次警告欧洲领导人不要依赖俄罗斯能源",
-            "c": "监管处罚",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-27/doc-inkfnvpq6360164.shtml"
-          }
-        ]
-      }
-    ]
-  },
-  {
     "timestamp": "2026-12-27 06:50",
     "pinned": [],
     "fin": [
@@ -45,6 +22,29 @@
             "t": "美国财长贝森特：2018年，总统特朗普曾多次警告欧洲领导人不要依赖俄罗斯能源",
             "c": "监管处罚",
             "u": "https://finance.sina.com.cn/7x24/2026-12-27/doc-inkfnvpq6360164.shtml"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "timestamp": "2026-12-27 07:20",
+    "pinned": [],
+    "fin": [
+      {
+        "name": "新浪财经",
+        "rank": "7×24快讯",
+        "color": "#f26522",
+        "live": true,
+        "fin": true,
+        "updated": "2026-12-27 07:20",
+        "source_updated": null,
+        "stale": false,
+        "items": [
+          {
+            "t": "贝鲁特机场道路冲突持续 黎军方警告将军事干预",
+            "c": "监管处罚",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-27/doc-inkfphca0029027.shtml"
           }
         ]
       }
