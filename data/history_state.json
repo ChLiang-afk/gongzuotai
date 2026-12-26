@@ -1,28 +1,5 @@
 [
   {
-    "timestamp": "2026-12-26 21:50",
-    "pinned": [],
-    "fin": [
-      {
-        "name": "新浪财经",
-        "rank": "7×24快讯",
-        "color": "#f26522",
-        "live": true,
-        "fin": true,
-        "updated": "2026-12-26 21:50",
-        "source_updated": null,
-        "stale": false,
-        "items": [
-          {
-            "t": "伊拉克真主党旅警告居住在巴格达美国大使馆附近的民众搬离",
-            "c": "监管处罚",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-26/doc-inkfnkxn0259552.shtml"
-          }
-        ]
-      }
-    ]
-  },
-  {
     "timestamp": "2026-12-26 22:33",
     "pinned": [],
     "fin": [
@@ -40,6 +17,39 @@
             "t": "伊拉克真主党旅警告居住在巴格达美国大使馆附近的民众搬离",
             "c": "监管处罚",
             "u": "https://finance.sina.com.cn/7x24/2026-12-26/doc-inkfnkxn0259552.shtml"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "timestamp": "2026-12-27 02:38",
+    "pinned": [],
+    "fin": [
+      {
+        "name": "新浪财经",
+        "rank": "7×24快讯",
+        "color": "#f26522",
+        "live": true,
+        "fin": true,
+        "updated": "2026-12-27 02:38",
+        "source_updated": null,
+        "stale": false,
+        "items": [
+          {
+            "t": "美国财长贝森特：2018年，总统特朗普曾多次警告欧洲领导人不要依赖俄罗斯能源",
+            "c": "监管处罚",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-27/doc-inkfnvpq6360164.shtml"
+          },
+          {
+            "t": "伊朗外长阿拉格齐：最高领袖穆杰塔巴迄今未改变其父亲禁止生产和使用核武器的法令",
+            "c": "监管处罚",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-27/doc-inkfnvpx6252408.shtml"
+          },
+          {
+            "t": "乌克兰总统泽连斯基警告称，俄罗斯有可能在新年前发动大规模袭击",
+            "c": "监管处罚",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-26/doc-inkfnvpq6304535.shtml"
           }
         ]
       }
