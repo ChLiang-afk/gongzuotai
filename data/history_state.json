@@ -1,38 +1,5 @@
 [
   {
-    "timestamp": "2026-12-26 10:50",
-    "pinned": [],
-    "fin": [
-      {
-        "name": "新浪财经",
-        "rank": "7×24快讯",
-        "color": "#f26522",
-        "live": true,
-        "fin": true,
-        "updated": "2026-12-26 10:50",
-        "source_updated": null,
-        "stale": false,
-        "items": [
-          {
-            "t": "网络金融营销监管持续加码，两名财经大V被查处",
-            "c": "监管处罚",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-26/doc-inkfmptw0453986.shtml"
-          },
-          {
-            "t": "日本邮政银行称国际汇款系统遭入侵 客户数据泄露",
-            "c": "信贷政策",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-26/doc-inkfmimy0536645.shtml"
-          },
-          {
-            "t": "北京：建设高水平证券业机构，支持打造一流投资银行和投资机构",
-            "c": "信贷政策",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-26/doc-inkfmimy0517281.shtml"
-          }
-        ]
-      }
-    ]
-  },
-  {
     "timestamp": "2026-12-26 11:20",
     "pinned": [],
     "fin": [
@@ -55,6 +22,29 @@
             "t": "日本邮政银行称国际汇款系统遭入侵 客户数据泄露",
             "c": "信贷政策",
             "u": "https://finance.sina.com.cn/7x24/2026-12-26/doc-inkfmimy0536645.shtml"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "timestamp": "2026-12-26 11:50",
+    "pinned": [],
+    "fin": [
+      {
+        "name": "新浪财经",
+        "rank": "7×24快讯",
+        "color": "#f26522",
+        "live": true,
+        "fin": true,
+        "updated": "2026-12-26 11:50",
+        "source_updated": null,
+        "stale": false,
+        "items": [
+          {
+            "t": "网络金融营销监管持续加码，两名财经大V被查处",
+            "c": "监管处罚",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-26/doc-inkfmptw0453986.shtml"
           }
         ]
       }
