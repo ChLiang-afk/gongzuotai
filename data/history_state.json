@@ -1,6 +1,6 @@
 [
   {
-    "timestamp": "2026-12-26 18:50",
+    "timestamp": "2026-12-26 19:20",
     "pinned": [],
     "fin": [
       {
@@ -23,7 +23,7 @@
     ]
   },
   {
-    "timestamp": "2026-12-26 19:20",
+    "timestamp": "2026-12-26 19:50",
     "pinned": [],
     "fin": [
       {
@@ -32,14 +32,14 @@
         "color": "#f26522",
         "live": true,
         "fin": true,
-        "updated": "2026-12-26 16:20",
+        "updated": "2026-12-26 19:50",
         "source_updated": null,
-        "stale": true,
+        "stale": false,
         "items": [
           {
-            "t": "中信证券：亚洲银行美元债有望延续相对强势",
-            "c": "信贷政策",
-            "u": "https://finance.sina.com.cn/7x24/2026-12-26/doc-inkfmuai5981217.shtml"
+            "t": "伊拉克真主党旅警告居住在巴格达美国大使馆附近的民众搬离",
+            "c": "监管处罚",
+            "u": "https://finance.sina.com.cn/7x24/2026-12-26/doc-inkfnkxn0259552.shtml"
           }
         ]
       }
