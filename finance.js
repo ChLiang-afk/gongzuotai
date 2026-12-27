@@ -91,7 +91,7 @@ const Finance = (() => {
     if(/提前还房贷/.test(title)) return ["还贷家庭","成本比较","合同里的提前还款条款、剩余利息和家庭现金流怎么一起看？"];
     if(/贷款.*有什么区别|房贷、消费贷/.test(title)) return ["有贷款需求的家庭","用途比较","三类贷款的约定用途和所需凭证有什么不同？"];
     if(/央行.*(例会|货币政策|融资成本)/.test(title)) return ["房贷家庭、小微企业主","政策解读","央行提到融资成本，自己的房贷利率会跟着变吗？"];
-    if(/金融纠纷|金融调解/.test(title)) return ["遇到合同争议的消费者","案例拆解","遇到类似纠纷，哪些证据要留好？去哪里申请调解？"];
+    if(/金融(?:领域)?纠纷|金融调解/.test(title)) return ["遇到合同争议的消费者","案例拆解","遇到类似纠纷，哪些证据要留好？去哪里申请调解？"];
     if(/不良贷款.*(批转|转让)|不良资产转让/.test(title)) return ["逾期借款人","流程梳理","接到债权转让通知，怎么核实收款方和欠款金额？"];
     if(/签约中心|信贷陪跑|刷流水/.test(title)) return ["正在申请贷款的人","反诈提醒","签约前，怎么查清对方是银行员工还是中介？"];
     if(/助贷合作机构|助贷名单/.test(title)) return ["借款人、助贷从业者","渠道核实","怎样从银行官网核实合作机构，签约时该看哪一栏？"];
@@ -200,10 +200,17 @@ const Finance = (() => {
       return age !== null && age >= 0 && age < 7;
     });
   }
+  function bulletinKey(it){
+    const url=new URL(it.url);
+    const id=url.searchParams.get("docId");
+    return url.hostname==="www.nfra.gov.cn" && /^\d+$/.test(id) ? "nfra:"+id : "";
+  }
   function rank(items) {
     const groups=[];
     for (const item of items) {
-      const group=groups.find(g=>g.some(x=>key(x.title)===key(item.title) || (x.url===item.url && similar(x.title,item.title))));
+      const doc=bulletinKey(item);
+      const group=groups.find(g=>g.some(x=>doc && bulletinKey(x) ? doc===bulletinKey(x) :
+        key(x.title)===key(item.title) || (x.url===item.url && similar(x.title,item.title))));
       if (!group) groups.push([item]);
       else if (!group.some(x=>x.url===item.url && x.source===item.source)) group.push(item);
     }
@@ -211,9 +218,16 @@ const Finance = (() => {
     const priority = it=>Number(official(it))*80 + Number(!!it.pub)*5 + Number(!!it.summary)*2 - Number(!!it.stale)*3;
     return groups.map(group=>{
       group.sort((a,b)=>priority(b)-priority(a));
-      const [it,...related]=group;
+      const docs=new Set();
+      const distinct=group.filter(x=>{
+        const doc=bulletinKey(x);
+        if(!doc)return true;
+        if(docs.has(doc))return false;
+        docs.add(doc);return true;
+      });
+      const [it,...related]=distinct;
       const age=dayAge(it.pub || it.issue || it.checked);
-      const sources=new Set(group.map(x=>x.source)).size;
+      const sources=new Set(distinct.map(x=>x.source)).size;
       const prev=reportSimilar(it.title);
       const why=[];
       if (official(it)) why.push("官方来源");
@@ -234,8 +248,9 @@ const Finance = (() => {
     title.href=item.url; title.target="_blank"; title.rel="noopener noreferrer";
     h.append(title);
     const [,,hook]=angle(item);
-    const details=node("details",null,"fd-details");
-    details.append(node("summary","查看来源"));
+    const details=node("div",null,"fd-details");
+    details.id="pick-source-"+idx;
+    details.hidden=true;
     if (item.summary) details.append(node("p",item.summary));
     if (item.prev) details.append(node("p","相似草稿《"+item.prev.title+"》 "+item.prev.time+"，建议补充新进展。"));
     for (const source of [item,...item.related]) {
@@ -244,10 +259,17 @@ const Finance = (() => {
       details.append(a);
     }
     const actions=node("div",null,"fd-actions");
-    actions.append(button("写作助手",()=>write(item),"btn small primary"));
+    const toggle=button("查看来源",()=>{
+      details.hidden=!details.hidden;
+      toggle.setAttribute("aria-expanded",String(!details.hidden));
+      toggle.textContent=details.hidden?"查看来源":"收起来源";
+    },"fd-source-toggle");
+    toggle.setAttribute("aria-controls",details.id);
+    toggle.setAttribute("aria-expanded","false");
+    actions.append(toggle,button("写作助手",()=>write(item),"btn small primary"));
     card.append(header,h,node("p",dateline(item.pub?{...item,issue:""}:item),"fd-muted"));
     if(angles[item.cat] || classify(item.title)) card.append(node("p",hook,"fd-hook"));
-    card.append(details,actions);
+    card.append(actions,details);
     return card;
   }
   function render() {
@@ -261,14 +283,15 @@ const Finance = (() => {
     select.value=sources.includes(selected)?selected:"";
     const area=$("#fd-region").value.trim().toLowerCase();
     const days=Number($("#fd-days").value);
-    const list=rank(items.filter(it=>(!category || it.cat===category) &&
+    const filtered=items.filter(it=>(!category || it.cat===category) &&
       (!select.value || it.source===select.value) &&
       (!area || (it.title+" "+it.summary).toLowerCase().includes(area)) &&
-      (!days || (it.pub && dayAge(it.pub)<days))));
+      (!days || (it.pub && dayAge(it.pub)<days)));
+    const list=rank(filtered);
     const visible=showAll?list:list.slice(0,10);
     $("#fd-filter").textContent=(area||days||select.value)?"已筛选":"筛选";
     $("#fd-count").textContent=list.length?"共 "+list.length+" 条":"";
-    if($("#stat-finance")) $("#stat-finance").textContent=String(new Set(items.map(i=>key(i.title))).size);
+    if($("#stat-finance")) $("#stat-finance").textContent=String(filtered.length===items.length?list.length:rank(items).length);
     box.replaceChildren(...visible.map(pickCard));
     if (!visible.length) {
       const empty=node("div",null,"empty-note");

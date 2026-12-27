@@ -19,7 +19,7 @@
 #fd-list>.empty-note button { margin:4px }
 .fd-story,.fd-tools { background:var(--card); padding:20px; border:1px solid var(--line-soft); border-radius:18px; overflow-wrap:anywhere; min-width:0 }
 .fd-kicker { flex-wrap:wrap; gap:4px 10px; color:var(--accent);font-size:13px; font-weight:700 }
-.fd-kicker b { font:700 19px/1.1 Georgia,serif; font-variant-numeric:tabular-nums }
+.fd-kicker b { font-size:16px;line-height:1.2; font-variant-numeric:tabular-nums }
 .fd-kicker small { margin-left:auto; font-size:12px }
 .fd-story h3 { margin:10px 0 5px; font-size:19px; line-height:1.5; letter-spacing:.01em }
 .fd-story h3 a { color:var(--ink);text-decoration:none }
@@ -29,7 +29,14 @@
 .fd-details { font-size:14px; line-height:1.65; color:var(--ink-2) }
 .fd-details summary,.fd-tools summary { cursor:pointer; color:var(--accent); font-weight:600 }
 .fd-details a { display:block; color:var(--accent); padding:5px 0 }
-.fd-actions { justify-content:flex-end; margin-top:12px; padding-top:12px;border-top:1px solid var(--line-soft) }
+.fd-actions {justify-content:space-between; margin-top:10px; flex-wrap:wrap}
+.fd-story .fd-hook {margin-bottom:0;text-wrap:balance}
+.fd-source-toggle {display:inline-flex;align-items:center;gap:7px;cursor:pointer;font:inherit;font-size:14px;font-weight:600;line-height:1.4;min-height:40px;color:var(--accent);background:none;border:0;padding:0 4px 0 0}
+.fd-source-toggle::after {content:"";width:6px;height:6px;border:solid currentColor;border-width:0 1.6px 1.6px 0;transform:translateY(-2px) rotate(45deg)}
+.fd-source-toggle[aria-expanded=true]::after {transform:translateY(2px) rotate(225deg)}
+.fd-story .fd-details:not([hidden]) {margin-top:9px;padding:10px 12px;border-radius:10px;background:var(--accent-ghost)}
+.fd-story .fd-details p {margin:0 0 6px}
+.fd-actions .btn {min-height:40px;padding-inline:16px}
 .fd-saved { color:var(--accent); background:var(--accent-soft) }
 .fd-tools { margin:14px 0; padding:14px 16px }
 .fd-tools .action-row { margin:12px 0; flex-wrap:wrap }
@@ -57,8 +64,7 @@
   .fd-story {padding:15px;border-radius:16px}
   .fd-story h3 {font-size:18px; margin:7px 0 4px}
   .fd-hook { font-size:14px; margin:9px 0 }
-  .fd-actions { margin-top:8px;padding-top:9px }
-  .fd-actions .btn { min-height:38px }
+  .fd-actions { margin-top:8px }
   .fd-filters { margin-bottom:5px }
   #fd-all #hot-chips,.ks-chips { flex-wrap:nowrap; overflow:auto; scrollbar-width:thin }
   #fd-all #hot-chips button,.ks-chips button { flex:none; white-space:nowrap }
