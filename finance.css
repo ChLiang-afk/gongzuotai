@@ -246,7 +246,7 @@ body :is(#ks-input,#hot-kw,#flash-query,#fd-more #fd-region):focus {
 #lpr-card footer a {font-size:13px;color:var(--accent)}
 #lpr-card small {display:block;margin-top:6px}
 
-#ks-results .penalty-card > summary {cursor:pointer;list-style:none;position:relative;padding-right:28px;display:grid;gap:5px;color:#172f51;font-size:17px}
+:is(#fd-list,#ks-results) .penalty-card > summary {cursor:pointer;list-style:none;position:relative;padding-right:28px;display:grid;gap:5px;color:#172f51;font-size:17px}
 .penalty-card > summary::-webkit-details-marker {display:none}
 .penalty-card > summary::after {content:"";position:absolute;right:6px;top:43%;width:8px;height:8px;border:solid #126abe;border-width:0 2px 2px 0;transform:rotate(45deg)}
 .penalty-card[open] > summary::after {transform:rotate(225deg)}
@@ -257,3 +257,7 @@ body :is(#ks-input,#hot-kw,#flash-query,#fd-more #fd-region):focus {
 .penalty-case strong {color:#164e86}
 .topic-card h3 a {color:inherit;text-decoration:none;overflow-wrap:anywhere}
 .topic-card h3 a:is(:hover,:focus-visible) {text-decoration:underline;text-underline-offset:3px}
+
+.fd-story .penalty-card {padding:10px 0 0}
+.fd-story .penalty-card > summary strong {order:-1}
+.fd-story .penalty-card > summary .penalty-places {color:var(--ink-2)}

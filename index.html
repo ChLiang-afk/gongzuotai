@@ -582,7 +582,7 @@
         .gd-list { padding: 4px 14px 10px; }
       }
     </style>
-    <link rel="stylesheet" href="finance.css?v=20261228m">
+    <link rel="stylesheet" href="finance.css?v=20261228n">
     <link rel="stylesheet" href="category-strip.css?v=20261227k">
     <script defer src="category-strip.js?v=20261227k"></script>
   </head>
@@ -784,8 +784,8 @@
 <!--OWNER_dialogs-->
 
 <script src="finance-rules.js?v=20261227b"></script>
-<script src="finance.js?v=20261228m"></script>
-<script src="credit-search.js?v=20261228f"></script>
+<script src="finance.js?v=20261228n"></script>
+<script src="credit-search.js?v=20261228n"></script>
 <script src="flash.js?v=20261228m"></script>
 <script src="topic-ui.js?v=20261228m"></script>
 <script>
@@ -851,7 +851,7 @@ $$(".bnav-item").forEach(function (b) {
 b.classList.toggle("active", b.getAttribute("data-bnav") === cur);
 });
 }
-function gotoView(id) {
+function gotoView(id, fromLocation=false) {
 if (id==="gedai" || id==="home") {
   id="hot";
   if(["#home","#gedai"].includes(location.hash)) history.replaceState(null,"","#hot");
@@ -862,6 +862,7 @@ if (!ownerView && ["mine","typeset","import","owner"].includes(id)) {
 if (id==="flash") NewsFlash.enter();
 if (id === "plaza") { TopicDesk.select("今日推荐"); id = "topics"; }
 if (!Object.prototype.hasOwnProperty.call(BNAV_BY_VIEW, id)) id = "hot";
+if(!fromLocation && currentView!==id)history.pushState(null,"","#"+id);
 currentView = id;
 $$(".panel-view").forEach(function (v) { v.classList.toggle("show", v.id === "view-" + id);});
 markNav();
@@ -3148,7 +3149,7 @@ $("#tt-kw").addEventListener("keydown", function (e) { if (e.key === "Enter") ge
             if (typeof it0 === "string") { finMerged.items.push(it0); return; }
             var cp = {}; for (var k in it0) cp[k] = it0[k];
             cp.src = it0.source || (p.name === "财联社置顶" ? "财联社" : p.name);
-            cp.srcRank = p.rank;
+            cp.srcRank = p.name==="个贷日报" ? "" : p.rank;
             cp.srcName = p.name;
             cp.sourceUpdated = p.source_updated || p.updated;
             cp.sourceStale = p.stale;
@@ -3248,13 +3249,13 @@ $("#tt-kw").addEventListener("keydown", function (e) { if (e.key === "Enter") ge
             titleLink.href = Finance.link(it.url) || hotSearchUrl(p.name, it.title);
             titleLink.textContent = Finance.clean(it.title);
             titleLink.title = it.url && !Finance.isSearch(it.url) ? ("打开来源：" + it.title) : ("搜索话题：" + it.title);
-            if (it.sourceUpdated) {
+            if (it.sourceUpdated && !it.pub) {
               var sourceTime = document.createElement("span");
               sourceTime.className = "hot-pub";
               sourceTime.textContent = hotTimeLabel({ updated: it.sourceUpdated, stale: it.sourceStale });
               row.querySelector(".hot-row").appendChild(sourceTime);
             }
-            if (Number.isInteger(it.delta)) {
+            if (Number.isInteger(it.delta) && it.since) {
               const trend=document.createElement("span");
               trend.className="hot-pub";
               trend.textContent="较 "+it.since.slice(5)+" "+(it.delta===0?"持平":(it.delta>0?"上升":"下降")+Math.abs(it.delta)+" 位");
@@ -3284,7 +3285,9 @@ $("#tt-kw").addEventListener("keydown", function (e) { if (e.key === "Enter") ge
               keptEl.textContent = "跨轮保留";
               row.querySelector(".hot-row").appendChild(keptEl);
             }
-            var acts = row.querySelector(".hot-row");
+            var acts = document.createElement("div");
+            acts.className="gd-actions";
+            row.querySelector(".hot-main").append(acts);
             var cp = document.createElement("button");
             cp.className = "btn small"; cp.textContent = "复制标题";
             cp.addEventListener("click", function () { copyText(Finance.clean(it.title), "热点标题已复制"); });
@@ -3390,8 +3393,8 @@ NewsFlash.init();
 TopicDesk.init();
 Finance.init();
 var initView = (location.hash || "").replace(/^#/, "");
-gotoView(initView || (ownerView?"mine":"hot"));
-window.addEventListener("hashchange",()=>gotoView(location.hash.slice(1)||"hot"));
+gotoView(initView || (ownerView?"mine":"hot"),true);
+window.addEventListener("hashchange",()=>gotoView(location.hash.slice(1)||(ownerView?"mine":"hot"),true));
 
       /* ---------- 打开时从 GitHub 拉最新热点数据（绕过服务器整点拉取与浏览器缓存） ---------- */
       (function refreshHotFromRemote() {

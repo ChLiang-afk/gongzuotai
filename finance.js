@@ -20,7 +20,7 @@ const Finance = (() => {
     "金融政策":["家庭、小微企业主","政策解读","文件何时生效，哪些人符合条件？"],
     "银行信贷":["储户、借款人","产品比较","哪些条件写进了合同，哪些还需向银行确认？"]
   };
-  const classify = title => (rules.find(([,re]) => re.test(title)) || [null])[0];
+  const classify = title => /行政处罚信息公开表/.test(title) ? "监管处罚" : (rules.find(([,re]) => re.test(title)) || [null])[0];
   // Only normalize imported copy. Render as text, even after decoding entities.
   function clean(value, keepBold=false) {
     const entities={amp:"&",lt:"<",gt:">",quot:'"',apos:"'",nbsp:" ","#39":"'","#160":" "};
@@ -84,13 +84,14 @@ const Finance = (() => {
   }
   function angle(it) {
     const title=it.title||"";
+    if(/行政处罚|被罚|罚款|罚单/.test(title))return ["关注银行业务的读者","案例分析","涉及哪些违规行为？机构和个人分别受到什么处罚？"];
     if(/行政复议/.test(title))return ["对行政决定有异议的读者","政策解读","新办法涉及哪些决定，申请期限和渠道应向哪里核实？"];
     if(/贷款市场报价利率|LPR/i.test(title))return ["正在还贷的家庭","利率解读","先查合同约定的重定价日，再看这次报价是否影响月供。"];
     if(/存款余额/.test(title)) return ["关注经济数据的读者","数据解读","存款余额是哪些主体的合计，能直接推算人均存款吗？"];
     if(/逾期记录|征信修复/.test(title)) return ["准备核对信用报告的人","征信核查","先看记录是否准确，再查异议渠道和保留期限。"];
     if(/提前还房贷/.test(title)) return ["还贷家庭","成本比较","合同里的提前还款条款、剩余利息和家庭现金流怎么一起看？"];
     if(/贷款.*有什么区别|房贷、消费贷/.test(title)) return ["有贷款需求的家庭","用途比较","三类贷款的约定用途和所需凭证有什么不同？"];
-    if(/央行.*(例会|货币政策|融资成本)/.test(title)) return ["房贷家庭、小微企业主","政策解读","央行提到融资成本，自己的房贷利率会跟着变吗？"];
+    if(/(?:央行|人民银行).*(例会|货币政策|融资成本)/.test(title)) return ["房贷家庭、小微企业主","政策解读","央行提到融资成本，自己的房贷利率会跟着变吗？"];
     if(/金融(?:领域)?纠纷|金融调解/.test(title)) return ["遇到合同争议的消费者","案例拆解","遇到类似纠纷，哪些证据要留好？去哪里申请调解？"];
     if(/不良贷款.*(批转|转让)|不良资产转让/.test(title)) return ["逾期借款人","流程梳理","接到债权转让通知，怎么核实收款方和欠款金额？"];
     if(/签约中心|信贷陪跑|刷流水/.test(title)) return ["正在申请贷款的人","反诈提醒","签约前，怎么查清对方是银行员工还是中介？"];
@@ -203,7 +204,9 @@ const Finance = (() => {
   function bulletinKey(it){
     const url=new URL(it.url);
     const id=url.searchParams.get("docId");
-    return url.hostname==="www.nfra.gov.cn" && /^\d+$/.test(id) ? "nfra:"+id : "";
+    if(url.hostname==="www.nfra.gov.cn" && /^\d+$/.test(id))return "nfra:"+id;
+    if(url.hostname==="www.pbc.gov.cn" && /\/\d{12,}\/index\.html$/.test(url.pathname))return "pbc:"+url.pathname;
+    return "";
   }
   function rank(items) {
     const groups=[];
@@ -241,6 +244,13 @@ const Finance = (() => {
   }
   function pickCard(item,idx) {
     const card=node("article",null,"fd-story");
+    if(item.notices){
+      const notice=CreditSearch.penaltyCard(item.notices);
+      const heading=node("div",null,"fd-kicker");
+      heading.append(node("b",String(idx+1).padStart(2,"0")),node("span","监管处罚"),node("small","官方来源"));
+      card.append(heading,notice);
+      return card;
+    }
     const header=node("div",null,"fd-kicker");
     header.append(node("b",String(idx+1).padStart(2,"0")),node("span",item.cat),node("small",item.why.join(" · ")));
     const h=node("h3");
@@ -287,7 +297,7 @@ const Finance = (() => {
       (!select.value || it.source===select.value) &&
       (!area || (it.title+" "+it.summary).toLowerCase().includes(area)) &&
       (!days || (it.pub && dayAge(it.pub)<days)));
-    const list=rank(filtered);
+    const list=CreditSearch.groupedNotices(rank(filtered));
     const visible=showAll?list:list.slice(0,10);
     $("#fd-filter").textContent=(area||days||select.value)?"已筛选":"筛选";
     $("#fd-count").textContent=list.length?"共 "+list.length+" 条":"";
@@ -295,7 +305,7 @@ const Finance = (() => {
     if (!visible.length) {
       const empty=node("div",null,"empty-note");
       empty.append(node("p",loading ? "正在加载近期资讯…" : "当前条件下没有可靠匹配，可换个条件或搜索信贷新闻。"),
-        button("清除筛选",reset),button("信贷搜索",()=>switchTo("search")));
+        button("清除筛选",reset),button("信贷搜索",()=>{ $("#ks-input").value=$("#fd-region").value.trim(); switchTo("search"); }));
       box.append(empty);
     }
     if (list.length>10) box.append(button(showAll?"收起至前 10 条":"查看其余 "+(list.length-10)+" 条",()=>{
@@ -308,12 +318,13 @@ const Finance = (() => {
     $("#fd-cats button").click();
   }
   function switchTo(id) {
-    $("#fd-count").hidden=id!=="picks";
+    $("#fd-count").hidden=$("#fd-filter").hidden=id!=="picks";
     for(const b of $$("#fd-tabs button")) b.setAttribute("aria-pressed",String(id===b.dataset.target));
     $("#fd-picks").hidden=id!=="picks";
     $("#ks-panel").hidden=id!=="search";
     $("#fd-all").hidden=id!=="all";
     if(id==="picks") render();
+    if(id==="search") CreditSearch.search();
   }
   let loading=false;
   async function daily() {
@@ -373,7 +384,7 @@ const Finance = (() => {
     render();daily();
     CreditSearch.load().then(data=>{
       verified=data.items.filter(r=>link(r.url)&&classify(r.title)&&!/会见|举行会谈|副手视频会|出席|分委会|央行定了|^中国人民银行公告.{1,22}号$/.test(r.title))
-        .map(r=>({...r,platform:r.tier,cat:classify(r.title),summary:r.summary||""}));
+        .map(r=>({...r,platform:r.tier,cat:CreditSearch.penaltyType(r)?"监管处罚":classify(r.title),summary:r.summary||""}));
       render();
     }).catch(()=>{});
   }
