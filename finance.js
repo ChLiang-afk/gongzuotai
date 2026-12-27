@@ -404,5 +404,5 @@ const Finance = (() => {
       render();
     }).catch(()=>{});
   }
-  return {classify, promptFor, isSearch, link, clean, key, write, dateline, similar, reportSimilar, render, init, restoreLinks, angle, itemOf};
+  return {classify, promptFor, isSearch, referenceUrl, link, clean, key, write, dateline, similar, reportSimilar, render, init, restoreLinks, angle, itemOf};
 })();
