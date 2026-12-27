@@ -627,9 +627,6 @@
       }
       /* ---------- 个贷日报 + 信贷搜索 ---------- */
       .ks-panel { background: var(--panel); border: 1px solid var(--line-soft); border-radius: 20px; box-shadow: var(--shadow); padding: 16px 18px 14px; margin-bottom: 18px; }
-      .ks-head { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; margin-bottom: 12px; }
-      .ks-head h2 { font-family: "Noto Serif SC", serif; font-size: 19px; margin: 0; }
-      .ks-head .hint { color: var(--muted); font-size: 12.5px; }
       .ks-row { display: flex; gap: 10px; }
       .ks-row input { flex: 1; min-width: 0; border-radius: 999px; padding-left: 18px; }
       .ks-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
@@ -684,7 +681,7 @@
         .gd-focus h2 { font-size: 19px; }
       }
     </style>
-    <link rel="stylesheet" href="finance.css?v=20261228b">
+    <link rel="stylesheet" href="finance.css?v=20261228c">
     <link rel="stylesheet" href="category-strip.css?v=20261227k">
     <script defer src="category-strip.js?v=20261227k"></script>
   </head>
@@ -863,16 +860,6 @@
             <p id="fd-status" class="fd-muted"></p>
           </div>
           <div class="ks-panel" id="ks-panel" hidden>
-            <div class="ks-head">
-              <span class="hint" id="ks-selection">官方来源优先</span>
-              <button type="button" id="ks-filter" aria-expanded="false" aria-controls="ks-options">筛选 ﹀</button>
-            </div>
-            <div id="ks-options" hidden>
-              <div id="ks-kinds" role="group" aria-label="来源类型"></div>
-              <div id="ks-regions" role="group" aria-label="地区"></div>
-              <small>地区按标题和发布机构识别，适用范围以原文为准。</small>
-              <button type="button" id="ks-reset">重置筛选</button>
-            </div>
             <div class="ks-row">
               <input type="search" enterkeyhint="search" id="ks-input" placeholder="搜索信贷关键词" aria-label="信贷搜索关键词" />
               <button class="btn primary" id="ks-btn" type="button">搜索</button>
@@ -953,7 +940,7 @@
 
 <script src="finance-rules.js?v=20261227b"></script>
 <script src="finance.js?v=20261228a"></script>
-<script src="credit-search.js?v=20261228b"></script>
+<script src="credit-search.js?v=20261228c"></script>
 <script src="flash.js?v=20261227t"></script>
 <script src="topic-ui.js?v=20261227q"></script>
 <script>
