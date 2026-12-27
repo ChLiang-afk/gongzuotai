@@ -38,7 +38,10 @@ const TopicDesk = (() => {
     const reason=node("p",[row.reason,kind,"适合"+audience].filter(Boolean).join(" · "));
     const actions=node("div","","t-actions");
     actions.append(button("写作助手",()=>Finance.write(row),"btn small primary"),
-      button("复制提示词",()=>copyText(Finance.promptFor(row),"已复制，可粘贴给 AI 写作")), Finance.fav(row));
+      button("复制提示词",()=>{
+        const extra=$("#ed-extra").value.trim();
+        copyText(Finance.promptFor(row,{extra}),extra?"已复制提示词，含自定义要求":"已复制，可粘贴给 AI 写作");
+      }));
     const angle=row.added ? hook : row.summary.split(/原文：|https?:\/\//)[0];
     el.append(meta,node("h3",row.title),source,node("div",angle,"fd-hook"),reason,actions);
     return el;

@@ -3,3 +3,4 @@ server/*.env
 data/article_observations_v2.json
 /topic-library.json
 /credit-index.json
+/flash-news.json

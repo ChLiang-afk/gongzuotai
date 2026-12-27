@@ -4,6 +4,8 @@
   const audience=$("#ed-audience"), direction=$("#ed-angle"), preview=$("#prompt-text");
   let selected=null;
   function refresh() {
+    const custom=$("#ed-extra").value.trim();
+    $("#extra-status").textContent=custom&&!title.value.trim()?"已填写自定义要求，请补充选题。":custom?"自定义要求已加入提示词开头 · "+custom.length+" 字":"切换选题时保留要求，也用于选题卡直接复制。";
     const topic={title:title.value.trim(),cat:selected?.title===title.value.trim()?selected.cat:null};
     const [reader,kind]=Finance.angle(topic);
     audience.placeholder=topic.title?reader:"留空按选题匹配";
@@ -14,12 +16,12 @@
     }):"先填写文章选题，即可预览提示词。";
   }
   form.addEventListener("topic-loaded",e=>{selected=e.detail;refresh();});
-  form.addEventListener("input",()=>{form.dataset.dirty="yes";refresh();});
+  form.addEventListener("input",e=>{if(e.target!==$("#ed-extra"))form.dataset.dirty="yes";refresh();});
   form.addEventListener("submit",e=>{
     e.preventDefault();
     if(!title.value.trim()){title.focus();return toast("请先填写文章选题");}
     refresh();
-    copyText(preview.textContent,"已复制提示词，粘贴到 ChatGPT 即可");
+    copyText(preview.textContent,$("#ed-extra").value.trim()?"已复制提示词，含自定义要求":"已复制提示词，粘贴到 ChatGPT 即可");
   });
   refresh();
   const body=$("#audit-input"), audit=$("#fd-audit");
@@ -67,6 +69,7 @@
 })();
 
 (() => {
+  if(!$("#fd-sync-status"))return;
   const status=$("#fd-sync-status"), field=$("#fd-pass"), sync=$("#fd-sync");
   const snapshot=()=>({version:1,drafts,favorites:hotFavs});
   function merged(data) {
@@ -111,7 +114,7 @@
       throw Error("本机存储空间不足，请先导出备份。");
     }
     drafts=next.drafts;hotFavs=next.favorites;
-    renderDrafts();renderMine();renderHot();Finance.render();Finance.refreshStars();
+    renderDrafts();renderMine();renderHot();Finance.render();
     status.textContent="已合并 "+drafts.length+" 篇草稿、"+Object.keys(hotFavs).length+" 条收藏。";
   }
   $("#fd-backup").onclick=()=>download("工作台备份-"+shanghaiToday()+".json",new Blob([JSON.stringify(snapshot())],{type:"application/json"}));

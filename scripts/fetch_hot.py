@@ -350,13 +350,28 @@ def fetch_tunbang(old_by_name=None):
             print(f"Warning: {p[0]} fetch failed, no previous data, skipping")
     return results
 
+def cls_telegrams():
+    """Read the timestamped public list embedded in the mobile telegraph page."""
+    response = requests.get("https://m.cls.cn/telegraph", timeout=(4,10))
+    response.raise_for_status()
+    text = response.content.decode("utf8")
+    marker = re.search(r"__NEXT_DATA__\s*=\s*",text)
+    if not marker:
+        raise ValueError("No public telegraph list")
+    page,_ = json.JSONDecoder().raw_decode(text,marker.end())
+    for row in page["props"]["initialState"]["roll_data"]:
+        if not isinstance(row,dict) or not str(row.get("id","")).isdigit() or not row.get("ctime"):
+            continue
+        if (row.get("ad") or {}).get("id") or row.get("is_ad"):
+            continue
+        yield row
+
+
 def fetch_fin_cls(seen):
     items = []
     pinned = []
     try:
-        r = requests.get("https://m.cls.cn/nodeapi/telegraphList?app=CailianpressWeb&os=web&rn=50", headers={"User-Agent": "Mozilla/5.0"}, timeout=10)
-        data = r.json()
-        for item in data.get('data', {}).get('roll_data', []):
+        for item in cls_telegrams():
             title = item.get('title') or item.get('content')
             if not title: continue
             title = parse_fin_title(title)
@@ -365,7 +380,7 @@ def fetch_fin_cls(seen):
             cat = categorize_fin_title(title)
             if cat and title not in seen:
                 seen.add(title)
-                is_pinned = str(item.get('level', '0')) == '1'
+                is_pinned = str(item.get("is_top",0)) == "1"
                 if is_pinned and len(pinned) < 3:
                     ctime = item.get('ctime')
                     if ctime:
@@ -374,7 +389,7 @@ def fetch_fin_cls(seen):
                         pub = ""
                     pinned.append({"t": title, "c": cat, "u": url, "pin": True, "pub": pub})
                 else:
-                    items.append({"t": title, "c": cat, "u": url})
+                    items.append({"t": title, "c": cat, "u": url, "pub":datetime.fromtimestamp(int(item["ctime"]),CST).strftime("%Y-%m-%d %H:%M")})
         return items, pinned
     except Exception as e:
         print(f"CLS fetch error: {e}")
@@ -461,9 +476,6 @@ def fetch_finance(store):
             if p is not None and len(p) > 0:
                 pinned = p
                 pinned_fresh = True
-            # 2026-11-28 取消置顶回落：财联社接口已死（404），置顶每轮都
-            # 从历史记录里把同一批 11-13 的旧条捞回来，永远不变。
-            # 置顶只认当轮活取，取不到就是没有，不再从历史续。
         elif name == "新浪财经":
             items = fetch_fin_sina(set())
         else:

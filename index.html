@@ -662,7 +662,7 @@
         .gd-focus h2 { font-size: 19px; }
       }
     </style>
-    <link rel="stylesheet" href="finance.css?v=20261227h">
+    <link rel="stylesheet" href="finance.css?v=20261227j">
   </head>
   <body>
     <div class="layout">
@@ -770,6 +770,7 @@
             <input type="text" id="ed-audience" placeholder="留空按选题匹配，也可填写小微企业主等" />
             <label class="field-label" for="ed-extra">自定义要求</label>
             <textarea rows="2" id="ed-extra" placeholder="例如，控制在 1000 字以内，重点解释对存量房贷的影响。"></textarea>
+            <small id="extra-status" role="status">本页切换选题时保留要求，也用于选题卡直接复制。</small>
             <button class="btn primary" id="copy-brief" type="submit">生成并复制提示词</button>
             <details id="prompt-preview"><summary>预览完整提示词</summary>
               <pre id="prompt-text"></pre>
@@ -878,6 +879,16 @@
 
 
         <!-- ===== 个贷日报 ===== -->
+        <section class="panel-view" id="view-flash">
+          <div class="flash-heading"><h1>财经快讯</h1><span>近 48 小时</span></div>
+          <p id="flash-status" role="status">正在读取财经快讯…</p>
+          <div id="flash-sources" aria-label="快讯来源"></div>
+          <div class="flash-tools"><input type="search" id="flash-query" aria-label="搜索快讯" placeholder="搜索快讯标题" />
+            <label><input id="flash-credit" type="checkbox" /> 只看信贷相关</label>
+          </div>
+          <div id="flash-list"></div>
+          <button id="flash-more" class="btn" hidden>加载更多快讯</button>
+        </section>
         <section class="panel-view" id="view-gedai">
           <div class="view-head">
             <h1>个贷日报</h1>
@@ -893,156 +904,8 @@
           <div id="gd-body"><div class="empty-note">正在拉取最新一期个贷日报…</div></div>
         </section>
 
-        <section class="panel-view" id="view-import">
-          <div class="view-head">
-            <h1>公众号图文导入</h1>
-            <p>在 ChatGPT 中完成文章、排版和配图后，上传完整图文 ZIP。</p>
-          </div>
-          <iframe id="wechat-import-frame" title="公众号图文 ZIP 导入" data-src="wechat-import.html?embed=1"></iframe>
-          <p class="ts-note"><button class="btn small" data-view="typeset" type="button">传统排版</button> 手动编辑文字样式。</p>
-        </section>
+<!--OWNER_panels-->
 
-        <!-- ===== 公众号排版 ===== -->
-        <section class="panel-view" id="view-typeset">
-          <div class="view-head">
-            <h1>传统排版</h1>
-            <p>粘贴正文，选好版式并预览，再复制或存到公众号草稿箱。</p>
-          </div>
-          <div class="ts-wrap">
-            <div class="editor-card">
-              <label class="field-label" for="ts-input">文章正文</label>
-              <p class="ts-note">直接粘贴正文。选中文字或把光标放在要调整的那一行，再点下面的按钮。</p>
-              <div class="ts-format-tools" role="group" aria-label="正文格式">
-                <button class="btn small" type="button" data-ts-format="heading">大标题</button>
-                <button class="btn small" type="button" data-ts-format="title">小标题</button>
-                <button class="btn small" type="button" data-ts-format="bold">加粗</button>
-                <button class="btn small" type="button" data-ts-format="italic">斜体</button>
-                <button class="btn small" type="button" data-ts-format="underline">下划线</button>
-                <button class="btn small" type="button" data-ts-format="strike">删除线</button>
-                <button class="btn small" type="button" data-ts-format="highlight">高亮</button>
-                <button class="btn small" type="button" data-ts-format="list">项目列表</button>
-                <button class="btn small" type="button" data-ts-format="ordered">编号列表</button>
-                <button class="btn small" type="button" data-ts-format="center">居中</button>
-                <button class="btn small" type="button" data-ts-format="quote" title="只选要引用的几行，或把光标放在那一行">引用</button>
-                <button class="btn small" type="button" data-ts-format="rule">分隔线</button>
-              </div>
-              <textarea id="ts-input" class="ts-input" placeholder="把公众号文章正文粘贴到这里……"># 经营贷续贷，提前半年就要动
-
-续贷不是到期前一个月才开始的事。**征信、流水、抵押物重估**，三件事有一件卡住，额度就可能压下来。
-
-## 先查什么
-
-- 征信：查询次数和逾期记录，行里第一眼看这个
-- 流水：对公流水断一个月，续贷复核就难解释
-- 抵押物：评估价跌了，先压用信别等压额通知
-
-&gt; 评估价不等于变现价，行里按变现折价算安全垫。
-
----
-
-材料一次对齐：合同、发票、纳税记录，缺一样就多跑一趟。</textarea>
-              <div class="action-row">
-                <button class="btn small" id="ts-sample" type="button">恢复示例</button>
-                <button class="btn small" id="ts-clear" type="button">清空</button>
-              </div>
-              <h2 class="section-title" style="margin-top:18px">版式</h2>
-              <div class="ts-presets" id="ts-presets">
-                <button class="btn ts-theme-btn active" type="button" data-ts-theme="fresh">清新绿</button>
-                <button class="btn ts-theme-btn" type="button" data-ts-theme="ink">商务墨</button>
-                <button class="btn ts-theme-btn" type="button" data-ts-theme="warm">暖阳</button>
-                <button class="btn ts-theme-btn" type="button" data-ts-theme="festive">喜庆红</button>
-                <button class="btn ts-theme-btn" type="button" data-ts-theme="tech">科技蓝</button>
-                <button class="btn ts-theme-btn" type="button" data-ts-theme="minimal">极简素</button>
-              </div>
-              <div id="ts-quick-preview" class="ts-quick-preview" aria-label="当前版式预览" hidden></div>
-              <div class="ts-copy-row">
-                <button id="ts-preview-jump" class="btn small ts-preview-jump" type="button" hidden>查看完整排版</button>
-                <button id="ts-copy-quick" class="btn small primary" type="button" disabled>复制排版</button>
-              </div>
-              <div class="ts-tune">
-                <label>正文字号
-                  <select id="ts-size">
-                    <option value="normal" selected>标准</option>
-                    <option value="large">大字</option>
-                    <option value="small">小字</option>
-                  </select>
-                </label>
-                <label>行距
-                  <select id="ts-leading">
-                    <option value="normal" selected>标准</option>
-                    <option value="loose">疏</option>
-                    <option value="tight">密</option>
-                  </select>
-                </label>
-              </div>
-              <h2 class="section-title" style="margin-top:18px">按描述换版式</h2>
-              <div class="ts-desc-row">
-                <input type="text" id="ts-desc" placeholder="例如：喜庆一点、红一点 / 商务正式一点 / 清新简约" />
-                <button class="btn" id="ts-apply-desc" type="button">应用描述</button>
-              </div>
-              <p class="ts-note">本地关键词自动匹配：命中“喜庆/红”切喜庆红、“商务/正式”切商务墨、“清新/绿”切清新绿、“温暖/暖”切暖阳、“科技/蓝”切科技蓝、“简约/素”切极简素；没命中就保持当前版式。</p>
-              <p class="ts-note" id="ts-desc-note"></p>
-            </div>
-            <div>
-              <div class="ts-phone">
-                <div class="ts-phone-bar"></div>
-                <button class="btn small ts-clear-quotes" type="button" hidden>取消全文引用</button>
-                <div class="ts-preview" id="ts-preview"></div>
-              </div>
-              <div class="editor-card" style="margin-top:16px">
-                <label class="field-label" for="ts-wechat-title">公众号草稿标题（留空时取正文首行，最多 32 字）</label>
-                <input type="text" id="ts-wechat-title" maxlength="32" placeholder="例如：经营贷续贷，提前半年就要动" />
-                <h2 class="section-title" style="margin-top:0">复制前自检</h2>
-                <ul class="ts-checks" id="ts-checks"></ul>
-                <div class="ts-copy-row">
-                  <button class="btn primary" id="ts-copy" type="button">复制到公众号后台</button>
-                  <button class="btn" id="ts-wechat-draft" type="button">存到公众号草稿箱</button>
-                </div>
-                <p class="ts-note" id="ts-copy-note">复制的是微信兼容 HTML（白名单标签 + 全 inline 样式），到公众号后台直接粘贴即可。</p>
-                <p class="ts-note" id="wechat-status-typeset" role="status">正在检查公众号连接…</p>
-                <p class="ts-note wechat-login-link" hidden><button class="btn small wechat-login-open" type="button">登录工作台</button> 登录后可存入公众号草稿箱。</p>
-                <p class="ts-note wechat-setup-link" hidden><button class="btn small wechat-setup-open" type="button">首次设置密码</button></p>
-                <details id="gpt-draft-settings" hidden>
-                  <summary>GPT 草稿接口</summary>
-                  <p class="ts-note" id="gpt-token-status" role="status"></p>
-                  <p class="ts-note"><a href="gpt-drafts-openapi.json" target="_blank" rel="noopener">查看接口定义</a></p>
-                  <div class="ts-copy-row">
-                    <button class="btn small" id="gpt-token-create" type="button">生成访问令牌</button>
-                    <button class="btn small" id="gpt-token-revoke" type="button" disabled>撤销令牌</button>
-                  </div>
-                  <div id="gpt-token-result" hidden>
-                    <p class="ts-note">令牌只在生成时显示，请保存到 GPT 客户端的认证设置。</p>
-                    <input id="gpt-token-value" type="text" readonly aria-label="GPT 访问令牌" autocomplete="off" />
-                    <button class="btn small" id="gpt-token-copy" type="button">复制令牌</button>
-                  </div>
-                </details>
-              </div>
-            </div>
-          </div>
-        </section>
-        <!-- ===== 我的 ===== -->
-        <section class="panel-view" id="view-mine">
-          <div class="view-head">
-            <h1>我的</h1>
-            <p>历史草稿和收藏保存在当前浏览器。可用下方工具备份或合并。</p>
-          </div>
-          <details class="fd-tools">
-            <summary>跨设备合并草稿与收藏</summary>
-            <p class="fd-muted">登录同一工作台，在两台设备上输入相同的独立同步口令并分别点击合并。内容在设备上加密，只同步已保存的草稿和收藏。删除仅影响本机，再次合并可恢复。</p>
-            <input type="password" autocomplete="off" id="fd-pass" aria-label="独立同步口令" placeholder="新建或输入至少 12 位的同步口令">
-            <div class="action-row">
-              <button class="btn small primary" id="fd-sync">加密合并</button>
-              <button class="btn small" id="fd-backup">导出本地备份</button>
-              <button class="btn small" id="fd-import">合并备份文件</button>
-              <input id="fd-file" type="file" accept=".json" hidden>
-            </div>
-            <p id="fd-sync-status" role="status" class="fd-muted">本地备份是明文 JSON，不包含登录信息。</p>
-          </details>
-          <h2 class="section-title">草稿箱 <span class="hint">查看或复制以前保存的内容</span></h2>
-          <div class="draft-list" id="mine-draft-list"></div>
-          <h2 class="section-title">收藏的热点 <span class="hint">点新闻的收藏按钮即可保存</span></h2>
-          <div class="draft-list" id="mine-fav-list"></div>
-        </section>
       </main>
     </div>
     <nav class="bottom-nav" id="bottom-nav" aria-label="底部导航">
@@ -1058,42 +921,17 @@
         <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
         <span>创作</span>
       </button>
-      <button class="bnav-item" data-bnav="mine">
-        <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 5-5.5 8-5.5s6.5 1.5 8 5.5"/></svg>
-        <span>我的</span>
-      </button>
-      <a class="bnav-item" data-bnav="typeset" data-view="import" href="#import">
-        <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg>
-        <span>排版</span>
-      </a>
+<!--OWNER_nav-->
+
     </nav>
     <div class="toast" id="toast" role="status"></div>
-    <dialog id="wechat-login-dialog" style="border:0;border-radius:18px;padding:24px;width:min(90vw,380px);box-shadow:0 20px 70px #0005;color:#152419">
-      <form id="wechat-login-form">
-        <h2 style="margin:0 0 10px">工作台登录</h2>
-        <p style="font-size:14px;line-height:1.6">请输入工作台独立密码，登录后可把文章存入公众号草稿箱。</p>
-        <label for="wechat-login-password">工作台密码</label>
-        <input id="wechat-login-password" type="password" autocomplete="current-password" required style="display:block;box-sizing:border-box;width:100%;padding:12px;margin:8px 0 14px;border:1px solid #aaa;border-radius:8px" />
-        <p id="wechat-login-error" role="alert" style="color:#b42318;font-size:14px"></p>
-        <div style="display:flex;gap:10px;justify-content:flex-end"><button class="btn" type="button" id="wechat-login-cancel">取消</button><button class="btn primary" type="submit">登录</button></div>
-      </form>
-    </dialog>
-    <dialog id="wechat-setup-dialog" style="border:0;border-radius:18px;padding:24px;width:min(90vw,380px);box-shadow:0 20px 70px #0005;color:#152419">
-      <form id="wechat-setup-form">
-        <h2 style="margin:0 0 10px">设置工作台密码</h2>
-        <p style="font-size:14px;line-height:1.6">输入一次性设置码，再设置 5–18 位工作台密码。密码只用于工作台，不影响 GEO。</p>
-        <label for="wechat-setup-code">一次性设置码</label>
-        <input id="wechat-setup-code" autocomplete="one-time-code" required style="display:block;box-sizing:border-box;width:100%;padding:12px;margin:8px 0 14px;border:1px solid #aaa;border-radius:8px" />
-        <label for="wechat-setup-password">新密码</label>
-        <input id="wechat-setup-password" type="password" autocomplete="new-password" minlength="5" maxlength="18" required style="display:block;box-sizing:border-box;width:100%;padding:12px;margin:8px 0 14px;border:1px solid #aaa;border-radius:8px" />
-        <p id="wechat-setup-error" role="alert" style="color:#b42318;font-size:14px"></p>
-        <div style="display:flex;gap:10px;justify-content:flex-end"><button class="btn" type="button" id="wechat-setup-cancel">取消</button><button class="btn primary" type="submit">设置密码</button></div>
-      </form>
-    </dialog>
+<!--OWNER_dialogs-->
+
 <script src="finance-rules.js?v=20261227b"></script>
-<script src="finance.js?v=20261227h"></script>
-<script src="credit-search.js?v=20261227h"></script>
-<script src="topic-ui.js?v=20261227h"></script>
+<script src="finance.js?v=20261227j"></script>
+<script src="credit-search.js?v=20261227j"></script>
+<script src="flash.js?v=20261227j"></script>
+<script src="topic-ui.js?v=20261227j"></script>
 <script>
 "use strict";
 var $ = function (s, r) { return (r || document).querySelector(s);};
@@ -1110,10 +948,12 @@ draft: '<svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="ro
 typeset: '<svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg>',
 gedai: '<svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h13v14H6a2 2 0 0 1-2-2Z"/><path d="M17 8h2a1 1 0 0 1 1 1v8a2 2 0 0 1-2 2"/><path d="M7 9h7M7 13h7M7 17h4"/></svg>',
 };
+ICONS.flash='<svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linejoin="round"><path d="M14 2L4 14h7l-1 8 10-12h-7z"/></svg>';
 var SIDE_NAV = [
 { id: "home", label: "首页", icon: "home" },
 { group: "选题灵感" },
 { id: "hot", label: "热点广场", icon: "hot", mobileGroup: "inspire" },
+{ id: "flash", label: "财经快讯", icon: "flash", mobileGroup: "inspire" },
 { id: "gedai", label: "个贷日报", icon: "gedai", mobileGroup: "inspire" },
 { id: "topics", label: "选题灵感库", icon: "topics", mobileGroup: "inspire" },
 { group: "创作" },
@@ -1123,9 +963,11 @@ var SIDE_NAV = [
 { id: "mine", label: "我的草稿与收藏", icon: "draft" }
 ];
 var currentView = "home";
+var ownerView = !!document.querySelector("#view-mine");
 function buildNav() {
 var side = $("#side-nav"), html = "";
 SIDE_NAV.forEach(function (n) {
+if (!ownerView && ["mine","import","typeset"].includes(n.id)) return;
 if (n.group) { html += '<div class="nav-label">' + n.group + "</div>"; return; }
 if (n.href) { html += '<a class="nav-item" href="' + n.href + '">' + ICONS[n.icon] + "<span>" + n.label + "</span></a>"; return; }
 html += '<button type="button" class="nav-item" data-view="' + n.id + '">' + ICONS[n.icon] + "<span>" + n.label + "</span>" +
@@ -1134,7 +976,7 @@ html += '<button type="button" class="nav-item" data-view="' + n.id + '">' + ICO
 side.innerHTML = html;
 markNav();
 }
-var BNAV_BY_VIEW = { home: "home", hot: "inspire", gedai: "inspire", topics: "inspire", titles: "create", write: "create", import: "typeset", typeset: "typeset", mine: "mine" };
+var BNAV_BY_VIEW = { home: "home", hot: "inspire", flash: "inspire", gedai: "inspire", topics: "inspire", titles: "create", write: "create", import: "typeset", typeset: "typeset", mine: "mine" };
 function markNav() {
 var cur = BNAV_BY_VIEW[currentView] || "home";
 var mobile = $("#mobile-nav");
@@ -1158,6 +1000,10 @@ b.classList.toggle("active", b.getAttribute("data-bnav") === cur);
 });
 }
 function gotoView(id) {
+if (!ownerView && ["mine","typeset","import","owner"].includes(id)) {
+  location.replace("owner-login.html#"+(id==="owner"?"mine":id)); return;
+}
+if (id==="flash") NewsFlash.enter();
 if (id === "plaza") { TopicDesk.select("今日推荐"); id = "topics"; }
 if (!Object.prototype.hasOwnProperty.call(BNAV_BY_VIEW, id)) id = "home";
 currentView = id;
@@ -1201,7 +1047,7 @@ if (bn && typeof BNAV_TARGET!== "undefined" && BNAV_TARGET[bn]) gotoView(BNAV_TA
 });
 window.addEventListener("message", function (event) {
   var frame = $("#wechat-import-frame");
-  if (event.origin !== location.origin || event.source !== frame.contentWindow) return;
+  if (!frame || event.origin !== location.origin || event.source !== frame.contentWindow) return;
   if (event.data && event.data.type === "workbench-import-height" &&
       Number.isFinite(event.data.height) && event.data.height >= 100) {
     frame.style.height = Math.min(20000, event.data.height) + "px";
@@ -1274,7 +1120,7 @@ setTimeout(function () { URL.revokeObjectURL(a.href); a.remove();}, 400);
 var DRAFTS_STORAGE_KEY = "gongzuotai-drafts-v1";
 var drafts = [];
 try {
-  var savedDrafts = JSON.parse(localStorage.getItem(DRAFTS_STORAGE_KEY) || "[]");
+  var savedDrafts = ownerView ? JSON.parse(localStorage.getItem(DRAFTS_STORAGE_KEY) || "[]") : [];
   if (Array.isArray(savedDrafts)) drafts = savedDrafts;
 } catch (_) { drafts = []; }
 function persistDrafts(next) {
@@ -3203,11 +3049,11 @@ $("#tt-kw").addEventListener("keydown", function (e) { if (e.key === "Enter") ge
       }
       var hotPlatform = "全部";
       var hotKeyword = "";
-      var hotFavOnly = false;
+
       var hotFavs = {};
       var FAVS_STORAGE_KEY = "gongzuotai-favs-v1";
       try {
-        var savedFavs = JSON.parse(localStorage.getItem(FAVS_STORAGE_KEY) || "{}");
+        var savedFavs = ownerView ? JSON.parse(localStorage.getItem(FAVS_STORAGE_KEY) || "{}") : {};
         if (savedFavs && typeof savedFavs === "object") hotFavs = savedFavs;
       } catch (_) { hotFavs = {}; }
       function persistHotFavs(next) {
@@ -3228,16 +3074,12 @@ $("#tt-kw").addEventListener("keydown", function (e) { if (e.key === "Enter") ge
         currentHotPlatforms().forEach(function (p) { if (!p.fin) defs.push({ name: p.name, count: p.items.length }); });
         defs.forEach(function (d) {
           var b = document.createElement("button");
-          b.className = "filter-chip" + (!hotFavOnly && hotPlatform === d.name ? " active" : "");
+          b.className = "filter-chip" + (hotPlatform === d.name ? " active" : "");
           b.textContent = d.name + " " + d.count;
-          b.addEventListener("click", function () { hotPlatform = d.name; hotFavOnly = false; hotBatch = {}; hotExpanded = {}; renderHot(); });
+          b.addEventListener("click", function () { hotPlatform = d.name; hotBatch = {}; hotExpanded = {}; renderHot(); });
           box.appendChild(b);
         });
-        var fav = document.createElement("button");
-        fav.className = "filter-chip" + (hotFavOnly ? " active" : "");
-        fav.textContent = "仅看榜内收藏";
-        fav.addEventListener("click", function () { hotFavOnly = true; hotBatch = {}; hotExpanded = {}; renderHot(); });
-        box.appendChild(fav);
+
       }
       function renderHot() {
         if (hotPlatform !== "全部" && hotPlatform !== "金融" &&
@@ -3268,7 +3110,7 @@ $("#tt-kw").addEventListener("keydown", function (e) { if (e.key === "Enter") ge
         });
         var displayPlatforms = (finMerged.items.length ? [finMerged] : []).concat(currentHotPlatforms().filter(function (p) { return !p.fin; }));
         var groupToggle = $("#hot-group-toggle");
-        groupToggle.hidden = !!(kw || hotFavOnly || hotPlatform !== "全部");
+        groupToggle.hidden = !!(kw || hotPlatform !== "全部");
         groupToggle.textContent = displayPlatforms.every(function (p) { return hotCollapsed[p.name] === false; }) ? "收起各榜" : "展开各榜";
         groupToggle.onclick = function () {
           var collapse = displayPlatforms.every(function (p) { return hotCollapsed[p.name] === false; });
@@ -3277,12 +3119,12 @@ $("#tt-kw").addEventListener("keydown", function (e) { if (e.key === "Enter") ge
         };
         var ordered = [];
         displayPlatforms.forEach(function (p) {
-          if (!hotFavOnly && hotPlatform !== "全部" && hotPlatform !== p.name) return;
+          if (hotPlatform !== "全部" && hotPlatform !== p.name) return;
           var items = [];
           p.items.forEach(function (it0, i) {
             var t = typeof it0 === "string" ? it0 : it0.t;
             var key = ((typeof it0 === "object" && it0.srcName) ? it0.srcName : p.name) + "|" + t;
-            if (hotFavOnly && !hotFavs[key]) return;
+
             if (kw && t.toLowerCase().indexOf(kw) < 0) return;
             items.push({ title: t, rank: i + 1, key: key, heat: (typeof it0 === "object" && it0.h) ? it0.h : "", url: (typeof it0 === "object" && it0.u) ? it0.u : "", cat: (typeof it0 === "object" && it0.c) ? it0.c : "", pin: !!(typeof it0 === "object" && it0.pin), pub: (typeof it0 === "object" && it0.pub) ? it0.pub : "", src: (typeof it0 === "object" && it0.src) ? it0.src : "", srcRank: (typeof it0 === "object" && it0.srcRank) ? it0.srcRank : "", sourceUpdated: it0.sourceUpdated || "", sourceStale: !!it0.sourceStale });
             Object.assign(items[items.length-1],{delta:it0.rank_delta,since:it0.rank_since,source:it0.src || p.name, summary:it0.summary || "", issue:it0.issue || "", checked:it0.sourceUpdated || p.source_updated || p.updated});
@@ -3290,7 +3132,7 @@ $("#tt-kw").addEventListener("keydown", function (e) { if (e.key === "Enter") ge
           if (!items.length) return;
           var pageSize = p.finGroup ? 8 : 4;
           var expanded = !!hotExpanded[p.name];
-          var forceExpand = !!(kw || hotFavOnly || hotPlatform !== "全部");
+          var forceExpand = !!(kw || hotPlatform !== "全部");
           var collapsed = !forceExpand && (hotCollapsed[p.name] === undefined ? !p.finGroup : hotCollapsed[p.name]);
           var pinned = p.finGroup ? items.filter(function (item) { return item.pin; }) : [];
           var pageable = p.finGroup ? items.filter(function (item) { return !item.pin; }) : items;
@@ -3298,7 +3140,7 @@ $("#tt-kw").addEventListener("keydown", function (e) { if (e.key === "Enter") ge
           var batchCount = Math.max(1, Math.ceil(pageable.length / batchSize));
           var batchIdx = ((hotBatch[p.name] || 0) % batchCount + batchCount) % batchCount;
           hotBatch[p.name] = batchIdx;
-          var showAll = expanded || kw || hotFavOnly;
+          var showAll = expanded || kw;
           var visibleItems = showAll ? items : pinned.concat(pageable.slice(batchIdx * batchSize, (batchIdx + 1) * batchSize));
           var g = document.createElement("div");
           g.className = "hot-group" + (p.pinned ? " pinned" : "") + (collapsed ? " collapsed" : "");
@@ -3404,11 +3246,11 @@ $("#tt-kw").addEventListener("keydown", function (e) { if (e.key === "Enter") ge
             go.addEventListener("click", function () {
               Finance.write(it);
             });
-            var star = Finance.fav(it,it.key,()=>{ if(hotFavOnly) renderHot(); });
-            acts.appendChild(cp); acts.appendChild(go); acts.appendChild(star);
+
+            acts.appendChild(cp); acts.appendChild(go);
             g.appendChild(row);
           });
-          if (batchCount > 1 && !kw && !hotFavOnly) {
+          if (batchCount > 1 && !kw) {
             var foot = document.createElement("div");
             foot.className = "hot-group-foot";
             var more = document.createElement("span");
@@ -3438,7 +3280,7 @@ $("#tt-kw").addEventListener("keydown", function (e) { if (e.key === "Enter") ge
         if (!visible) {
           var empty = document.createElement("div");
           empty.className = "empty-note";
-          empty.textContent = hotFavOnly ? "此榜暂无匹配的收藏。全部收藏在「我的」查看。" : "没有匹配的热点，换个关键词试试。";
+          empty.textContent = "没有匹配的热点，换个关键词试试。";
           box.appendChild(empty);
         }
       }
@@ -3489,88 +3331,7 @@ $("#tt-kw").addEventListener("keydown", function (e) { if (e.key === "Enter") ge
         });
       }
 
-      /* ---------- 我的（草稿箱 + 收藏热点） ---------- */
-      function renderMine() {
-        var dbox = $("#mine-draft-list");
-        if (dbox) {
-          dbox.innerHTML = "";
-          if (!drafts.length) {
-            dbox.innerHTML = '<div class="empty-note">当前浏览器没有历史草稿。</div>';
-          }
-          drafts.forEach(function (d, i) {
-            var item = document.createElement("div");
-            item.className = "draft-item";
-            item.innerHTML = '<div class="d-main"><div class="d-title"></div><div class="d-meta"></div></div>';
-            item.querySelector(".d-title").textContent = d.title || "（无标题）";
-            item.querySelector(".d-meta").textContent = d.chars + " 字 · 存于 " + d.time;
-            var open = document.createElement("button");
-            open.className = "btn small"; open.textContent = "打开";
-            open.addEventListener("click", function () {
-              var box = item.querySelector(".draft-preview");
-              if (!box) {
-                box = document.createElement("div");
-                box.className = "draft-preview";
-                var text = [d.title,d.body,d.brief].filter(Boolean).join("\n\n");
-                var preview = document.createElement("pre");
-                preview.textContent = text;
-                var copy = document.createElement("button");
-                copy.className = "btn small"; copy.textContent = "复制草稿";
-                copy.onclick = function () { copyText(text,"草稿已复制"); };
-                box.append(preview,copy);
-                item.appendChild(box);
-              } else box.hidden = !box.hidden;
-              open.textContent = box.hidden ? "打开" : "收起";
-            });
-            var del = document.createElement("button");
-            del.className = "btn small"; del.textContent = "删除";
-            del.addEventListener("click", function () {
-              if (!window.confirm("删除这篇本地草稿？")) return;
-              if (persistDrafts(drafts.filter(function (_, index) { return index !== i; }))) {
-                renderDrafts(); renderMine(); toast("草稿已删除");
-              }
-            });
-            item.appendChild(open); item.appendChild(del);
-            dbox.appendChild(item);
-          });
-        }
-        var fbox = $("#mine-fav-list");
-        if (fbox) {
-          fbox.innerHTML = "";
-          var keys = Object.keys(hotFavs);
-          if (!keys.length) {
-            fbox.innerHTML = '<div class="empty-note">还没有收藏的热点。去热点广场点击收藏即可。</div>';
-          }
-          keys.forEach(function (key) {
-            var parts = key.split("|");
-            var plat = parts[0];
-            var title = parts.slice(1).join("|");
-            var item = document.createElement("div");
-            item.className = "draft-item";
-            item.innerHTML = '<div class="d-main"><div class="d-title"><a target="_blank" rel="noopener noreferrer"></a></div><div class="d-meta"></div></div>';
-            var favLink = item.querySelector(".d-title a");
-            var entry=hotFavs[key];
-            var ref={title:title,source:plat,...(typeof entry==="object"?entry:{})};
-            favLink.href=Finance.link(ref.url) || hotSearchUrl(plat,title);
-            favLink.textContent = title;
-            favLink.title = "去" + plat + "看「" + title + "」";
-            item.querySelector(".d-meta").textContent = Finance.dateline(ref) + (Finance.link(ref.url) ? " · 查看来源" : " · 历史收藏，仅可搜索标题");
-            var go = document.createElement("button");
-            go.className = "btn small primary"; go.textContent = "写作助手";
-            go.addEventListener("click", function () {
-              Finance.write(ref);
-            });
-            var un = document.createElement("button");
-            un.className = "btn small"; un.textContent = "取消收藏";
-            un.addEventListener("click", function () {
-              const next={...hotFavs};delete next[key];
-              if(persistHotFavs(next)){renderHot();renderMine();Finance.refreshStars();toast("已取消收藏");}
-            });
-            item.appendChild(go); item.appendChild(un);
-            fbox.appendChild(item);
-          });
-        }
-      }
-
+/*OWNER_mine*/
 
       /* ---------- 个贷日报与信贷搜索 ---------- */
       function escHtmlText(s) {
@@ -3589,7 +3350,7 @@ $("#tt-kw").addEventListener("keydown", function (e) { if (e.key === "Enter") ge
         const go=document.createElement("button");
         go.type="button"; go.className="btn small primary";go.textContent="写作助手";
         go.onclick=()=>Finance.write(ref);
-        acts.append(go,Finance.fav(ref));
+        acts.append(go);
       }
       function makeOrigLink(url) {
         var a = document.createElement("a");
@@ -3632,7 +3393,7 @@ $("#tt-kw").addEventListener("keydown", function (e) { if (e.key === "Enter") ge
         if (data.focus && data.focus.title) {
           var focus = document.createElement("div");
           focus.className = "gd-focus";
-          focus.innerHTML = '<div class="gd-focus-tag">今日头条</div><h2></h2><p></p>';
+          focus.innerHTML = '<div class="gd-focus-tag">今日关注</div><h2></h2><p></p>';
           focus.querySelector("h2").textContent = data.focus.title;
           focus.querySelector("p").innerHTML = safeSummaryHtml(data.focus.summary || "");
           box.appendChild(focus);
@@ -3751,11 +3512,13 @@ buildNav();
 renderDrafts();
 renderHot();
 CreditSearch.init();
+NewsFlash.init();
 TopicDesk.init();
 renderHomeHot();
 Finance.init();
 var initView = (location.hash || "").replace(/^#/, "");
-gotoView(initView || "home");
+gotoView(initView || (ownerView?"mine":"home"));
+window.addEventListener("hashchange",()=>gotoView(location.hash.slice(1)||"home"));
 
       /* ---------- 打开时从 GitHub 拉最新热点数据（绕过服务器整点拉取与浏览器缓存） ---------- */
       (function refreshHotFromRemote() {
@@ -3817,470 +3580,9 @@ gotoView(initView || "home");
         else { window.addEventListener("load", doFetch); }
       })();
 
-/* ---------- 公众号排版：开始 ---------- */
-var TYPESET_THEMES = {
-  fresh:   { label: "清新绿", titleColor: "#14543a", titleSize: 22, bodySize: 16, lineHeight: 1.9, bodyColor: "#152419", quoteBg: "#dcefe2", quoteBorder: "#1c6a48", hrColor: "#1c6a48", titleBorder: "3px solid #1c6a48" },
-  ink:     { label: "商务墨", titleColor: "#152419", titleSize: 21, bodySize: 16, lineHeight: 1.85, bodyColor: "#152419", quoteBg: "#f2f7f2", quoteBorder: "#152419", hrColor: "#63766a", titleBorder: "1px solid #152419" },
-  warm:    { label: "暖阳",   titleColor: "#b3541e", titleSize: 22, bodySize: 16, lineHeight: 1.9, bodyColor: "#2a2019", quoteBg: "#fdf0e4", quoteBorder: "#b3541e", hrColor: "#b3541e", titleBorder: "3px solid #b3541e" },
-  festive: { label: "喜庆红", titleColor: "#b42318", titleSize: 22, bodySize: 16, lineHeight: 1.9, bodyColor: "#2b1713", quoteBg: "#fdecea", quoteBorder: "#b42318", hrColor: "#b42318", titleBorder: "3px solid #b42318" },
-  tech:    { label: "科技蓝", titleColor: "#14507e", titleSize: 21, bodySize: 16, lineHeight: 1.9, bodyColor: "#152419", quoteBg: "#e3eef7", quoteBorder: "#14507e", hrColor: "#14507e", titleBorder: "3px solid #14507e" },
-  minimal: { label: "极简素", titleColor: "#152419", titleSize: 20, bodySize: 15, lineHeight: 2.0, bodyColor: "#333333", quoteBg: "transparent", quoteBorder: "#d3e0d6", hrColor: "#d3e0d6", titleBorder: "none" }
-};
-var TYPESET_ALLOWED_TAGS = ["section", "p", "span", "strong", "em", "h2", "h3", "blockquote", "ul", "ol", "li", "br"];
-var tsTheme = "fresh", tsSize = "normal", tsLeading = "normal";
-var TS_SAMPLE = "";
-function tsEscape(s) {
-  return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
-}
-function tsInline(s) {
-  var t = tsEscape(s);
-  t = t.replace(/\*\*\*(.+?)\*\*\*/g, "<strong><em>$1</em></strong>");
-  t = t.replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>");
-  t = t.replace(/\*(.+?)\*/g, "<em>$1</em>");
-  t = t.replace(/__(.+?)__/g, "<em>$1</em>");
-  t = t.replace(/\+\+(.+?)\+\+/g, '<span style="text-decoration:underline;">$1</span>');
-  t = t.replace(/~~(.+?)~~/g, '<span style="text-decoration:line-through;">$1</span>');
-  t = t.replace(/==(.+?)==/g, '<span style="background:#fff1a8;color:#302500;">$1</span>');
-  t = t.replace(/\n/g, "<br>");
-  return t;
-}
-/* 简单 Markdown -> 块数组：title/h2/h3/para/list/quote/hr */
-var TS_BLOCK_PREFIX = /^(?:#{1,3}\s+|[-*]\s+|\d+[.)、]\s+|>\s?|::center\s+)/;
-function tsParse(md) {
-  var lines = String(md || "").replace(/\r\n/g, "\n").split("\n");
-  var blocks = [], buf = [];
-  function flush() {
-    if (!buf.length) return;
-    blocks.push({ type: "para", text: buf.join("\n") });
-    buf = [];
-  }
-  lines.forEach(function (line, index) {
-    var t = line.replace(/\s+$/, "");
-    var m;
-    if (!t) { flush(); return; }
-    if (/^---+$/.test(t)) { flush(); blocks.push({ type: "hr" }); return; }
-    if ((m = t.match(/^#\s+(.*)$/))) { flush(); blocks.push({ type: "title", text: m[1] }); return; }
-    if ((m = t.match(/^##\s+(.*)$/))) { flush(); blocks.push({ type: "h2", text: m[1] }); return; }
-    if ((m = t.match(/^###\s+(.*)$/))) { flush(); blocks.push({ type: "h3", text: m[1] }); return; }
-    if ((m = t.match(/^>[ \t]?(.*)$/))) {
-      flush();
-      var previous = blocks[blocks.length - 1];
-      if (previous && previous.type === "quote" && /^>/.test(lines[index - 1] || "")) {
-        previous.text += "\n" + m[1];
-      } else {
-        blocks.push({ type: "quote", text: m[1] });
-      }
-      return;
-    }
-    if ((m = t.match(/^::center\s+(.*)$/))) { flush(); blocks.push({ type: "center", text: m[1] }); return; }
-    if ((m = t.match(/^[-*]\s+(.*)$/))) { flush(); blocks.push({ type: "list", items: [m[1]] }); return; }
-    if ((m = t.match(/^\d+[.)、]\s+(.*)$/))) { flush(); blocks.push({ type: "ordered", items: [m[1]] }); return; }
-    buf.push(t);
-  });
-  flush();
-  /* 相邻的 list 行合并成一个列表块 */
-  var merged = [];
-  blocks.forEach(function (b) {
-    var last = merged[merged.length - 1];
-    if (b.items && last && last.type === b.type) { last.items = last.items.concat(b.items); }
-    else { merged.push(b); }
-  });
-  return merged;
-}
-function tsSizes(theme) {
-  var body = theme.bodySize + (tsSize === "large" ? 2 : tsSize === "small" ? -1 : 0);
-  var lh = theme.lineHeight + (tsLeading === "loose" ? 0.25 : tsLeading === "tight" ? -0.2 : 0);
-  return { body: body, title: theme.titleSize + (tsSize === "large" ? 2 : tsSize === "small" ? -1 : 0), lh: lh };
-}
-/* 块 -> 微信兼容 HTML：只用白名单标签，样式全 inline，每块包一层 section（leaf） */
-function tsBuildWeChat(blocks, theme) {
-  var s = tsSizes(theme);
-  var bodyFont = "-apple-system,BlinkMacSystemFont,'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif";
-  var out = '<section style="max-width:100%;margin:0;padding:0 4px;color:' + theme.bodyColor + ';font-family:' + bodyFont + ';">';
-  blocks.forEach(function (b) {
-    if (b.type === "title") {
-      out += '<section style="margin:0 0 16px 0;"><h2 style="margin:4px 0 0 0;padding:0 0 10px 0;font-size:' + s.title + 'px;line-height:1.5;color:' + theme.titleColor + ';font-weight:700;border-bottom:' + theme.titleBorder + ';">' + tsInline(b.text) + '</h2></section>';
-    } else if (b.type === "h2") {
-      out += '<section style="margin:0 0 14px 0;"><h3 style="margin:0;font-size:18px;line-height:1.6;color:' + theme.titleColor + ';font-weight:700;">' + tsInline(b.text) + '</h3></section>';
-    } else if (b.type === "h3") {
-      out += '<section style="margin:0 0 12px 0;"><p style="margin:0;font-size:16px;line-height:1.7;color:' + theme.titleColor + ';font-weight:700;">' + tsInline(b.text) + '</p></section>';
-    } else if (b.type === "quote") {
-      out += '<section style="margin:0 0 16px 0;"><blockquote style="margin:0;padding:12px 14px;background:' + theme.quoteBg + ';border-left:3px solid ' + theme.quoteBorder + ';color:' + theme.bodyColor + ';font-size:15px;line-height:1.8;">' + tsInline(b.text) + '</blockquote></section>';
-    } else if (b.items) {
-      var tag = b.type === "ordered" ? "ol" : "ul";
-      out += '<section style="margin:0 0 16px 0;"><' + tag + ' style="margin:0;padding:0 0 0 24px;font-size:' + s.body + 'px;line-height:' + s.lh + ';color:' + theme.bodyColor + ';">';
-      b.items.forEach(function (it) { out += '<li style="margin:0 0 6px 0;">' + tsInline(it) + '</li>'; });
-      out += '</' + tag + '></section>';
-    } else if (b.type === "hr") {
-      out += '<section style="margin:20px 0;border-top:1px solid ' + theme.hrColor + ';"><br></section>';
-    } else {
-      var align = b.type === "center" ? "center" : "justify";
-      out += '<section style="margin:0 0 16px 0;"><p style="margin:0;font-size:' + s.body + 'px;line-height:' + s.lh + ';color:' + theme.bodyColor + ';text-align:' + align + ';">' + tsInline(b.text) + '</p></section>';
-    }
-  });
-  out += '</section>';
-  return out;
-}
-/* 预览与复制共用同一份生成逻辑，预览只在外层再包一层手机框样式 */
-function tsBuildPreview(blocks, theme) {
-  return tsBuildWeChat(blocks, theme);
-}
-function tsSelfCheck(html, rawText) {
-  var checks = [];
-  if (!String(rawText || "").trim() || !tsParse(rawText).some(function (b) { return b.type !== "hr" && String(b.text || (b.items || []).join("")).trim(); })) {
-    return [
-      { key: "tags", label: "微信标签白名单", ok: false, detail: "正文为空" },
-      { key: "leaf", label: "leaf 包裹", ok: false, detail: "正文为空" },
-      { key: "mobile", label: "移动端布局质量", ok: false, detail: "正文为空" }
-    ];
-  }
-  var tags = {}, m, re = /<\/?([a-zA-Z][a-zA-Z0-9]*)/g, bad = [];
-  while ((m = re.exec(html))) { tags[m[1].toLowerCase()] = true; }
-  Object.keys(tags).forEach(function (t) { if (TYPESET_ALLOWED_TAGS.indexOf(t) < 0) bad.push(t); });
-  checks.push({ key: "tags", label: "微信标签白名单", ok: bad.length === 0, detail: bad.length ? "含非白名单标签：" + bad.join("、") : "只用 section / p / h2 / h3 / blockquote / ul / li / strong / em / br" });
-  var sections = (html.match(/<section/g) || []).length;
-  checks.push({ key: "leaf", label: "leaf 包裹", ok: html.indexOf("<section") === 0 && sections >= 2, detail: sections >= 2 ? "共 " + sections + " 层 section，每块正文独立包裹" : "section 包裹缺失" });
-  var sizes = [], sm, sre = /font-size:(\d+(?:\.\d+)?)px/g, sizeBad = false;
-  while ((sm = sre.exec(html))) { sizes.push(parseFloat(sm[1])); if (sm[1] < 12 || sm[1] > 30) sizeBad = true; }
-  var widthBad = /100vw/.test(html) || /width:\s*(?:[4-9]\d\d|[1-9]\d{3,})px/.test(html);
-  checks.push({ key: "mobile", label: "移动端布局质量", ok: !sizeBad && !widthBad, detail: sizeBad ? "字号超出 12-30px 合理范围" : widthBad ? "含超宽或 100vw 布局" : "字号 " + Math.min.apply(null, sizes) + "-" + Math.max.apply(null, sizes) + "px，无固定超宽，390px 内阅读" });
-  return checks;
-}
-function tsApplyDesc(desc) {
-  var map = [
-    [/喜庆|红|节日|春节|过年/, "festive", "喜庆/红"],
-    [/商务|正式|严肃|专业/, "ink", "商务/正式"],
-    [/清新|绿|环保|春天/, "fresh", "清新/绿"],
-    [/温暖|暖|亲切|生活|烟火/, "warm", "温暖/暖"],
-    [/科技|蓝|未来|智能/, "tech", "科技/蓝"],
-    [/简约|极简|干净|素雅|素/, "minimal", "简约/素"]
-  ];
-  var d = String(desc || "");
-  for (var i = 0; i < map.length; i++) {
-    if (map[i][0].test(d)) {
-      tsTheme = map[i][1];
-      if (/大字|醒目|大一点/.test(d)) tsSize = "large";
-      if (/紧凑|密/.test(d)) tsLeading = "tight";
-      if (/疏|松/.test(d)) tsLeading = "loose";
-      return { hit: true, theme: tsTheme, note: "命中关键词「" + map[i][2] + "」，已切换到「" + TYPESET_THEMES[tsTheme].label + "」版式（本地关键词匹配，非 AI 生成）。" };
-    }
-  }
-  return { hit: false, note: "没命中关键词（喜庆/红、商务/正式、清新/绿、温暖/暖、科技/蓝、简约/素），已保持当前版式。" };
-}
-function tsUpdate() {
-  var input = document.getElementById("ts-input");
-  var preview = document.getElementById("ts-preview");
-  var checksBox = document.getElementById("ts-checks");
-  var copyBtn = document.getElementById("ts-copy");
-  var copyNote = document.getElementById("ts-copy-note");
-  if (!input || !preview) return;
-  var theme = TYPESET_THEMES[tsTheme] || TYPESET_THEMES.fresh;
-  var blocks = tsParse(input.value);
-  var contentBlocks = blocks.filter(function (block) { return block.type !== "hr"; });
-  var wholeArticleQuoted = contentBlocks.length > 0 && contentBlocks.every(function (block) { return block.type === "quote"; });
-  document.querySelector(".ts-clear-quotes").hidden = !wholeArticleQuoted;
-  var quickPreview = document.getElementById("ts-quick-preview");
-  var jump = document.getElementById("ts-preview-jump");
-  quickPreview.hidden = jump.hidden = !blocks.length;
-  quickPreview.innerHTML = blocks.length ? tsBuildPreview(blocks.slice(0, 2), theme) : "";
-  preview.innerHTML = blocks.length ? tsBuildPreview(blocks, theme) : '<p style="color:var(--muted);font-size:14px;line-height:1.8;margin:0;">左侧粘贴正文，这里实时预览 390px 手机阅读效果。</p>';
-  var html = tsBuildWeChat(blocks, theme);
-  var checks = tsSelfCheck(html, input.value);
-  if (checksBox) {
-    checksBox.innerHTML = "";
-    checks.forEach(function (c) {
-      var li = document.createElement("li");
-      if (!c.ok) li.className = "bad";
-      var mark = document.createElement("span");
-      mark.className = c.ok ? "ts-ok" : "ts-bad";
-      mark.textContent = c.ok ? "通过" : "不通过";
-      var tx = document.createElement("span");
-      tx.textContent = c.label + "：" + c.detail;
-      li.appendChild(mark); li.appendChild(tx);
-      checksBox.appendChild(li);
-    });
-  }
-  var allOk = checks.every(function (c) { return c.ok; });
-  if (copyBtn) copyBtn.disabled = !allOk;
-  document.getElementById("ts-copy-quick").disabled = !allOk;
-  var wechatBtn = document.getElementById("ts-wechat-draft");
-  if (wechatBtn) wechatBtn.disabled = !allOk;
-  if (copyNote) copyNote.textContent = allOk ? "自检三项全部通过，可以复制。复制的是微信兼容 HTML，到公众号后台直接粘贴即可。" : "自检未全部通过，已禁止复制：" + checks.filter(function (c) { return !c.ok; }).map(function (c) { return c.label + "（" + c.detail + "）"; }).join("；") + "。";
-  $$(".ts-theme-btn").forEach(function (b) {
-    var active = b.getAttribute("data-ts-theme") === tsTheme;
-    b.classList.toggle("active", active);
-    b.setAttribute("aria-pressed", active);
-  });
-  var sizeSel = document.getElementById("ts-size");
-  var leadSel = document.getElementById("ts-leading");
-  if (sizeSel) sizeSel.value = tsSize;
-  if (leadSel) leadSel.value = tsLeading;
-}
-var wechatConnection = { configured: false, authorized: false };
-function wechatStatusText(message) {
-  ["wechat-status-typeset"].forEach(function (id) {
-    var el = document.getElementById(id);
-    if (el) el.textContent = message;
-  });
-}
-function showWechatLoginLinks(show) {
-  $$(".wechat-login-link").forEach(function (el) { el.hidden = !show; });
-}
-function showWechatSetupLinks(show) {
-  $$(".wechat-setup-link").forEach(function (el) { el.hidden = !show; });
-}
-var gptSettings = document.getElementById("gpt-draft-settings");
-var gptCreate = document.getElementById("gpt-token-create");
-var gptRevoke = document.getElementById("gpt-token-revoke");
-var gptValue = document.getElementById("gpt-token-value");
-var gptResult = document.getElementById("gpt-token-result");
-var gptStatus = document.getElementById("gpt-token-status");
-var gptTokenBusy = false;
-function updateGptSettings(status) {
-  gptSettings.hidden = !status.authorized;
-  if (!status.authorized) { gptValue.value = ""; gptResult.hidden = true; }
-  gptCreate.textContent = status.gpt_token_active ? "重新生成令牌" : "生成访问令牌";
-  gptRevoke.disabled = gptTokenBusy || !status.gpt_token_active;
-  gptCreate.disabled = gptTokenBusy;
-  gptStatus.textContent = status.gpt_token_active ? "已启用，可由 GPT 写入公众号草稿。" : "尚未生成令牌。";
-}
-function changeGptToken(revoke) {
-  if (gptTokenBusy) return;
-  if ((revoke || wechatConnection.gpt_token_active) && !window.confirm("这会让旧令牌立即失效，继续吗？")) return;
-  gptTokenBusy = true;
-  gptCreate.disabled = gptRevoke.disabled = true;
-  fetch(revoke ? "api/wechat/gpt/token/revoke" : "api/wechat/gpt/token", { method: "POST", credentials: "same-origin" })
-    .then(function (response) {
-      if (!response.ok) throw new Error(response.status === 401 ? "请重新登录工作台" : "令牌操作失败，请重试");
-      return response.json();
-    })
-    .then(function (result) {
-      wechatConnection.gpt_token_active = result.active;
-      gptValue.value = result.token || "";
-      gptResult.hidden = !result.token;
-      gptTokenBusy = false;
-      updateGptSettings(wechatConnection);
-    })
-    .catch(function (error) {
-      gptTokenBusy = false;
-      updateGptSettings(wechatConnection);
-      gptStatus.textContent = error.message;
-    });
-}
-gptCreate.addEventListener("click", function () { changeGptToken(false); });
-gptRevoke.addEventListener("click", function () { changeGptToken(true); });
-document.getElementById("gpt-token-copy").addEventListener("click", function () {
-  if (gptValue.value) copyText(gptValue.value, "令牌已复制");
-});
-function checkWechatConnection() {
-  return fetch("api/wechat/status", { credentials: "same-origin", cache: "no-store" })
-    .then(function (response) { if (!response.ok) throw new Error("offline"); return response.json(); })
-    .then(function (status) {
-      wechatConnection = status;
-      updateGptSettings(status);
-      showWechatLoginLinks(status.configured && status.login_ready && !status.authorized);
-      showWechatSetupLinks(status.configured && status.setup_ready && !status.login_ready);
-      if (!status.configured) wechatStatusText("公众号接口尚未配置；本地草稿和排版复制仍可使用。");
-      else if (!status.login_ready) wechatStatusText("工作台登录密码尚未设置。");
-      else if (!status.authorized) wechatStatusText("公众号已连接。请先登录工作台，再存入公众号草稿箱。");
-      else wechatStatusText("公众号已连接，可直接存入公众号草稿箱；不会自动发表。");
-      return status;
-    })
-    .catch(function () {
-      wechatConnection = { configured: false, authorized: false };
-      updateGptSettings(wechatConnection);
-      showWechatLoginLinks(false);
-      showWechatSetupLinks(false);
-      wechatStatusText("公众号接口暂不可用；本地草稿和排版复制仍可使用。");
-      return wechatConnection;
-    });
-}
-function sendWechatDraft(title, markdown, button) {
-  title = String(title || "").trim();
-  markdown = String(markdown || "").trim();
-  if (!title || title.length > 32) { toast("公众号标题须为 1–32 个字符"); return; }
-  if (!markdown) { toast("先写好正文再存到公众号"); return; }
-  var html = tsBuildWeChat(tsParse(markdown), TYPESET_THEMES[tsTheme] || TYPESET_THEMES.fresh);
-  if (!tsSelfCheck(html, markdown).every(function (c) { return c.ok; })) { toast("正文排版自检未通过"); return; }
-  var oldText = button.textContent;
-  button.disabled = true;
-  button.textContent = "正在存入…";
-  checkWechatConnection().then(function (status) {
-    if (!status.configured) throw new Error("公众号接口尚未配置或暂不可用");
-    if (!status.authorized) throw new Error("请先登录工作台");
-    return fetch("api/wechat/draft", {
-      method: "POST", credentials: "same-origin",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ title: title, content: html })
-    }).then(function (response) {
-      return response.json().then(function (result) {
-        if (!response.ok) throw new Error(result.message || result.error || "公众号接口请求失败");
-        return result;
-      });
-    });
-  }).then(function (result) {
-    toast("已存入公众号草稿箱，请到公众号后台查看");
-    wechatStatusText("已存入公众号草稿箱，草稿编号：" + result.media_id + "。请到公众号后台检查封面并发表。");
-  }).catch(function (error) {
-    toast(error.message || "存入公众号失败");
-    wechatStatusText("存入失败：" + (error.message || "请稍后重试"));
-  }).then(function () {
-    button.disabled = false;
-    button.textContent = oldText;
-  });
-}
-var wechatLoginDialog = document.getElementById("wechat-login-dialog");
-var wechatSetupDialog = document.getElementById("wechat-setup-dialog");
-$$('.wechat-setup-open').forEach(function (button) {
-  button.addEventListener('click', function () { document.getElementById('wechat-setup-error').textContent = ''; wechatSetupDialog.showModal(); });
-});
-document.getElementById('wechat-setup-cancel').addEventListener('click', function () { wechatSetupDialog.close(); });
-document.getElementById('wechat-setup-form').addEventListener('submit', function (event) {
-  event.preventDefault();
-  var code = document.getElementById('wechat-setup-code');
-  var password = document.getElementById('wechat-setup-password');
-  var button = this.querySelector('button[type="submit"]');
-  button.disabled = true;
-  fetch('api/wechat/setup', { method: 'POST', credentials: 'same-origin', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ code: code.value.trim(), password: password.value }) })
-    .then(function (response) { return response.json().then(function (result) { if (!response.ok) throw new Error(result.message || '设置失败'); }); })
-    .then(function () { code.value = ''; password.value = ''; wechatSetupDialog.close(); toast('密码已设置，请登录工作台'); return checkWechatConnection(); })
-    .catch(function (error) { document.getElementById('wechat-setup-error').textContent = error.message; })
-    .then(function () { button.disabled = false; });
-});
-$$('.wechat-login-open').forEach(function (button) {
-  button.addEventListener('click', function () {
-    document.getElementById('wechat-login-error').textContent = '';
-    wechatLoginDialog.showModal();
-  });
-});
-document.getElementById('wechat-login-cancel').addEventListener('click', function () { wechatLoginDialog.close(); });
-document.getElementById('wechat-login-form').addEventListener('submit', function (event) {
-  event.preventDefault();
-  var field = document.getElementById('wechat-login-password');
-  var button = this.querySelector('button[type="submit"]');
-  button.disabled = true;
-  fetch('api/wechat/login', { method: 'POST', credentials: 'same-origin', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ password: field.value }) })
-    .then(function (response) { return response.json().then(function (result) { if (!response.ok) throw new Error(result.message || '登录失败'); }); })
-    .then(function () { field.value = ''; wechatLoginDialog.close(); return checkWechatConnection(); })
-    .catch(function (error) { document.getElementById('wechat-login-error').textContent = error.message; })
-    .then(function () { button.disabled = false; });
-});
-var tsWechatBtn = document.getElementById("ts-wechat-draft");
-if (tsWechatBtn) tsWechatBtn.addEventListener("click", function () {
-  var source = document.getElementById("ts-input").value;
-  var blocks = tsParse(source);
-  var heading = blocks.find(function (b) { return b.type === "title" && b.text.trim(); });
-  var first = heading || blocks.find(function (b) { return (b.text || (b.items || [])[0] || "").trim(); });
-  var fallback = first ? (first.text || first.items[0]).split("\n")[0].trim().slice(0, 32) : "";
-  var explicit = document.getElementById("ts-wechat-title").value.trim();
-  sendWechatDraft(explicit || fallback, source, tsWechatBtn);
-});
-checkWechatConnection();
-function tsFormatSelection(input, format) {
-  var source = input.value;
-  var start = input.selectionStart;
-  var end = input.selectionEnd;
-  var lineStart = start ? source.lastIndexOf("\n", start - 1) + 1 : 0;
-  var lastPosition = end > start && source[end - 1] === "\n" ? end - 1 : end;
-  var lineEnd = source.indexOf("\n", lastPosition);
-  if (lineEnd < 0) lineEnd = source.length;
-  var inlineMarker = { bold: "**", italic: "__", underline: "++", strike: "~~", highlight: "==" }[format];
-  if (format === "rule") {
-    input.setRangeText((lineEnd ? "\n\n" : "") + "---\n", lineEnd, lineEnd, "end");
-  } else if (inlineMarker) {
-    if (start === end) {
-      start = lineStart;
-      end = lineEnd;
-      var prefix = source.slice(start, end).match(TS_BLOCK_PREFIX);
-      if (prefix) start += prefix[0].length;
-    }
-    var selected = source.slice(start, end);
-    if (!selected.trim() || selected.indexOf("\n") >= 0) { toast("请选择同一行内要排版的文字"); return; }
-    var width = inlineMarker.length;
-    if (start >= width && source.slice(start - width, start) === inlineMarker && source.slice(end, end + width) === inlineMarker) {
-      input.setRangeText(selected, start - width, end + width, "select");
-    } else if (selected.length > width * 2 && selected.startsWith(inlineMarker) && selected.endsWith(inlineMarker)) {
-      input.setRangeText(selected.slice(width, -width), start, end, "select");
-    } else {
-      input.setRangeText(inlineMarker + selected + inlineMarker, start, end, "select");
-      input.setSelectionRange(start + width, end + width);
-    }
-  } else {
-    var marker = { heading: "# ", title: "## ", list: "- ", quote: "> ", center: "::center " }[format];
-    var itemNumber = 0;
-    var selectedLines = source.slice(lineStart, lineEnd).split("\n");
-    var nonemptyLines = selectedLines.filter(function (line) { return line.trim(); });
-    var removeQuote = format === "quote" && nonemptyLines.every(function (line) { return /^>/.test(line); });
-    if (format === "quote" && !removeQuote && nonemptyLines.length > 1 &&
-        !source.slice(0, lineStart).trim() && !source.slice(lineEnd).trim()) {
-      toast("请只选择要引用的几行，或把光标放在其中一行");
-      return;
-    }
-    var replacement = selectedLines.map(function (line) {
-      if (!line.trim()) return line;
-      if (removeQuote) return line.replace(/^>[ \t]?/, "");
-      if (format === "quote") return /^>/.test(line) ? line : "> " + line;
-      var prefix = format === "ordered" ? (++itemNumber) + ". " : marker;
-      return prefix + line.replace(TS_BLOCK_PREFIX, "");
-    }).join("\n");
-    if (!replacement.trim()) { toast("先输入要排版的文字"); return; }
-    input.setRangeText(replacement, lineStart, lineEnd, "select");
-  }
-  input.focus({ preventScroll: true });
-  tsUpdate();
-}
-(function initTypeset() {
-  var input = document.getElementById("ts-input");
-  if (!input) return;
-  TS_SAMPLE = input.defaultValue;
-  if (input.value === TS_SAMPLE) input.value = "";
-  input.addEventListener("input", tsUpdate);
-  document.querySelector(".ts-clear-quotes").addEventListener("click", function () {
-    input.value = input.value.replace(/^>[ \t]?/gm, "");
-    tsUpdate();
-    toast("已取消全文引用");
-  });
-  $$(".ts-format-tools button").forEach(function (button) {
-    button.addEventListener("mousedown", function (event) { event.preventDefault(); });
-    button.addEventListener("click", function () { tsFormatSelection(input, button.getAttribute("data-ts-format")); });
-  });
-  document.getElementById("ts-preview-jump").addEventListener("click", function () {
-    document.getElementById("ts-preview").closest(".ts-phone").scrollIntoView({ block: "start" });
-  });
-  $$(".ts-theme-btn").forEach(function (b) {
-    b.addEventListener("click", function () { tsTheme = b.getAttribute("data-ts-theme"); tsUpdate(); });
-  });
-  var sizeSel = document.getElementById("ts-size");
-  if (sizeSel) sizeSel.addEventListener("change", function () { tsSize = sizeSel.value; tsUpdate(); });
-  var leadSel = document.getElementById("ts-leading");
-  if (leadSel) leadSel.addEventListener("change", function () { tsLeading = leadSel.value; tsUpdate(); });
-  var sampleBtn = document.getElementById("ts-sample");
-  if (sampleBtn) sampleBtn.addEventListener("click", function () { input.value = TS_SAMPLE; tsUpdate(); toast("已恢复示例正文"); });
-  var clearBtn = document.getElementById("ts-clear");
-  if (clearBtn) clearBtn.addEventListener("click", function () { input.value = ""; tsUpdate(); });
-  var applyBtn = document.getElementById("ts-apply-desc");
-  if (applyBtn) applyBtn.addEventListener("click", function () {
-    var desc = document.getElementById("ts-desc");
-    var res = tsApplyDesc(desc ? desc.value : "");
-    var note = document.getElementById("ts-desc-note");
-    if (note) note.textContent = res.note;
-    tsUpdate();
-  });
-  function copyTypeset() {
-    var theme = TYPESET_THEMES[tsTheme] || TYPESET_THEMES.fresh;
-    var html = tsBuildWeChat(tsParse(input.value), theme);
-    var checks = tsSelfCheck(html, input.value);
-    var bad = checks.filter(function (c) { return !c.ok; });
-    if (bad.length) { toast("自检未通过，已禁止复制：" + bad.map(function (c) { return c.label; }).join("、")); return; }
-    copyRichHtml(html, document.getElementById("ts-preview").innerText);
-  }
-  document.getElementById("ts-copy").addEventListener("click", copyTypeset);
-  document.getElementById("ts-copy-quick").addEventListener("click", copyTypeset);
-  tsUpdate();
-})();
-/* ---------- 公众号排版：结束 ---------- */
+/*OWNER_typeset*/
 
 </script>
-<script src="editor-tools.js?v=20261227h"></script>
+<script src="editor-tools.js?v=20261227j"></script>
 </body>
 </html>

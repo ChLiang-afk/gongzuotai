@@ -481,7 +481,45 @@ class Handler(BaseHTTPRequestHandler):
             return self.send_json(503, {"error": "archive_unavailable"})
         return self.send_json(code, result)
 
+    def owner_page(self, importing):
+        if not admin_authorized(self.headers.get("Cookie", "")):
+            self.send_response(302)
+            self.send_header("Cache-Control", "private, no-store")
+            self.send_header("Location", "/gongzuotai/owner-login.html" + ("#import" if importing else "#mine"))
+            self.send_header("Content-Length", "0")
+            self.end_headers()
+            return
+        root = Path(__file__).resolve().parents[1]
+        try:
+            parts = json.loads((root / "api/templates/owner.json").read_text("utf8"))
+            if importing:
+                page = parts["import"]
+            else:
+                page = (root / "index.html").read_text("utf8")
+                page = page.replace("<head>", '<head><base href="/gongzuotai/">', 1)
+                for name in ("panels", "nav", "dialogs", "mine", "typeset"):
+                    marker = ("/*OWNER_" + name + "*/" if name in ("mine", "typeset")
+                              else "<!--OWNER_" + name + "-->")
+                    if page.count(marker) != 1:
+                        raise ValueError("invalid owner page")
+                    page = page.replace(marker, parts[name], 1)
+        except (OSError, KeyError, ValueError):
+            return self.send_json(503, {"error": "owner_page_unavailable"})
+        data = page.encode("utf-8")
+        self.send_response(200)
+        self.send_header("Content-Type", "text/html; charset=utf-8")
+        self.send_header("X-Content-Type-Options", "nosniff")
+        self.send_header("Cache-Control", "private, no-store")
+        self.send_header("X-Frame-Options", "SAMEORIGIN")
+        self.send_header("Referrer-Policy", "same-origin")
+        self.send_header("Content-Length", str(len(data)))
+        self.end_headers()
+        self.wfile.write(data)
+
     def do_GET(self):
+        page_path = self.path.partition("?")[0]
+        if page_path in ("/owner", "/owner-import"):
+            return self.owner_page(page_path == "/owner-import")
         if self.path == "/editor-sync":
             return self.editor_sync()
         if self.path == "/gpt/v2/accounts":

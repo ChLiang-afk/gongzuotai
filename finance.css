@@ -187,3 +187,35 @@ body .btn.primary {color:#fff;background:var(--accent);border-color:var(--accent
   .mobile-bar {padding:14px 13px 10px;box-shadow:none;border:0}
   body .main {padding:14px 13px 92px}
 }
+
+#bottom-nav:not(:has([data-bnav="mine"])) {grid-template-columns:repeat(3,minmax(0,1fr))}
+#extra-status {display:block;color:var(--muted);margin-top:7px;font-size:13px}
+#ed-extra:not(:placeholder-shown)+#extra-status {color:var(--accent)}
+.flash-heading,.flash-tools,.flash-meta,#flash-sources {display:flex;align-items:center;gap:10px}
+.flash-heading h1 {margin:0;font-size:22px}
+.flash-heading span,.flash-day,#flash-status {font-size:13px;color:var(--muted)}
+#flash-status {margin:4px 0 12px}
+#flash-status.flash-late {color:#9a5116}
+#flash-sources {gap:6px;overflow:auto;scrollbar-width:none}
+#flash-sources button {flex:none;padding:6px 11px;white-space:nowrap}
+#flash-sources [aria-pressed=true] {background:var(--accent);color:white;border-color:var(--accent)}
+.flash-tools {margin:12px 0}
+#flash-query {flex:1;min-width:0;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:white;color:var(--ink);font:inherit;font-size:14px}
+.flash-tools label {display:flex;align-items:center;color:var(--ink-2);font-size:13px;white-space:nowrap;gap:3px}
+.flash-tools input[type=checkbox] {accent-color:var(--accent);width:16px;height:16px}
+#flash-list {background:white;border:1px solid var(--line-soft);border-radius:16px;padding:0 16px}
+.flash-day {margin:0 -16px;padding:9px 16px;background:var(--accent-ghost);font-weight:600}
+.flash-day:first-child {border-radius:16px 16px 0 0}
+.flash-item {padding:14px 0}
+.flash-item+.flash-item {border-top:1px solid var(--line-soft)}
+.flash-meta {font-size:13px;color:var(--muted)}
+.flash-meta time {font-size:16px;font-weight:700;color:var(--accent);font-variant-numeric:tabular-nums}
+.flash-title {display:block;text-decoration:none;font-size:16px;line-height:1.6;color:var(--ink);font-weight:600;overflow-wrap:anywhere;margin-top:5px}
+.flash-item .gd-actions {margin-top:9px}
+#flash-more {margin-top:12px}
+#flash-more[hidden] {display:none}
+@media(max-width:850px) {
+  #mobile-nav[data-group=inspire]{grid-template-columns:repeat(4,minmax(0,1fr));gap:4px}
+  #mobile-nav[data-group=inspire] .nav-item {font-size:clamp(11px,3.25vw,14px);padding:6px 1px}
+  #flash-sources button {padding:6px 7px;font-size:13px;flex:1}
+}

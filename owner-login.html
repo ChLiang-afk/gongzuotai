@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>站主登录 · 居间好帮手</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f7fa;font:15px/1.6 system-ui,sans-serif;color:#172f52;padding:14vh 16px 30px}
+main{margin:auto;max-width:390px;background:#fff;border:1px solid #d5e5f6;border-radius:18px;padding:24px}
+h1{font-size:23px;margin:4px 0 18px}input,button{width:100%;height:46px;padding:10px 12px;font:inherit;border-radius:10px;border:1px solid #c9def5;margin:7px 0 12px}
+button{background:#096aca;color:white;border:none;cursor:pointer;font-weight:bold}button:disabled{opacity:.6}a{color:#096aca;text-decoration:none}
+small{color:#607797}#status{color:#a34122;font-size:14px}
+</style></head>
+<body><main><small>居间好帮手 · 创作工作台</small><h1>站主登录</h1>
+<form id="auth" method="post" hidden>
+<label for="password">工作台密码</label><input id="password" type="password" autocomplete="current-password" required>
+<button type="submit">登录</button></form>
+<p role="status" id="status">正在检查登录状态…</p><a href="./">返回公开工作台</a></main>
+<script>
+const form=document.querySelector("#auth"), note=document.querySelector("#status"), field=document.querySelector("#password");
+function enter(){
+  const tab=["#import","#typeset","#mine"].includes(location.hash)?location.hash:"#mine";
+  location.replace("api/wechat/owner"+tab);
+}
+fetch("api/wechat/status",{cache:"no-store"}).then(r=>r.json()).then(s=>{
+  if(s.authorized)return enter();
+  form.hidden=false;note.textContent="";
+}).catch(()=>{note.textContent="暂时无法连接工作台，请刷新重试。";});
+form.onsubmit=async event=>{
+  event.preventDefault();
+  const btn=form.querySelector("button");btn.disabled=true;
+  try{
+    const res=await fetch("api/wechat/login",{method:"POST",credentials:"same-origin",headers:{"Content-Type":"application/json"},body:JSON.stringify({password:field.value})});
+    if(res.ok&&(await res.json()).authorized===true)return enter();
+    note.textContent=res.status===429?"尝试次数过多，请稍后再试。":"登录未成功，请核对工作台密码。";
+  }catch{note.textContent="连接失败，请稍后再试。";}
+  finally{field.value="";btn.disabled=false;}
+};
+</script></body></html>
