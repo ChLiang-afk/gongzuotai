@@ -162,11 +162,10 @@ body .btn.primary {color:#fff;background:var(--accent);border-color:var(--accent
 #topic-filters .filter-chip.active,#credit-ranges .active {background:var(--accent);border-color:var(--accent);color:white}
 #credit-ranges {margin:12px 0 6px}
 #credit-ranges button {min-height:32px;padding:5px 9px;flex:1;white-space:nowrap;font-size:13px}
-#ks-directory,#ks-clues,.credit-note {color:var(--muted);font-size:13px;line-height:1.65}
+#ks-directory,.credit-note {color:var(--muted);font-size:13px;line-height:1.65}
 #ks-directory {margin-top:14px}
 #ks-directory summary {cursor:pointer;color:var(--accent)}
 #ks-links {display:flex;flex-wrap:wrap;gap:6px}
-#ks-extend {margin:8px 0}
 .credit-tag {display:inline-block;color:#53617c;background:#f1f3f7;border-radius:6px;padding:2px 7px;font-weight:600;font-size:12px}
 .credit-tag.official {color:var(--accent-deep);background:var(--accent-soft)}
 #ks-panel .gd-title {margin-top:7px}

@@ -13,7 +13,7 @@ const CreditSearch=(()=>{
   const synonyms={"助贷监管":["助贷","互联网贷款","互联网联合贷款"],"房抵贷":["房抵贷","房产抵押","房屋抵押"],
     "公积金":["公积金","商转公"],"征信":["征信","信用报告"],"经营贷":["经营贷","经营性贷款","经营性抵押贷款","经营用途贷款","经营性个人贷款"],
     "消费贷贴息":["消费贷款贴息","消费贷贴息","消费贷款财政贴息"],"lpr":["lpr","贷款市场报价利率"]};
-  let days=7,version=0,index=null,loaded=0,controller;
+  let days=7,version=0,index=null,loaded=0;
   let kind="",region="";
   const places=["全国","深圳","广州","东莞","佛山","惠州"];
   const include=row=>(!kind||(row.kind||row.tier)===kind)&&(!region||
@@ -55,9 +55,8 @@ const CreditSearch=(()=>{
     b.type="button";b.onclick=click;return b;
   }
   function reset(){
-    version++;controller?.abort();
-    for(const id of ["ks-results","ks-status","ks-clues"]) $("#"+id).replaceChildren();
-    $("#ks-extend").hidden=true;
+    version++;
+    for(const id of ["ks-results","ks-status"]) $("#"+id).replaceChildren();
     $("#ks-btn").textContent="搜索";
   }
   function match(r,term){
@@ -71,14 +70,16 @@ const CreditSearch=(()=>{
     return term.split(/\s+/).filter(Boolean).every(word=>s.includes(Finance.key(word)));
   }
   function within(r){
-    const end=Date.now();
-    if(days===1){
-      if(!r.clock)return false;
-      const date=Date.parse(r.pub+"T"+r.clock+":00+08:00");
-      return date<=end && date>end-86400000;
-    }
+    // Only the publication date is eligible, never the crawl time or issue date.
+    if(typeof r.pub!=="string" || !/^20\d{2}-\d\d-\d\d$/.test(r.pub))return false;
+    const end=Date.now(), day=Date.parse(r.pub+"T00:00:00Z");
+    if(!Number.isFinite(day)||new Date(day).toISOString().slice(0,10)!==r.pub)return false;
+    if(r.clock&&!/^([01]\d|2[0-3]):[0-5]\d$/.test(r.clock))return false;
+    const stamp=Date.parse(r.pub+"T"+(r.clock||"00:00")+":00+08:00");
+    if(!Number.isFinite(stamp)||stamp>end)return false;
+    if(days===1)return !!r.clock && stamp>end-86400000;
     const today=new Date(end+28800000).toISOString().slice(0,10);
-    return r.pub>=addDaysStr(today,1-days)&&r.pub<=today;
+    return r.pub>=addDaysStr(today,1-days) && r.pub<=today;
   }
   function eventKey(t){
     const law=t.match(/《([^》]{9,})》/);
@@ -108,7 +109,7 @@ const CreditSearch=(()=>{
       title.append(a);
       const meta=element("div","gd-meta");
       meta.append(element("span",r.tier==="官方发布"?"credit-tag official":"credit-tag",r.kind==="银行公告"?"银行公告":r.tier),
-        document.createTextNode(" "+r.source+(r.scope?" · "+r.scope:"")+" · "+(r.pub?r.pub+" "+(r.clock||""):"发布日期待核实")));
+        document.createTextNode(" "+r.source+(r.scope?" · "+r.scope:"")+" · "+r.pub+(r.clock?" "+r.clock:"")));
       row.append(meta,title);
       if(r.summary)row.append(element("p","gd-summary",r.summary.slice(0,185)));
       if(r.related.length){
@@ -224,7 +225,7 @@ const CreditSearch=(()=>{
       if(pinned&&q)status.textContent=range+" · 其他相关资讯 "+(results.length+leads.length)+" 条";
       if(days===1)status.append(element("div","credit-note","仅含明确标注发布时间的记录。"));
       if(!archiveRows)status.append(element("div","credit-note","日报线索暂时无法加载。"));
-      if(!pinned&&!results.length&&!leads.length)status.append(element("div","credit-note","当前收录范围内未找到匹配，可更换关键词、日期或筛选条件。"));
+      if(!pinned&&!results.length&&!leads.length)status.append(element("div","credit-note","所选时段内暂无匹配，未显示更早或缺少发布日期的内容。"));
       display(box,results);
       if(leads.length){
         box.append(element("p","credit-note","以下日期取自个贷日报，原文及日期待核实。"));
@@ -236,31 +237,6 @@ const CreditSearch=(()=>{
       }
       if(!results.length && !leads.length && days<30 && !(pinned&&q))box.append(button("查看近30天",()=>choose(30)));
     }catch{if(seq===version)status.textContent="发布方数据暂不可用，请稍后重试或直接查阅官网。";}
-    if(seq===version)$("#ks-extend").hidden=!q||!!kind||!!region;
-  }
-  async function extend(){
-    const q=$("#ks-input").value.trim(),box=$("#ks-clues"),seq=version;
-    if(!q)return;
-    controller=new AbortController();
-    const current=controller,timer=setTimeout(()=>current.abort(),10000);
-    $("#ks-extend").hidden=true;
-    box.textContent="正在查找其他线索…";
-    try{
-      const response=await fetch("https://api.keenable.ai/v1/search/public",{
-        method:"POST",signal:current.signal,headers:{"Content-Type":"application/json","X-Keenable-Title":"jjhbsai-gongzuotai"},
-        body:JSON.stringify({query:q,max_results:10,snippet_max_length:300,disable_cards:true})});
-      if(!response.ok)throw Error();
-      const data=await response.json();
-      if(seq!==version)return;
-      const results=group(data.results.filter(r=>r.title&&Finance.link(r.url)).map(r=>{
-        const host=new URL(r.url).hostname.replace(/^(www|m)\./,"");
-        const source=host==="36kr.com"?"36氪":host;
-        return {title:r.title,url:r.url,source,tier:"行业观点",summary:Finance.clean(r.snippet),pub:""};
-      }));
-      box.textContent=results.length?"补充线索不限日期，不计入近期发布。请先核对原始文件。":"未查到其他线索。";
-      display(box,results);
-    }catch{if(seq===version){box.textContent="补充搜索暂不可用。";$("#ks-extend").hidden=false;}}
-    finally{clearTimeout(timer);}
   }
   function choose(n){
     days=n;
@@ -288,7 +264,7 @@ const CreditSearch=(()=>{
     setInterval(updateQuote,300000);
     document.querySelector('[data-target="search"]').addEventListener("click",search);
     $("#ks-input").onkeydown=e=>{if(e.key==="Enter"&&!e.isComposing){e.preventDefault();e.currentTarget.blur();search();}};
-    $("#ks-btn").onclick=search;$("#ks-extend").onclick=extend;
+    $("#ks-btn").onclick=search;
     choose(days);
   }
   return {init,load};
