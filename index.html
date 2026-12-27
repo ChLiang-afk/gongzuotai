@@ -526,6 +526,10 @@
       #daily-box { margin: 0 !important; }
       #daily-box .topic-card { background: transparent; border: 0; box-shadow: none; padding: 6px 0 0; }
       #daily-box .topic-card:hover { transform: none; box-shadow: none; }
+      #home-flash {border-bottom:1px solid var(--line-soft);padding-bottom:6px;margin-bottom:14px}
+      #home-flash-all {background:none;border:none;color:var(--accent);margin-left:auto;font-size:13px;cursor:pointer;padding:6px 0}
+      #home-flash-items a {color:var(--ink);text-decoration:none;line-height:1.5;font-weight:600;overflow-wrap:anywhere}
+      #home-flash-items time {color:var(--accent);font-size:13px;font-variant-numeric:tabular-nums;line-height:1.9}
       .hh-item { display: flex; gap: 12px; align-items: flex-start; padding: 11px 0; border-top: 1px solid var(--line-soft); }
       .hh-item:first-child { border-top: 0; padding-top: 4px; }
       .hh-item .hot-title { font-size: 15.5px; }
@@ -740,8 +744,15 @@
               <div id="daily-box"></div>
             </div>
             <div class="today-panel">
+              <div id="home-flash" hidden>
+                <div class="today-head">
+                  <h2>今日财经快讯</h2>
+                  <button type="button" id="home-flash-all" data-goto="flash">查看全部 →</button>
+                </div>
+                <div id="home-flash-items"></div>
+              </div>
               <div class="today-head">
-                <h2>今日热点速览</h2>
+                <h2>近期信贷热点</h2>
                 <span class="hint" id="home-hot-updated"></span>
               </div>
               <div id="home-hot"></div>
@@ -937,9 +948,9 @@
 <!--OWNER_dialogs-->
 
 <script src="finance-rules.js?v=20261227b"></script>
-<script src="finance.js?v=20261227q"></script>
+<script src="finance.js?v=20261227t"></script>
 <script src="credit-search.js?v=20261227m"></script>
-<script src="flash.js?v=20261227j"></script>
+<script src="flash.js?v=20261227t"></script>
 <script src="topic-ui.js?v=20261227q"></script>
 <script>
 "use strict";
@@ -3362,44 +3373,7 @@ $("#tt-kw").addEventListener("keydown", function (e) { if (e.key === "Enter") ge
         var sh = $("#stat-hot"); if (sh) sh.textContent = total;
 
         var ss = $("#stat-src"); if (ss) ss.textContent = currentHotPlatforms().length;
-        var upd = $("#home-hot-updated"); if (upd) upd.textContent = HOT_UPDATED + " 采集检查";
-        var box = $("#home-hot");
-        if (!box) return;
-        var items = [];
-        currentHotPlatforms().forEach(function (p) {
-          if (!p.fin) return;
-          p.items.forEach(function (it0) {
-            if (typeof it0 !== "object") return;
-            var cp = {}; for (var k in it0) cp[k] = it0[k];
-            cp.src = (p.name === "财联社置顶") ? "财联社" : p.name;
-            if (!items.some(function (item) { return item.t === cp.t; })) items.push(cp);
-          });
-        });
-        box.innerHTML = "";
-        if (!items.length) {
-          box.innerHTML = '<div class="empty-note">暂无当天可用的金融热点，请到热点广场查看其他榜单。</div>';
-        }
-        items.slice(0, 6).forEach(function (it, i) {
-          var row = document.createElement("div");
-          row.className = "hh-item" + (i < 3 ? " top3" : "");
-          row.innerHTML = '<span class="hot-num">' + (i + 1) + '</span><div class="hot-main"><div class="hot-title">' + (it.pin ? '<span class="pin-badge">置顶</span>' : "") + '<a target="_blank" rel="noopener noreferrer"></a></div><div class="hh-meta"></div></div>';
-          var a = row.querySelector("a");
-          a.href=Finance.link(it.u)||"#";
-          a.textContent = it.t;
-          a.title = "打开原文：" + it.t;
-          var meta = row.querySelector(".hh-meta");
-          var parts = [it.src];
-          if (it.pub) parts.push(it.pub.slice(5) + " 发布");
-          var mtxt = document.createElement("span");
-          mtxt.textContent = parts.join(" · ");
-          meta.appendChild(mtxt);
-          if (it.c) {
-            var c = document.createElement("span");
-            c.className = "hot-cat"; c.textContent = it.c;
-            meta.appendChild(c);
-          }
-          box.appendChild(row);
-        });
+        NewsFlash.enter();
       }
 
 /*OWNER_mine*/
