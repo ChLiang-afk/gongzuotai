@@ -240,7 +240,7 @@
       if(platforms.size>1) notes.push("跨平台相似标题 · "+[...platforms].join(" / "));
       if(previous) notes.push("已写过相似选题《"+previous.title+"》");
       body.appendChild(el("p","fd-muted",notes.join(" · ")));
-      const use=el("button","btn small primary","去创作");
+      const use=el("button","btn small primary","写作助手");
       use.type="button"; use.onclick=()=>Finance.write(ref);
       actions.append(use,Finance.fav(ref));
 

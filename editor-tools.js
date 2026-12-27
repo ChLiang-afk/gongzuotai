@@ -1,6 +1,28 @@
 "use strict";
 (() => {
-  const title=$("#ed-title"), body=$("#ed-body"), audit=$("#fd-audit"), output=$("#fd-output");
+  const form=$("#prompt-form"), title=$("#ed-title"), source=$("#ed-source");
+  const audience=$("#ed-audience"), direction=$("#ed-angle"), preview=$("#prompt-text");
+  let selected=null;
+  function refresh() {
+    const topic={title:title.value.trim(),cat:selected?.title===title.value.trim()?selected.cat:null};
+    const [reader,kind]=Finance.angle(topic);
+    audience.placeholder=topic.title?reader:"留空按选题匹配";
+    direction.options[0].textContent=topic.title?kind+"（推荐）":"自动匹配";
+    preview.textContent=topic.title?Finance.promptFor(topic,{
+      source:source.value.trim(), audience:audience.value.trim(), kind:direction.value,
+      style:$("#ed-style").value, extra:$("#ed-extra").value.trim()
+    }):"先填写文章选题，即可预览提示词。";
+  }
+  form.addEventListener("topic-loaded",e=>{selected=e.detail;refresh();});
+  form.addEventListener("input",()=>{form.dataset.dirty="yes";refresh();});
+  form.addEventListener("submit",e=>{
+    e.preventDefault();
+    if(!title.value.trim()){title.focus();return toast("请先填写文章选题");}
+    refresh();
+    copyText(preview.textContent,"已复制提示词，粘贴到 ChatGPT 即可");
+  });
+  refresh();
+  const body=$("#audit-input"), audit=$("#fd-audit");
   const riskRules=[
     [/包过|包批|保过|保证(?:下款|审批|放款|通过)|一定(?:能贷|能批|下款)|无条件放款|百分百(?:下款|通过)|100[%％](?:获批|通过|下款)|必下款|秒批秒到/, "有承诺审批结果的表述，核对是否为反诈引用"],
     [/不查征信|内部渠道|强制上岸|洗白征信|征信洗白|包装流水|虚假流水|代办征信修复|消除逾期|无视黑白户/, "涉及征信或材料风险，应明确提示风险并核对语境"],
@@ -28,50 +50,20 @@
     if(prev) result.push("与已存草稿《"+prev.title+"》相近，核对是否有新增事实。");
     return result;
   }
-  let timer;
-  function show(t,b,manual=false) {
-    const found=notes(t,b);
+  body.oninput=()=>{audit.hidden=true;};
+  $("#btn-check").onclick=()=>{
+    const text=body.value.trim();
+    if(!text) {body.focus();return toast("请先粘贴需要检查的内容");}
+    const found=notes("",text);
     audit.replaceChildren();
-    audit.hidden=!t.trim()&&!b.trim() || (!manual && !found.length);
-    if(audit.hidden)return;
+    audit.hidden=false;
     const head=document.createElement("strong");
     head.textContent=found.length?"需复核 "+found.length+" 项":"未触发本地风险规则";
     audit.append(head);
     for(const msg of [...found,"本地自查只提示疑点，政策有效性、数据和原文仍需人工核对。"]) {
       const p=document.createElement("p"); p.textContent=msg; audit.append(p);
     }
-  }
-  function edited(){
-    clearTimeout(timer);hideCheck();audit.hidden=true;
-    timer=setTimeout(()=>show(title.value,body.value),450);
-  }
-  [title,body].forEach(el=>el.addEventListener("input",edited));
-  $("#btn-check").addEventListener("click",()=>{clearTimeout(timer);show(title.value,body.value,true);});
-  document.addEventListener("workbench:draft",()=>{output.value="";edited();});
-  const formats=["小红书笔记","朋友圈","公众号提纲"];
-  function adapt(kind) {
-    const t=title.value.trim(), b=body.value.trim();
-    if(!b) return toast("请先输入正文");
-    const category=Finance.classify(t+" "+b.slice(0,140));
-    const [audience,angle,hook]=Finance.angle({title:t,cat:category});
-    const urls=[...new Set((b.match(/https?:\/\/[^\s<>]+/g)||[]).filter(Finance.link))];
-    const summary=b.split("素材摘要（待核对）\n")[1]?.split("\n\n")[0];
-    const raw=summary || b.split("（一）热点本身")[0];
-    const points=raw.split(/\n+|(?<=[。！？])/).map(s=>s.trim())
-      .filter(s=>s&&!/^(?:https?:|来源：|相关来源：|原文链接待补充|---|素材摘要|.* · 面向)/.test(s) && s!==hook);
-    const lines=[...new Set(points)];
-    const ref=urls.length?"来源："+urls.join("\n"):"原文链接待补充";
-    if((!lines.length || (!summary && b.includes("（一）热点本身"))) && kind!=="公众号提纲")return toast("当前只有标题或提纲，请先补充事实正文");
-    if(kind==="小红书笔记") output.value=[t||hook,hook!==t?hook:"",...lines.slice(0,5).map((s,i)=>String(i+1).padStart(2,"0")+"  "+s),ref,"#"+(category||"金融科普")+" #金融知识"].filter(Boolean).join("\n\n");
-    if(kind==="朋友圈") output.value=[t,lines.slice(0,2).join(""),hook,ref].filter(Boolean).join("\n\n");
-    if(kind==="公众号提纲") output.value=[t||hook,angle+"｜"+audience,"一、"+hook,lines.slice(0,2).join("\n"),"二、适用范围与时间\n核对文件原文、地区、生效日期和例外情形。","三、读者可以怎样核实\n列出办理渠道、材料与费用，对未核实的情况保留说明。",ref].filter(Boolean).join("\n\n");
-    show("",output.value,true);
-  }
-  for(const label of formats) {
-    const btn=document.createElement("button");btn.type="button";btn.className="btn small";btn.textContent=label;
-    btn.onclick=()=>adapt(label);$("#fd-formats").append(btn);
-  }
-  $("#fd-copy").onclick=()=>{if(output.value.trim()) {show("",output.value,true);copyText(output.value,"改写稿已复制");}else toast("先生成改写稿");};
+  };
 })();
 
 (() => {

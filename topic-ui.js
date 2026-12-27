@@ -37,7 +37,7 @@ const TopicDesk = (() => {
     } else source.textContent="原文待补充";
     const reason=node("p",[row.reason,kind,"适合"+audience].filter(Boolean).join(" · "));
     const actions=node("div","","t-actions");
-    actions.append(button("带入写作台",()=>Finance.write(row),"btn small primary"),
+    actions.append(button("写作助手",()=>Finance.write(row),"btn small primary"),
       button("复制提示词",()=>copyText(Finance.promptFor(row),"已复制，可粘贴给 AI 写作")), Finance.fav(row));
     const angle=row.added ? hook : row.summary.split(/原文：|https?:\/\//)[0];
     el.append(meta,node("h3",row.title),source,node("div",angle,"fd-hook"),reason,actions);
@@ -156,18 +156,6 @@ const TopicDesk = (() => {
     const check=()=>{if(!document.hidden && ["topics","home"].includes(currentView)) refresh();};
     document.addEventListener("visibilitychange",check);
     setInterval(check,60000);
-    const brief=$("#ed-brief");
-    $("#build-brief").onclick=()=>{
-      const title=$("#ed-title").value.trim();
-      if(!title) return toast("请先填写文章标题");
-      if(brief.value.trim() && !confirm("重新生成会替换当前提示词和参考资料，正文保留。确定继续吗？")) return;
-      brief.value=Finance.promptFor({title});
-      brief.focus();
-    };
-    $("#copy-brief").onclick=()=>{
-      if(!brief.value.trim()) return toast("请先填写或生成写作提示词");
-      copyText(brief.value.trim(),"写作提示词已复制");
-    };
   }
   return {init,enter,select};
 })();

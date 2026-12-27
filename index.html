@@ -170,7 +170,7 @@
       .draft-item .d-title { font-weight: 700; font-size: 15px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
       .draft-item .d-meta { font-size: 12.5px; color: var(--muted); }
       .empty-note { color: var(--muted); font-size: 14px; background: var(--panel); border: 1px dashed var(--line); border-radius: 14px; padding: 18px; text-align: center; }
-      /* 写作台 */
+      /* 写作助手 */
       .editor-card { background: var(--card); border: 1px solid var(--line-soft); border-radius: var(--radius); box-shadow: var(--shadow); padding: 22px; }
       .field-label { display: block; font-size: 13px; font-weight: 700; color: var(--ink-2); margin: 16px 0 7px; }
       .field-label:first-child { margin-top: 0; }
@@ -180,21 +180,11 @@
       }
       textarea { line-height: 1.8; resize: vertical; }
       textarea:focus, input[type="text"]:focus, select:focus { outline: 2px solid var(--accent); outline-offset: 0; border-color: transparent; }
-      #ed-body { min-height: 340px; }
-      .tpl-row { display: flex; flex-wrap: wrap; gap: 8px; }
       .chip-btn {
         border: 1px solid var(--line); background: var(--accent-ghost); color: var(--ink-2);
         border-radius: 999px; padding: 6px 14px; font: inherit; font-size: 13.5px; font-weight: 600; cursor: pointer;
       }
       .chip-btn:hover { border-color: var(--accent); color: var(--accent); }
-      .stat-row { display: flex; flex-wrap: wrap; gap: 8px 22px; margin-top: 12px; font-size: 13.5px; color: var(--muted); }
-      .stat-row b { color: var(--ink); font-variant-numeric: tabular-nums; }
-      .check-box { margin-top: 16px; border-radius: 14px; padding: 14px 16px; font-size: 14px; display: none; }
-      .check-box.show { display: block; }
-      .check-box.ok { background: var(--accent-ghost); color: var(--ink-2); }
-      .check-box.bad { background: var(--warn-bg); color: var(--ink-2); }
-      .check-box .hit { display: inline-block; background: var(--card); border: 1px solid var(--line); border-radius: 999px; padding: 1px 10px; margin: 3px 4px 0 0; font-size: 13px; }
-      .check-box .hit b { color: var(--warn); }
       .action-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
       /* 选题库 */
       .filter-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
@@ -732,7 +722,7 @@
         .gd-focus h2 { font-size: 19px; }
       }
     </style>
-    <link rel="stylesheet" href="finance.css?v=20261227f">
+    <link rel="stylesheet" href="finance.css?v=20261227g">
   </head>
   <body>
     <div class="layout">
@@ -780,8 +770,8 @@
             </div>
             <div class="hh-eyebrow">居间好帮手</div>
             <h1 class="hh-title">创作工作台<span class="hh-dot">.</span></h1>
-            <p class="hh-sub">从今日选题开始，或直接写文章。</p>
-            <a class="btn primary" href="#write" data-view="write">开始写作</a>
+            <p class="hh-sub">选好题，复制提示词到 ChatGPT 写文章。</p>
+            <a class="btn primary" href="#write" data-view="write">打开写作助手</a>
             <div class="hh-stats">
               <div class="hh-stat"><b id="stat-hot">—</b><span>条榜单热点</span></div>
               <div class="hh-stat"><b id="stat-finance">—</b><span>条金融选题</span></div>
@@ -809,46 +799,48 @@
 
         </section>
 
-        <!-- ===== 写作台 ===== -->
+        <!-- ===== AI 写作助手 ===== -->
         <section class="panel-view" id="view-write">
           <div class="view-head">
-            <h1>公众号写作台</h1>
-            <p>提示词可复制给 AI，写好的文章粘贴到正文。</p>
+            <h1>AI 写作助手</h1>
+            <p>复制提示词到 ChatGPT，生成公众号文章。</p>
           </div>
-          <div class="editor-card">
-            <label class="field-label" for="ed-title">文章标题</label>
-            <input type="text" id="ed-title" placeholder="先写个工作标题，写完再改也行" />
-            <details id="writing-brief" class="fd-tools">
-              <summary>写作提示词 <small>不计入正文</small></summary>
-              <textarea id="ed-brief" aria-label="写作提示词" placeholder="从选题带入素材，或根据标题生成提示词。可编辑后复制给 AI。"></textarea>
-              <div class="action-row">
-                <button class="btn small primary" id="copy-brief">复制提示词</button>
-                <button class="btn small" id="build-brief">根据标题生成</button>
-              </div>
-              <details><summary>追加文章结构</summary><div class="tpl-row" id="tpl-row"></div></details>
-            </details>
-            <label class="field-label" for="ed-body">正文</label>
-            <textarea id="ed-body" placeholder="从一个真实的业务场景写起：谁来问、卡在哪、行里怎么看……"></textarea>
-            <div class="stat-row">
-              <span>正文字数 <b id="st-chars">0</b></span>
-              <span>段落 <b id="st-paras">0</b></span>
-              <span>预计阅读 <b id="st-read">0 分钟</b></span>
-              <span>篇幅参考 <b id="st-fit">—</b></span>
+          <form class="editor-card" id="prompt-form">
+            <div class="prompt-top">
+              <label class="field-label" for="ed-title">文章选题</label>
+              <button type="button" data-view="topics">去选题库 ↗</button>
             </div>
+            <textarea rows="2" id="ed-title" required placeholder="想帮读者弄明白什么问题？"></textarea>
+            <label class="field-label" for="ed-source">原始素材及来源</label>
+            <textarea rows="3" id="ed-source" placeholder="可粘贴新闻链接、原文或摘要。从选题库带入时自动填写。"></textarea>
+            <div class="prompt-pair">
+              <label class="field-label">写作方向
+                <select id="ed-angle">
+                  <option value="">智能匹配</option><option>政策解读</option><option>案例分析</option>
+                  <option>行业观点</option><option>知识科普</option><option>办理指南</option><option>风险提示</option>
+                </select>
+              </label>
+              <label class="field-label">文章风格
+                <select id="ed-style">
+                  <option>通俗专业</option><option>口语对话</option><option>严谨客观</option><option>简明清单</option><option>故事叙述</option>
+                </select>
+              </label>
+            </div>
+            <label class="field-label" for="ed-audience">目标读者</label>
+            <input type="text" id="ed-audience" placeholder="留空按选题匹配，也可填写小微企业主等" />
+            <label class="field-label" for="ed-extra">自定义要求</label>
+            <textarea rows="2" id="ed-extra" placeholder="例如，控制在 1000 字以内，重点解释对存量房贷的影响。"></textarea>
+            <button class="btn primary" id="copy-brief" type="submit">生成并复制提示词</button>
+            <details id="prompt-preview"><summary>预览完整提示词</summary>
+              <pre id="prompt-text"></pre>
+            </details>
+          </form>
+          <details class="fd-tools" id="audit-tools">
+            <summary>金融内容自查</summary>
+            <textarea rows="4" id="audit-input" aria-label="待自查内容" placeholder="粘贴需要检查的文字，仅在当前浏览器检查。"></textarea>
+            <button type="button" class="btn small" id="btn-check">开始自查</button>
             <div id="fd-audit" role="status" hidden></div>
-            <div class="check-box" id="check-box" role="status"></div>
-            <div class="action-row" id="writer-actions" role="group" aria-label="正文操作">
-              <button type="button" class="btn" id="btn-save-draft">保存草稿</button>
-              <button type="button" class="btn" id="btn-check">金融内容自查</button>
-              <button type="button" class="btn primary" id="btn-copy-article">复制全文</button>
-            </div>
-            <details class="fd-tools" id="rewrite-tools">
-              <summary>改写为其他格式</summary>
-              <div class="action-row" id="fd-formats"></div>
-              <textarea id="fd-output" aria-label="改写草稿" placeholder="选择上方格式生成可编辑的初稿，原稿保留在正文区。"></textarea>
-              <button class="btn small" id="fd-copy">复制改写稿</button>
-            </details>
-          </div>
+          </details>
         </section>
 
         <!-- ===== 选题库 ===== -->
@@ -942,7 +934,7 @@
         <section class="panel-view" id="view-gedai">
           <div class="view-head">
             <h1>个贷日报</h1>
-            <p>每天早上筛好的个贷热点，看中哪条直接带进写作台。</p>
+            <p>每天早上筛好的个贷热点，看中哪条直接带进写作助手。</p>
             <div class="hot-meta" id="gd-meta"></div>
           </div>
           <div class="gd-toolbar">
@@ -1131,7 +1123,7 @@
         <section class="panel-view" id="view-mine">
           <div class="view-head">
             <h1>我的</h1>
-            <p>点击存入草稿或收藏后，内容保存在当前浏览器。可用下方工具备份或合并。</p>
+            <p>历史草稿和收藏保存在当前浏览器。可用下方工具备份或合并。</p>
           </div>
           <details class="fd-tools">
             <summary>跨设备合并草稿与收藏</summary>
@@ -1145,7 +1137,7 @@
             </div>
             <p id="fd-sync-status" role="status" class="fd-muted">本地备份是明文 JSON，不包含登录信息。</p>
           </details>
-          <h2 class="section-title">草稿箱 <span class="hint">点「打开」回写作台继续写</span></h2>
+          <h2 class="section-title">草稿箱 <span class="hint">查看或复制以前保存的内容</span></h2>
           <div class="draft-list" id="mine-draft-list"></div>
           <h2 class="section-title">收藏的热点 <span class="hint">点新闻的收藏按钮即可保存</span></h2>
           <div class="draft-list" id="mine-fav-list"></div>
@@ -1198,8 +1190,8 @@
       </form>
     </dialog>
 <script src="finance-rules.js?v=20261227b"></script>
-<script src="finance.js?v=20261227d"></script>
-<script src="topic-ui.js?v=20261227e"></script>
+<script src="finance.js?v=20261227g"></script>
+<script src="topic-ui.js?v=20261227g"></script>
 <script>
 "use strict";
 var $ = function (s, r) { return (r || document).querySelector(s);};
@@ -1225,7 +1217,7 @@ var SIDE_NAV = [
 { id: "topics", label: "选题灵感库", icon: "topics", mobileGroup: "inspire" },
 { id: "lowfan", label: "低粉爆文与爆图", shortLabel: "低粉发现", icon: "lowfan", mobileGroup: "inspire" },
 { group: "创作" },
-{ id: "write", label: "公众号写作台", shortLabel: "写作台", icon: "write", mobileGroup: "create" },
+{ id: "write", label: "AI 写作助手", shortLabel: "写作助手", icon: "write", mobileGroup: "create" },
 { id: "import", label: "公众号排版", icon: "typeset" },
 { id: "titles", label: "标题工坊", icon: "titles", mobileGroup: "create" },
 { id: "mine", label: "我的草稿与收藏", icon: "draft" }
@@ -1408,117 +1400,10 @@ function renderDrafts() {
     badge.textContent = drafts.length ? drafts.length + " 篇草稿" : "";
   }
 }
-function saveWriterDraft() {
-  var title = $("#ed-title").value.trim();
-  var body = $("#ed-body").value;
-  var brief = $("#ed-brief").value;
-  if (!title && !body.trim() && !brief.trim()) return "empty";
-  if (drafts.some(function (draft) { return draft.title === title && draft.body === body && (draft.brief || "") === brief; })) return "existing";
-  var now = new Date();
-  var time = now.toLocaleString("zh-CN", { month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit", hour12: false });
-  if (!persistDrafts([{ title: title, body: body, brief: brief, chars: countBody(body), time: time }].concat(drafts))) return "failed";
-  renderDrafts();
-  return "saved";
-}
-function putIntoWriter(title, body, brief = "") {
-  if ($("#ed-title").value === title && $("#ed-body").value === body && $("#ed-brief").value === brief) {
-    $("#writing-brief").open = !!brief;
-    gotoView("write");
-    return true;
-  }
-  var saved = saveWriterDraft();
-  if (saved === "failed") return false;
-  $("#ed-title").value = title;
-  $("#ed-body").value = body;
-  $("#ed-brief").value = brief;
-  $("#writing-brief").open = !!brief;
-  updateStats();
-  document.dispatchEvent(new Event("workbench:draft"));
-  hideCheck();
-  gotoView("write");
-  return saved === "saved" ? "saved" : true;
-}
-function bringWriterDraft(title, body, message, brief) {
-  var result = putIntoWriter(title, body, brief);
-  if (result) toast((result === "saved" ? "原稿已存入本地草稿。 " : "") + message);
-}
-
-/* ---------- 写作台 ---------- */
-var TEMPLATES = [
-{ name: "政策解读", body: "（一）新规原文要点\n把文件里跟借款人直接相关的条款摘出来，一条一条说清：谁受影响、从什么时候开始算。\n\n---\n\n（二）落到具体业务上怎么变\n以一个真实场景为例：额度、利率、准入、材料，哪一项变了，变多少。\n\n---\n\n（三）现在该做什么\n还没申请的怎么办、已经在贷的怎么办、正在观望的怎么办，分人群给动作。"},
-{ name: "避坑清单", body: "（一）先说结论\n这类操作最容易踩的坑有几个，踩中任何一个，代价都不小。\n\n---\n\n（二）坑一\n怎么发生的、行里怎么识别、后果落到征信和额度上是什么样。\n\n（三）坑二\n\n（四）坑三\n\n---\n\n（五）正确做法\n一步一步写清：先查什么、再准备什么、哪一步不能省。"},
-{ name: "案例拆解", body: "（一）背景\n借款人画像：行业、经营年限、流水规模、名下资产和负债，只写与结论相关的部分（隐去可识别信息）。\n\n---\n\n（二）卡点在哪\n征信、流水、抵押物、共债，逐项过：哪一项是真正的否决项，哪一项是可补的。\n\n---\n\n（三）怎么过的\n换了什么口径、补了什么材料、走了哪家行的哪条产品线，结果如何。\n\n---\n\n（四）这类情况的通用解法\n把个案里可复制的判断方法提出来。"},
-{ name: "成本测算", body: "（一）表面利率不是真实成本\n先把合同里的名义利率摆出来，再逐项拆：服务费、担保费、捆绑保险、提前还款违约金。\n\n---\n\n（二）按 IRR 算一遍\n用同一笔金额、同一期限，把两三种方案的真实年化并排算清。\n\n---\n\n（三）怎么选\n什么人适合低月供，什么人适合低总成本，给判断标准，不给标准答案。"},
-{ name: "续贷/到期应对", body: "（一）到期前多久动手\n先给时间线：提前半年看征信，提前三个月备材料，提前一个月定方案。\n\n---\n\n（二）行里续贷看什么\n经营流水的连续性、纳税、用信记录、抵押物重估价，逐项说清权重。\n\n---\n\n（三）被压额或抽贷怎么办\n先稳现金流，再谈置换；顺序错了，后面全是被动。"}
-];
-function renderTemplates() {
-var row = $("#tpl-row");
-TEMPLATES.forEach(function (t) {
-var b = document.createElement("button");
-b.className = "chip-btn"; b.textContent = t.name;
-b.addEventListener("click", function () {
-var ed = $("#ed-brief");
-ed.value = ed.value.trim()? ed.value.replace(/\s+$/, "") + "\n\n" + t.body: t.body;
-ed.focus();
-toast("已插入「" + t.name + "」骨架");
-});
-row.appendChild(b);
-});
-}
 function countBody(text) {
 var t = (text || "").replace(/\s+/g, "");
 return t.length;
 }
-function updateStats() {
-var text = $("#ed-body").value;
-var chars = countBody(text);
-var paras = text.split(/\n\s*\n|\n/).filter(function (p) { return p.trim();}).length;
-$("#st-chars").textContent = chars;
-$("#st-paras").textContent = paras;
-$("#st-read").textContent = chars? Math.max(1, Math.round(chars / 400)) + " 分钟": "0 分钟";
-var fit = $("#st-fit");
-if (!chars) fit.textContent = "—";
-else if (chars < 900) fit.textContent = "偏短，还差 " + (900 - chars) + " 字到干货稿下限";
-else if (chars <= 1400) fit.textContent = "在 900–1400 字区间内";
-else fit.textContent = "超过 1400 字，考虑删冗余或拆成两篇";
-}
-var BANNED = ["说白了", "不得不说", "不可否认", "值得注意的是", "值得一提的是", "毋庸置疑", "总而言之", "其实没那么复杂", "具有里程碑意义", "在持续演变的格局中", "希望对你有帮助", "未来充满希望", "你以为", "只需", "毫不费力", "不费吹灰之力"];
-function hideCheck() { $("#check-box").className = "check-box";}
-function runCheck() {
-var text = $("#ed-title").value + "\n" + $("#ed-body").value;
-if (!text.trim()) { toast("先输入正文再检查"); return; }
-var box = $("#check-box");
-var hits = [];
-BANNED.forEach(function (w) {
-var n = text.split(w).length - 1;
-if (n) hits.push({ w: w, n: n});
-});
-box.classList.add("show");
-if (!hits.length) {
-box.className = "check-box show ok";
-box.textContent = "未命中当前词表。请继续核对文章事实、数字及来源。";
-return;
-}
-var total = hits.reduce(function (s, h) { return s + h.n;}, 0);
-box.className = "check-box show bad";
-box.innerHTML = "命中 <b>" + total + "</b> 处禁用表达，逐个改掉再发：<br />" +
-hits.map(function (h) { return '<span class="hit">「' + h.w + "」<b>×" + h.n + "</b></span>";}).join("");
-toast("自查发现 " + total + " 处禁用表达");
-}
-$("#ed-body").addEventListener("input", updateStats);
-$("#btn-check").addEventListener("click", runCheck);
-$("#btn-save-draft").addEventListener("click", function () {
-  var status = saveWriterDraft();
-  if (status === "saved") toast("已存入本地草稿");
-  if (status === "existing") toast("该内容已在本地草稿箱");
-  if (status === "empty") toast("先写点内容再存草稿");
-});
-$("#btn-copy-article").addEventListener("click", function () {
-var title = $("#ed-title").value.trim();
-var body = $("#ed-body").value.trim();
-if (!body) { toast("正文还是空的"); return;}
-copyText((title? title + "\n\n": "") + body, "全文已复制");
-});
 /* ---------- 选题库 ---------- */
 var TOPICS = [
 { cat: "信贷政策", title: "资金流信息平台上线两周年，经营流水成了授信依据", angle: "全国中小微企业资金流信用信息共享平台上线满两周年，经营流水成了可核验的授信依据；上海银行截至2026年10月末依托平台累计授权8230户、放款555.86亿元（普惠194.4亿、科技137.4亿），平台报告调用量突破800万次。对照12月5日空壳公司套贷案：真流水和造出来的流水，银行分得清。写给小微企业主和个体户：经营流水怎么变成授信依据、首贷和信用贷不用只看抵押物。原文：https://finance.eastmoney.com/a/202612053948411790.html，写稿前须读原文核对。"},
@@ -3679,7 +3564,7 @@ $("#tt-kw").addEventListener("keydown", function (e) { if (e.key === "Enter") ge
             cp.className = "btn small"; cp.textContent = "复制";
             cp.addEventListener("click", function () { copyText(it.title, "热点标题已复制"); });
             var go = document.createElement("button");
-            go.className = "btn small primary"; go.textContent = "去创作";
+            go.className = "btn small primary"; go.textContent = "写作助手";
             go.addEventListener("click", function () {
               Finance.write(it);
             });
@@ -3774,7 +3659,7 @@ $("#tt-kw").addEventListener("keydown", function (e) { if (e.key === "Enter") ge
         if (dbox) {
           dbox.innerHTML = "";
           if (!drafts.length) {
-            dbox.innerHTML = '<div class="empty-note">还没有本地草稿。写作台里点「保存草稿」即可保存在当前浏览器。</div>';
+            dbox.innerHTML = '<div class="empty-note">当前浏览器没有历史草稿。</div>';
           }
           drafts.forEach(function (d, i) {
             var item = document.createElement("div");
@@ -3785,7 +3670,20 @@ $("#tt-kw").addEventListener("keydown", function (e) { if (e.key === "Enter") ge
             var open = document.createElement("button");
             open.className = "btn small"; open.textContent = "打开";
             open.addEventListener("click", function () {
-              bringWriterDraft(d.title || "", d.body || "", "已打开草稿", d.brief || "");
+              var box = item.querySelector(".draft-preview");
+              if (!box) {
+                box = document.createElement("div");
+                box.className = "draft-preview";
+                var text = [d.title,d.body,d.brief].filter(Boolean).join("\n\n");
+                var preview = document.createElement("pre");
+                preview.textContent = text;
+                var copy = document.createElement("button");
+                copy.className = "btn small"; copy.textContent = "复制草稿";
+                copy.onclick = function () { copyText(text,"草稿已复制"); };
+                box.append(preview,copy);
+                item.appendChild(box);
+              } else box.hidden = !box.hidden;
+              open.textContent = box.hidden ? "打开" : "收起";
             });
             var del = document.createElement("button");
             del.className = "btn small"; del.textContent = "删除";
@@ -3821,7 +3719,7 @@ $("#tt-kw").addEventListener("keydown", function (e) { if (e.key === "Enter") ge
             favLink.title = "去" + plat + "看「" + title + "」";
             item.querySelector(".d-meta").textContent = Finance.dateline(ref) + (Finance.link(ref.url) ? " · 查看来源" : " · 历史收藏，仅可搜索标题");
             var go = document.createElement("button");
-            go.className = "btn small primary"; go.textContent = "去创作";
+            go.className = "btn small primary"; go.textContent = "写作助手";
             go.addEventListener("click", function () {
               Finance.write(ref);
             });
@@ -3853,7 +3751,7 @@ $("#tt-kw").addEventListener("keydown", function (e) { if (e.key === "Enter") ge
       function addSourceActions(acts,ref) {
         if(Finance.link(ref.url)) acts.appendChild(makeOrigLink(ref.url));
         const go=document.createElement("button");
-        go.type="button"; go.className="btn small primary";go.textContent="去创作";
+        go.type="button"; go.className="btn small primary";go.textContent="写作助手";
         go.onclick=()=>Finance.write(ref);
         acts.append(go,Finance.fav(ref));
       }
@@ -4147,12 +4045,10 @@ $("#tt-kw").addEventListener("keydown", function (e) { if (e.key === "Enter") ge
       /* ---------- 初始化 ---------- */
 buildNav();
 renderDrafts();
-renderTemplates();
 renderHot();
 TopicDesk.init();
 renderHomeHot();
 Finance.init();
-updateStats();
 var initView = (location.hash || "").replace(/^#/, "");
 gotoView(initView || "home");
 
@@ -4210,7 +4106,6 @@ gotoView(initView || "home");
             renderHot();
             renderHomeHot();
             Finance.render();
-            updateStats();
           }).catch(function () { /* 使用标注时间的内置数据 */ }).finally(()=>clearTimeout(timer));
         }
         if (document.readyState === "complete") { doFetch(); }
@@ -4681,7 +4576,7 @@ function tsFormatSelection(input, format) {
 /* ---------- 公众号排版：结束 ---------- */
 
 </script>
-<script src="editor-tools.js?v=20261227e"></script>
-<script src="lowfan.js?v=20261227c"></script>
+<script src="editor-tools.js?v=20261227g"></script>
+<script src="lowfan.js?v=20261227g"></script>
 </body>
 </html>
