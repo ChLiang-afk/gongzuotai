@@ -1,6 +1,6 @@
 [
   {
-    "timestamp": "2026-12-27 08:21",
+    "timestamp": "2026-12-27 08:50",
     "pinned": [],
     "fin": [
       {
@@ -11,7 +11,7 @@
         "fin": true,
         "updated": "2026-12-27 08:21",
         "source_updated": null,
-        "stale": false,
+        "stale": true,
         "items": [
           {
             "t": "贝鲁特机场道路冲突持续 黎军方警告将军事干预",
@@ -23,7 +23,7 @@
     ]
   },
   {
-    "timestamp": "2026-12-27 08:50",
+    "timestamp": "2026-12-27 09:05",
     "pinned": [],
     "fin": [
       {
