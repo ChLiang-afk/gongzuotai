@@ -28,7 +28,7 @@ const CreditSearch=(()=>{
     $("#ks-btn").textContent="搜索";
   }
   function match(r,term){
-    const s=Finance.key(r.title+" "+r.source+" "+(r.summary||""));
+    const s=Finance.key([r.title,r.source,r.summary,...(r.penalties||[]).map(caseText)].join(" "));
     const q=Finance.key(term);
     if(!q)return false;
     if(s.includes(q))return true;
@@ -53,10 +53,45 @@ const CreditSearch=(()=>{
     const law=t.match(/《([^》]{9,})》/);
     return law?Finance.key(law[1]):Finance.key(t);
   }
+  function penaltyType(r){
+    if(r.source!=="国家金融监督管理总局" || !/[?&]itemId=4293(?:&|$)/.test(r.url))return "";
+    return r.title.match(/（涉及([^）]+)）$/)?.[1]||"";
+  }
+  function caseText(c){
+    return c.bank+"被罚"+c.fine+"，原因："+c.reason;
+  }
+  function penaltyCard(rows){
+    const first=rows[0], type=penaltyType(first);
+    const card=element("details","gd-item penalty-card");
+    card.open=rows.length===1;
+    const head=element("summary","");
+    const cities=[...new Set(rows.map(r=>r.title.match(/总局(.+?)监管分局/)?.[1]||r.scope).filter(Boolean))];
+    head.append(element("span","penalty-date","金融监管总局 · "+first.pub),
+      element("strong","",type+"处罚 · "+rows.length+" 份公告"),
+      element("span","penalty-places",cities.slice(0,4).join("、")+(cities.length>4?"等":"")));
+    card.append(head);
+    for(const r of rows){
+      const section=element("section","penalty-notice");
+      const name=r.title.replace(/^国家金融监督管理总局/,"").split("行政处罚信息公开表")[0];
+      const cases=r.penalties||[];
+      section.append(element("b","",name));
+      for(const c of cases){
+        const line=element("div","penalty-case");
+        line.append(element("span","",c.bank),element("strong","","罚款 "+c.fine),element("small","",c.reason));
+        section.append(line);
+      }
+      if(!cases.length)section.append(element("p","",Finance.clean(r.title)));
+      const acts=element("div","gd-actions");
+      addSourceActions(acts,{...r,scope:"",platform:"信贷搜索",title:cases.length?name+"公布"+type+"处罚":r.title,
+        summary:cases.length?"机构处罚（节选）\n"+cases.map(caseText).join("\n"):r.summary});
+      section.append(acts);card.append(section);
+    }
+    return card;
+  }
   function group(rows){
     const groups=[];
     for(const item of rows){
-      const target=groups.find(g=>g.url===item.url || (g.scope===item.scope && (eventKey(g.title)===eventKey(item.title) || Finance.similar(g.title,item.title))));
+      const target=groups.find(g=>g.url===item.url || (!penaltyType(item) && !penaltyType(g) && g.scope===item.scope && (eventKey(g.title)===eventKey(item.title) || Finance.similar(g.title,item.title))));
       if(target){
         if(target.url!==item.url && !target.related.some(x=>x.url===item.url))target.related.push(item);
         continue;
@@ -68,7 +103,20 @@ const CreditSearch=(()=>{
   function display(box,results){
     if(!results.length)return;
     const list=element("div","gd-list");
+    const batches=new Map();
+    for(const r of results){
+      const type=penaltyType(r);
+      if(!type)continue;
+      const key=r.pub+":"+type;
+      if(!batches.has(key))batches.set(key,[]);
+      batches.get(key).push(r);
+    }
     for(const r of results) {
+      const batch=batches.get(r.pub+":"+penaltyType(r));
+      if(batch){
+        if(batch[0]===r)list.append(penaltyCard(batch));
+        continue;
+      }
       const row=element("article","gd-item");
       const title=element("div","gd-title");
       const a=makeOrigLink(r.url);a.textContent=Finance.clean(r.title);a.className="";

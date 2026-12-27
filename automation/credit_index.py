@@ -176,18 +176,56 @@ def verify(row):
                 tier="官方发布" if u.hostname.endswith((".gov.cn",".pbccrc.org.cn",".boc.cn",".icbc.com.cn",".abchina.com",".ccb.com")) else "媒体报道")
 
 
+CREDIT_TERMS = ("个人经营性贷款","经营贷","个人贷款","住房贷款","消费贷款","贷款管理","信用卡","征信","信贷资金")
+
+
+def penalty_rows(soup):
+    # Only accept explicit, institution-specific fines in the same table row.
+    cases = []
+    for table in soup.select("table"):
+        columns = None
+        for tr in table.select("tr"):
+            cells = [re.sub(r"\s+", "", c.get_text(strip=True)) for c in tr.find_all(["td","th"], recursive=False)]
+            keys = ("当事人名称","主要违法违规行为","行政处罚内容")
+            if all(k in cells for k in keys):
+                columns = [cells.index(k) for k in keys]
+                continue
+            if not columns or max(columns) >= len(cells):
+                continue
+            party, reason, decision = (cells[i] for i in columns)
+            if not any(t in reason for t in CREDIT_TERMS):
+                continue
+            for clause in re.split(r"[，；;。]", decision):
+                m = re.fullmatch(r"对([^、，；。]{2,80}银行(?:股份有限公司|有限责任公司)?(?:[\u4e00-\u9fff]{1,20}(?:分行|支行))?)(?:处以|处)?罚款(?:人民币)?(\d+(?:\.\d+)?万?元)", clause)
+                if not m:
+                    continue
+                bank, fine = m.groups()
+                # A second branch may be abbreviated in the party column.
+                parent = bank.split("股份有限公司")[0]+"股份有限公司"
+                if bank not in party and not (parent in party and bank.startswith(parent) and bank[len(parent):] in party.split("及")[0].split("、")):
+                    continue
+                case = dict(bank=bank, fine=fine, reason=reason)
+                if case not in cases:
+                    cases.append(case)
+    return cases
+
+
+def penalty_detail(doc):
+    detail=json.loads(get(f"https://www.nfra.gov.cn/cbircweb/DocInfo/SelectByDocId?docId={doc}"))["data"]
+    if str(detail["docId"])!=str(doc):
+        raise ValueError("docId")
+    soup=BeautifulSoup(detail["docClob"],"html.parser")
+    text=soup.get_text("",strip=True)
+    return [k for k in CREDIT_TERMS if k in text], penalty_rows(soup)
+
+
 def local_penalties():
-    # Titles alone cannot distinguish insurance penalties from credit cases.
     for title,url,stamp in list(regulation(4293))[:6]:
         doc=int(url.split("docId=")[1].split("&")[0])
         try:
-            detail=json.loads(get(f"https://www.nfra.gov.cn/cbircweb/DocInfo/SelectByDocId?docId={doc}"))["data"]
-            if str(detail["docId"])!=str(doc):
-                continue
-            text=BeautifulSoup(detail["docClob"],"html.parser").get_text("",strip=True)
-            terms=[k for k in ("个人经营性贷款","经营贷","个人贷款","住房贷款","消费贷款","贷款管理","信用卡","征信","信贷资金") if k in text]
+            terms,cases=penalty_detail(doc)
             if terms:
-                yield title+"（涉及"+"、".join(terms[:2])+"）",url,stamp
+                yield title+"（涉及"+"、".join(terms[:2])+"）",url,stamp,cases
         except (ValueError,KeyError,TypeError,requests.RequestException):
             continue
 
@@ -204,7 +242,7 @@ def refresh(path,now,write,hot):
         records=[]
         seen=0
         try:
-            for title,url,stamp in read(*params):
+            for title,url,stamp,*extra in read(*params):
                 match=DATE.search(stamp or "")
                 title=" ".join((title or "").split())
                 parsed=urlsplit(url)
@@ -220,6 +258,8 @@ def refresh(path,now,write,hot):
                     continue
                 records.append(dict(title=title,url=url,source=name,pub=day,clock=clock or "",
                                     tier="媒体报道" if name in MEDIA else "官方发布"))
+                if read is local_penalties:
+                    records[-1]["penalties"]=extra[0]
         except Exception as exc:
             print("credit source unavailable",name,type(exc).__name__)
         return name,seen,records
