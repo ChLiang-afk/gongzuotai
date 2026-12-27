@@ -99,6 +99,7 @@ def hot_items(page, now, supplement=False):
                     "source": item.get("source") or platform,
                     "published_at": item.get("pub") or "",
                     "issue": item.get("issue") or "",
+                    "summary": item.get("summary") or "",
                 }
 
 
@@ -125,11 +126,11 @@ def article_candidates(snapshot, now):
         }
 
 
-def build(index_text, snapshot, now, supplement=False):
+def build(index_text, snapshot, now, supplement=False, hot_rows=None):
     articles = list(article_candidates(snapshot, now))
     seen = set()
     briefs = []
-    for hot in hot_items(index_text, now, supplement):
+    for hot in (hot_rows if hot_rows is not None else hot_items(index_text, now, supplement)):
         title = hot["hot_title"]
         key = re.sub(r"\W+", "", title.lower())
         if key in seen:
@@ -179,13 +180,15 @@ if __name__ == "__main__":
     parser.add_argument("--articles", type=Path, default=root / "lowfan.json")
     parser.add_argument("--output", type=Path, default=root / "editorial_queue.json")
     args = parser.parse_args()
-    result = build(
-        args.index.read_text(encoding="utf-8"),
-        json.loads(args.articles.read_text(encoding="utf-8")),
-        datetime.now(CST),
-        supplement=True,
-    )
-    if not result["briefs"]:
-        raise SystemExit("no relevant topics; existing queue preserved")
-    write_atomic(args.output, result)
-    print("saved", result["count"], "relevant topics; showing", len(result["briefs"]))
+    from topic_library import refresh
+    now = datetime.now(CST)
+    index_text = args.index.read_text(encoding="utf-8")
+    snapshot = json.loads(args.articles.read_text(encoding="utf-8"))
+    rows = list(hot_items(index_text, now, supplement=True))
+    result = build(index_text, snapshot, now, hot_rows=rows)
+    if result["briefs"]:
+        write_atomic(args.output, result)
+        print("saved", result["count"], "relevant topics; showing", len(result["briefs"]))
+    else:
+        print("no relevant topics; existing queue preserved")
+    refresh(args.output.with_name("topic-library.json"), rows, snapshot, now, write_atomic)

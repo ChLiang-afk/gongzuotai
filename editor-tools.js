@@ -52,7 +52,7 @@
   const formats=["小红书笔记","朋友圈","公众号提纲"];
   function adapt(kind) {
     const t=title.value.trim(), b=body.value.trim();
-    if(!b) return toast("请先输入正文或导入素材");
+    if(!b) return toast("请先输入正文");
     const category=Finance.classify(t+" "+b.slice(0,140));
     const [audience,angle,hook]=Finance.angle({title:t,cat:category});
     const urls=[...new Set((b.match(/https?:\/\/[^\s<>]+/g)||[]).filter(Finance.link))];
@@ -107,12 +107,12 @@
     for(const [id,f] of Object.entries(hotFavs)) {
       if(!favs[id] || f.url || !favs[id].url) favs[id]=f;
     }
-    const list=drafts.slice(), seen=new Set(list.map(d=>JSON.stringify([d.title,d.body])));
+    const list=drafts.slice(), seen=new Set(list.map(d=>JSON.stringify([d.title,d.body,text(d.brief)])));
     for(const d of data.drafts) {
       if(!d||typeof d.title!=="string"||typeof d.body!=="string")throw Error("草稿内容无效。");
-      const id=JSON.stringify([d.title,d.body]);
+      const id=JSON.stringify([d.title,d.body,text(d.brief)]);
       if(!seen.has(id)) {
-        list.push({title:d.title,body:d.body,time:text(d.time),chars:countBody(d.body)});seen.add(id);
+        list.push({title:d.title,body:d.body,brief:text(d.brief),time:text(d.time),chars:countBody(d.body)});seen.add(id);
       }
     }
     return {version:1,drafts:list,favorites:favs};

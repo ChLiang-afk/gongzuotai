@@ -97,3 +97,44 @@
   #view-home .today-head {flex-wrap:wrap;gap:2px 8px}
   #mobile-nav[data-group=inspire] {scrollbar-width:none}
 }
+
+/* 动态选题与写作提示词 */
+#view-topics [hidden],#more-tools[hidden] {display:none!important}
+.topic-search,.topic-result,.topic-meta {display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.topic-search {flex-wrap:nowrap;margin-bottom:14px}
+#topic-query {font:inherit;font-size:15px;min-width:0;width:100%;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:24px;padding:10px 16px}
+.topic-search button {white-space:nowrap}
+.topic-result {margin:12px 0;color:var(--muted);font-size:14px;justify-content:space-between}
+.topic-meta,.topic-source {font-size:13px;color:var(--muted)}
+.topic-meta .t-cat {font-size:13px}
+.topic-source a {color:var(--accent);text-underline-offset:3px}
+.topic-used {color:#965005}
+.topic-card .fd-hook {margin:5px 0;line-height:1.6}
+.topic-card .t-actions {gap:6px}
+#topic-more {margin:20px auto}
+#topic-filters select {display:none}
+#writing-brief summary small {color:var(--muted);font-size:12px;font-weight:400;margin-left:8px}
+#ed-brief {margin-top:12px;min-height:195px;line-height:1.65;font-size:15px}
+#writing-brief details {font-size:14px}
+#writing-brief .tpl-row {margin-top:8px}
+#more-tools {margin-top:14px}
+#writer-more[aria-expanded=true] {background:var(--accent-soft)}
+@media(max-width:720px){
+  #mobile-nav[data-group=create]:not([hidden]){display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+  #view-topics .view-head,#view-write .view-head {padding:15px 18px;margin-bottom:14px}
+  #view-topics .view-head h1,#view-write .view-head h1 {font-size:24px}
+  #view-topics .view-head p,#view-write .view-head p {font-size:13px;line-height:1.7}
+  #topic-filters {flex-wrap:nowrap;gap:7px;margin-bottom:4px}
+  #topic-filters button:nth-of-type(n+3) {display:none}
+  #topic-filters .filter-chip,#topic-filters select {font-size:13px;white-space:nowrap;padding:7px 10px}
+  #topic-filters select {display:block;min-width:0;flex:1;font-family:inherit}
+  #topic-query {font-size:14px;padding:9px 12px}
+  .topic-search button {padding:10px 12px;font-size:13px}
+  .topic-card {padding:16px}
+  .topic-card .t-actions .btn.small {padding:7px 10px;font-size:13px}
+  #view-write .editor-card>.action-row {display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  #view-write .editor-card>.action-row button {padding:9px 6px;font-size:14px}
+  #writing-brief {padding:12px}
+  #writing-brief .action-row {gap:6px}
+  #writing-brief .btn.small {font-size:13px;padding:7px 9px}
+}

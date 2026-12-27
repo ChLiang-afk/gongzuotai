@@ -196,31 +196,6 @@
       .check-box .hit { display: inline-block; background: var(--card); border: 1px solid var(--line); border-radius: 999px; padding: 1px 10px; margin: 3px 4px 0 0; font-size: 13px; }
       .check-box .hit b { color: var(--warn); }
       .action-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
-      /* 贴图工坊 */
-      .opt-row { display: flex; flex-wrap: wrap; gap: 14px; align-items: flex-end; }
-      .opt-row .opt { flex: 1; min-width: 150px; }
-      .swatches { display: flex; gap: 8px; }
-      .swatch {
-        width: 44px; height: 44px; border-radius: 12px; border: 2px solid var(--line); cursor: pointer; padding: 0;
-      }
-      .swatch.active { border-color: var(--accent); box-shadow: 0 0 0 2px var(--accent-soft); }
-      .cards-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 16px; margin-top: 20px; }
-      .pcard-wrap { display: flex; flex-direction: column; gap: 8px; }
-      .pcard {
-        aspect-ratio: 3 / 4; border-radius: 14px; padding: 20px 18px;
-        display: flex; flex-direction: column; overflow: hidden;
-        box-shadow: var(--shadow); position: relative;
-      }
-      .pcard .pc-brand { font-size: 11px; letter-spacing: .12em; opacity: .75; font-weight: 700; }
-      .pcard .pc-title { font-family: "Noto Serif SC", serif; font-weight: 900; font-size: 21px; line-height: 1.45; margin-top: 14px; }
-      .pcard .pc-body { font-size: 14.5px; line-height: 1.75; margin-top: 12px; white-space: pre-wrap; word-break: break-all; }
-      .pcard .pc-foot { margin-top: auto; display: flex; justify-content: space-between; font-size: 11px; opacity: .7; }
-      .theme-mint { background: #eef6f0; color: #173325; }
-      .theme-mint .pc-brand, .theme-mint .pc-foot { color: #1c6a48; }
-      .theme-ink { background: #1d2420; color: #eef3ee; }
-      .theme-ink .pc-brand, .theme-ink .pc-foot { color: #8fd0ab; }
-      .theme-paper { background: #f7f2e7; color: #33302a; }
-      .theme-paper .pc-brand, .theme-paper .pc-foot { color: #8a6d3b; }
       /* 选题库 */
       .filter-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
       .filter-chip {
@@ -352,7 +327,7 @@
       }
       .panel-view { scroll-margin-top: 10px; }
       .mobile-nav .nav-item.active { background: var(--accent); border-color: var(--accent); color: #fff; }
-      .mobile-nav[hidden], .card-mode-panel[hidden], #hot-group-toggle[hidden], #btn-reset-topic[hidden] { display: none; }
+      .mobile-nav[hidden], #hot-group-toggle[hidden], #btn-reset-topic[hidden] { display: none; }
       .mobile-nav .nav-item svg { width: 16px; height: 16px; }
       .main { max-width: 1120px; width: 100%; margin: 0 auto; padding: 28px 22px 136px; }
       .hero { border-radius: 28px; padding: 38px 36px 32px; margin-bottom: 26px; }
@@ -493,19 +468,6 @@
         font-size: 13.5px; color: var(--muted);
       }
       .home-foot .hf-en { letter-spacing: .26em; font-size: 12px; font-weight: 700; }
-      /* ---------- 选中态：2px 深绿描边 + 推荐标签 + ✓圆标 ---------- */
-      .swatch { position: relative; overflow: visible; }
-      .swatch.active { border: 2px solid var(--accent); box-shadow: none; }
-      .swatch.active::after {
-        content: "✓"; position: absolute; right: -7px; bottom: -7px; width: 19px; height: 19px;
-        border-radius: 50%; background: var(--accent); color: #fff; font-size: 11px; font-weight: 700;
-        display: grid; place-items: center;
-      }
-      .rec-tag {
-        position: absolute; top: -10px; right: -12px; z-index: 2;
-        background: var(--accent); color: #fff; font-size: 10px; font-weight: 700;
-        border-radius: 999px; padding: 1px 7px; line-height: 1.5; pointer-events: none;
-      }
       .topic-card h3 { font-size: 17.5px; }
       /* ---------- 桌面端：固定边栏布局 ---------- */
       @media (min-width: 1021px) {
@@ -770,7 +732,7 @@
         .gd-focus h2 { font-size: 19px; }
       }
     </style>
-    <link rel="stylesheet" href="finance.css?v=20261227b">
+    <link rel="stylesheet" href="finance.css?v=20261227d">
   </head>
   <body>
     <div class="layout">
@@ -851,13 +813,20 @@
         <section class="panel-view" id="view-write">
           <div class="view-head">
             <h1>公众号写作台</h1>
-            <p>从选题带入原文，或直接粘贴正文。写完可自查金融表述、整理多平台初稿。</p>
+            <p>选题和参考资料放在提示词里。正文可直接写，也可以粘贴写好的文章。</p>
           </div>
           <div class="editor-card">
             <label class="field-label" for="ed-title">文章标题</label>
             <input type="text" id="ed-title" placeholder="先写个工作标题，写完再改也行" />
-            <label class="field-label">结构模板（点一下插入骨架，再往里填事实）</label>
-            <div class="tpl-row" id="tpl-row"></div>
+            <details id="writing-brief" class="fd-tools">
+              <summary>写作提示词 <small>不计入正文</small></summary>
+              <textarea id="ed-brief" aria-label="写作提示词" placeholder="从选题带入素材，或根据标题生成提示词。可编辑后复制给 AI。"></textarea>
+              <div class="action-row">
+                <button class="btn small primary" id="copy-brief">复制提示词</button>
+                <button class="btn small" id="build-brief">根据标题生成</button>
+              </div>
+              <details><summary>追加文章结构</summary><div class="tpl-row" id="tpl-row"></div></details>
+            </details>
             <label class="field-label" for="ed-body">正文</label>
             <textarea id="ed-body" placeholder="从一个真实的业务场景写起：谁来问、卡在哪、行里怎么看……"></textarea>
             <div class="stat-row">
@@ -867,6 +836,15 @@
               <span>篇幅参考 <b id="st-fit">—</b></span>
             </div>
             <div id="fd-audit" role="status" hidden></div>
+            <div class="check-box" id="check-box" role="status"></div>
+            <div class="action-row">
+              <button class="btn primary" id="btn-check">金融内容自查</button>
+              <button class="btn" id="btn-save-draft">保存草稿</button>
+              <button class="btn" id="btn-copy-article">复制全文</button>
+              <button class="btn" id="writer-more" aria-expanded="false" aria-controls="more-tools">更多</button>
+            </div>
+            <div id="more-tools" hidden>
+              <button class="btn small" id="btn-export-md">导出 Markdown</button>
             <details class="fd-tools">
               <summary>改写为小红书笔记、朋友圈或公众号提纲</summary>
               <div class="action-row" id="fd-formats"></div>
@@ -874,68 +852,7 @@
               <button class="btn small" id="fd-copy">复制改写稿</button>
               <button class="btn small" id="fd-save">另存为草稿</button>
             </details>
-            <div class="check-box" id="check-box" role="status"></div>
-            <div class="action-row">
-              <button class="btn primary" id="btn-check">金融内容自查</button>
-              <button class="btn" id="btn-save-draft">存入本地草稿</button>
-              <button class="btn" id="btn-copy-article">复制全文</button>
-              <button class="btn" id="btn-export-md">导出 Markdown</button>
-              <button class="btn" id="btn-to-cards">转成贴图 →</button>
-              <button class="btn" data-view="import" type="button">导入完整图文 ZIP →</button>
-              <button class="btn" id="btn-to-typeset">送去传统排版 →</button>
-              <button class="btn" id="btn-wechat-draft" type="button">存到公众号草稿箱</button>
             </div>
-            <p class="ts-note" id="wechat-status-write" role="status">正在检查公众号连接…</p>
-            <p class="ts-note wechat-login-link" hidden><button class="btn small wechat-login-open" type="button">登录工作台</button> 登录后可存入公众号草稿箱。</p>
-            <p class="ts-note wechat-setup-link" hidden><button class="btn small wechat-setup-open" type="button">首次设置密码</button></p>
-          </div>
-        </section>
-
-        <!-- ===== 贴图工坊 ===== -->
-        <section class="panel-view" id="view-cards">
-          <div class="view-head">
-            <h1>图卡制作</h1>
-            <p>把已有文字拆分、渲染成 3:4 PNG 图卡，可逐张下载或整组打包。需要正文配图时，可在 ChatGPT 中先生成图片。</p>
-          </div>
-          <div class="filter-row" aria-label="图卡输入方式">
-            <button class="chip-btn active" id="card-mode-article" type="button" aria-pressed="true">长文拆图</button>
-            <button class="chip-btn" id="card-mode-lines" type="button" aria-pressed="false">短文案图卡</button>
-          </div>
-          <div class="editor-card card-mode-panel" id="card-article-panel">
-            <label class="field-label" for="cd-title">贴图标题（做封面卡，可留空）</label>
-            <input type="text" id="cd-title" placeholder="例如：经营贷续贷，提前半年就要动" />
-            <label class="field-label" for="cd-body">文章正文</label>
-            <textarea id="cd-body" style="min-height:180px" placeholder="把公众号文章正文粘贴到这里，空行分段，长段会按句号自动断开。"></textarea>
-            <div class="opt-row" style="margin-top:16px">
-              <div class="opt">
-                <label class="field-label" style="margin-top:0">配色</label>
-                <div class="swatches" id="swatches">
-                  <button class="swatch active" data-theme="mint" style="background:#eef6f0" aria-label="薄荷绿"><span class="rec-tag">推荐</span></button>
-                  <button class="swatch" data-theme="ink" style="background:#1d2420" aria-label="墨色"></button>
-                  <button class="swatch" data-theme="paper" style="background:#f7f2e7" aria-label="米纸"></button>
-                </div>
-              </div>
-              <div class="opt">
-                <label class="field-label" style="margin-top:0" for="cd-density">每张卡字数</label>
-                <select id="cd-density">
-                  <option value="70">疏朗 · 约 70 字</option>
-                  <option value="110" selected>适中 · 约 110 字</option>
-                  <option value="160">紧凑 · 约 160 字</option>
-                </select>
-              </div>
-              <div class="opt" style="flex:0 0 auto">
-                <button class="btn primary" id="btn-make-cards">生成图卡</button>
-              </div>
-            </div>
-            <div id="cards-result"></div>
-          </div>
-          <div class="editor-card card-mode-panel" id="card-lines-panel" hidden>
-            <label class="field-label" for="tt-body">短文案（第一行做封面，后面每行一张）</label>
-            <textarea id="tt-body" style="min-height:200px" placeholder="第一行写封面标题，另起一行写第一张图卡内容。"></textarea>
-            <div class="action-row">
-              <button class="btn primary" id="btn-make-tietu">生成一组图</button>
-            </div>
-            <div id="tietu-result"></div>
           </div>
         </section>
 
@@ -943,14 +860,18 @@
         <section class="panel-view" id="view-topics">
           <div class="view-head">
             <h1>选题灵感库</h1>
-            <p>看今日推荐，或按业务分类找选题。点「写这篇」可把切入角度带进写作台。</p>
+            <p><span id="topic-status">正在读取动态选题…</span><br>北京时间 07:10、14:10、20:10 更新，写作前请核对来源。</p>
           </div>
-          <div class="filter-row" id="topic-filters"></div>
-          <div class="action-row">
+          <div class="topic-search">
+            <input type="search" id="topic-query" aria-label="搜索选题" placeholder="搜索选题、来源或关键词" />
             <button class="btn" id="btn-random-topic">随机抽一条</button>
-            <button class="btn" id="btn-reset-topic" type="button" hidden>返回选题列表</button>
+          </div>
+          <div class="filter-row" id="topic-filters" aria-label="选题分类"></div>
+          <div class="topic-result"><span id="topic-count" role="status"></span>
+            <button class="btn small" id="btn-reset-topic" type="button" hidden>返回列表</button>
           </div>
           <div class="topic-grid" id="topic-grid"></div>
+          <button id="topic-more" class="btn" hidden>加载更多</button>
         </section>
 
         <!-- ===== 标题工坊 ===== -->        <section class="panel-view" id="view-titles">
@@ -1282,7 +1203,8 @@
       </form>
     </dialog>
 <script src="finance-rules.js?v=20261227b"></script>
-<script src="finance.js?v=20261227b"></script>
+<script src="finance.js?v=20261227d"></script>
+<script src="topic-ui.js?v=20261227d"></script>
 <script>
 "use strict";
 var $ = function (s, r) { return (r || document).querySelector(s);};
@@ -1292,7 +1214,6 @@ var $$ = function (s, r) { return Array.prototype.slice.call((r || document).que
 var ICONS = {
 home: '<svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1Z"/></svg>',
 write: '<svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>',
-cards: '<svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="9" cy="9" r="2"/><path d="m21 15-4.5-4.5L6 21"/></svg>',
 topics: '<svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 22h4"/><path d="M12 2a7 7 0 0 0-5 12c1 1 1 2 1 3h8c0-1 0-2 1-3a7 7 0 0 0-5-12Z"/></svg>',
 hot: '<svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 17 6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg>',
 lowfan: '<svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22c4 0 7-3 7-7 0-3-2-5-3-6-1-1-2-3-2-5-3 2-6 5-6 9-1-1-2-2-2-4-1 2-1 4-1 6 0 4 3 7 7 7Z"/></svg>',
@@ -1310,7 +1231,6 @@ var SIDE_NAV = [
 { id: "lowfan", label: "低粉爆文与爆图", shortLabel: "低粉发现", icon: "lowfan", mobileGroup: "inspire" },
 { group: "创作" },
 { id: "write", label: "公众号写作台", shortLabel: "写作台", icon: "write", mobileGroup: "create" },
-{ id: "cards", label: "图卡制作", icon: "cards", mobileGroup: "create" },
 { id: "import", label: "公众号排版", icon: "typeset" },
 { id: "titles", label: "标题工坊", icon: "titles", mobileGroup: "create" },
 { id: "mine", label: "我的草稿与收藏", icon: "draft" }
@@ -1327,7 +1247,7 @@ html += '<button type="button" class="nav-item" data-view="' + n.id + '">' + ICO
 side.innerHTML = html;
 markNav();
 }
-var BNAV_BY_VIEW = { home: "home", hot: "inspire", gedai: "inspire", lowfan: "inspire", topics: "inspire", titles: "create", write: "create", cards: "create", import: "typeset", typeset: "typeset", mine: "mine" };
+var BNAV_BY_VIEW = { home: "home", hot: "inspire", gedai: "inspire", lowfan: "inspire", topics: "inspire", titles: "create", write: "create", import: "typeset", typeset: "typeset", mine: "mine" };
 function markNav() {
 var cur = BNAV_BY_VIEW[currentView] || "home";
 var mobile = $("#mobile-nav");
@@ -1355,13 +1275,12 @@ var btn = document.getElementById(mode === "images" ? "lf-images" : "lf-articles
 if (btn) btn.click();
 }
 function gotoView(id) {
-if (id === "plaza") { selectTopicCategory("今日推荐"); id = "topics"; }
-if (id === "tietu") { setCardMode("lines"); id = "cards"; }
-else if (id === "cards") { setCardMode("article"); }
+if (id === "plaza") { TopicDesk.select("今日推荐"); id = "topics"; }
 if (!Object.prototype.hasOwnProperty.call(BNAV_BY_VIEW, id)) id = "home";
 currentView = id;
 $$(".panel-view").forEach(function (v) { v.classList.toggle("show", v.id === "view-" + id);});
 markNav();
+if (id === "topics" || id === "home") TopicDesk.enter();
 if(id==="hot"){renderHot();Finance.render();}
 if (id === "home") {renderHomeHot();Finance.render();}
 if (id === "mine" && typeof renderMine === "function") renderMine();
@@ -1497,16 +1416,18 @@ function renderDrafts() {
 function saveWriterDraft() {
   var title = $("#ed-title").value.trim();
   var body = $("#ed-body").value;
-  if (!title && !body.trim()) return "empty";
-  if (drafts.some(function (draft) { return draft.title === title && draft.body === body; })) return "existing";
+  var brief = $("#ed-brief").value;
+  if (!title && !body.trim() && !brief.trim()) return "empty";
+  if (drafts.some(function (draft) { return draft.title === title && draft.body === body && (draft.brief || "") === brief; })) return "existing";
   var now = new Date();
   var time = now.toLocaleString("zh-CN", { month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit", hour12: false });
-  if (!persistDrafts([{ title: title, body: body, chars: countBody(body), time: time }].concat(drafts))) return "failed";
+  if (!persistDrafts([{ title: title, body: body, brief: brief, chars: countBody(body), time: time }].concat(drafts))) return "failed";
   renderDrafts();
   return "saved";
 }
-function putIntoWriter(title, body) {
-  if ($("#ed-title").value === title && $("#ed-body").value === body) {
+function putIntoWriter(title, body, brief = "") {
+  if ($("#ed-title").value === title && $("#ed-body").value === body && $("#ed-brief").value === brief) {
+    $("#writing-brief").open = !!brief;
     gotoView("write");
     return true;
   }
@@ -1514,14 +1435,16 @@ function putIntoWriter(title, body) {
   if (saved === "failed") return false;
   $("#ed-title").value = title;
   $("#ed-body").value = body;
+  $("#ed-brief").value = brief;
+  $("#writing-brief").open = !!brief;
   updateStats();
   document.dispatchEvent(new Event("workbench:draft"));
   hideCheck();
   gotoView("write");
   return saved === "saved" ? "saved" : true;
 }
-function bringWriterDraft(title, body, message) {
-  var result = putIntoWriter(title, body);
+function bringWriterDraft(title, body, message, brief) {
+  var result = putIntoWriter(title, body, brief);
   if (result) toast((result === "saved" ? "原稿已存入本地草稿。 " : "") + message);
 }
 
@@ -1539,9 +1462,9 @@ TEMPLATES.forEach(function (t) {
 var b = document.createElement("button");
 b.className = "chip-btn"; b.textContent = t.name;
 b.addEventListener("click", function () {
-var ed = $("#ed-body");
+var ed = $("#ed-brief");
 ed.value = ed.value.trim()? ed.value.replace(/\s+$/, "") + "\n\n" + t.body: t.body;
-updateStats(); ed.dispatchEvent(new Event("input")); ed.focus();
+ed.focus();
 toast("已插入「" + t.name + "」骨架");
 });
 row.appendChild(b);
@@ -1609,212 +1532,6 @@ var md = "# " + title + "\n\n" + body.split(/\n{2,}/).join("\n\n") + "\n";
 download(title.replace(/[\\/:*?\"<>|]/g, "") + ".md", new Blob([md], { type: "text/markdown;charset=utf-8"}));
 toast("Markdown 已导出");
 });
-$("#btn-to-cards").addEventListener("click", function () {
-var body = $("#ed-body").value.trim();
-if (!body) { toast("正文还是空的"); return;}
-$("#cd-title").value = $("#ed-title").value.trim();
-$("#cd-body").value = $("#ed-body").value;
-gotoView("cards");
-makeCards();
-});
-var toTypesetBtn = $("#btn-to-typeset");
-if (toTypesetBtn) {
-  toTypesetBtn.addEventListener("click", function () {
-    var title = $("#ed-title").value.trim();
-    var body = $("#ed-body").value.trim();
-    if (!body) { toast("正文还是空的"); return; }
-    var tsIn = $("#ts-input");
-    if (tsIn) {
-      tsIn.value = (title ? "# " + title + "\n\n" : "") + body;
-      if (typeof tsUpdate === "function") tsUpdate();
-    }
-    gotoView("typeset");
-    toast("已带入公众号排版");
-  });
-}
-
-/* ---------- 贴图工坊 ---------- */
-var cardTheme = "mint";
-var cardData = [];
-$$("#swatches .swatch").forEach(function (s) {
-s.addEventListener("click", function () {
-$$("#swatches .swatch").forEach(function (x) { x.classList.remove("active");});
-s.classList.add("active");
-cardTheme = s.getAttribute("data-theme");
-if (cardData.length) renderCards();
-});
-});
-function splitCards(text, limit) {
-var paras = text.split(/\n+/).map(function (p) { return p.trim();}).filter(Boolean);
-var chunks = [];
-paras.forEach(function (p) {
-if (p.length <= limit) { chunks.push(p); return;}
-var sents = p.match(/[^。！？；]+[。！？；]?/g) || [p];
-var cur = "";
-sents.forEach(function (s) {
-s = s.trim(); if (!s) return;
-if (s.length > limit) {
-if (cur) { chunks.push(cur); cur = "";}
-for (var i = 0; i < s.length; i += limit) chunks.push(s.slice(i, i + limit));
-return;
-}
-if ((cur + s).length > limit) { chunks.push(cur); cur = s;}
-else cur += s;
-});
-if (cur) chunks.push(cur);
-});
-return chunks;
-}
-function makeCards() {
-var body = $("#cd-body").value.trim();
-var title = $("#cd-title").value.trim();
-if (!body) { toast("先粘贴文章正文"); return;}
-var limit = parseInt($("#cd-density").value, 10) || 110;
-cardData = [];
-if (title) cardData.push({ type: "title", text: title});
-splitCards(body, limit).forEach(function (c) { cardData.push({ type: "body", text: c});});
-renderCards();
-toast("已生成 " + cardData.length + " 张图卡");
-}
-var THEMES = {
-mint: { bg: "#eef6f0", ink: "#173325", sub: "#1c6a48"},
-ink: { bg: "#1d2420", ink: "#eef3ee", sub: "#8fd0ab"},
-paper: { bg: "#f7f2e7", ink: "#33302a", sub: "#8a6d3b"}
-};
-function renderCards() {
-var box = $("#cards-result");
-if (!cardData.length) { box.innerHTML = ""; return;}
-var head = document.createElement("div");
-head.className = "action-row";
-head.innerHTML = '<span style="font-size:14px;color:var(--muted)">共 ' + cardData.length + ' 张 · 1080 × 1440 PNG</span>';
-var all = document.createElement("button");
-all.className = "btn small primary"; all.textContent = "全部下载";
-all.addEventListener("click", function () {
-downloadCardsZip(cardData, all);
-});
-head.appendChild(all);
-box.innerHTML = "";
-box.appendChild(head);
-var grid = document.createElement("div");
-grid.className = "cards-grid";
-cardData.forEach(function (c, i) {
-var wrap = document.createElement("div");
-wrap.className = "pcard-wrap";
-var card = document.createElement("div");
-card.className = "pcard theme-" + cardTheme;
-var inner = '<div class="pc-brand">公众号 · 居间好帮手</div>';
-if (c.type === "title") inner += '<div class="pc-title"></div>';
-else inner += '<div class="pc-body"></div>';
-inner += '<div class="pc-foot"><span>居间好帮手</span><span>' + (i + 1) + " / " + cardData.length + "</span></div>";
-card.innerHTML = inner;
-if (c.type === "title") card.querySelector(".pc-title").textContent = c.text;
-else card.querySelector(".pc-body").textContent = c.text;
-var dl = document.createElement("button");
-dl.className = "btn small"; dl.textContent = "下载第 " + (i + 1) + " 张";
-(function (cardObj, idx, total) {
-dl.addEventListener("click", function () { drawCardPNG(cardObj, idx, total);});
-})(c, i, cardData.length);
-wrap.appendChild(card); wrap.appendChild(dl);
-grid.appendChild(wrap);
-});
-box.appendChild(grid);
-}
-function wrapLines(ctx, text, maxW) {
-var lines = [], line = "";
-for (var i = 0; i < text.length; i++) {
-var ch = text[i];
-if (ch === "\n") { lines.push(line); line = ""; continue;}
-if (ctx.measureText(line + ch).width > maxW && line) { lines.push(line); line = ch;}
-else line += ch;
-}
-if (line) lines.push(line);
-return lines;
-}
-function makeCardPNGBlob(card, idx, total) {
-var W = 1080, H = 1440, th = THEMES[cardTheme];
-var cv = document.createElement("canvas");
-cv.width = W; cv.height = H;
-var ctx = cv.getContext("2d");
-ctx.fillStyle = th.bg; ctx.fillRect(0, 0, W, H);
-ctx.fillStyle = th.sub;
-ctx.font = "700 30px 'Noto Sans SC', sans-serif";
-ctx.fillText("公 众 号 · 居 间 好 帮 手", 92, 118);
-ctx.fillStyle = th.sub; ctx.fillRect(92, 148, 64, 6);
-ctx.fillStyle = th.ink;
-if (card.type === "title") {
-ctx.font = "900 84px 'Noto Serif SC', 'Noto Sans SC', serif";
-var tLines = wrapLines(ctx, card.text, W - 184);
-tLines.forEach(function (ln, i) { ctx.fillText(ln, 92, 330 + i * 128);});
-} else {
-ctx.font = "500 47px 'Noto Sans SC', sans-serif";
-var lines = wrapLines(ctx, card.text, W - 184);
-lines.forEach(function (ln, i) { ctx.fillText(ln, 92, 268 + i * 82);});
-}
-ctx.fillStyle = th.sub;
-ctx.font = "500 28px 'Noto Sans SC', sans-serif";
-ctx.fillText("居间好帮手", 92, H - 84);
-var pg = (idx + 1) + " / " + total;
-ctx.fillText(pg, W - 92 - ctx.measureText(pg).width, H - 84);
-return new Promise(function (resolve, reject) {
-  cv.toBlob(function (blob) { if (blob) resolve(blob); else reject(new Error("图卡生成失败")); }, "image/png");
-});
-}
-function drawCardPNG(card, idx, total) {
-  makeCardPNGBlob(card, idx, total).then(function (blob) {
-    download("贴图-" + (idx + 1) + ".png", blob);
-    toast("第 " + (idx + 1) + " 张已下载");
-  }).catch(function (error) { toast(error.message); });
-}
-function zipCrc32(bytes) {
-  var crc = -1;
-  for (var i = 0; i < bytes.length; i++) {
-    crc ^= bytes[i];
-    for (var j = 0; j < 8; j++) crc = (crc >>> 1) ^ (-(crc & 1) & 0xedb88320);
-  }
-  return (crc ^ -1) >>> 0;
-}
-function zipPngBlobs(entries) {
-  var encoder = new TextEncoder(), chunks = [], directory = [], offset = 0;
-  entries.forEach(function (entry) {
-    var name = encoder.encode(entry.name), data = entry.bytes, crc = zipCrc32(data);
-    var local = new Uint8Array(30 + name.length), l = new DataView(local.buffer);
-    l.setUint32(0, 0x04034b50, true); l.setUint16(4, 20, true); l.setUint16(6, 0x0800, true);
-    l.setUint32(14, crc, true); l.setUint32(18, data.length, true); l.setUint32(22, data.length, true);
-    l.setUint16(26, name.length, true); local.set(name, 30);
-    chunks.push(local, data);
-    var central = new Uint8Array(46 + name.length), c = new DataView(central.buffer);
-    c.setUint32(0, 0x02014b50, true); c.setUint16(4, 20, true); c.setUint16(6, 20, true);
-    c.setUint16(8, 0x0800, true); c.setUint32(16, crc, true);
-    c.setUint32(20, data.length, true); c.setUint32(24, data.length, true);
-    c.setUint16(28, name.length, true); c.setUint32(42, offset, true); central.set(name, 46);
-    directory.push(central);
-    offset += local.length + data.length;
-  });
-  var directorySize = directory.reduce(function (sum, part) { return sum + part.length; }, 0);
-  var end = new Uint8Array(22), e = new DataView(end.buffer);
-  e.setUint32(0, 0x06054b50, true); e.setUint16(8, entries.length, true);
-  e.setUint16(10, entries.length, true); e.setUint32(12, directorySize, true); e.setUint32(16, offset, true);
-  return new Blob(chunks.concat(directory, [end]), { type: "application/zip" });
-}
-async function downloadCardsZip(cards, button) {
-  if (!cards.length) return;
-  button.disabled = true;
-  var oldText = button.textContent;
-  button.textContent = "正在打包…";
-  try {
-    var entries = [];
-    for (var i = 0; i < cards.length; i++) {
-      var blob = await makeCardPNGBlob(cards[i], i, cards.length);
-      entries.push({ name: "贴图-" + String(i + 1).padStart(2, "0") + ".png", bytes: new Uint8Array(await blob.arrayBuffer()) });
-    }
-    download("贴图-全套.zip", zipPngBlobs(entries));
-    toast("已打包 " + entries.length + " 张贴图");
-  } catch (error) { toast(error.message || "贴图打包失败"); }
-  button.disabled = false;
-  button.textContent = oldText;
-}
-$("#btn-make-cards").addEventListener("click", makeCards);
-
 /* ---------- 选题库 ---------- */
 var TOPICS = [
 { cat: "信贷政策", title: "资金流信息平台上线两周年，经营流水成了授信依据", angle: "全国中小微企业资金流信用信息共享平台上线满两周年，经营流水成了可核验的授信依据；上海银行截至2026年10月末依托平台累计授权8230户、放款555.86亿元（普惠194.4亿、科技137.4亿），平台报告调用量突破800万次。对照12月5日空壳公司套贷案：真流水和造出来的流水，银行分得清。写给小微企业主和个体户：经营流水怎么变成授信依据、首贷和信用贷不用只看抵押物。原文：https://finance.eastmoney.com/a/202612053948411790.html，写稿前须读原文核对。"},
@@ -1848,52 +1565,6 @@ var TOPICS = [
 { cat: "监管处罚", title: "无牌大 V 引流金融产品被封杀，贷款广告还能怎么做", angle: "讲清持牌与无牌的边界、广告审查的要点，给同行一份能落地的自查清单。"},
 { cat: "监管处罚", title: "金融租赁「借道放贷」被严查，构筑物售后回租的生意到头了", angle: "拆监管认定的逻辑：没有真实租赁物就是变相放贷，企业主存量业务怎么排查风险敞口。"}
 ];
-var topicCat = "今日推荐";
-var randomTopic = null;
-function selectTopicCategory(category) {
-  topicCat = category;
-  randomTopic = null;
-  renderTopicFilters();
-  renderTopics();
-}
-function topicsInCategory() {
-  if (topicCat === "今日推荐") return seededPick(TOPICS, 6, daySeed());
-  return TOPICS.filter(function (topic) { return topicCat === "全部" || topic.cat === topicCat; });
-}
-function renderTopicFilters() {
-var cats = ["今日推荐", "全部"];
-TOPICS.forEach(function (t) { if (cats.indexOf(t.cat) < 0) cats.push(t.cat);});
-var box = $("#topic-filters");
-box.innerHTML = "";
-cats.forEach(function (c) {
-var b = document.createElement("button");
-b.className = "filter-chip" + (c === topicCat? " active": "");
-b.textContent = c;
-b.setAttribute("aria-pressed", c === topicCat);
-b.addEventListener("click", function () { selectTopicCategory(c); });
-box.appendChild(b);
-});
-}
-function topicSkeleton(t) {
-return "（一）切入角度\n" + t.angle + "\n\n---\n\n（二）先摆事实\n把政策原文、行内口径或真实业务场景写在这里，只写能核实的。\n\n---\n\n（三）行里怎么看\n风控和审批的判断逻辑：看哪几项、权重怎么排、否决项是什么。\n\n---\n\n（四）操作指引\n读者看完能直接照做的动作清单，按先后顺序排。";
-}
-function renderTopics() {
-var grid = $("#topic-grid");
-var items = randomTopic ? [randomTopic] : topicsInCategory();
-grid.replaceChildren();
-items.forEach(function (topic) { grid.appendChild(topicCardEl(topic)); });
-$("#btn-reset-topic").hidden = !randomTopic;
-}
-function drawTopic() {
-  var items = topicsInCategory();
-  if (items.length > 1) items = items.filter(function (topic) { return topic !== randomTopic; });
-  randomTopic = items[Math.floor(Math.random() * items.length)] || null;
-  renderTopics();
-}
-$("#btn-random-topic").addEventListener("click", drawTopic);
-$("#btn-reset-topic").addEventListener("click", function () { selectTopicCategory(topicCat); });
-$("#btn-quick").addEventListener("click", function () { gotoView("topics"); drawTopic(); });
-
 /* ---------- 标题工坊 ---------- */
 var TITLE_PATTERNS = [
 { style: "后果型", tpl: "{kw}，做错一步，代价是征信和额度一起掉"},
@@ -1933,117 +1604,6 @@ toast("已生成 " + shuffled.length + " 条标题，点标题即可复制");
 }
 $("#btn-gen-titles").addEventListener("click", genTitles);
 $("#tt-kw").addEventListener("keydown", function (e) { if (e.key === "Enter") genTitles();});
-
-      /* ---------- 通用图卡渲染 ---------- */
-      function renderCardGrid(box, data) {
-        if (!data.length) { box.innerHTML = ""; return; }
-        box.innerHTML = "";
-        var head = document.createElement("div");
-        head.className = "action-row";
-        var info = document.createElement("span");
-        info.style.cssText = "font-size:14px;color:var(--muted)";
-        info.textContent = "共 " + data.length + " 张 · 1080 × 1440 PNG";
-        var all = document.createElement("button");
-        all.className = "btn small primary"; all.textContent = "全部下载";
-        all.addEventListener("click", function () {
-          downloadCardsZip(data, all);
-        });
-        head.appendChild(info); head.appendChild(all);
-        box.appendChild(head);
-        var grid = document.createElement("div");
-        grid.className = "cards-grid";
-        data.forEach(function (c, i) {
-          var wrap = document.createElement("div");
-          wrap.className = "pcard-wrap";
-          var card = document.createElement("div");
-          card.className = "pcard theme-" + cardTheme;
-          var inner = '<div class="pc-brand">公众号 · 居间好帮手</div>';
-          if (c.type === "title") inner += '<div class="pc-title"></div>';
-          else inner += '<div class="pc-body"></div>';
-          inner += '<div class="pc-foot"><span>居间好帮手</span><span>' + (i + 1) + " / " + data.length + "</span></div>";
-          card.innerHTML = inner;
-          if (c.type === "title") card.querySelector(".pc-title").textContent = c.text;
-          else card.querySelector(".pc-body").textContent = c.text;
-          var dl = document.createElement("button");
-          dl.className = "btn small"; dl.textContent = "下载第 " + (i + 1) + " 张";
-          (function (cardObj, idx, total) {
-            dl.addEventListener("click", function () { drawCardPNG(cardObj, idx, total); });
-          })(c, i, data.length);
-          wrap.appendChild(card); wrap.appendChild(dl);
-          grid.appendChild(wrap);
-        });
-        box.appendChild(grid);
-      }
-
-      /* ---------- 图卡输入方式 ---------- */
-      function setCardMode(mode) {
-        ["article", "lines"].forEach(function (name) {
-          var selected = mode === name;
-          var button = $("#card-mode-" + name);
-          button.classList.toggle("active", selected);
-          button.setAttribute("aria-pressed", selected);
-          $("#card-" + name + "-panel").hidden = !selected;
-        });
-      }
-      $("#card-mode-article").addEventListener("click", function () { setCardMode("article"); });
-      $("#card-mode-lines").addEventListener("click", function () { setCardMode("lines"); });
-      $("#btn-make-tietu").addEventListener("click", function () {
-        var raw = $("#tt-body").value.split("\n").map(function (s) { return s.trim(); }).filter(Boolean);
-        if (raw.length < 2) { toast("至少写两行：第一行封面，后面是内容"); return; }
-        var data = [{ type: "title", text: raw[0] }];
-        raw.slice(1).forEach(function (ln) {
-          splitCards(ln, 110).forEach(function (c) { data.push({ type: "body", text: c }); });
-        });
-        renderCardGrid($("#tietu-result"), data);
-        toast("已生成 " + data.length + " 张贴图");
-      });
-
-      /* ---------- 灵感广场 ---------- */
-      function daySeed() {
-        var d = new Date();
-        return d.getFullYear() * 10000 + (d.getMonth() + 1) * 100 + d.getDate();
-      }
-      function seededPick(arr, n, seed) {
-        var idx = arr.map(function (_, i) { return i; });
-        var s = seed;
-        for (var i = idx.length - 1; i > 0; i--) {
-          s = (s * 1103515245 + 12345) % 2147483648;
-          var j = s % (i + 1);
-          var tmp = idx[i]; idx[i] = idx[j]; idx[j] = tmp;
-        }
-        return idx.slice(0, n).map(function (i) { return arr[i]; });
-      }
-      function topicCardEl(t) {
-        var card = document.createElement("div");
-        card.className = "topic-card";
-        card.innerHTML = '<div class="t-cat"></div><h3></h3><p></p><div class="t-actions"></div>';
-        card.querySelector(".t-cat").textContent = t.cat;
-        card.querySelector("h3").textContent = t.title;
-        card.querySelector("p").textContent = t.angle;
-        var write = document.createElement("button");
-        write.className = "btn small primary"; write.textContent = "带入写作台";
-        write.addEventListener("click", function () {
-          bringWriterDraft(t.title, topicSkeleton(t), "选题已带入写作台");
-        });
-        var tt = document.createElement("button");
-        tt.className = "btn small"; tt.textContent = "套用标题句式";
-        tt.addEventListener("click", function () {
-          $("#tt-kw").value = t.title;
-          gotoView("titles");
-          genTitles();
-        });
-        var acts = card.querySelector(".t-actions");
-        acts.appendChild(write); acts.appendChild(tt);
-        return card;
-      }
-      /* ---------- 首页每日一题 ---------- */
-      function renderDaily() {
-        var box = $("#daily-box");
-        if (!box) return;
-        var t = seededPick(TOPICS, 1, daySeed() + 7)[0];
-        box.innerHTML = "";
-        box.appendChild(topicCardEl(t));
-      }
 
       /* ---------- 热点广场 ---------- */
       var HOT_PLATFORMS = [
@@ -4077,9 +3637,6 @@ $("#tt-kw").addEventListener("keydown", function (e) { if (e.key === "Enter") ge
       var hotBatch = {};
       var hotExpanded = {};
       var hotCollapsed = {};
-      function hotSkeleton() {
-        return "（一）热点本身\n先把事情说清：发生了什么、涉及谁、进展到哪一步，只写能核实的事实，别转述评论区。\n\n---\n\n（二）和读者有什么关系\n这个热点落到借款人、小微企业主身上，影响的是额度、利率、准入还是征信，挑一条主线写透。\n\n---\n\n（三）行里和监管怎么看\n把风控口径和政策口径摆出来，这是你的专业部分，别只跟着热搜的情绪走。\n\n---\n\n（四）操作指引\n读者看完能直接照做的动作清单，按先后顺序排。";
-      }
       function renderHotChips() {
         var box = $("#hot-chips");
         box.innerHTML = "";
@@ -4356,7 +3913,7 @@ $("#tt-kw").addEventListener("keydown", function (e) { if (e.key === "Enter") ge
         if (dbox) {
           dbox.innerHTML = "";
           if (!drafts.length) {
-            dbox.innerHTML = '<div class="empty-note">还没有本地草稿。写作台里点「存入本地草稿」即可保存在当前浏览器。</div>';
+            dbox.innerHTML = '<div class="empty-note">还没有本地草稿。写作台里点「保存草稿」即可保存在当前浏览器。</div>';
           }
           drafts.forEach(function (d, i) {
             var item = document.createElement("div");
@@ -4367,7 +3924,7 @@ $("#tt-kw").addEventListener("keydown", function (e) { if (e.key === "Enter") ge
             var open = document.createElement("button");
             open.className = "btn small"; open.textContent = "打开";
             open.addEventListener("click", function () {
-              bringWriterDraft(d.title || "", d.body || "", "已打开草稿");
+              bringWriterDraft(d.title || "", d.body || "", "已打开草稿", d.brief || "");
             });
             var del = document.createElement("button");
             del.className = "btn small"; del.textContent = "删除";
@@ -4731,11 +4288,9 @@ buildNav();
 renderDrafts();
 renderTemplates();
 renderHot();
-renderDaily();
+TopicDesk.init();
 renderHomeHot();
 Finance.init();
-renderTopicFilters();
-renderTopics();
 updateStats();
 var initView = (location.hash || "").replace(/^#/, "");
 gotoView(initView || "home");
@@ -5002,7 +4557,7 @@ function tsUpdate() {
 }
 var wechatConnection = { configured: false, authorized: false };
 function wechatStatusText(message) {
-  ["wechat-status-write", "wechat-status-typeset"].forEach(function (id) {
+  ["wechat-status-typeset"].forEach(function (id) {
     var el = document.getElementById(id);
     if (el) el.textContent = message;
   });
@@ -5113,7 +4668,6 @@ function sendWechatDraft(title, markdown, button) {
     button.textContent = oldText;
   });
 }
-var writeWechatBtn = document.getElementById("btn-wechat-draft");
 var wechatLoginDialog = document.getElementById("wechat-login-dialog");
 var wechatSetupDialog = document.getElementById("wechat-setup-dialog");
 $$('.wechat-setup-open').forEach(function (button) {
@@ -5149,9 +4703,6 @@ document.getElementById('wechat-login-form').addEventListener('submit', function
     .then(function () { field.value = ''; wechatLoginDialog.close(); return checkWechatConnection(); })
     .catch(function (error) { document.getElementById('wechat-login-error').textContent = error.message; })
     .then(function () { button.disabled = false; });
-});
-if (writeWechatBtn) writeWechatBtn.addEventListener("click", function () {
-  sendWechatDraft(document.getElementById("ed-title").value, document.getElementById("ed-body").value, writeWechatBtn);
 });
 var tsWechatBtn = document.getElementById("ts-wechat-draft");
 if (tsWechatBtn) tsWechatBtn.addEventListener("click", function () {
@@ -5269,7 +4820,7 @@ function tsFormatSelection(input, format) {
 /* ---------- 公众号排版：结束 ---------- */
 
 </script>
-<script src="editor-tools.js?v=20261227b"></script>
+<script src="editor-tools.js?v=20261227d"></script>
 <script src="lowfan.js?v=20261227c"></script>
 </body>
 </html>
