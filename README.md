@@ -6,14 +6,16 @@
 
 - **找灵感**：热点广场、选题灵感库（今日推荐、按类浏览、随机抽取）、低粉爆文与爆图。
 - **榜单时效**：榜单保留来源更新时间，页面顶部标注采集检查时间。旧快照最长保留 24 小时，虎扑与快手已停用。金融来源按更新时间排列，重复标题合并。
-- **创作**：公众号写作台、标题工坊、图卡制作（长文拆图和短文案图卡）。
-- **低粉爆文 & 爆图**（[lowfan.js](lowfan.js)）：基于账号近 90 天常态阅读基线（`max(中位数, 均值 × 35%)`）筛选突破文章与封面，支持参数微调、多维排序、基线明细与一键带入写作台。
+- **运营**：公众号运营中心（Excel/CSV 数据导入、数据总览、爆款分析、智能选题、创作规范版本管理），以及标题工坊、图卡制作。
+- **低粉爆文 & 爆图**（[lowfan.js](lowfan.js)）：基于账号近 90 天常态阅读基线（`max(中位数, 均值 × 35%)`）筛选突破文章与封面，支持参数微调、多维排序、基线明细与一键带入运营中心。
 - **本地草稿与收藏**：通过「我的」集中查看，数据保存在当前浏览器的 `localStorage`。
-- **公众号草稿箱**：「排版」在工作台内打开图文 ZIP 导入，可选择公众号，预览文章信息及封面，再存入草稿箱。切回「创作」可继续编辑原稿。下方提供传统排版入口，也可直接使用[独立导入页](https://jjhbsai.com/gongzuotai/wechat-import.html)。
+- **公众号草稿箱**：「排版」在工作台内打开图文 ZIP 导入，可选择公众号，预览文章信息及封面，再存入草稿箱。下方提供传统排版入口，也可直接使用[独立导入页](https://jjhbsai.com/gongzuotai/wechat-import.html)。
 - **自动更新脚本**：
   - [fetch_hot.py](scripts/fetch_hot.py) & [.github/workflows/hot-refresh.yml](.github/workflows/hot-refresh.yml)：定时刷新 `index.html` 热点广场数据。
   - [collect.py](collector/collect.py)：抓取文章快照至 `lowfan.json` 并计算基线。
   - [hot_queue.py](automation/hot_queue.py)：交叉匹配热点与文章生成 `editorial_queue.json`。
+
+运营中心的导入口径、评分规则及隔离预览方法见[运营中心审核说明](operations/README.md)。
 
 ## 连接公众号草稿箱
 
