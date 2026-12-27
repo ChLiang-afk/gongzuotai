@@ -63,27 +63,10 @@
   #fd-all #hot-chips,.ks-chips { flex-wrap:nowrap; overflow:auto; scrollbar-width:thin }
   #fd-all #hot-chips button,.ks-chips button { flex:none; white-space:nowrap }
   #fd-all .hot-sticky {position:static; padding:10px}
-  .lf-actions {flex-wrap:wrap}
 }
 
 @media(max-width: 720px) {
-  .main:has(#view-lowfan.show),.main:has(#view-home.show) {padding:12px 12px 115px}
-  #view-lowfan .view-head {background:transparent;border:none;box-shadow:none;padding:0 2px;margin:0 0 10px;overflow:visible}
-  #view-lowfan .view-head::before,#view-lowfan .view-head p {display:none}
-  #view-lowfan h1 {font-size:21px;margin:0}
-  #lf-meta {font-size:12px;line-height:1.5;margin-top:4px}
-  #view-lowfan .lf-algo-bar {margin:0 0 8px;padding:0;border:0;background:transparent;box-shadow:none}
-  #view-lowfan .lf-algo-head {justify-content:flex-end;position:absolute;right:0;top:0}
-  #view-lowfan {position:relative}
-  #lf-algo-toggle {padding:6px 10px;min-height:32px;font-size:12px}
-  #view-lowfan .lf-algo-controls {padding:10px;background:var(--card);border-radius:14px}
-  #lf-list .fd-tools {margin:0;padding:10px 14px;font-size:14px}
-  #view-lowfan .hot-search,#lf-sources,#view-lowfan .lf-toolbar {margin:0 0 9px}
-  #view-lowfan .chip-btn,#lf-sources .filter-chip {padding:6px 10px;font-size:13px}
-  #view-lowfan .lf-toolbar .action-row {gap:5px}
-  #lf-sort {min-width:0!important;width:37%;font-size:13px;padding:7px}
-  #view-lowfan .lf-card {padding:14px}
-  #lf-list:not(.is-images) .lf-card img {height:108px}
+  .main:has(#view-home.show) {padding:12px 12px 115px}
   #view-home .home-head {padding:16px 18px;border-radius:18px}
   #view-home .hh-title,#view-home .hh-eyebrow {display:none}
   #view-home .hh-sub {margin:0 0 9px}
@@ -111,16 +94,12 @@
 .topic-card .fd-hook {margin:5px 0;line-height:1.6}
 .topic-card .t-actions {gap:6px}
 #topic-more {margin:20px auto}
-#topic-filters select {display:none}
 @media(max-width:720px){
   #mobile-nav[data-group=create]:not([hidden]){display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
   #view-topics .view-head,#view-write .view-head {padding:15px 18px;margin-bottom:14px}
   #view-topics .view-head h1,#view-write .view-head h1 {font-size:24px}
   #view-topics .view-head p,#view-write .view-head p {font-size:13px;line-height:1.7}
   #topic-filters {flex-wrap:nowrap;gap:7px;margin-bottom:4px}
-  #topic-filters button:nth-of-type(n+3) {display:none}
-  #topic-filters .filter-chip,#topic-filters select {font-size:13px;white-space:nowrap;padding:7px 10px}
-  #topic-filters select {display:block;min-width:0;flex:1;font-family:inherit}
   #topic-query {font-size:14px;padding:9px 12px}
   .topic-search button {padding:10px 12px;font-size:13px}
   .topic-card {padding:16px}
@@ -156,4 +135,55 @@
   #prompt-form .field-label {margin:8px 0 4px}
   #prompt-form .prompt-pair label {margin:8px 0 0}
   #prompt-form #copy-brief {margin-top:12px;min-height:44px}
+}
+
+/* 居间好帮手 */
+:root {
+  color-scheme:light;
+  --bg:#f5f7fa;--bg-soft:#f5f7fa;--panel:#fff;--card:#fff;
+  --ink:#172f52;--ink-2:#29466e;--muted:#607797;--line:#c9def5;--line-soft:#d5e5f6;
+  --accent:#096aca;--accent-deep:#005bb9;--accent-soft:#e8f3ff;--accent-ghost:#f1f7ff;
+  --shadow:none;--shadow-card:none;--radius:16px;--warn:#a75308;--warn-bg:#fff5e6;
+}
+html body {background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",Arial,sans-serif}
+body::before,.view-head::before,.bnav-item.active::after,.hh-deco {display:none}
+body .mobile-bar,body .main,body .layout {background:var(--bg)}
+.mobile-bar .brand-mark {display:none}
+.mobile-bar .brand-name {font-size:21px;letter-spacing:0;color:var(--ink)}
+.mobile-bar .brand-sub {display:none}
+#mobile-nav .nav-item,.nav-item {border-radius:12px}
+#mobile-nav .nav-item.active {background:var(--accent-soft);color:var(--accent);border-color:var(--accent-soft)}
+body .view-head,body #view-topics .view-head {padding:0 2px;background:none;border:0;box-shadow:none;margin:0 0 14px}
+body .view-head h1,body .gd-focus h2,body .section-title,body .ks-head h2,body .fd-title h1,body .hh-title {font-family:inherit;letter-spacing:0;color:var(--ink)}
+body #view-topics .view-head h1 {font-size:21px}
+body .editor-card,body .topic-card,body .hot-group,body .fd-story,body .today-panel,body .home-head,body .ks-panel {border:1px solid var(--line-soft);border-radius:16px;background:white;box-shadow:none}
+body .btn,body .btn.small,body .filter-chip,body .chip-btn,#topic-query,#ks-input {border-radius:10px;justify-content:center;box-shadow:none}
+body .btn.primary {color:#fff;background:var(--accent);border-color:var(--accent)}
+#bottom-nav {bottom:0;width:100%;border:0;border-radius:0;background:white;box-shadow:0 -4px 16px #17365a0e;padding:5px 8px calc(5px + env(safe-area-inset-bottom))}
+#bottom-nav .bnav-item {min-height:44px;padding:4px 0;border-radius:12px;gap:1px;font-size:12px}
+#bottom-nav svg {width:19px;height:19px}
+#topic-filters,#credit-ranges {position:relative;display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+#topic-filters .filter-chip {flex:none;white-space:nowrap;padding:7px 11px;font-size:14px;box-shadow:none}
+#topic-filters .filter-chip.active,#credit-ranges .active {background:var(--accent);border-color:var(--accent);color:white}
+#credit-ranges {margin:12px 0 6px}
+#credit-ranges button {min-height:32px;padding:5px 9px;flex:1;white-space:nowrap;font-size:13px}
+#ks-directory,#ks-clues,.credit-note {color:var(--muted);font-size:13px;line-height:1.65}
+#ks-directory {margin-top:14px}
+#ks-directory summary {cursor:pointer;color:var(--accent)}
+#ks-links {display:flex;flex-wrap:wrap;gap:6px}
+#ks-extend {margin:8px 0}
+.credit-tag {display:inline-block;color:#53617c;background:#f1f3f7;border-radius:6px;padding:2px 7px;font-weight:600;font-size:12px}
+.credit-tag.official {color:var(--accent-deep);background:var(--accent-soft)}
+#ks-panel .gd-title {margin-top:7px}
+@media(max-width:850px){
+  #topic-filters,#ks-chips {flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;overscroll-behavior-x:contain;margin-bottom:6px;padding:2px 0}
+  #topic-filters::-webkit-scrollbar,#ks-chips::-webkit-scrollbar {display:none}
+  #topic-filters button,#ks-chips button {flex:none}
+  #topic-filters .filter-chip {font-size:13px;padding:7px 10px}
+  #credit-ranges {gap:4px}
+  #credit-ranges button {padding:5px 2px}
+  #mobile-nav[data-group=inspire] {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+  #mobile-nav[data-group=inspire] .nav-item {width:100%;font-size:14px}
+  .mobile-bar {padding:14px 13px 10px;box-shadow:none;border:0}
+  body .main {padding:14px 13px 92px}
 }

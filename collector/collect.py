@@ -340,4 +340,7 @@ if __name__ == "__main__":
     parser.add_argument("--output", type=Path, default=Path(__file__).resolve().parents[1] / "lowfan.json")
     parser.add_argument("--no-sleep", action="store_true", help="Skip sleep for local fixture tests")
     args = parser.parse_args()
-    collect(args.output, datetime.now(CST), sleep=not args.no_sleep)
+    if "--output" in sys.argv or args.no_sleep:
+        collect(args.output, datetime.now(CST), sleep=not args.no_sleep)
+    else:
+        print("Low-follower discovery retired. No automatic collection.")

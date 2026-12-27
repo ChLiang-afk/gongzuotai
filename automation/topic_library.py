@@ -60,16 +60,7 @@ def candidates(hot, snapshot, now):
     for row in hot:
         yield dict(title=row["hot_title"], source=row["source"], platform=row["platform"],
                    url=row["search_url"], pub=row["published_at"], issue=row["issue"],
-                   summary=row.get("summary",""),kind="日报" if row["issue"] else "热榜")
-    for row in snapshot.get("articles",[]):
-        if not isinstance(row,dict) or not row.get("author"):
-            continue
-        pub = str(row.get("published_at") or "")[:10]
-        if not (now.date()-timedelta(days=6)).isoformat() <= pub <= now.date().isoformat():
-            continue
-        yield dict(title=row.get("title",""), source=row["author"], platform=row.get("source",""),
-                   url=row.get("url",""),pub=pub,issue="",kind="文章",
-                   summary=row.get("summary",""),reads=row.get("read_count"),ratio=row.get("surgeRatio"))
+                   summary=row.get("summary",""),kind=row["platform"])
 
 
 def refresh(path, hot, snapshot, now, write):
@@ -77,9 +68,9 @@ def refresh(path, hot, snapshot, now, write):
     slot = slot_at(now)
     label = slot.strftime("%Y-%m-%d %H:%M")
     day = slot.date().isoformat()
-    if previous.get("slot","") >= label:
+    if previous.get("version")==2 and previous.get("slot","") >= label:
         return
-    old = previous["items"]
+    old = previous["items"] if previous.get("version")==2 else []
     today_count = sum(x["added"][:10]==day for x in old)
     remaining = max(0, DAILY_LIMIT[slot.hour]-today_count)
     urls, titles = set(), set()
@@ -104,6 +95,8 @@ def refresh(path, hot, snapshot, now, write):
             continue
         if re.search(r"美国|日本|韩国|加拿大|英国|澳洲|澳大利亚|新西兰|科威特|欧元区|欧洲央行|美联储", title + str(entry["summary"] or "")[:80]) and re.search(r"房贷|央行|住房贷款|按揭",title):
             continue
+        if re.search(r"会见|举行会谈|副手视频会|出席|分委会|央行定了|^中国人民银行公告.{1,22}号$|调整部分信用卡产品卡面",title):
+            continue
         cat = classify(title)
         if not cat or not isinstance(entry["url"], str):
             continue
@@ -117,16 +110,8 @@ def refresh(path, hot, snapshot, now, write):
         entry["cat"] = cat
         entry["summary"] = re.sub("<[^>]+>","",str(entry["summary"] or ""))[:340]
         entry["added"] = now.strftime("%Y-%m-%d %H:%M")
-        official = parsed.hostname.endswith((".gov.cn",".pbccrc.org.cn"))
-        entry["reason"] = "官方原文" if official else {"日报":"个贷日报收录","热榜":"平台热榜入选","文章":"近期同业文章"}[entry["kind"]]
-        reads = entry.get("reads")
-        if isinstance(reads,int) and reads > 0:
-            entry["reason"] += f" · 采集时阅读 {reads:,}"
-        score = (100 if official else 50 if entry["kind"]!="文章" else 0)
-        score += min(15,(reads or 0)//3000) if isinstance(reads,int) else 0
-        if isinstance(entry.get("ratio"), (float, int)) and entry["ratio"] >= 2:
-            score += 7
-        entry["priority"] = score
+        entry["reason"] = entry["kind"]
+        entry["priority"] = 100 if entry["kind"]=="官方发布" else 50
         groups[cat].append(entry)
     for group in groups.values():
         group.sort(key=lambda r:(r["priority"],r["pub"],r["issue"]),reverse=True)
@@ -148,16 +133,17 @@ def refresh(path, hot, snapshot, now, write):
             added.append(row)
             if len(added)>=remaining:
                 break
-    if not added and (not old or not hot and not snapshot.get("articles")):
+    if not added and (not old or not hot):
         print("No qualifying sources yet. Retrying on the next run.")
         return
     counts=Counter()
     kept=[]
+    added.sort(key=lambda r:(r["priority"],r["pub"]),reverse=True)
     for row in added+old:
         if counts[row["cat"]] < CATEGORY_LIMIT:
             kept.append(row)
             counts[row["cat"]]+=1
-    write(path,{"version":1,"slot":label,"updated":now.strftime("%Y-%m-%d %H:%M"),
+    write(path,{"version":2,"slot":label,"updated":now.strftime("%Y-%m-%d %H:%M"),
                 "new":len(added),"categories":dict(counts),"items":kept})
     print(f"topic library {label}: {len(added)} new, {len(kept)} total")
 

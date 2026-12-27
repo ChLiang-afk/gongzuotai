@@ -24,11 +24,11 @@ const TopicDesk = (() => {
     const [audience,kind,hook]=Finance.angle(row);
     const meta=node("div","","topic-meta");
     meta.append(node("span",row.cat,"t-cat"),node("span",row.added ?
-      (row.added.startsWith(today())?"今日新增":row.added.slice(0,10)+" 收录") : "旧题 · 需复核"));
+      (row.added.startsWith(today())?"今日收录":row.added.slice(0,10)+" 收录") : "旧题 · 需复核"));
     if (previous.get(row.title)) meta.append(node("span","已有相似草稿","topic-used"));
     const source=node("div","","topic-source");
     const href=Finance.link(row.url);
-    const label=[row.platform!==row.source && row.kind==="文章" && row.platform, row.source,
+    const label=[row.source,
       row.pub && row.pub+" 发布", !row.pub && row.issue && row.issue+" 日报"].filter(Boolean).join(" · ");
     if (href) {
       const a=node("a",label+(Finance.isSearch(href)?" · 查找原文 ↗":" ↗"));
@@ -45,9 +45,6 @@ const TopicDesk = (() => {
   }
   function filters(){
     const el=$("#topic-filters");
-    const dropdown=el.querySelector("select");
-    dropdown.value=categories.indexOf(selected)>1?selected:"";
-    dropdown.classList.toggle("active",!!dropdown.value);
     for (const b of el.querySelectorAll("button")) {
       const active=b.textContent===selected;
       b.setAttribute("aria-pressed",String(active));
@@ -64,7 +61,7 @@ const TopicDesk = (() => {
     } else if(selected!==all && selected!==legacyLabel) pool=pool.filter(r=>r.cat===selected);
     if(query) pool=pool.filter(r=>Finance.key([r.title,r.cat,r.source,r.summary].join(" ")).includes(query));
     if(selected===todayLabel) pool=pool.slice().sort((a,b)=>
-      Number(!!previous.get(a.title))-Number(!!previous.get(b.title)) ||
+      (b.priority||0)-(a.priority||0) || Number(!!previous.get(a.title))-Number(!!previous.get(b.title)) ||
       (b.added||"").localeCompare(a.added||"") || (b.priority||0)-(a.priority||0));
     return pool;
   }
@@ -92,7 +89,7 @@ const TopicDesk = (() => {
       failed?"动态库暂不可用，显示 "+archive.length+" 条旧题":"正在读取动态选题…";
     previous.clear();
     for (const r of [...list,...archive]) previous.set(r.title,Finance.reportSimilar(r.title));
-    const pick=list.find(r=>r.added.startsWith(renderedDay)&&!previous.get(r.title)) || list[0] ||
+    const pick=list.find(r=>r.kind==="官方发布"&&r.added.startsWith(renderedDay)&&!previous.get(r.title)) || list.find(r=>r.added.startsWith(renderedDay)&&!previous.get(r.title)) || list[0] ||
       archive[Math.floor((Date.now()+28800000)/86400000)%archive.length];
     if (pick) $("#daily-box").replaceChildren(card(pick));
     filters();
@@ -100,6 +97,11 @@ const TopicDesk = (() => {
   }
   function select(category) {
     selected=category;
+    const strip=$("#topic-filters");
+    const chip=strip.children[categories.indexOf(category)];
+    if (chip && strip.scrollWidth>strip.clientWidth) {
+      strip.scrollLeft=chip.offsetLeft-(strip.clientWidth-chip.offsetWidth)/2;
+    }
     visible=10;
     single=null;
     filters();
@@ -119,7 +121,7 @@ const TopicDesk = (() => {
       const res=await fetch("topic-library.json",{cache:"no-store",signal:controller.signal});
       if(!res.ok) throw Error("unavailable");
       const data=await res.json();
-      if(data.version!==1 || !Array.isArray(data.items) || !data.items.length ||
+      if(data.version!==2 || !Array.isArray(data.items) || !data.items.length ||
          !data.items.every(r=>typeof r.title==="string" && typeof r.added==="string" && Finance.link(r.url))) throw Error("invalid");
       if(!failed && library?.updated===data.updated && renderedDay===today()) return;
       library=data;
@@ -142,12 +144,6 @@ const TopicDesk = (() => {
     archive=TOPICS.map(t=>({...t,summary:t.angle,source:"旧题库",url:Finance.link(t.angle.match(/https?:\/\/[^\s，。；）]+/)?.[0])}));
     const container=$("#topic-filters");
     for(const name of categories) container.append(button(name,()=>select(name),"filter-chip"));
-    const dropdown=node("select","","filter-chip");
-    dropdown.setAttribute("aria-label","选择业务分类");
-    dropdown.add(new Option("按业务分类",""));
-    for(const name of categories.slice(2)) dropdown.add(new Option(name,name));
-    dropdown.onchange=()=>select(dropdown.value || all);
-    container.append(dropdown);
     $("#topic-query").oninput=()=>select(selected===todayLabel?all:selected);
     $("#btn-reset-topic").onclick=()=>select(selected);
     $("#topic-more").onclick=()=>{visible+=10;render();};

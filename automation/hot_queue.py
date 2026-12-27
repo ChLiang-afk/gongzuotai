@@ -183,12 +183,21 @@ if __name__ == "__main__":
     from topic_library import refresh
     now = datetime.now(CST)
     index_text = args.index.read_text(encoding="utf-8")
-    snapshot = json.loads(args.articles.read_text(encoding="utf-8"))
+    snapshot = {}  # Historical popularity snapshots are not evidence for credit policy.
     rows = list(hot_items(index_text, now, supplement=True))
-    result = build(index_text, snapshot, now, hot_rows=rows)
+    from credit_index import refresh as refresh_index
+    index = refresh_index(args.output.with_name("credit-index.json"), now, write_atomic, rows)
+    trusted = [dict(hot_title=x["title"], platform=x["tier"], source=x["source"], rank=i,
+                    published_at=x["pub"], issue="", search_url=x["url"], summary="")
+               for i,x in enumerate(index.get("items",[]),1)
+               if x["pub"] >= (now.date()-timedelta(days=6)).isoformat() and categorize_fin_title(x["title"])]
+    trusted.sort(key=lambda x:x["platform"]!="官方发布")
+    for i,row in enumerate(trusted,1):
+        row["rank"]=i
+    result = build(index_text, snapshot, now, hot_rows=trusted)
     if result["briefs"]:
         write_atomic(args.output, result)
         print("saved", result["count"], "relevant topics; showing", len(result["briefs"]))
     else:
         print("no relevant topics; existing queue preserved")
-    refresh(args.output.with_name("topic-library.json"), rows, snapshot, now, write_atomic)
+    refresh(args.output.with_name("topic-library.json"), trusted, snapshot, now, write_atomic)
