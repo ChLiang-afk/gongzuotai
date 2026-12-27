@@ -5,8 +5,28 @@ const NewsFlash=(()=>{
   const el=(name,cls,text="")=>{
     const node=document.createElement(name);node.className=cls;node.textContent=text;return node;
   };
+  // Broader than the credit desk. A publisher name or a price alone is not a finance topic.
+  const markets=[
+    ["金融监管",/证监会|金融监管|金监局|外汇局|金融稳定|反洗钱|资本充足率/],
+    ["货币政策",/美联储|加息|降息|降准|公开市场操作|逆回购|货币供应量|社融|社会融资规模|政策利率|基准利率|MLF\b/i],
+    ["外汇",/外汇|汇率|结售汇|人民币中间价|美元指数|(?:离岸|在岸)人民币|人民币(?:兑|对)美元|外币存款/],
+    ["基金理财",/理财|资管|信托|公募|私募|基金(?!会)|ETF|REITs|资产管理|财富管理/i],
+    ["保险",/保险(?:公司|集团|机构|业|资金|产品|费|金|市场|保障|监管)|寿险|财险|车险|保费|保单|险资|商业保险|医疗保险|养老保险|失业保险|存款保险|健康保险|保险法|商业养老|再保险|理赔/],
+    ["债券债务",/国债|地方债|专项债|债券(?!保证金)|发债|公司债|企业债|金融债|可转债|信用债|离岸债|城投债|债市|债务|化债|债权|资产证券化/],
+    ["支付结算",/移动支付|跨境支付|支付机构|第三方支付|支付清算|数字人民币|银行卡|银联|收单业务/],
+    ["银行业务",/银行|存款|存单|存贷|净息差|同业拆借|信贷|授信|利率|融资租赁/],
+    ["证券市场",/证券市场|券商|资本市场|交易所上市|上交所|深交所|北交所|港交所|股票|股市|股价|股指|股息|[AH港美]股|沪指|沪深|创业板|科创板|恒生指数|纳斯达克|标普500|道琼斯|首次公开发行|IPO\b|退市|停牌|复牌|股权融资|再融资|融资融券|两融|增发|定增|分红派息|(?:增持|减持|回购|认购).{0,18}(?:股份|万股|亿股)|股份回购/i],
+    ["期货黄金",/期货|期交所|期权|现货黄金|现货白银|国际金价|黄金价格|金价(?:上涨|下跌|突破)|贵金属/],
+    ["金融行业",/金融机构|金融集团|金融市场|金融服务|金融科技|数字金融|普惠金融|绿色金融|金融风险|金融业|金融改革|金融开放|数字货币|虚拟货币|比特币/]
+  ];
   function categoryOf(title){
-    return Finance.classify(title.replace(/资本公积金?|盈余公积金?/g,""));
+    const text=Finance.clean(title).replace(/资本公积金?|盈余公积金?|土地储备银行|脐带血银行|时间银行|种子银行|血液银行|精子银行/g,"");
+    if(/^【(?:公告全知道|风口研报|盘中宝|电报解读)/.test(text))return null;
+    const credit=Finance.classify(text);
+    if(credit==="金融政策" && /央行行长|央行副行长/.test(text) && /卸任|辞职|接任|任命/.test(text))return "央行动向";
+    if(credit && credit!=="银行信贷")return credit;
+    if(credit && /贷|授信/.test(text))return credit;
+    return markets.find(([,pattern])=>pattern.test(text))?.[0] || credit;
   }
   function renderHome(){
     const panel=$("#home-flash"),box=$("#home-flash-items");
