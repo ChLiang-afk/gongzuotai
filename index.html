@@ -488,7 +488,7 @@
       .btn { transition: background .15s ease, border-color .15s ease, color .15s ease, transform .1s ease; }
       .btn:active { transform: translateY(1px); }
       /* 视图头：左侧深绿竖条定层级 */
-      .view-head { position: relative; overflow: hidden; }
+      .view-head { position: relative; overflow: visible; border-radius: 0; }
       .view-head::before {
         content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 5px;
         background: linear-gradient(180deg, var(--accent) 0%, #8FBC94 100%);
