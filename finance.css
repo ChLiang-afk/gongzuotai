@@ -82,10 +82,7 @@
 
 /* 动态选题与写作提示词 */
 #view-topics [hidden] {display:none!important}
-.topic-search,.topic-result,.topic-meta {display:flex;align-items:center;gap:10px;flex-wrap:wrap}
-.topic-search {flex-wrap:nowrap;margin-bottom:14px}
-#topic-query {font:inherit;font-size:15px;min-width:0;width:100%;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:24px;padding:10px 16px}
-.topic-search button {white-space:nowrap}
+.topic-result,.topic-meta {display:flex;align-items:center;gap:10px;flex-wrap:wrap}
 .topic-result {margin:12px 0;color:var(--muted);font-size:14px;justify-content:space-between}
 .topic-meta,.topic-source {font-size:13px;color:var(--muted)}
 .topic-meta .t-cat {font-size:13px}
@@ -100,8 +97,6 @@
   #view-topics .view-head h1,#view-write .view-head h1 {font-size:24px}
   #view-topics .view-head p,#view-write .view-head p {font-size:13px;line-height:1.7}
   #topic-filters {flex-wrap:nowrap;gap:7px;margin-bottom:4px}
-  #topic-query {font-size:14px;padding:9px 12px}
-  .topic-search button {padding:10px 12px;font-size:13px}
   .topic-card {padding:16px}
   .topic-card .t-actions .btn.small {padding:7px 10px;font-size:13px}
 }
@@ -157,7 +152,7 @@ body .view-head,body #view-topics .view-head {padding:0 2px;background:none;bord
 body .view-head h1,body .gd-focus h2,body .section-title,body .ks-head h2,body .fd-title h1,body .hh-title {font-family:inherit;letter-spacing:0;color:var(--ink)}
 body #view-topics .view-head h1 {font-size:21px}
 body .editor-card,body .topic-card,body .hot-group,body .fd-story,body .today-panel,body .home-head,body .ks-panel {border:1px solid var(--line-soft);border-radius:16px;background:white;box-shadow:none}
-body .btn,body .btn.small,body .filter-chip,body .chip-btn,#topic-query,#ks-input {border-radius:10px;justify-content:center;box-shadow:none}
+body .btn,body .btn.small,body .filter-chip,body .chip-btn,#ks-input {border-radius:10px;justify-content:center;box-shadow:none}
 body .btn.primary {color:#fff;background:var(--accent);border-color:var(--accent)}
 #bottom-nav {bottom:0;width:100%;border:0;border-radius:0;background:white;box-shadow:0 -4px 16px #17365a0e;padding:5px 8px calc(5px + env(safe-area-inset-bottom))}
 #bottom-nav .bnav-item {min-height:44px;padding:4px 0;border-radius:12px;gap:1px;font-size:12px}

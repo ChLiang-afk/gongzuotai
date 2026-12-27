@@ -21,7 +21,7 @@
     e.preventDefault();
     if(!title.value.trim()){title.focus();return toast("请先填写文章选题");}
     refresh();
-    copyText(preview.textContent,$("#ed-extra").value.trim()?"已复制提示词，含自定义要求":"已复制提示词，粘贴到 ChatGPT 即可");
+    copyText(preview.textContent,$("#ed-extra").value.trim()?"已复制提示词，含自定义要求":"已复制提示词，粘贴到 AI 即可");
   });
   refresh();
   const body=$("#audit-input"), audit=$("#fd-audit");

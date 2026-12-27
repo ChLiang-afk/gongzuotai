@@ -107,24 +107,25 @@ const CreditSearch=(()=>{
   async function search(){
     reset();
     const q=$("#ks-input").value.trim(),seq=version;
-    if(!Finance.key(q))return $("#ks-input").focus();
+    if(q && !Finance.key(q))return $("#ks-input").focus();
     const status=$("#ks-status"),box=$("#ks-results");
     status.textContent="正在查询发布方记录…";
     try{
       const data=await load();
       if(seq!==version)return;
-      const rows=data.items.filter(r=>Finance.link(r.url)&&within(r)&&match(r,q));
+      const rows=data.items.filter(r=>Finance.link(r.url)&&within(r)&&(q?match(r,q):/贷款|房贷|车贷|信贷|信用卡|公积金|征信|助贷|经营贷|LPR|利率|房抵贷|消费贷/i.test(r.title)));
       rows.sort((a,b)=>Number(b.tier==="官方发布")-Number(a.tier==="官方发布")||(b.pub+b.clock).localeCompare(a.pub+a.clock));
       const results=group(rows);
       const n=results.filter(r=>r.tier==="官方发布").length;
       const range=times[[1,3,7,30].indexOf(days)];
-      status.textContent=range+" · "+(n?"官方发布 "+n+" 条":"收录范围内暂无匹配的官方原文")+
+      status.textContent=(q?"":"近期信贷资讯 · ")+range+" · "+(n?"官方发布 "+n+" 条":"收录范围内暂无匹配的官方原文")+
         (results.length>n?" · 媒体报道 "+(results.length-n)+" 条":"")+"。"+(days===1?"仅含有明确时分的记录。":"");
       status.append(element("div","credit-note",data.updated+" 检查 · 同一来源最多展示 2 条"));
+      if(q && !results.length) status.append(element("div","credit-note","已收录的 "+data.sources.length+" 个来源中暂无匹配，可更换关键词或清空搜索查看近期资讯。"));
       display(box,results);
       if(!n && days<30)box.append(button("查看近30天",()=>choose(30)));
     }catch{if(seq===version)status.textContent="发布方数据暂不可用，请稍后重试或直接查阅官网。";}
-    if(seq===version)$("#ks-extend").hidden=false;
+    if(seq===version)$("#ks-extend").hidden=!q;
   }
   async function extend(){
     const q=$("#ks-input").value.trim(),box=$("#ks-clues"),seq=version;
@@ -153,7 +154,7 @@ const CreditSearch=(()=>{
   function choose(n){
     days=n;
     for(const b of $$("#credit-ranges button")){b.classList.toggle("active",+b.value===days);b.setAttribute("aria-pressed",String(+b.value===days));}
-    if($("#ks-input").value.trim())search();
+    if(!$("#ks-panel").hidden)search();
   }
   function init(){
     for(const [i,n] of [1,3,7,30].entries()){
@@ -163,7 +164,8 @@ const CreditSearch=(()=>{
       $("#ks-chips").append(button(key,()=>{$("#ks-input").value=key;search();}));
     }
     for(const [label,url] of portals){const a=makeOrigLink(url);a.textContent=label+" ↗";$("#ks-links").append(a);}
-    $("#ks-input").oninput=reset;
+    $("#ks-input").oninput=()=>$("#ks-input").value.trim()?reset():search();
+    document.querySelector('[data-target="search"]').addEventListener("click",search);
     $("#ks-input").onkeydown=e=>{if(e.key==="Enter"&&!e.isComposing)search();};
     $("#ks-btn").onclick=search;$("#ks-extend").onclick=extend;
     choose(days);

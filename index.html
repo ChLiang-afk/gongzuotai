@@ -662,7 +662,7 @@
         .gd-focus h2 { font-size: 19px; }
       }
     </style>
-    <link rel="stylesheet" href="finance.css?v=20261227j">
+    <link rel="stylesheet" href="finance.css?v=20261227m">
     <link rel="stylesheet" href="category-strip.css?v=20261227k">
     <script defer src="category-strip.js?v=20261227k"></script>
   </head>
@@ -737,7 +737,7 @@
         <section class="panel-view" id="view-write">
           <div class="view-head">
             <h1>AI 写作助手</h1>
-            <p>复制提示词到 ChatGPT，生成公众号文章。</p>
+            <p>复制提示词到 AI，生成公众号文章。</p>
           </div>
           <form class="editor-card" id="prompt-form">
             <div class="prompt-top">
@@ -784,12 +784,9 @@
             <h1>选题灵感库</h1>
             <p><span id="topic-status">正在读取动态选题…</span><br>每日 07:10、14:10、20:10 更新（北京时间）</p>
           </div>
-          <div class="topic-search">
-            <input type="search" id="topic-query" aria-label="搜索选题" placeholder="搜索选题、来源或关键词" />
-            <button class="btn" id="btn-random-topic">随机抽一条</button>
-          </div>
           <div class="filter-row" id="topic-filters" aria-label="选题分类"></div>
           <div class="topic-result"><span id="topic-count" role="status"></span>
+            <button class="btn small" id="btn-random-topic" type="button">随机抽一条</button>
             <button class="btn small" id="btn-reset-topic" type="button" hidden>返回列表</button>
           </div>
           <div class="topic-grid" id="topic-grid"></div>
@@ -924,9 +921,9 @@
 
 <script src="finance-rules.js?v=20261227b"></script>
 <script src="finance.js?v=20261227j"></script>
-<script src="credit-search.js?v=20261227j"></script>
+<script src="credit-search.js?v=20261227m"></script>
 <script src="flash.js?v=20261227j"></script>
-<script src="topic-ui.js?v=20261227j"></script>
+<script src="topic-ui.js?v=20261227m"></script>
 <script>
 "use strict";
 var $ = function (s, r) { return (r || document).querySelector(s);};
@@ -3758,6 +3755,6 @@ window.addEventListener("hashchange",()=>gotoView(location.hash.slice(1)||"home"
 /*OWNER_typeset*/
 
 </script>
-<script src="editor-tools.js?v=20261227j"></script>
+<script src="editor-tools.js?v=20261227m"></script>
 </body>
 </html>

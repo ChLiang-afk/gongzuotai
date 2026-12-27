@@ -55,14 +55,12 @@ const TopicDesk = (() => {
     }
   }
   function rows(){
-    const query=Finance.key($("#topic-query").value);
     const list=library?.items||[];
     let pool=selected===legacyLabel?archive:[...list,...archive];
     if(selected===todayLabel) {
       const fresh=list.filter(r=>r.added.startsWith(today()));
       pool=fresh.length?fresh:list.length?list.slice(0,30):archive;
     } else if(selected!==all && selected!==legacyLabel) pool=pool.filter(r=>r.cat===selected);
-    if(query) pool=pool.filter(r=>Finance.key([r.title,r.cat,r.source,r.summary].join(" ")).includes(query));
     if(selected===todayLabel) pool=pool.slice().sort((a,b)=>
       (b.priority||0)-(a.priority||0) || Number(!!previous.get(a.title))-Number(!!previous.get(b.title)) ||
       (b.added||"").localeCompare(a.added||"") || (b.priority||0)-(a.priority||0));
@@ -79,7 +77,7 @@ const TopicDesk = (() => {
     grid.replaceChildren(...(single?[single]:list.slice(0,visible)).map(card));
     if (!list.length) {
       const empty=node("div","当前分类暂无匹配选题。","empty-note");
-      empty.append(button("查看全部",()=>{$("#topic-query").value="";select(all);}));
+      empty.append(button("查看全部",()=>select(all)));
       grid.append(empty);
     }
   }
@@ -147,7 +145,6 @@ const TopicDesk = (() => {
     archive=TOPICS.map(t=>({...t,summary:t.angle,source:"旧题库",url:Finance.link(t.angle.match(/https?:\/\/[^\s，。；）]+/)?.[0])}));
     const container=$("#topic-filters");
     for(const name of categories) container.append(button(name,()=>select(name),"filter-chip"));
-    $("#topic-query").oninput=()=>select(selected===todayLabel?all:selected);
     $("#btn-reset-topic").onclick=()=>select(selected);
     $("#topic-more").onclick=()=>{visible+=10;render();};
     $("#btn-random-topic").onclick=draw;
