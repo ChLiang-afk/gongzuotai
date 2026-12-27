@@ -166,7 +166,7 @@ const CreditSearch=(()=>{
     for(const [label,url] of portals){const a=makeOrigLink(url);a.textContent=label+" ↗";$("#ks-links").append(a);}
     $("#ks-input").oninput=()=>$("#ks-input").value.trim()?reset():search();
     document.querySelector('[data-target="search"]').addEventListener("click",search);
-    $("#ks-input").onkeydown=e=>{if(e.key==="Enter"&&!e.isComposing)search();};
+    $("#ks-input").onkeydown=e=>{if(e.key==="Enter"&&!e.isComposing){e.preventDefault();e.currentTarget.blur();search();}};
     $("#ks-btn").onclick=search;$("#ks-extend").onclick=extend;
     choose(days);
   }

@@ -297,7 +297,6 @@ const Finance = (() => {
     $("#ks-panel").hidden=id!=="search";
     $("#fd-all").hidden=id!=="all";
     if(id==="picks") render();
-    if(id==="search") $("#ks-input").focus();
   }
   let loading=false;
   async function daily() {

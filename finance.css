@@ -214,3 +214,25 @@ body .btn.primary {color:#fff;background:var(--accent);border-color:var(--accent
   #mobile-nav[data-group=inspire] .nav-item {font-size:clamp(11px,3.25vw,14px);padding:6px 1px}
   #flash-sources button {padding:6px 7px;font-size:13px;flex:1}
 }
+
+/* Shared search fields, including the optional region filter. */
+body :is(#ks-input,#hot-kw,#flash-query,#fd-more #fd-region) {
+  box-sizing:border-box; width:100%; min-width:0; height:44px; padding:0 9px 0 36px;
+  border:1px solid var(--line); border-radius:12px; color:var(--ink);
+  font:inherit; font-size:16px; line-height:normal; box-shadow:none;
+  background:white url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23637b96' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='10' cy='10' r='7'/%3E%3Cpath d='M15 15l6 6'/%3E%3C/svg%3E") 11px center/17px 17px no-repeat;
+}
+body :is(#ks-input,#hot-kw,#flash-query,#fd-more #fd-region)::placeholder {font-size:14px;color:#65788e;opacity:1}
+body :is(#ks-input,#hot-kw,#flash-query,#fd-more #fd-region):focus {
+  outline:2px solid #d9ebff;outline-offset:0;border-color:var(--accent)
+}
+#ks-panel .ks-row {align-items:center;gap:8px}
+#ks-btn {min-height:44px;height:44px;flex:none;padding:0 16px;border-radius:12px}
+#fd-all .hot-toolbar {margin:6px 0 0}
+#fd-all .hot-sticky .hot-search {margin-bottom:8px}
+@media(max-width:480px){
+  #view-hot #ks-panel,#view-hot #fd-all .hot-sticky {padding:12px}
+  #ks-panel .ks-head {margin-bottom:8px}
+  #fd-more #fd-region {grid-column:1/-1}
+  #fd-more #fd-reset {grid-column:1/-1}
+}

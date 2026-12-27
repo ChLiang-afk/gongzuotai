@@ -684,7 +684,7 @@
         .gd-focus h2 { font-size: 19px; }
       }
     </style>
-    <link rel="stylesheet" href="finance.css?v=20261227m">
+    <link rel="stylesheet" href="finance.css?v=20261227v">
     <link rel="stylesheet" href="category-strip.css?v=20261227k">
     <script defer src="category-strip.js?v=20261227k"></script>
   </head>
@@ -851,7 +851,7 @@
             <div class="fd-filters"><div id="fd-cats" aria-label="按金融类别筛选"></div>
             </div>
             <div id="fd-more" hidden>
-              <input id="fd-region" placeholder="地区或关键词，如深圳" aria-label="地区或关键词" type="search">
+              <input id="fd-region" placeholder="地区或关键词" aria-label="地区或关键词" type="search">
               <select id="fd-source" aria-label="新闻来源"></select>
               <select id="fd-days" aria-label="发布日期">
                 <option value="">近 7 天（含收录）</option><option value="1">今天发布</option>
@@ -864,11 +864,10 @@
           </div>
           <div class="ks-panel" id="ks-panel" hidden>
             <div class="ks-head">
-              <h2>信贷搜索</h2>
-              <span class="hint">优先查官方原文，按发布方标注的日期筛选。</span>
+              <span class="hint">官方来源优先，按发布日期筛选。</span>
             </div>
             <div class="ks-row">
-              <input type="text" id="ks-input" placeholder="例如：深圳经营贷 / 公积金提取 / 助贷监管" aria-label="信贷搜索关键词" />
+              <input type="search" enterkeyhint="search" id="ks-input" placeholder="搜索信贷关键词" aria-label="信贷搜索关键词" />
               <button class="btn primary" id="ks-btn" type="button">搜索</button>
             </div>
             <div class="ks-chips" id="ks-chips"></div>
@@ -885,8 +884,7 @@
           <div id="fd-all" hidden><div class="hot-meta" id="hot-meta"></div>
           <div class="hot-sticky">
             <div class="hot-search">
-              <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4-4"/></svg>
-              <input type="text" id="hot-kw" placeholder="搜索热点关键词…" aria-label="搜索热点关键词" />
+              <input type="search" enterkeyhint="search" id="hot-kw" placeholder="搜索热点关键词" aria-label="搜索热点关键词" />
             </div>
             <div class="filter-row" id="hot-chips"></div>
             <div class="hot-toolbar">
@@ -948,8 +946,8 @@
 <!--OWNER_dialogs-->
 
 <script src="finance-rules.js?v=20261227b"></script>
-<script src="finance.js?v=20261227u"></script>
-<script src="credit-search.js?v=20261227m"></script>
+<script src="finance.js?v=20261227v"></script>
+<script src="credit-search.js?v=20261227v"></script>
 <script src="flash.js?v=20261227t"></script>
 <script src="topic-ui.js?v=20261227q"></script>
 <script>
