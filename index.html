@@ -732,7 +732,7 @@
         .gd-focus h2 { font-size: 19px; }
       }
     </style>
-    <link rel="stylesheet" href="finance.css?v=20261227d">
+    <link rel="stylesheet" href="finance.css?v=20261227e">
   </head>
   <body>
     <div class="layout">
@@ -780,8 +780,8 @@
             </div>
             <div class="hh-eyebrow">居间好帮手</div>
             <h1 class="hh-title">创作工作台<span class="hh-dot">.</span></h1>
-            <p class="hh-sub">找选题、写文章、导入公众号草稿。</p>
-            <a class="btn primary" href="#import" data-view="import">导入公众号图文 ZIP</a>
+            <p class="hh-sub">从今日选题开始，或直接写文章。</p>
+            <a class="btn primary" href="#write" data-view="write">开始写作</a>
             <div class="hh-stats">
               <div class="hh-stat"><b id="stat-hot">—</b><span>条榜单热点</span></div>
               <div class="hh-stat"><b id="stat-finance">—</b><span>条金融选题</span></div>
@@ -841,18 +841,13 @@
               <button class="btn primary" id="btn-check">金融内容自查</button>
               <button class="btn" id="btn-save-draft">保存草稿</button>
               <button class="btn" id="btn-copy-article">复制全文</button>
-              <button class="btn" id="writer-more" aria-expanded="false" aria-controls="more-tools">更多</button>
             </div>
-            <div id="more-tools" hidden>
-              <button class="btn small" id="btn-export-md">导出 Markdown</button>
-            <details class="fd-tools">
-              <summary>改写为小红书笔记、朋友圈或公众号提纲</summary>
+            <details class="fd-tools" id="rewrite-tools">
+              <summary>改写为其他格式</summary>
               <div class="action-row" id="fd-formats"></div>
               <textarea id="fd-output" aria-label="改写草稿" placeholder="选择上方格式生成可编辑的初稿，原稿保留在正文区。"></textarea>
               <button class="btn small" id="fd-copy">复制改写稿</button>
-              <button class="btn small" id="fd-save">另存为草稿</button>
             </details>
-            </div>
           </div>
         </section>
 
@@ -1204,7 +1199,7 @@
     </dialog>
 <script src="finance-rules.js?v=20261227b"></script>
 <script src="finance.js?v=20261227d"></script>
-<script src="topic-ui.js?v=20261227d"></script>
+<script src="topic-ui.js?v=20261227e"></script>
 <script>
 "use strict";
 var $ = function (s, r) { return (r || document).querySelector(s);};
@@ -1522,15 +1517,7 @@ $("#btn-copy-article").addEventListener("click", function () {
 var title = $("#ed-title").value.trim();
 var body = $("#ed-body").value.trim();
 if (!body) { toast("正文还是空的"); return;}
-copyText((title? title + "\n\n": "") + body, "全文已复制，去公众号后台粘贴即可");
-});
-$("#btn-export-md").addEventListener("click", function () {
-var title = $("#ed-title").value.trim() || "未命名文章";
-var body = $("#ed-body").value.trim();
-if (!body) { toast("正文还是空的"); return;}
-var md = "# " + title + "\n\n" + body.split(/\n{2,}/).join("\n\n") + "\n";
-download(title.replace(/[\\/:*?\"<>|]/g, "") + ".md", new Blob([md], { type: "text/markdown;charset=utf-8"}));
-toast("Markdown 已导出");
+copyText((title? title + "\n\n": "") + body, "全文已复制");
 });
 /* ---------- 选题库 ---------- */
 var TOPICS = [
@@ -4820,7 +4807,7 @@ function tsFormatSelection(input, format) {
 /* ---------- 公众号排版：结束 ---------- */
 
 </script>
-<script src="editor-tools.js?v=20261227d"></script>
+<script src="editor-tools.js?v=20261227e"></script>
 <script src="lowfan.js?v=20261227c"></script>
 </body>
 </html>

@@ -48,7 +48,6 @@
   [title,body].forEach(el=>el.addEventListener("input",edited));
   $("#btn-check").addEventListener("click",()=>{clearTimeout(timer);show(title.value,body.value,true);});
   document.addEventListener("workbench:draft",()=>{output.value="";edited();});
-  let format="";
   const formats=["小红书笔记","朋友圈","公众号提纲"];
   function adapt(kind) {
     const t=title.value.trim(), b=body.value.trim();
@@ -66,7 +65,6 @@
     if(kind==="小红书笔记") output.value=[t||hook,hook!==t?hook:"",...lines.slice(0,5).map((s,i)=>String(i+1).padStart(2,"0")+"  "+s),ref,"#"+(category||"金融科普")+" #金融知识"].filter(Boolean).join("\n\n");
     if(kind==="朋友圈") output.value=[t,lines.slice(0,2).join(""),hook,ref].filter(Boolean).join("\n\n");
     if(kind==="公众号提纲") output.value=[t||hook,angle+"｜"+audience,"一、"+hook,lines.slice(0,2).join("\n"),"二、适用范围与时间\n核对文件原文、地区、生效日期和例外情形。","三、读者可以怎样核实\n列出办理渠道、材料与费用，对未核实的情况保留说明。",ref].filter(Boolean).join("\n\n");
-    format=kind;
     show("",output.value,true);
   }
   for(const label of formats) {
@@ -74,13 +72,6 @@
     btn.onclick=()=>adapt(label);$("#fd-formats").append(btn);
   }
   $("#fd-copy").onclick=()=>{if(output.value.trim()) {show("",output.value,true);copyText(output.value,"改写稿已复制");}else toast("先生成改写稿");};
-  $("#fd-save").onclick=()=>{
-    const b=output.value.trim();
-    if(!b) return toast("先生成改写稿");
-    if(drafts.some(d=>d.body===b))return toast("该稿已经保存");
-    const d={title:"【"+(format||"改写")+"】"+title.value,body:b,chars:countBody(b),time:new Date().toLocaleString("zh-CN")};
-    if(persistDrafts([d,...drafts])) {renderDrafts();toast("改写稿已另存");}
-  };
 })();
 
 (() => {

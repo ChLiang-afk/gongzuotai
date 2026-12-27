@@ -99,7 +99,7 @@
 }
 
 /* 动态选题与写作提示词 */
-#view-topics [hidden],#more-tools[hidden] {display:none!important}
+#view-topics [hidden] {display:none!important}
 .topic-search,.topic-result,.topic-meta {display:flex;align-items:center;gap:10px;flex-wrap:wrap}
 .topic-search {flex-wrap:nowrap;margin-bottom:14px}
 #topic-query {font:inherit;font-size:15px;min-width:0;width:100%;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:24px;padding:10px 16px}
@@ -117,8 +117,8 @@
 #ed-brief {margin-top:12px;min-height:195px;line-height:1.65;font-size:15px}
 #writing-brief details {font-size:14px}
 #writing-brief .tpl-row {margin-top:8px}
-#more-tools {margin-top:14px}
-#writer-more[aria-expanded=true] {background:var(--accent-soft)}
+#rewrite-tools:not([open]) {padding:0;border:0;background:none;margin:14px 0 0}
+#rewrite-tools:not([open]) summary {font-size:13px;color:var(--muted);font-weight:500}
 @media(max-width:720px){
   #mobile-nav[data-group=create]:not([hidden]){display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
   #view-topics .view-head,#view-write .view-head {padding:15px 18px;margin-bottom:14px}
@@ -132,8 +132,8 @@
   .topic-search button {padding:10px 12px;font-size:13px}
   .topic-card {padding:16px}
   .topic-card .t-actions .btn.small {padding:7px 10px;font-size:13px}
-  #view-write .editor-card>.action-row {display:grid;grid-template-columns:1fr 1fr;gap:8px}
-  #view-write .editor-card>.action-row button {padding:9px 6px;font-size:14px}
+  #view-write .editor-card>.action-row {display:grid;grid-template-columns:1.35fr 1fr 1fr;gap:6px}
+  #view-write .editor-card>.action-row button {justify-content:center;text-align:center;padding:10px 2px;font-size:clamp(12px,3.4vw,14px);min-width:0}
   #writing-brief {padding:12px}
   #writing-brief .action-row {gap:6px}
   #writing-brief .btn.small {font-size:13px;padding:7px 9px}

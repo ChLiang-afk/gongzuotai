@@ -168,11 +168,6 @@ const TopicDesk = (() => {
       if(!brief.value.trim()) return toast("请先填写或生成写作提示词");
       copyText(brief.value.trim(),"写作提示词已复制");
     };
-    $("#writer-more").onclick=()=>{
-      const panel=$("#more-tools");
-      panel.hidden=!panel.hidden;
-      $("#writer-more").setAttribute("aria-expanded",String(!panel.hidden));
-    };
   }
   return {init,enter,select};
 })();
