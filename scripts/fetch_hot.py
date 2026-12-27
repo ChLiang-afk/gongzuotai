@@ -89,11 +89,10 @@ def daily_finance(now):
     for offset in range(3):
         issue = (now.date() - timedelta(days=offset)).isoformat()
         try:
-            response = requests.get(f"https://chliang-afk.github.io/gedai-hot/archive/{issue}.json", timeout=6)
-            if response.status_code == 404:
+            path = Path(__file__).resolve().parents[1] / "daily" / "archive" / (issue+".json")
+            if not path.is_file():
                 continue
-            response.raise_for_status()
-            data = response.json()
+            data = json.loads(path.read_text(encoding="utf-8"))
             if not isinstance(data, dict) or data.get("date") != issue or not isinstance(data.get("items"), list):
                 continue
             for row in data["items"]:
@@ -114,7 +113,7 @@ def daily_finance(now):
                 if published:
                     item["pub"] = published
                 groups[title, url] = item
-        except (requests.RequestException, TypeError, ValueError) as exc:
+        except (OSError, TypeError, ValueError) as exc:
             print("Daily archive unavailable", issue, type(exc).__name__)
     return list(groups.values())[:60]
 

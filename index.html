@@ -635,6 +635,24 @@
       .ks-summary { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
       .ks-summary.open { display: block; -webkit-line-clamp: unset; }
       .ks-toggle { background: none; border: none; padding: 4px 0 0; color: var(--accent); font-size: 13px; font-weight: 700; cursor: pointer; }
+      #view-gedai .view-head {display:flex;align-items:center;gap:10px}
+      #view-gedai .view-head h1 {margin:0;font-size:21px}
+      #gd-meta {color:var(--muted);font-size:13px}
+      #gd-latest {margin-left:auto}
+      #gd-latest[hidden] {display:none!important}
+      #gd-date {line-height:1.5;font-family:inherit;font-weight:600;font-size:14px}
+      #view-gedai .gd-toolbar {gap:6px;margin-bottom:12px}
+      #view-gedai .gd-toolbar button {padding:7px 9px;min-height:36px}
+      #gd-body .gd-meta {display:block;line-height:1.6;overflow-wrap:anywhere}
+      #gd-body .gd-stat b {font-family:inherit;font-size:21px}
+      @media(max-width:520px) {
+        #gd-body .gd-stats {grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+        #gd-body .gd-stat {padding:10px 12px}
+        #gd-body .gd-focus {padding:14px}
+        #gd-body .gd-focus h2 {font-size:18px}
+        #gd-body .gd-list {padding:2px 14px 10px}
+        #view-gedai .gd-toolbar button {font-size:13px;padding-inline:7px}
+      }
       .gd-toolbar { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; margin-bottom: 16px; }
       .gd-toolbar .gd-date { font-family: "Noto Serif SC", serif; font-weight: 900; font-size: 17px; margin-right: auto; }
       .gd-focus { background: var(--accent-ghost); border: 1px solid var(--line-soft); border-radius: 20px; padding: 18px 20px; margin-bottom: 16px; }
@@ -884,14 +902,13 @@
         <section class="panel-view" id="view-gedai">
           <div class="view-head">
             <h1>个贷日报</h1>
-            <p>每天早上筛好的个贷热点，看中哪条直接带进写作助手。</p>
-            <div class="hot-meta" id="gd-meta"></div>
+            <span id="gd-meta" role="status"></span>
+            <button class="btn small" id="gd-latest" type="button" hidden>回到最新</button>
           </div>
           <div class="gd-toolbar">
             <span class="gd-date" id="gd-date">加载中…</span>
             <button class="btn small" id="gd-prev" type="button">← 上一期</button>
             <button class="btn small" id="gd-next" type="button">下一期 →</button>
-            <button class="btn small primary" id="gd-latest" type="button">回到最新一期</button>
           </div>
           <div id="gd-body"><div class="empty-note">正在拉取最新一期个贷日报…</div></div>
         </section>
@@ -3534,8 +3551,8 @@ $("#tt-kw").addEventListener("keydown", function (e) { if (e.key === "Enter") ge
         return a;
       }
 
-      var GEDAI_CATS = { macro: "宏观", policy: "政策", bank: "银行", product: "产品", risk: "风险", market: "市场", regulation: "监管", housing: "房贷", business: "经营贷", consumer: "消费贷", credit: "征信", sme: "小微", mortgage: "房贷" };
-      var gedaiDate = null;
+      var GEDAI_CATS = { tech: "金融科技", macro: "宏观", policy: "政策", bank: "银行", product: "产品", risk: "风险", market: "市场", regulation: "监管", housing: "房贷", business: "经营贷", consumer: "消费贷", credit: "征信", sme: "小微", mortgage: "房贷" };
+      var gedaiDate = null, latestIssue = null;
       var gedaiLoading = false;
       function shanghaiToday() {
         return new Intl.DateTimeFormat("sv-SE", { timeZone: "Asia/Shanghai" }).format(new Date());
@@ -3548,7 +3565,7 @@ $("#tt-kw").addEventListener("keydown", function (e) { if (e.key === "Enter") ge
       function fetchGedaiDay(dateStr) {
         const ctrl=new AbortController();
         const timer=setTimeout(()=>ctrl.abort(),9000);
-        return fetch("https://chliang-afk.github.io/gedai-hot/archive/"+dateStr+".json",{cache:"no-store",signal:ctrl.signal})
+        return fetch("daily/archive/"+dateStr+".json",{cache:"no-store",signal:ctrl.signal})
           .then(function (resp) {
             if (resp.status === 404) return null;
             if (!resp.ok) throw new Error("HTTP " + resp.status);
@@ -3558,8 +3575,10 @@ $("#tt-kw").addEventListener("keydown", function (e) { if (e.key === "Enter") ge
       function renderGedai(data) {
         gedaiDate = data.date;
         $("#gd-date").textContent = data.date + (data.weekday ? " " + data.weekday : "");
-        $("#gd-meta").textContent = "个贷HOT日报 · 共 " + (data.items || []).length + " 条";
-        $("#gd-next").disabled = gedaiDate >= shanghaiToday();
+        $("#gd-meta").textContent = (data.edition==="digest"?"简报 · ":"")+"共 " + (data.items || []).length + " 条";
+        if (!latestIssue || gedaiDate > latestIssue) latestIssue = gedaiDate;
+        $("#gd-next").disabled = gedaiDate >= latestIssue;
+        $("#gd-latest").hidden = gedaiDate >= latestIssue;
         var box = $("#gd-body");
         box.innerHTML = "";
         if (data.focus && data.focus.title) {
@@ -3603,8 +3622,7 @@ $("#tt-kw").addEventListener("keydown", function (e) { if (e.key === "Enter") ge
           var metaParts = [];
           if (it.source) metaParts.push(it.source);
           if(it.dateNote) metaParts.push(it.dateNote);
-          if (it.category) metaParts.push(GEDAI_CATS[it.category] || it.category);
-          if (it.tier) metaParts.push(it.tier);
+          if (it.category) metaParts.push(GEDAI_CATS[it.category] || (/[一-龥]/.test(it.category) ? it.category : "其他"));
           meta.textContent = metaParts.join(" · ");
           row.appendChild(meta);
           if (it.summary) {
@@ -3636,7 +3654,7 @@ $("#tt-kw").addEventListener("keydown", function (e) { if (e.key === "Enter") ge
         function attempt() {
           if (cursor > today) { finish(null, "已经是最新一期了。"); return; }
           fetchGedaiDay(cursor).then(function (data) {
-            if (data && data.date) { gedaiLoading = false; renderGedai(data); return; }
+            if (data && data.date) { gedaiLoading = false; if(!startDate) latestIssue=data.date; renderGedai(data); return; }
             tries += 1;
             if (tries >= 7) { finish(null, "最近 7 天都没有找到个贷日报，可能还没出刊，稍后再来。"); return; }
             cursor = addDaysStr(cursor, dir);
