@@ -272,7 +272,7 @@ const Finance = (() => {
     box.replaceChildren(...visible.map(pickCard));
     if (!visible.length) {
       const empty=node("div",null,"empty-note");
-      empty.append(node("p",loading ? "正在读取近期个贷日报…" : "当前条件下没有可靠匹配，可换个条件或搜索信贷新闻。"),
+      empty.append(node("p",loading ? "正在加载近期资讯…" : "当前条件下没有可靠匹配，可换个条件或搜索信贷新闻。"),
         button("清除筛选",reset),button("信贷搜索",()=>switchTo("search")));
       box.append(empty);
     }
@@ -297,7 +297,7 @@ const Finance = (() => {
     }
     $("#home-hot-updated").textContent=homeList.length ?
       (homeList[0].pub===today?"今天有更新":"最新发布 "+homeList[0].pub.slice(5)) : "";
-    if(home && !homeList.length) home.replaceChildren(node("div",loading?"正在读取近期个贷日报…":"暂无匹配的金融选题，请到热点广场搜索。","empty-note"));
+    if(home && !homeList.length) home.replaceChildren(node("div",loading?"正在加载近期资讯…":"暂无匹配的金融选题，请到热点广场搜索。","empty-note"));
     if (home && homeList.length) {
       home.replaceChildren(...homeList.slice(0,5).map((it,i)=>{
         const row=node("div",null,"hh-item");
@@ -337,7 +337,7 @@ const Finance = (() => {
       }
     });
     loading=false;render();
-    if(!extra.length && issues.some(r=>r.status==="rejected")) $("#fd-status").textContent+=" 日报加载失败，可在个贷日报重试。";
+    if(!extra.length && issues.some(r=>r.status==="rejected")) $("#fd-status").textContent+=" 部分资讯暂时无法加载。";
   }
   function restoreLinks() {
     const next={...hotFavs};

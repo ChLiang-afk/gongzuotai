@@ -624,7 +624,7 @@
         .ts-wrap .field-label { overflow-wrap: anywhere; }
         .ts-phone { width: 100%; max-width: 390px; }
       }
-      /* ---------- 个贷日报 + 信贷搜索 ---------- */
+      /* ---------- 信贷搜索 ---------- */
       .ks-panel { background: var(--panel); border: 1px solid var(--line-soft); border-radius: 20px; box-shadow: var(--shadow); padding: 16px 18px 14px; margin-bottom: 18px; }
       .ks-row { display: flex; gap: 10px; }
       .ks-row input { flex: 1; min-width: 0; border-radius: 999px; padding-left: 18px; }
@@ -635,21 +635,6 @@
       .ks-summary { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
       .ks-summary.open { display: block; -webkit-line-clamp: unset; }
       .ks-toggle { background: none; border: none; padding: 4px 0 0; color: var(--accent); font-size: 13px; font-weight: 700; cursor: pointer; }
-      #view-gedai .view-head {display:flex;align-items:center;gap:10px}
-      #view-gedai .view-head h1 {margin:0;font-size:21px}
-      #gd-meta {color:var(--muted);font-size:13px}
-      #gd-latest {margin-left:auto}
-      #gd-latest[hidden] {display:none!important}
-      #gd-date {line-height:1.5;font-family:inherit;font-weight:600;font-size:14px}
-      #view-gedai .gd-toolbar {gap:6px;margin-bottom:12px}
-      #view-gedai .gd-toolbar button {padding:7px 9px;min-height:36px}
-      #gd-body .gd-meta {display:block;line-height:1.6;overflow-wrap:anywhere}
-      @media(max-width:520px) {
-        #gd-body .gd-list {padding:2px 14px 10px}
-        #view-gedai .gd-toolbar button {font-size:13px;padding-inline:7px}
-      }
-      .gd-toolbar { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; margin-bottom: 16px; }
-      .gd-toolbar .gd-date { font-family: "Noto Serif SC", serif; font-weight: 900; font-size: 17px; margin-right: auto; }
       .gd-summary { color: var(--ink-2); font-size: 14.5px; line-height: 1.8; margin: 0; overflow-wrap: anywhere; }
       .gd-list { background: var(--card); border: 1px solid var(--line-soft); border-radius: 20px; box-shadow: var(--shadow); padding: 6px 20px 12px; }
       .gd-item { padding: 14px 0 12px; }
@@ -665,7 +650,7 @@
         .gd-list { padding: 4px 14px 10px; }
       }
     </style>
-    <link rel="stylesheet" href="finance.css?v=20261228h">
+    <link rel="stylesheet" href="finance.css?v=20261228i">
     <link rel="stylesheet" href="category-strip.css?v=20261227k">
     <script defer src="category-strip.js?v=20261227k"></script>
   </head>
@@ -872,7 +857,7 @@
 
 
 
-        <!-- ===== 个贷日报 ===== -->
+        <!-- ===== 财经快讯 ===== -->
         <section class="panel-view" id="view-flash">
           <div class="flash-heading"><h1>财经快讯</h1><span>近 48 小时</span></div>
           <p id="flash-status" role="status">正在读取财经快讯…</p>
@@ -883,20 +868,6 @@
           <div id="flash-list"></div>
           <button id="flash-more" class="btn" hidden>加载更多快讯</button>
         </section>
-        <section class="panel-view" id="view-gedai">
-          <div class="view-head">
-            <h1>个贷日报</h1>
-            <span id="gd-meta" role="status"></span>
-            <button class="btn small" id="gd-latest" type="button" hidden>回到最新</button>
-          </div>
-          <div class="gd-toolbar">
-            <span class="gd-date" id="gd-date">加载中…</span>
-            <button class="btn small" id="gd-prev" type="button">← 上一期</button>
-            <button class="btn small" id="gd-next" type="button">下一期 →</button>
-          </div>
-          <div id="gd-body"><div class="empty-note">正在加载日报…</div></div>
-        </section>
-
 <!--OWNER_panels-->
 
       </main>
@@ -921,7 +892,7 @@
 <!--OWNER_dialogs-->
 
 <script src="finance-rules.js?v=20261227b"></script>
-<script src="finance.js?v=20261228e"></script>
+<script src="finance.js?v=20261228i"></script>
 <script src="credit-search.js?v=20261228f"></script>
 <script src="flash.js?v=20261228g"></script>
 <script src="topic-ui.js?v=20261228e"></script>
@@ -939,7 +910,6 @@ hot: '<svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="roun
 titles: '<svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7V5h16v2M9 20h6M12 5v15"/></svg>',
 draft: '<svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9Z"/><path d="M14 3v6h6M9 13h6M9 17h4"/></svg>',
 typeset: '<svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg>',
-gedai: '<svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h13v14H6a2 2 0 0 1-2-2Z"/><path d="M17 8h2a1 1 0 0 1 1 1v8a2 2 0 0 1-2 2"/><path d="M7 9h7M7 13h7M7 17h4"/></svg>',
 };
 ICONS.flash='<svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linejoin="round"><path d="M14 2L4 14h7l-1 8 10-12h-7z"/></svg>';
 var SIDE_NAV = [
@@ -947,7 +917,6 @@ var SIDE_NAV = [
 { group: "选题灵感" },
 { id: "hot", label: "热点广场", icon: "hot", mobileGroup: "inspire" },
 { id: "flash", label: "财经快讯", icon: "flash", mobileGroup: "inspire" },
-{ id: "gedai", label: "个贷日报", icon: "gedai", mobileGroup: "inspire" },
 { id: "topics", label: "选题灵感库", icon: "topics", mobileGroup: "inspire" },
 { group: "创作" },
 { id: "write", label: "AI 写作助手", shortLabel: "写作助手", icon: "write", mobileGroup: "create" },
@@ -969,7 +938,7 @@ html += '<button type="button" class="nav-item" data-view="' + n.id + '">' + ICO
 side.innerHTML = html;
 markNav();
 }
-var BNAV_BY_VIEW = { home: "home", hot: "inspire", flash: "inspire", gedai: "inspire", topics: "inspire", titles: "create", write: "create", import: "typeset", typeset: "typeset", mine: "mine" };
+var BNAV_BY_VIEW = { home: "home", hot: "inspire", flash: "inspire", topics: "inspire", titles: "create", write: "create", import: "typeset", typeset: "typeset", mine: "mine" };
 function markNav() {
 var cur = BNAV_BY_VIEW[currentView] || "home";
 var mobile = $("#mobile-nav");
@@ -993,6 +962,10 @@ b.classList.toggle("active", b.getAttribute("data-bnav") === cur);
 });
 }
 function gotoView(id) {
+if (id==="gedai") {
+  id="hot";
+  if(location.hash==="#gedai") history.replaceState(null,"","#hot");
+}
 if (!ownerView && ["mine","typeset","import","owner"].includes(id)) {
   location.replace("owner-login.html#"+(id==="owner"?"mine":id)); return;
 }
@@ -1006,7 +979,6 @@ if (id === "topics" || id === "home") TopicDesk.enter();
 if(id==="hot"){renderHot();Finance.render();}
 if (id === "home") {renderHomeHot();Finance.render();}
 if (id === "mine" && typeof renderMine === "function") renderMine();
-if (id === "gedai" && typeof loadGedai === "function") loadGedai();
 if (id === "import") {
   var frame = $("#wechat-import-frame");
   if (!frame.getAttribute("src")) frame.src = frame.dataset.src;
@@ -3372,14 +3344,11 @@ $("#tt-kw").addEventListener("keydown", function (e) { if (e.key === "Enter") ge
 
 /*OWNER_mine*/
 
-      /* ---------- 个贷日报与信贷搜索 ---------- */
+      /* ---------- 素材与信贷搜索 ---------- */
       function escHtmlText(s) {
         return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
           return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
         });
-      }
-      function safeSummaryHtml(s) {
-        return escHtmlText(Finance.clean(s,true)).replace(/&lt;(\/?)b&gt;/g, "<$1b>");
       }
       function stripTagsText(s) {
         return String(s == null ? "" : s).replace(/<[^>]*>/g, "").replace(/\s+/g, " ").trim();
@@ -3401,9 +3370,6 @@ $("#tt-kw").addEventListener("keydown", function (e) { if (e.key === "Enter") ge
         return a;
       }
 
-      var GEDAI_CATS = { tech: "金融科技", macro: "宏观", policy: "政策", bank: "银行", product: "产品", risk: "风险", market: "市场", regulation: "监管", housing: "房贷", business: "经营贷", consumer: "消费贷", credit: "征信", sme: "小微", mortgage: "房贷" };
-      var gedaiDate = null, latestIssue = null;
-      var gedaiLoading = false, currentDaily = null;
       function shanghaiToday() {
         return new Intl.DateTimeFormat("sv-SE", { timeZone: "Asia/Shanghai" }).format(new Date());
       }
@@ -3422,161 +3388,6 @@ $("#tt-kw").addEventListener("keydown", function (e) { if (e.key === "Enter") ge
             return resp.json();
           }).finally(()=>clearTimeout(timer));
       }
-      function dailyDate(item) {
-        const value=(item.dateNote||"").trim().match(/^(\d{4}-\d{2}-\d{2})(?:\s*发布.*)?$/)?.[1];
-        return value && Number.isFinite(Date.parse(value)) && new Date(value).toISOString().slice(0,10)===value ? value : "";
-      }
-      function dailySource(item,url){
-        const host=new URL(url).hostname;
-        const name=Finance.clean(item.source);
-        const platforms=[["36kr.com","36氪"],["ifeng.com","凤凰网"],["sina.cn","新浪财经"],["sina.com.cn","新浪财经"],["eastmoney.com","东方财富"],["sohu.com","搜狐"],["163.com","网易"]];
-        const platform=platforms.find(([domain])=>host===domain||host.endsWith("."+domain))?.[1];
-        return !name ? platform||host : platform && !name.includes(platform) ? name+"（"+platform+"刊载）" : name;
-      }
-      function renderGedai(data) {
-        const seen=new Set(),items=[];
-        for(const it of data.items||[]){
-          const url=Finance.link(it.url),title=Finance.clean(it.title);
-          const identity=url+"|"+Finance.key(title);
-          if(!url||Finance.isSearch(url)||!title||seen.has(identity)||dailyDate(it)>data.date)continue;
-          seen.add(identity);
-          items.push({...it,url,title,source:dailySource(it,url)});
-        }
-        items.sort((a,b)=>dailyDate(b).localeCompare(dailyDate(a)));
-        const headline=Finance.key(data.focus?.title);
-        const first=items.find(it=>it.url===Finance.link(data.items?.[0]?.url));
-        const focus=items.find(it=>Finance.key(it.title)===headline) ||
-          (first && headline.length>=12 && (Finance.similar(first.title,headline) ||
-            Finance.key(first.title).startsWith(headline.slice(0,12))) ? first : null);
-        currentDaily=data;
-        gedaiDate=data.date;
-        $("#gd-date").textContent=data.date+(data.weekday?" "+data.weekday:"");
-        $("#gd-meta").textContent="共 "+items.length+" 条";
-        if(!latestIssue||gedaiDate>latestIssue)latestIssue=gedaiDate;
-        $("#gd-next").disabled=gedaiDate>=latestIssue;
-        $("#gd-latest").hidden=gedaiDate>=latestIssue;
-        const box=$("#gd-body");
-        box.replaceChildren();
-        function add(parent,tag,cls,text){
-          const e=document.createElement(tag);
-          e.className=cls;
-          if(text)e.textContent=text;
-          parent.append(e);return e;
-        }
-        function story(parent,it){
-          const row=add(parent,"article","gd-item");
-          const meta=add(row,"div","gd-meta");
-          const category=GEDAI_CATS[it.category]||(/^[一-龥]{2,8}$/.test(it.category)?it.category:"");
-          if(category)add(meta,"span","credit-tag",category);
-          add(meta,"span","",it.source);
-          add(meta,"span","",dailyDate(it)||"日期待核");
-          const a=add(add(row,"div","gd-title"),"a","",it.title);
-          a.href=it.url;a.target="_blank";a.rel="noopener noreferrer";
-          if(it.summary){
-            const sum=add(row,"p","gd-summary");
-            sum.innerHTML=safeSummaryHtml(it.summary);
-            const toggle=add(row,"button","gd-expand","展开摘要");
-            toggle.type="button";toggle.hidden=true;
-            toggle.setAttribute("aria-expanded","false");
-            toggle.onclick=()=>{
-              const open=sum.classList.toggle("open");
-              toggle.setAttribute("aria-expanded",String(open));
-              toggle.textContent=open?"收起摘要":"展开摘要";
-            };
-          }
-          addSourceActions(add(row,"div","gd-actions"),{...it,issue:data.date,pub:dailyDate(it),platform:"个贷日报"});
-        }
-        const list=add(box,"div","gd-list");
-        if(focus){
-          add(list,"div","flash-day","本期重点");
-          story(list,focus);
-        }
-        const stats=(data.stats||[]).filter(st=>{
-          if(!st.label||st.num==null||!st.unit)return false;
-          const figure=String(st.num)+st.unit;
-          return items.some(it=>{
-            const text=Finance.clean(it.title+" "+(it.summary||"")).replace(/\s/g,"");
-            let pos=text.indexOf(figure);
-            while(pos!==-1){
-              if(!pos||!/[0-9.]/.test(text[pos-1]))return true;
-              pos=text.indexOf(figure,pos+1);
-            }
-            return false;
-          });
-        });
-        if(stats.length){
-          const panel=add(list,"details","gd-numbers");
-          add(panel,"summary","","关键数据 · "+stats.length+" 项");
-          for(const st of stats){
-            const line=add(panel,"div","");
-            add(line,"span","",Finance.clean(st.label));
-            add(line,"b","",String(st.num)+st.unit);
-          }
-        }
-        if(items.length>(focus?1:0))add(list,"div","flash-day","个贷资讯");
-        for(const it of items)if(it!==focus)story(list,it);
-        if(!items.length)add(list,"div","empty-note","本期暂无可查看的文章");
-        requestAnimationFrame(measureDaily);
-      }
-      function measureDaily(){
-        for(const sum of document.querySelectorAll("#gd-body .gd-summary:not(.open)")){
-          if(sum.clientHeight)sum.nextElementSibling.hidden=sum.scrollHeight<=sum.clientHeight+1;
-        }
-      }
-      window.addEventListener("resize",measureDaily);
-      document.fonts?.ready.then(measureDaily);
-      function loadGedai(startDate, step) {
-        if (gedaiLoading) return;
-        const previous=currentDaily;
-        gedaiLoading = true;
-        var today = shanghaiToday();
-        var cursor = startDate || today;
-        var dir = step || -1;
-        var tries = 0;
-        $("#gd-body").innerHTML = '<div class="empty-note">正在加载日报…</div>';
-        function attempt() {
-          if (cursor > today) { finish(null, "已经是最新一期了。"); return; }
-          fetchGedaiDay(cursor).then(function (data) {
-            if (data && data.date===cursor && Array.isArray(data.items)) { gedaiLoading = false; if(!startDate) latestIssue=data.date; renderGedai(data); return; }
-            tries += 1;
-            if (tries >= 7) { if(startDate && previous){ gedaiLoading=false;renderGedai(previous);toast("附近没有其他刊期");return; } finish(null, "最近 7 天都没有找到个贷日报，可能还没出刊，稍后再来。"); return; }
-            cursor = addDaysStr(cursor, dir);
-            attempt();
-          }).catch(function () {
-            gedaiLoading = false;
-            var box = $("#gd-body");
-            box.innerHTML = "";
-            var note = document.createElement("div");
-            note.className = "empty-note";
-            note.textContent = "日报加载失败，请稍后重试。";
-            var retry = document.createElement("button");
-            retry.type = "button"; retry.className = "btn small primary"; retry.textContent = "重试";
-            retry.style.marginLeft = "10px";
-            retry.addEventListener("click", function () { loadGedai(startDate, step); });
-            note.appendChild(retry);
-            box.appendChild(note);
-          });
-        }
-        function finish(_, msg) {
-          gedaiLoading = false;
-          $("#gd-body").innerHTML = "";
-          var note = document.createElement("div");
-          note.className = "empty-note";
-          note.textContent = msg;
-          $("#gd-body").appendChild(note);
-          if (gedaiDate) $("#gd-date").textContent = gedaiDate;
-        }
-        attempt();
-      }
-      $("#gd-prev").addEventListener("click", function () {
-        if (gedaiDate) loadGedai(addDaysStr(gedaiDate, -1), -1);
-      });
-      $("#gd-next").addEventListener("click", function () {
-        if (gedaiDate) loadGedai(addDaysStr(gedaiDate, 1), 1);
-      });
-      $("#gd-latest").addEventListener("click", function () { loadGedai(); });
-
-
       /* ---------- 底部固定导航 ---------- */
       var BNAV_TARGET = { home: "home", inspire: "hot", create: "write", mine: "mine" };
 
