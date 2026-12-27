@@ -60,7 +60,7 @@
     audit.replaceChildren();
     audit.hidden=false;
     const head=document.createElement("strong");
-    head.textContent=found.length?"需复核 "+found.length+" 项":"未触发本地风险规则";
+    head.textContent=found.length?"有 "+found.length+" 项需要核对":"暂未发现明显问题";
     audit.append(head);
     for(const msg of [...found,"本地自查只提示疑点，政策有效性、数据和原文仍需人工核对。"]) {
       const p=document.createElement("p"); p.textContent=msg; audit.append(p);

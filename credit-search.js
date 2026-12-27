@@ -71,7 +71,7 @@ const CreditSearch=(()=>{
     for(const r of results) {
       const row=element("article","gd-item");
       const title=element("div","gd-title");
-      const a=makeOrigLink(r.url);a.textContent=r.title;a.className="";
+      const a=makeOrigLink(r.url);a.textContent=Finance.clean(r.title);a.className="";
       title.append(a);
       const meta=element("div","gd-meta");
       const tag=r.tier==="日报线索"?"日报·待核":r.kind==="银行公告"?"银行":r.tier==="官方发布"?"官方":"媒体";
@@ -81,11 +81,12 @@ const CreditSearch=(()=>{
       const stamp=r.pub+(r.clock?" "+r.clock:"");
       meta.append(label,element("span","",[r.source,place,stamp].filter(Boolean).join(" · ")));
       row.append(meta,title);
-      if(r.summary)row.append(element("p","gd-summary",r.summary.slice(0,185)));
+      const summary=Finance.clean(r.summary);
+      if(summary)row.append(element("p","gd-summary",summary.length>185?summary.slice(0,185)+"…":summary));
       if(r.related.length){
         const details=element("details","fd-details");details.append(element("summary","",r.related.length+" 条相关来源"));
         for(const x of r.related){
-          const link=makeOrigLink(x.url);link.className="";link.textContent=x.source+" · "+x.title;details.append(link);
+          const link=makeOrigLink(x.url);link.className="";link.textContent=x.source+" · "+Finance.clean(x.title);details.append(link);
         }
         row.append(details);
       }
@@ -104,7 +105,7 @@ const CreditSearch=(()=>{
       const data=await res.json();
       if(!Array.isArray(data.items)||!data.sources?.length)throw Error();
       index=data;loaded=Date.now();
-      $("#credit-coverage").textContent=data.updated+" 检查，成功读取 "+data.sources.length+" 个来源。近30天有匹配记录的来源包括"+[...new Set(data.items.map(x=>x.source))].join("、")+"。";
+      $("#credit-coverage").textContent=data.updated+" · "+data.sources.length+" 个来源";
       return data;
     }finally{clearTimeout(timer);}
   }

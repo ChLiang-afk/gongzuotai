@@ -21,8 +21,25 @@ const Finance = (() => {
     "银行信贷":["储户、借款人","产品比较","哪些条件写进了合同，哪些还需向银行确认？"]
   };
   const classify = title => (rules.find(([,re]) => re.test(title)) || [null])[0];
-  const clean = value => String(value ?? "").replace(/<[^>]*>/g,"").trim();
-  const key = title => clean(title).normalize("NFKC").toLowerCase().replace(/[^\p{L}\p{N}%+.\-]+/gu,"");
+  // Only normalize imported copy. Render as text, even after decoding entities.
+  function clean(value, keepBold=false) {
+    const entities={amp:"&",lt:"<",gt:">",quot:'"',apos:"'",nbsp:" ","#39":"'","#160":" "};
+    return String(value ?? "")
+      .replace(/&(amp|lt|gt|quot|apos|nbsp|#39|#160);/gi,(_,k)=>entities[k.toLowerCase()])
+      .replace(/<!--[\s\S]*?-->|<(script|style)\b[^>]*>[\s\S]*?<\/\1>/gi,"")
+      .replace(/<br\s*\/?>|<\/(?:p|li|div)>/gi,"\n")
+      .replace(/<\/?[a-z][\w:-]*(?:\s[^<>]*)?\/?>/gi,t=>keepBold===true && /^<\/?b>$/i.test(t)?t.toLowerCase():"")
+      .replace(/^[ \t]*\x60{3}(?:js|javascript|python|html|css|json|sql|bash|typescript)\s*\n[\s\S]*?(?:\x60{3}|$)/gim,"")
+      .replace(/^[ \t]*\x60{3}(?:markdown|md|text|plaintext)?[ \t]*$/gim,"")
+      .replace(/\uE200cite[^\uE201]*\uE201|【\d+†[^】]*】/g,"")
+      .replace(/!?\[([^\]\n]+)\]\(https?:\/\/[^\s)]+\)/gi,"$1")
+      .replace(/^[ \t]*(?:#{1,6}|>|[-+*])[ \t]+/gm,"")
+      .replace(/\*\*([^*\n]+)\*\*|__([^_\n]+)__/g,"$1$2")
+      .replace(/^\*\*(?=[^\s*])|(?<=[^\s*])\*\*$|\x60/gm,"")
+      .replace(/^[ \t]*(?:代码说明|代码解释)[：:][^\n]*$/gm,"")
+      .replace(/[ \t]+\n/g,"\n").replace(/\n{3,}/g,"\n\n").trim();
+  }
+  const key = title => String(title ?? "").replace(/<[^>]*>/g,"").trim().normalize("NFKC").toLowerCase().replace(/[^\p{L}\p{N}%+.\-]+/gu,"");
   const link = raw => {
     try {
       const u = new URL(raw);
@@ -43,13 +60,13 @@ const Finance = (() => {
   }
   function itemOf(p,it) {
     const name = it.source || (p.name === "财联社置顶" ? "财联社" : p.name);
-    return {title:it.t, url:link(it.u), source:name, pub:it.pub || "", issue:it.issue || "",
+    return {title:clean(it.t), url:link(it.u), source:name, pub:it.pub || "", issue:it.issue || "",
       checked:p.source_updated || p.updated, summary:clean(it.summary), cat:classify(it.t),
       stale:!!p.stale, platform:p.name, heat:it.h || "", delta:it.rank_delta, since:it.rank_since};
   }
   function dateline(it) {
     return [it.source, it.pub && it.pub + " 发布", it.issue && it.issue + " 日报",
-      !it.pub && !it.issue && it.checked && it.checked + " 采集", it.stale && "上次快照"].filter(Boolean).join(" · ");
+      !it.pub && !it.issue && it.checked && it.checked + " 采集", it.stale && "暂未更新"].filter(Boolean).join(" · ");
   }
   function isSearch(url) {
     if(!link(url)) return false;
@@ -137,6 +154,7 @@ const Finance = (() => {
     form.reset();
     $("#ed-extra").value=custom;
     delete form.dataset.dirty;
+    it={...it,title:clean(it.title)};
     $("#ed-title").value=it.title;
     $("#ed-source").value=materials(it);
     $("#prompt-preview").open=false;
@@ -215,9 +233,9 @@ const Finance = (() => {
     const title=node("a",item.title);
     title.href=item.url; title.target="_blank"; title.rel="noopener noreferrer";
     h.append(title);
-    const [audience,kind,hook]=angle(item);
+    const [,,hook]=angle(item);
     const details=node("details",null,"fd-details");
-    details.append(node("summary","选题依据与原文"),node("p",audience+" · "+kind+" · "+(/清单|拆解/.test(kind)?"小红书 / 公众号":"公众号 / 朋友圈")));
+    details.append(node("summary","查看来源"));
     if (item.summary) details.append(node("p",item.summary));
     if (item.prev) details.append(node("p","相似草稿《"+item.prev.title+"》 "+item.prev.time+"，建议补充新进展。"));
     for (const source of [item,...item.related]) {
@@ -227,7 +245,9 @@ const Finance = (() => {
     }
     const actions=node("div",null,"fd-actions");
     actions.append(button("写作助手",()=>write(item),"btn small primary"));
-    card.append(header,h,node("p",dateline(item.pub?{...item,issue:""}:item),"fd-muted"),node("p",hook,"fd-hook"),details,actions);
+    card.append(header,h,node("p",dateline(item.pub?{...item,issue:""}:item),"fd-muted"));
+    if(angles[item.cat] || classify(item.title)) card.append(node("p",hook,"fd-hook"));
+    card.append(details,actions);
     return card;
   }
   function render() {

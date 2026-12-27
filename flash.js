@@ -21,7 +21,7 @@ const NewsFlash=(()=>{
       const headline=r.title.replace(/^[^：:]{2,10}[：:]/,"");
       if(seen.some(t=>t===headline || Finance.similar(t,headline))) continue;
       seen.push(headline);
-      const row=el("div","hh-item"),body=el("div","hot-main"),link=el("a","",r.title);
+      const row=el("div","hh-item"),body=el("div","hot-main"),link=el("a","",Finance.clean(r.title));
       link.href=Finance.link(r.url);link.target="_blank";link.rel="noopener noreferrer";
       body.append(link,el("div","hh-meta",r.source));
       row.append(el("time","",r.published.slice(11,16)),body);box.append(row);
@@ -35,7 +35,7 @@ const NewsFlash=(()=>{
     renderHome();
     const late=Date.now()-Date.parse(data.checked.replace(" ","T")+"+08:00")>15*60000;
     const failed=Object.keys(data.sources).filter(n=>!data.sources[n].ok);
-    const note=error?"读取失败，显示缓存。":late?"检查延迟，显示上次数据。":failed.length?failed.join("、")+" 本轮未更新。":"";
+    const note=error||late?"暂时无法更新，以下为上次内容。":failed.length?failed.join("、")+" 暂未更新。":"";
     status.textContent=note+data.checked.slice(5,16)+" 检查";
     status.classList.toggle("flash-late",!!note);
     const keyword=Finance.key($("#flash-query").value);
@@ -54,7 +54,7 @@ const NewsFlash=(()=>{
       meta.append(el("time","",r.published.slice(11)),el("span","",r.source));
       const category=categoryOf(r.title);
       if(category)meta.append(el("span","credit-tag",category));
-      const title=el("a","flash-title",r.title);
+      const title=el("a","flash-title",Finance.clean(r.title));
       title.href=Finance.link(r.url);title.target="_blank";title.rel="noopener noreferrer";
       const actions=el("div","gd-actions");
       addSourceActions(actions,{title:r.title,source:r.source,url:r.url,pub:r.published,platform:"财经快讯",tier:"媒体报道"});

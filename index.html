@@ -248,7 +248,6 @@
       }
       .title-item:hover { border-color: var(--accent); }
       .title-item .tt { flex: 1; font-size: 15.5px; font-weight: 600; line-height: 1.5; }
-      .title-item .tstyle { font-size: 11.5px; color: var(--accent); background: var(--accent-ghost); border-radius: 999px; padding: 2px 9px; font-weight: 700; flex: none; }
       .toast {
         position: fixed; left: 50%; bottom: 28px; transform: translateX(-50%) translateY(20px);
         background: var(--ink); color: var(--bg); padding: 10px 22px; border-radius: 999px;
@@ -681,7 +680,7 @@
         .gd-focus h2 { font-size: 19px; }
       }
     </style>
-    <link rel="stylesheet" href="finance.css?v=20261228d">
+    <link rel="stylesheet" href="finance.css?v=20261228e">
     <link rel="stylesheet" href="category-strip.css?v=20261227k">
     <script defer src="category-strip.js?v=20261227k"></script>
   </head>
@@ -867,8 +866,8 @@
             <article id="lpr-card" hidden aria-label="贷款市场报价利率"></article>
             <div class="ks-status" id="ks-status" role="status"></div>
             <div class="ks-results" id="ks-results"></div>
-            <details id="ks-directory"><summary>官方查证入口与收录范围</summary>
-              <p id="credit-coverage">按小时检查公开发布列表。以下为原站入口，收录范围以成功读取的来源为准。</p>
+            <details id="ks-directory"><summary>查看来源</summary>
+              <p id="credit-coverage"></p>
               <div id="ks-links"></div>
             </details>
           </div>
@@ -937,10 +936,10 @@
 <!--OWNER_dialogs-->
 
 <script src="finance-rules.js?v=20261227b"></script>
-<script src="finance.js?v=20261228d"></script>
-<script src="credit-search.js?v=20261228d"></script>
-<script src="flash.js?v=20261228d"></script>
-<script src="topic-ui.js?v=20261228d"></script>
+<script src="finance.js?v=20261228e"></script>
+<script src="credit-search.js?v=20261228e"></script>
+<script src="flash.js?v=20261228e"></script>
+<script src="topic-ui.js?v=20261228e"></script>
 <script>
 "use strict";
 var $ = function (s, r) { return (r || document).querySelector(s);};
@@ -1188,43 +1187,36 @@ var TOPICS = [
 ];
 /* ---------- 标题工坊 ---------- */
 var TITLE_PATTERNS = [
-{ style: "后果型", tpl: "{kw}，做错一步，代价是征信和额度一起掉"},
-{ style: "后果型", tpl: "{kw}别拖，拖到到期那周就来不及了"},
-{ style: "清单型", tpl: "{kw}之前，先把这 4 件事查清楚"},
-{ style: "清单型", tpl: "{kw}的 3 个常见误区，第 2 个最容易中招"},
-{ style: "内行型", tpl: "行里审批看{kw}，先过的不是额度，是这一项"},
-{ style: "内行型", tpl: "{kw}被拒的真实原因，客户经理一般不会明说"},
-{ style: "测算型", tpl: "{kw}到底能省多少钱，我按真实合同算了一遍"},
-{ style: "测算型", tpl: "别只看利率：{kw}的真实成本要这样拆"},
-{ style: "时点型", tpl: "{kw}的最佳动手时间，不是到期前一个月"},
-{ style: "时点型", tpl: "这个月办{kw}和下个月办，差的是一整套口径"},
-{ style: "人群型", tpl: "什么样的老板适合{kw}，什么样的趁早别碰"},
-{ style: "人群型", tpl: "{kw}不是谁都能办：先对照这张准入清单"},
-{ style: "新规型", tpl: "{kw}新口径落地，存量客户先看这一条"},
-{ style: "新规型", tpl: "{kw}变了：新申请和已在贷的，处理方式完全不同"}
+"办理{kw}，从哪一步开始？",
+"{kw}需要准备哪些材料？",
+"{kw}的费用怎么算？",
+"关于{kw}，哪些问题值得提前问清楚？",
+"{kw}适合哪些人？",
+"申请{kw}，银行会看哪些信息？",
+"{kw}要花多长时间？",
+"{kw}办到哪一步了？进度可以这样查",
+"第一次办{kw}，有哪些容易忽略的细节？",
+"{kw}的条件，去哪里查最准确？",
+"{kw}有哪些常见误解？",
+"不同银行的{kw}，怎么比较？"
 ];
 function genTitles() {
 var kw = $("#tt-kw").value.trim();
 var box = $("#title-list");
 if (!kw) { toast("先输入一个主题词"); return;}
 box.innerHTML = "";
-var note=document.createElement("small");
-note.textContent="标题为模板，数字和政策请与正文核对。";
-box.appendChild(note);
 var shuffled = TITLE_PATTERNS.slice().sort(function () { return Math.random() - 0.5;}).slice(0, 10);
 shuffled.forEach(function (p) {
-var title = p.tpl.replace(/\{kw\}/g, kw);
+var title = p.replace("{kw}", function () { return kw; });
 var item = document.createElement("button");
 item.className = "title-item";
-item.innerHTML = '<span class="tstyle"></span><span class="tt"></span><span style="color:var(--muted);font-size:13px;flex:none">复制</span>';
-item.querySelector(".tstyle").textContent = p.style;
+item.innerHTML = '<span class="tt"></span><span style="color:var(--muted);font-size:13px;flex:none">复制</span>';
 item.querySelector(".tt").textContent = title;
 item.addEventListener("click", function () {
 copyText(title, "标题已复制");
 });
 box.appendChild(item);
 });
-toast("已生成 " + shuffled.length + " 条标题，点标题即可复制");
 }
 $("#btn-gen-titles").addEventListener("click", genTitles);
 $("#tt-kw").addEventListener("keydown", function (e) { if (e.key === "Enter") genTitles();});
@@ -3242,7 +3234,7 @@ $("#tt-kw").addEventListener("keydown", function (e) { if (e.key === "Enter") ge
         var stamp = platform.source_updated || platform.updated || "";
         var today = new Intl.DateTimeFormat("sv-SE", { timeZone: "Asia/Shanghai" }).format(new Date());
         var label = stamp.slice(0, 10) === today ? stamp.slice(11) : stamp.slice(5);
-        return platform.stale ? label + " · 本轮未更新" : label + " 更新";
+        return platform.stale ? label + " · 暂未更新" : label + " 更新";
       }
       function hotSearchUrl(platformName, title) {
         var q = encodeURIComponent(title);
@@ -3412,7 +3404,7 @@ $("#tt-kw").addEventListener("keydown", function (e) { if (e.key === "Enter") ge
             row.innerHTML = '<span class="hot-num">' + it.rank + '</span><div class="hot-main"><div class="hot-title">' + (it.pin ? '<span class="pin-badge">置顶</span>' : "") + '<a class="hot-title-link" target="_blank" rel="noopener noreferrer"></a></div><div class="hot-row"><span class="hot-rank">' + rankHtml + "</span></div></div>";
             var titleLink = row.querySelector(".hot-title-link");
             titleLink.href = Finance.link(it.url) || hotSearchUrl(p.name, it.title);
-            titleLink.textContent = it.title;
+            titleLink.textContent = Finance.clean(it.title);
             titleLink.title = it.url && !Finance.isSearch(it.url) ? ("打开来源：" + it.title) : ("搜索话题：" + it.title);
             if (it.sourceUpdated) {
               var sourceTime = document.createElement("span");
@@ -3453,7 +3445,7 @@ $("#tt-kw").addEventListener("keydown", function (e) { if (e.key === "Enter") ge
             var acts = row.querySelector(".hot-row");
             var cp = document.createElement("button");
             cp.className = "btn small"; cp.textContent = "复制标题";
-            cp.addEventListener("click", function () { copyText(it.title, "热点标题已复制"); });
+            cp.addEventListener("click", function () { copyText(Finance.clean(it.title), "热点标题已复制"); });
             var go = document.createElement("button");
             go.className = "btn small primary"; go.textContent = "写作助手";
             go.addEventListener("click", function () {
@@ -3516,7 +3508,7 @@ $("#tt-kw").addEventListener("keydown", function (e) { if (e.key === "Enter") ge
         });
       }
       function safeSummaryHtml(s) {
-        return escHtmlText(s).replace(/&lt;(\/?)b&gt;/g, "<$1b>");
+        return escHtmlText(Finance.clean(s,true)).replace(/&lt;(\/?)b&gt;/g, "<$1b>");
       }
       function stripTagsText(s) {
         return String(s == null ? "" : s).replace(/<[^>]*>/g, "").replace(/\s+/g, " ").trim();
@@ -3580,7 +3572,7 @@ $("#tt-kw").addEventListener("keydown", function (e) { if (e.key === "Enter") ge
           var focus = document.createElement("div");
           focus.className = "gd-focus";
           focus.innerHTML = '<div class="gd-focus-tag">今日关注</div><h2></h2><p></p>';
-          focus.querySelector("h2").textContent = data.focus.title;
+          focus.querySelector("h2").textContent = Finance.clean(data.focus.title);
           focus.querySelector("p").innerHTML = safeSummaryHtml(data.focus.summary || "");
           box.appendChild(focus);
         }
@@ -3609,7 +3601,7 @@ $("#tt-kw").addEventListener("keydown", function (e) { if (e.key === "Enter") ge
           title.className = "gd-title";
           var a = document.createElement("a");
           a.href=Finance.link(it.url)||"#";a.target="_blank";a.rel="noopener noreferrer";
-          a.textContent = it.title || "";
+          a.textContent = Finance.clean(it.title);
           title.appendChild(a);
           row.appendChild(title);
           var meta = document.createElement("div");
@@ -3660,7 +3652,7 @@ $("#tt-kw").addEventListener("keydown", function (e) { if (e.key === "Enter") ge
             box.innerHTML = "";
             var note = document.createElement("div");
             note.className = "empty-note";
-            note.textContent = "个贷日报拉取失败，检查网络后重试。";
+            note.textContent = "日报加载失败，请稍后重试。";
             var retry = document.createElement("button");
             retry.type = "button"; retry.className = "btn small primary"; retry.textContent = "重试";
             retry.style.marginLeft = "10px";
@@ -3768,6 +3760,6 @@ window.addEventListener("hashchange",()=>gotoView(location.hash.slice(1)||"home"
 /*OWNER_typeset*/
 
 </script>
-<script src="editor-tools.js?v=20261228d"></script>
+<script src="editor-tools.js?v=20261228e"></script>
 </body>
 </html>

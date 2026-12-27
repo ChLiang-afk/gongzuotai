@@ -38,7 +38,7 @@ const TopicDesk = (() => {
     const actions=node("div","","t-actions");
     actions.append(button("写作助手",()=>Finance.write(row),"btn small primary"));
     const angle=row.added ? hook : row.summary.split(/原文：|https?:\/\//)[0];
-    el.append(meta,node("h3",row.title),source,node("div",angle,"fd-hook"),actions);
+    el.append(meta,node("h3",Finance.clean(row.title)),source,node("div",Finance.clean(angle),"fd-hook"),actions);
     return el;
   }
   function filters(){
