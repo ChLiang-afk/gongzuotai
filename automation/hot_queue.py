@@ -9,7 +9,7 @@ import tempfile
 import sys
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
-from urllib.parse import quote
+from urllib.parse import quote, urlsplit
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 from fetch_hot import categorize_fin_title, daily_finance, usable_snapshot
@@ -160,6 +160,41 @@ def build(index_text, snapshot, now, supplement=False, hot_rows=None):
     }
 
 
+def daily_search(root, now):
+    """Searchable leads only. Keep archive dates separate from publisher verification."""
+    today = now.date()
+    results = {}
+    for offset in range(30):
+        issue = (today - timedelta(days=offset)).isoformat()
+        path = root / "daily" / "archive" / (issue + ".json")
+        if not path.exists():
+            continue
+        try:
+            doc = json.loads(path.read_text(encoding="utf8"))
+            if doc.get("date") != issue:
+                continue
+            for row in doc["items"]:
+                stamp = row.get("dateNote") or ""
+                url = row.get("url") or ""
+                try:
+                    day = datetime.strptime(stamp, "%Y-%m-%d").date()
+                    parts = urlsplit(url)
+                except (TypeError, ValueError):
+                    continue
+                if not 0 <= (today-day).days < 30 or day.isoformat() > issue:
+                    continue
+                if parts.scheme not in ("https", "http") or not parts.hostname or parts.username or parts.password:
+                    continue
+                if not row.get("title") or url in results:
+                    continue
+                results[url] = dict(title=row["title"], source=row.get("source") or parts.hostname,
+                    url=url, issue=issue, pub=day.isoformat(), clock="", tier="日报线索",
+                    summary=re.sub("<[^>]*>", "", row.get("summary") or "")[:700])
+        except (OSError, ValueError, KeyError, AttributeError, TypeError) as exc:
+            print("Skipped invalid daily issue", issue, type(exc).__name__)
+    return dict(updated=now.strftime("%Y-%m-%d %H:%M"), items=list(results.values()))
+
+
 def write_atomic(path, payload):
     path.parent.mkdir(parents=True, exist_ok=True)
     fd, temporary = tempfile.mkstemp(prefix=".editorial-", suffix=".json", dir=path.parent)
@@ -182,6 +217,7 @@ if __name__ == "__main__":
     args = parser.parse_args()
     from topic_library import refresh
     now = datetime.now(CST)
+    write_atomic(args.output.with_name("credit-daily.json"), daily_search(root, now))
     index_text = args.index.read_text(encoding="utf-8")
     snapshot = {}  # Historical popularity snapshots are not evidence for credit policy.
     rows = list(hot_items(index_text, now, supplement=True))

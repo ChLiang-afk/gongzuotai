@@ -10,7 +10,7 @@ const CreditSearch=(()=>{
   ];
   const times=["24小时","近3天","近7天","近30天"];
   const synonyms={"助贷监管":["助贷","互联网贷款","互联网联合贷款"],"房抵贷":["房抵贷","房产抵押","房屋抵押"],
-    "公积金":["公积金","商转公"],"征信":["征信","信用报告"],"经营贷":["经营贷","经营性贷款","经营性抵押贷款"],
+    "公积金":["公积金","商转公"],"征信":["征信","信用报告"],"经营贷":["经营贷","经营性贷款","经营性抵押贷款","经营用途贷款","经营性个人贷款"],
     "消费贷贴息":["消费贷款贴息","消费贷贴息","消费贷款财政贴息"],"lpr":["lpr","贷款市场报价利率"]};
   let days=7,version=0,index=null,loaded=0,controller;
   function element(tag,cls,text){
@@ -51,7 +51,7 @@ const CreditSearch=(()=>{
     const law=t.match(/《([^》]{9,})》/);
     return law?Finance.key(law[1]):Finance.key(t);
   }
-  function group(rows){
+  function group(rows,cap=2){
     const groups=[],counts=new Map();
     for(const item of rows){
       const target=groups.find(g=>g.url===item.url || eventKey(g.title)===eventKey(item.title) || Finance.similar(g.title,item.title));
@@ -60,7 +60,7 @@ const CreditSearch=(()=>{
         continue;
       }
       const n=counts.get(item.source)||0;
-      if(n>=2)continue;
+      if(n>=cap)continue;
       groups.push({...item,related:[]});counts.set(item.source,n+1);
     }
     return groups;
@@ -86,7 +86,7 @@ const CreditSearch=(()=>{
         row.append(details);
       }
       const acts=element("div","gd-actions");
-      addSourceActions(acts,{...r,platform:"信贷搜索"});
+      addSourceActions(acts,{...r,source:r.tier==="日报线索"?r.source+"（日报线索，日期待核实）":r.source,platform:"信贷搜索"});
       row.append(acts);list.append(row);
     }
     box.append(list);
@@ -104,6 +104,19 @@ const CreditSearch=(()=>{
       return data;
     }finally{clearTimeout(timer);}
   }
+  let archive,archiveTime=0;
+  async function dailyLeads(){
+    if(archive && Date.now()-archiveTime<300000)return archive;
+    const ctrl=new AbortController(), timer=setTimeout(()=>ctrl.abort(),6000);
+    try{
+      const res=await fetch("credit-daily.json",{cache:"no-store",signal:ctrl.signal});
+      if(!res.ok)return null;
+      const payload=await res.json();
+      if(!Array.isArray(payload.items))return null;
+      archive=payload.items;archiveTime=Date.now();
+      return archive;
+    }catch{return null;}finally{clearTimeout(timer);}
+  }
   async function search(){
     reset();
     const q=$("#ks-input").value.trim(),seq=version;
@@ -111,18 +124,34 @@ const CreditSearch=(()=>{
     const status=$("#ks-status"),box=$("#ks-results");
     status.textContent="正在查询发布方记录…";
     try{
-      const data=await load();
+      const useArchive=!!q && days!==1;
+      const [data,archiveRows]=await Promise.all([load().catch(()=>null),useArchive?dailyLeads():[]]);
       if(seq!==version)return;
-      const rows=data.items.filter(r=>Finance.link(r.url)&&within(r)&&(q?match(r,q):/贷款|房贷|车贷|信贷|信用卡|公积金|征信|助贷|经营贷|LPR|利率|房抵贷|消费贷/i.test(r.title)));
+      if(!data && !archiveRows?.length)throw Error();
+      const rows=(data?.items||[]).filter(r=>Finance.link(r.url)&&within(r)&&(q?match(r,q):/贷款|房贷|车贷|信贷|信用卡|公积金|征信|助贷|经营贷|LPR|利率|房抵贷|消费贷/i.test(r.title)));
       rows.sort((a,b)=>Number(b.tier==="官方发布")-Number(a.tier==="官方发布")||(b.pub+b.clock).localeCompare(a.pub+a.clock));
-      const results=group(rows);
+      const results=group(rows,q?Infinity:2);
       const n=results.filter(r=>r.tier==="官方发布").length;
       const range=times[[1,3,7,30].indexOf(days)];
-      status.textContent=(q?"":"近期信贷资讯 · ")+range+" · "+(n?"官方发布 "+n+" 条":"收录范围内暂无匹配的官方原文")+
-        (results.length>n?" · 媒体报道 "+(results.length-n)+" 条":"")+"。"+(days===1?"仅含有明确时分的记录。":"");
-      status.append(element("div","credit-note",data.updated+" 检查 · 同一来源最多展示 2 条"));
-      if(q && !results.length) status.append(element("div","credit-note","已收录的 "+data.sources.length+" 个来源中暂无匹配，可更换关键词或清空搜索查看近期资讯。"));
+      const leads=group((archiveRows||[]).filter(r=>within(r)&&Finance.link(r.url)&&!Finance.isSearch(r.url)&&
+        match({...r,source:""},q)&&!rows.some(x=>x.url===r.url || Finance.key(x.title)===Finance.key(r.title)))
+        .sort((a,b)=>b.pub.localeCompare(a.pub)),Infinity);
+      const direct=[],mentions=[];
+      for(const r of leads)(match({title:r.title,source:""},q)?direct:mentions).push(r);
+      status.textContent=(q?"":"近期信贷资讯 · ")+range+" · "+(data?("官方发布 "+n+" 条"+(results.length>n?" · 媒体报道 "+(results.length-n)+" 条":"")):"发布方数据暂不可用")+
+        (leads.length?" · 日报线索 "+leads.length+" 条":"");
+      if(days===1)status.append(element("div","credit-note","仅含明确标注发布时间的记录。"));
+      if(!archiveRows)status.append(element("div","credit-note","日报线索暂时无法加载。"));
+      if(!results.length&&!leads.length)status.append(element("div","credit-note","当前收录范围内未找到匹配，试试其他关键词或日期。"));
       display(box,results);
+      if(leads.length){
+        box.append(element("p","credit-note","以下日期取自个贷日报，原文及日期待核实。"));
+        for(const [label,items] of [["标题匹配",direct],["摘要提及",mentions]]){
+          if(!items.length)continue;
+          box.append(element("h3","gd-title",label+" · "+items.length+" 条"));
+          display(box,items);
+        }
+      }
       if(!n && days<30)box.append(button("查看近30天",()=>choose(30)));
     }catch{if(seq===version)status.textContent="发布方数据暂不可用，请稍后重试或直接查阅官网。";}
     if(seq===version)$("#ks-extend").hidden=!q;
