@@ -3454,6 +3454,14 @@ $("#tt-kw").addEventListener("keydown", function (e) { if (e.key === "Enter") ge
             return resp.json();
           }).finally(()=>clearTimeout(timer));
       }
+      function dailyByPublication(items) {
+        function published(item) {
+          const match = /^(\d{4}-\d{2}-\d{2})(?:\s*发布.*)?$/.exec((item.dateNote || "").trim());
+          return match ? match[1] : "";
+        }
+        // Keep editorial order for the same day and leave the featured story unchanged.
+        return items.slice().sort((a, b) => published(b).localeCompare(published(a)));
+      }
       function renderGedai(data) {
         gedaiDate = data.date;
         $("#gd-date").textContent = data.date + (data.weekday ? " " + data.weekday : "");
@@ -3489,7 +3497,7 @@ $("#tt-kw").addEventListener("keydown", function (e) { if (e.key === "Enter") ge
         }
         var list = document.createElement("div");
         list.className = "gd-list";
-        (data.items || []).forEach(function (it) {
+        dailyByPublication(data.items || []).forEach(function (it) {
           var row = document.createElement("div");
           row.className = "gd-item";
           var title = document.createElement("div");
