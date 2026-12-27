@@ -1,6 +1,6 @@
 [
   {
-    "timestamp": "2026-12-27 14:50",
+    "timestamp": "2026-12-27 15:20",
     "pinned": [],
     "fin": [
       {
@@ -9,7 +9,7 @@
         "color": "#f26522",
         "live": true,
         "fin": true,
-        "updated": "2026-12-27 14:50",
+        "updated": "2026-12-27 15:20",
         "source_updated": null,
         "stale": false,
         "items": [
@@ -31,7 +31,7 @@
         "name": "个贷日报",
         "rank": "近三期",
         "fin": true,
-        "updated": "2026-12-27 14:50",
+        "updated": "2026-12-27 15:20",
         "items": [
           {
             "t": "兰州商转公还满6个月可办，公积金贷款新增征信三道门槛",
@@ -209,7 +209,7 @@
     ]
   },
   {
-    "timestamp": "2026-12-27 15:20",
+    "timestamp": "2026-12-27 15:28",
     "pinned": [],
     "fin": [
       {
@@ -218,7 +218,7 @@
         "color": "#f26522",
         "live": true,
         "fin": true,
-        "updated": "2026-12-27 15:20",
+        "updated": "2026-12-27 15:28",
         "source_updated": null,
         "stale": false,
         "items": [
@@ -240,7 +240,7 @@
         "name": "个贷日报",
         "rank": "近三期",
         "fin": true,
-        "updated": "2026-12-27 15:20",
+        "updated": "2026-12-27 15:28",
         "items": [
           {
             "t": "兰州商转公还满6个月可办，公积金贷款新增征信三道门槛",
