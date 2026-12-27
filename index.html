@@ -502,17 +502,17 @@
         background: var(--panel); border: 1px solid var(--line-soft); border-radius: 18px;
         box-shadow: var(--shadow-card); padding: 18px 24px; overflow: hidden; margin: 0 0 14px;
       }
-      .hh-stats {
-        position: relative; display: flex; flex-wrap: wrap; gap: 10px 0;
-        margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--line-soft);
+      #view-home .home-head .hh-stats {
+        margin:0;
+        display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); text-align:center;
       }
-      .hh-stat { padding: 0 22px; border-left: 1px solid var(--line-soft); }
-      .hh-stat:first-child { padding-left: 0; border-left: 0; }
+      .hh-stat { min-width:0; border-left: 1px solid var(--line-soft); }
+      .hh-stat:first-child { border-left: 0; }
       .hh-stat b {
         display: block; font-family: "Noto Serif SC", serif; font-weight: 900;
         font-size: 20px; line-height: 1.15; color: var(--ink); font-variant-numeric: tabular-nums;
       }
-      .hh-stat span { font-size: 12px; color: var(--muted); }
+      .hh-stat span { display:block; margin-top:4px; font-size: 12px; color: var(--muted); }
       /* ---------- 今日双栏：每日一题 + 热点速览 ---------- */
       .today-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px; margin-bottom: 10px; align-items: start; }
       .today-panel {
@@ -579,7 +579,7 @@
       @media (max-width: 720px) {
         .today-grid { grid-template-columns: 1fr; }
         .home-head { padding: 26px 22px 22px; }
-        .hh-stat { padding: 0 16px; }
+        #view-home .home-head { padding:14px 0 }
         .hh-stat b { font-size: 23px; }
         .hot-group { padding: 6px 16px 12px; }
         .hot-num { width: 22px; font-size: 17px; }
@@ -706,14 +706,6 @@
         <!-- ===== 首页 ===== -->
         <section class="panel-view" id="view-home">
           <div class="home-head">
-            <div class="hh-deco" aria-hidden="true">
-              <span class="hh-ellipse"></span>
-              <i class="d1"></i><i class="d2"></i><i class="d3"></i><i class="d4"></i>
-            </div>
-            <div class="hh-eyebrow">居间好帮手</div>
-            <h1 class="hh-title">创作工作台<span class="hh-dot">.</span></h1>
-            <p class="hh-sub">选好题，复制提示词到 ChatGPT 写文章。</p>
-            <a class="btn primary" href="#write" data-view="write">打开写作助手</a>
             <div class="hh-stats">
               <div class="hh-stat"><b id="stat-hot">—</b><span>条榜单热点</span></div>
               <div class="hh-stat"><b id="stat-finance">—</b><span>条金融选题</span></div>
