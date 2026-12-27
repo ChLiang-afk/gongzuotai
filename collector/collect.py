@@ -253,16 +253,23 @@ def collect(output, now, sleep=True):
     by_source = {"微信搜索": [], "今日头条": []}
     success = {"微信搜索": 0, "今日头条": 0}
     errors = []
+    search_pause = ""
 
     for keyword in KEYWORDS:
         for page_no in (1, 2):
+            if search_pause:
+                break
             url = f"https://weixin.sogou.com/weixin?type=2&ie=utf8&query={quote(keyword)}&page={page_no}"
             try:
                 found = parse_sogou(fetch(session, url), keyword, now)
                 by_source["微信搜索"].extend(found)
                 success["微信搜索"] += 1
             except (requests.RequestException, ValueError) as exc:
-                errors.append(f"微信搜索 {keyword}/{page_no}: {type(exc).__name__}")
+                if str(exc) == "Sogou anti-bot page" or getattr(getattr(exc, "response", None), "status_code", 0) in (403, 429):
+                    search_pause = "来源限制访问，本轮暂停"
+                elif str(exc) == "empty response body":
+                    search_pause = "来源返回空数据，本轮暂停"
+                errors.append(f"微信搜索 {keyword}/{page_no}: {search_pause or type(exc).__name__}")
             if sleep:
                 time.sleep(random.uniform(1.5, 3.5))
 
@@ -318,6 +325,7 @@ def collect(output, now, sleep=True):
         "article_count": len(articles),
         "image_count": sum(bool(item.get("image")) for item in articles),
         "source_success": success,
+        "source_notes": {"微信搜索": search_pause} if search_pause else {},
         "source_last_success": source_last_success,
         "articles": articles,
     }

@@ -6,9 +6,13 @@ import json
 import os
 import re
 import tempfile
+import sys
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from urllib.parse import quote
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
+from fetch_hot import categorize_fin_title, daily_finance, usable_snapshot
 
 CST = timezone(timedelta(hours=8))
 TERMS = ("房贷", "贷款", "征信", "经营贷", "公积金", "信用卡", "负债", "逾期", "利率", "LPR", "担保", "税贷", "消费贷")
@@ -58,7 +62,7 @@ def _find_balanced_span(text, start_idx):
     return -1
 
 
-def hot_items(page):
+def hot_items(page, now, supplement=False):
     start_idx = page.find("var HOT_PLATFORMS")
     if start_idx == -1:
         raise ValueError("HOT_PLATFORMS snapshot not found")
@@ -67,18 +71,34 @@ def hot_items(page):
     if end_idx == -1:
         raise ValueError("HOT_PLATFORMS array unbalanced")
     platforms = json.loads(page[bracket_start:end_idx])
+    if supplement and not any(g.get("name") == "个贷日报" and usable_snapshot(g, now) for g in platforms):
+        daily = daily_finance(now)
+        if daily:
+            platforms.append({"name":"个贷日报","fin":True,"items":daily,
+                              "updated":now.strftime("%Y-%m-%d %H:%M")})
     for group in platforms:
         platform = group.get("name", "")
-        if platform not in PLATFORM_SEARCH:
+        if not usable_snapshot(group, now):
+            continue
+        if not group.get("fin") and platform not in PLATFORM_SEARCH:
             continue
         for rank, raw in enumerate(group.get("items", []), 1):
             title = raw.get("t", "") if isinstance(raw, dict) else str(raw)
-            if title and relevant(title):
+            item = raw if isinstance(raw, dict) else {}
+            url = str(item.get("u") or "")
+            if not url.startswith(("https://", "http://")):
+                url = PLATFORM_SEARCH[platform] + quote(title) if platform in PLATFORM_SEARCH else ""
+            if item.get("pub") and str(item["pub"])[:10] < (now.date()-timedelta(days=6)).isoformat():
+                continue
+            if title and url and categorize_fin_title(title) and not any(term in title for term in EXCLUDE):
                 yield {
                     "platform": platform,
                     "rank": rank,
                     "hot_title": title,
-                    "search_url": PLATFORM_SEARCH[platform] + quote(title),
+                    "search_url": url,
+                    "source": item.get("source") or platform,
+                    "published_at": item.get("pub") or "",
+                    "issue": item.get("issue") or "",
                 }
 
 
@@ -105,11 +125,11 @@ def article_candidates(snapshot, now):
         }
 
 
-def build(index_text, snapshot, now):
+def build(index_text, snapshot, now, supplement=False):
     articles = list(article_candidates(snapshot, now))
     seen = set()
     briefs = []
-    for hot in hot_items(index_text):
+    for hot in hot_items(index_text, now, supplement):
         title = hot["hot_title"]
         key = re.sub(r"\W+", "", title.lower())
         if key in seen:
@@ -122,6 +142,9 @@ def build(index_text, snapshot, now):
             "platform": hot["platform"],
             "rank": hot["rank"],
             "trend_search_url": hot["search_url"],
+            "source": hot["source"],
+            "published_at": hot["published_at"],
+            "issue": hot["issue"],
             "reading": related,
             "writing_angle": "解释该话题与借款人或小微企业主的关系；先核实原始消息、日期和适用地区。",
             "status": "needs_fact_check",
@@ -160,6 +183,7 @@ if __name__ == "__main__":
         args.index.read_text(encoding="utf-8"),
         json.loads(args.articles.read_text(encoding="utf-8")),
         datetime.now(CST),
+        supplement=True,
     )
     if not result["briefs"]:
         raise SystemExit("no relevant topics; existing queue preserved")

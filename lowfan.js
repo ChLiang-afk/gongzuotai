@@ -340,7 +340,7 @@
       rawData.filter(function (item) { return item.followers_verified; }).length + " 篇" +
       (staleSources.length ? " · " + staleSources.map(function (name) {
         var count = rawData.filter(function (item) { return item.source === name; }).length;
-        return name + (count ? "本次未更新，显示历史内容" : "本次无可用内容");
+        return name + (snapshot.source_notes?.[name] || (count ? "本次未更新，显示历史内容" : "本次无可用内容"));
       }).join("；") : "");
     renderSources();
     render();
