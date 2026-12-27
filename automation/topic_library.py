@@ -10,10 +10,11 @@ from fetch_hot import categorize_fin_title
 SLOTS = (7, 14, 20)
 DAILY_LIMIT = {7: 24, 14: 27, 20: 30}
 CATEGORY_LIMIT = 140
-EXCLUDE = re.compile(r"逾期.{0,5}(旷工|返岗|取件|报名|作废)|助贷招商|包下款|包过|赌球|彩票|无视征信|点击领取|私信我|无条件放款|游戏攻略|游戏负债|股票行情|减肥|明星八卦")
+EXCLUDE = re.compile(r"逾期.{0,5}(旷工|返岗|取件|报名|作废)|助贷招商|包下款|包过|赌球|彩票|无视征信|点击领取|私信我|无条件放款|游戏攻略|游戏负债|股票行情|减肥|明星八卦|家破人亡|翻身指南|拿捏不了|白送钱|^事关.{1,8}[，！：].{0,3}(?:公布|发布|消息)[！!。]?$|扛不住了|美联储|欧洲央行|英国央行|日本央行|科威特央行|韩国央行")
 SPECIAL = [
     ("金融反诈", r"反诈|贷款骗局|电诈|金融诈骗|贷款诈骗|非法集资|刷流水|骗贷|虚假征信"),
     ("监管处罚", r"罚款|被罚|罚单|罚没|行政处罚|处罚决定"),
+    ("金融反诈", r"签约中心.{0,10}骗局"),
     ("助贷行业", r"助贷|贷款中介|贷款服务费|贷款经纪|担保费"),
     ("信用卡", r"信用卡|账单分期|最低还款|透支额度"),
     ("公积金个税", r"公积金|商转公|个税|个人所得税|专项附加扣除"),
@@ -95,8 +96,16 @@ def refresh(path, hot, snapshot, now, write):
     groups = defaultdict(list)
     for entry in candidates(hot,snapshot,now):
         title = re.sub(r"\s+"," ",str(entry["title"])).strip()
+        if title.startswith("【") and "】" in title:
+            headline = title[1:title.index("】")]
+            if len(headline) >= 12:
+                title = headline
+        if not 7 <= len(title) <= 70 or title.endswith(("…", "...")):
+            continue
+        if re.search(r"美国|日本|韩国|加拿大|英国|澳洲|澳大利亚|新西兰|科威特|欧元区|欧洲央行|美联储", title + str(entry["summary"] or "")[:80]) and re.search(r"房贷|央行|住房贷款|按揭",title):
+            continue
         cat = classify(title)
-        if not cat or not 7 <= len(title) <= 150 or not isinstance(entry["url"], str):
+        if not cat or not isinstance(entry["url"], str):
             continue
         try:
             parsed = urlsplit(entry["url"])

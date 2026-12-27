@@ -78,7 +78,7 @@ const TopicDesk = (() => {
     $("#topic-more").hidden=!!single || visible>=list.length;
     grid.replaceChildren(...(single?[single]:list.slice(0,visible)).map(card));
     if (!list.length) {
-      const empty=node("div","当前分类没有匹配的选题。","empty-note");
+      const empty=node("div","当前分类暂无匹配选题。","empty-note");
       empty.append(button("查看全部",()=>{$("#topic-query").value="";select(all);}));
       grid.append(empty);
     }
@@ -88,7 +88,7 @@ const TopicDesk = (() => {
     renderedDay=today();
     const count=list.filter(r=>r.added.startsWith(renderedDay)).length;
     $("#topic-status").textContent=library ?
-      (failed?"更新失败，显示上次数据 · ":"")+"今日新增 "+count+" 条 · 动态库 "+list.length+" 条 · "+library.updated+" 检查" :
+      (failed?"更新失败，显示上次数据 · ":"")+"今日新增 "+count+" 条 · 共 "+list.length+" 条 · "+(library.updated.startsWith(renderedDay)?library.updated.slice(11):library.updated.slice(5))+" 检查" :
       failed?"动态库暂不可用，显示 "+archive.length+" 条旧题":"正在读取动态选题…";
     previous.clear();
     for (const r of [...list,...archive]) previous.set(r.title,Finance.reportSimilar(r.title));
@@ -134,6 +134,7 @@ const TopicDesk = (() => {
     return busy;
   }
   function enter(){
+    if (selected === todayLabel && renderedDay && renderedDay !== today()) single=null;
     redraw();
     refresh();
   }
