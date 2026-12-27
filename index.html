@@ -663,6 +663,8 @@
       }
     </style>
     <link rel="stylesheet" href="finance.css?v=20261227j">
+    <link rel="stylesheet" href="category-strip.css?v=20261227k">
+    <script defer src="category-strip.js?v=20261227k"></script>
   </head>
   <body>
     <div class="layout">
@@ -819,7 +821,9 @@
 
         <!-- ===== 热点广场 ===== -->
         <section class="panel-view" id="view-hot">
-          <div class="fd-title"><h1>热点广场</h1><small id="fd-count"></small></div>
+          <div class="fd-title"><h1>热点广场</h1><small id="fd-count"></small>
+              <button id="fd-filter" class="btn small" aria-controls="fd-more" aria-expanded="false">筛选</button>
+          </div>
           <div id="fd-tabs" aria-label="热点视图" role="group">
             <button type="button" data-target="picks" aria-pressed="true">今日精选</button>
             <button type="button" data-target="all" aria-pressed="false">全网热榜</button>
@@ -827,7 +831,6 @@
           </div>
           <div id="fd-picks">
             <div class="fd-filters"><div id="fd-cats" aria-label="按金融类别筛选"></div>
-              <button id="fd-filter" class="btn small" aria-controls="fd-more" aria-expanded="false">筛选</button>
             </div>
             <div id="fd-more" hidden>
               <input id="fd-region" placeholder="地区或关键词，如深圳" aria-label="地区或关键词" type="search">
