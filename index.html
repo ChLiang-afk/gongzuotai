@@ -732,7 +732,7 @@
         .gd-focus h2 { font-size: 19px; }
       }
     </style>
-    <link rel="stylesheet" href="finance.css?v=20261227e">
+    <link rel="stylesheet" href="finance.css?v=20261227f">
   </head>
   <body>
     <div class="layout">
@@ -837,10 +837,10 @@
             </div>
             <div id="fd-audit" role="status" hidden></div>
             <div class="check-box" id="check-box" role="status"></div>
-            <div class="action-row">
-              <button class="btn primary" id="btn-check">金融内容自查</button>
-              <button class="btn" id="btn-save-draft">保存草稿</button>
-              <button class="btn" id="btn-copy-article">复制全文</button>
+            <div class="action-row" id="writer-actions" role="group" aria-label="正文操作">
+              <button type="button" class="btn" id="btn-save-draft">保存草稿</button>
+              <button type="button" class="btn" id="btn-check">金融内容自查</button>
+              <button type="button" class="btn primary" id="btn-copy-article">复制全文</button>
             </div>
             <details class="fd-tools" id="rewrite-tools">
               <summary>改写为其他格式</summary>
