@@ -774,7 +774,7 @@
               <button type="button" data-view="topics">去选题库 ↗</button>
             </div>
             <textarea rows="2" id="ed-title" required placeholder="想帮读者弄明白什么问题？"></textarea>
-            <label class="field-label" for="ed-source">原始素材及来源</label>
+            <label class="field-label" for="ed-source">参考素材与来源</label>
             <textarea rows="3" id="ed-source" placeholder="可粘贴新闻链接、原文或摘要。从选题库带入时自动填写。"></textarea>
             <div class="prompt-pair">
               <label class="field-label">写作方向
@@ -948,7 +948,7 @@
 <!--OWNER_dialogs-->
 
 <script src="finance-rules.js?v=20261227b"></script>
-<script src="finance.js?v=20261227t"></script>
+<script src="finance.js?v=20261227u"></script>
 <script src="credit-search.js?v=20261227m"></script>
 <script src="flash.js?v=20261227t"></script>
 <script src="topic-ui.js?v=20261227q"></script>
@@ -3368,7 +3368,7 @@ $("#tt-kw").addEventListener("keydown", function (e) { if (e.key === "Enter") ge
 
             if (kw && t.toLowerCase().indexOf(kw) < 0) return;
             items.push({ title: t, rank: i + 1, key: key, heat: (typeof it0 === "object" && it0.h) ? it0.h : "", url: (typeof it0 === "object" && it0.u) ? it0.u : "", cat: (typeof it0 === "object" && it0.c) ? it0.c : "", pin: !!(typeof it0 === "object" && it0.pin), pub: (typeof it0 === "object" && it0.pub) ? it0.pub : "", src: (typeof it0 === "object" && it0.src) ? it0.src : "", srcRank: (typeof it0 === "object" && it0.srcRank) ? it0.srcRank : "", sourceUpdated: it0.sourceUpdated || "", sourceStale: !!it0.sourceStale });
-            Object.assign(items[items.length-1],{delta:it0.rank_delta,since:it0.rank_since,source:it0.src || p.name, summary:it0.summary || "", issue:it0.issue || "", checked:it0.sourceUpdated || p.source_updated || p.updated});
+            Object.assign(items[items.length-1],{delta:it0.rank_delta,since:it0.rank_since,source:it0.source || it0.src || p.name, summary:it0.summary || "", issue:it0.issue || "", checked:it0.sourceUpdated || p.source_updated || p.updated});
           });
           if (!items.length) return;
           var pageSize = p.finGroup ? 8 : 4;
@@ -3441,7 +3441,7 @@ $("#tt-kw").addEventListener("keydown", function (e) { if (e.key === "Enter") ge
             var titleLink = row.querySelector(".hot-title-link");
             titleLink.href = Finance.link(it.url) || hotSearchUrl(p.name, it.title);
             titleLink.textContent = it.title;
-            titleLink.title = it.url ? ("打开原文：" + it.title) : ("去" + p.name + "看「" + it.title + "」");
+            titleLink.title = it.url && !Finance.isSearch(it.url) ? ("打开来源：" + it.title) : ("搜索话题：" + it.title);
             if (it.sourceUpdated) {
               var sourceTime = document.createElement("span");
               sourceTime.className = "hot-pub";
