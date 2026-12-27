@@ -324,7 +324,7 @@
         position: fixed; left: 50%; transform: translateX(-50%);
         bottom: calc(12px + env(safe-area-inset-bottom, 0px));
         z-index: 60; width: min(680px, calc(100vw - 20px));
-        display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 4px;
+        display: grid; grid-auto-flow:column; grid-auto-columns:minmax(0,1fr); gap:4px;
         background: var(--panel); border: 1px solid var(--line); border-radius: 999px;
         box-shadow: 0 14px 34px rgba(21, 60, 40, .18); padding: 6px;
       }
@@ -395,25 +395,6 @@
         border-radius: 999px; padding: 9px 10px; font: inherit; font-size: 14px; font-weight: 700; cursor: pointer;
       }
       .side-quick:hover { background: var(--accent-ghost); }
-      /* ---------- 首页头区（紧凑高效版） ---------- */
-      .home-head { position: relative; margin: 0 0 14px; padding: 18px 22px; overflow: hidden; }
-      .hh-deco { position: absolute; inset: 0; pointer-events: none; opacity: .55; }
-      .hh-ellipse {
-        position: absolute; right: -40px; top: -54px; width: 320px; height: 130px;
-        border: 1.5px solid rgba(32, 92, 69, .18); border-radius: 50%; transform: rotate(-8deg);
-      }
-      .hh-deco i { position: absolute; border-radius: 50%; background: var(--accent); }
-      .hh-deco .d1 { width: 7px; height: 7px; right: 90px; top: 10px; }
-      .hh-deco .d2 { width: 5px; height: 5px; right: 220px; top: 82px; opacity: .65; }
-      .hh-deco .d3, .hh-deco .d4 { display: none; }
-      .hh-eyebrow { position: relative; font-size: 11.5px; font-weight: 700; letter-spacing: .24em; color: var(--accent); margin-bottom: 4px; }
-      .hh-title {
-        position: relative; font-family: "Noto Serif SC", serif; font-weight: 900;
-        font-size: clamp(26px, 3vw, 32px); line-height: 1.2; margin: 0 0 4px; color: var(--ink); display: inline-block; margin-right: 12px;
-      }
-      .hh-dot { color: #8FBC94; }
-      .hh-sub { position: relative; margin: 0 0 12px; font-size: 13.5px; color: var(--muted); }
-      .home-head .btn.primary { position: relative; min-height: 36px; padding: 7px 16px; font-size: 13.5px; border-radius: 10px; }
       /* ---------- 入群弹窗 ---------- */
       .modal-backdrop {
         position: fixed; inset: 0; z-index: 90; display: grid; place-items: center;
@@ -437,13 +418,6 @@
         display: grid; place-items: center; padding: 18px;
       }
       .modal-text { margin: 0; font-size: 15px; color: #DCE7DD; }
-      /* ---------- 首页页脚 ---------- */
-      .home-foot {
-        margin-top: 40px; padding-top: 18px; border-top: 1px solid var(--line-soft);
-        display: flex; justify-content: space-between; align-items: baseline; gap: 16px; flex-wrap: wrap;
-        font-size: 13.5px; color: var(--muted);
-      }
-      .home-foot .hf-en { letter-spacing: .26em; font-size: 12px; font-weight: 700; }
       .topic-card h3 { font-size: 17.5px; }
       /* ---------- 桌面端：固定边栏布局 ---------- */
       @media (min-width: 1021px) {
@@ -462,7 +436,6 @@
         .main { max-width: 1090px; margin: 0; padding: 16px 4px 64px; }
       }
       @media (max-width: 640px) {
-        .hh-ellipse { width: 240px; height: 100px; right: -20px; }
       }
       /* ===== 视觉升级 v2：纸面层级 + 精致卡片 + 热点易读化 ===== */
       :root {
@@ -496,43 +469,6 @@
       .section-title::before {
         content: ""; width: 9px; height: 9px; border-radius: 3px; background: var(--accent); flex: none;
       }
-      /* ---------- 首页头区做成面板 + 数据条（紧凑对齐） ---------- */
-      .home-head {
-        background: var(--panel); border: 1px solid var(--line-soft); border-radius: 18px;
-        box-shadow: var(--shadow-card); padding: 18px 24px; overflow: hidden; margin: 0 0 14px;
-      }
-      #view-home .home-head .hh-stats {
-        margin:0;
-        display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); text-align:center;
-      }
-      .hh-stat { min-width:0; border-left: 1px solid var(--line-soft); }
-      .hh-stat:first-child { border-left: 0; }
-      .hh-stat b {
-        display: block; font-family: "Noto Serif SC", serif; font-weight: 900;
-        font-size: 20px; line-height: 1.15; color: var(--ink); font-variant-numeric: tabular-nums;
-      }
-      .hh-stat span { display:block; margin-top:4px; font-size: 12px; color: var(--muted); }
-      /* ---------- 今日双栏：每日一题 + 热点速览 ---------- */
-      .today-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px; margin-bottom: 10px; align-items: start; }
-      .today-panel {
-        background: var(--panel); border: 1px solid var(--line-soft); border-radius: 24px;
-        box-shadow: var(--shadow-card); padding: 22px 24px; min-width: 0; overflow-wrap: anywhere;
-      }
-      .today-head { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; margin-bottom: 8px; }
-      .today-head h2 { margin: 0; font-size: 17px; font-weight: 800; color: var(--ink); display: flex; align-items: center; gap: 10px; }
-      .today-head h2::before { content: ""; width: 9px; height: 9px; border-radius: 3px; background: var(--accent); flex: none; }
-      .today-head .hint { font-size: 12.5px; color: var(--muted); }
-      #daily-box { margin: 0 !important; }
-      #daily-box .topic-card { background: transparent; border: 0; box-shadow: none; padding: 6px 0 0; }
-      #daily-box .topic-card:hover { transform: none; box-shadow: none; }
-      #home-flash {border-bottom:1px solid var(--line-soft);padding-bottom:6px;margin-bottom:14px}
-      #home-flash-all {background:none;border:none;color:var(--accent);margin-left:auto;font-size:13px;cursor:pointer;padding:6px 0}
-      #home-flash-items a {color:var(--ink);text-decoration:none;line-height:1.5;font-weight:600;overflow-wrap:anywhere}
-      #home-flash-items time {color:var(--accent);font-size:13px;font-variant-numeric:tabular-nums;line-height:1.9}
-      .hh-item { display: flex; gap: 12px; align-items: flex-start; padding: 11px 0; border-top: 1px solid var(--line-soft); }
-      .hh-item:first-child { border-top: 0; padding-top: 4px; }
-      .hh-item .hot-title { font-size: 15.5px; }
-      .hh-meta { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; margin-top: 5px; font-size: 12.5px; color: var(--muted); }
       /* ---------- 热点广场：工具栏 + 排名列 ---------- */
       .hot-sticky {
         background: var(--panel); border: 1px solid var(--line-soft); border-radius: 20px;
@@ -563,7 +499,7 @@
         font-family: "Noto Serif SC", serif; font-weight: 900; font-size: 19px; line-height: 1.35;
         color: var(--muted); width: 27px; flex: none; text-align: center; font-variant-numeric: tabular-nums;
       }
-      .hot-item.top3 .hot-num, .hh-item.top3 .hot-num { color: var(--warn); font-size: 21px; }
+      .hot-item.top3 .hot-num { color: var(--warn); font-size: 21px; }
       .hot-title { font-size: 16.5px; }
       .hot-heat { background: var(--warn-bg); border-radius: 999px; padding: 2px 9px; }
       .hot-subhead { border-top: 1px solid var(--line-soft); margin: 4px -10px 0; padding: 12px 10px 0; }
@@ -580,13 +516,9 @@
       /* 桌面边栏选中态：内嵌竖条 */
       .sidebar .nav-item.active { box-shadow: inset 3px 0 0 var(--accent); }
       @media (max-width: 720px) {
-        .today-grid { grid-template-columns: 1fr; }
-        .home-head { padding: 26px 22px 22px; }
-        #view-home .home-head { padding:14px 0 }
-        .hh-stat b { font-size: 23px; }
         .hot-group { padding: 6px 16px 12px; }
         .hot-num { width: 22px; font-size: 17px; }
-        .hot-item.top3 .hot-num, .hh-item.top3 .hot-num { font-size: 18px; }
+        .hot-item.top3 .hot-num { font-size: 18px; }
       }
 
       /* ---------- 公众号排版 ---------- */
@@ -650,7 +582,7 @@
         .gd-list { padding: 4px 14px 10px; }
       }
     </style>
-    <link rel="stylesheet" href="finance.css?v=20261228k">
+    <link rel="stylesheet" href="finance.css?v=20261228m">
     <link rel="stylesheet" href="category-strip.css?v=20261227k">
     <script defer src="category-strip.js?v=20261227k"></script>
   </head>
@@ -691,42 +623,6 @@
       </aside>
 
       <main class="main">
-        <!-- ===== 首页 ===== -->
-        <section class="panel-view" id="view-home">
-          <div class="home-head">
-            <div class="hh-stats">
-              <div class="hh-stat"><b id="stat-hot">—</b><span>条榜单热点</span></div>
-              <div class="hh-stat"><b id="stat-finance">—</b><span>条金融选题</span></div>
-              <div class="hh-stat"><b id="stat-src">—</b><span>个榜单来源</span></div>
-            </div>
-          </div>
-
-          <div class="today-grid">
-            <div class="today-panel">
-              <div class="today-head">
-                <h2>每日一题</h2>
-              </div>
-              <div id="daily-box"></div>
-            </div>
-            <div class="today-panel">
-              <div id="home-flash" hidden>
-                <div class="today-head">
-                  <h2>今日财经快讯</h2>
-                  <button type="button" id="home-flash-all" data-goto="flash">查看全部 →</button>
-                </div>
-                <div id="home-flash-items"></div>
-              </div>
-              <div class="today-head">
-                <h2>近期信贷热点</h2>
-                <span class="hint" id="home-hot-updated"></span>
-              </div>
-              <div id="home-hot"></div>
-              <button class="btn small" data-goto="hot" type="button" style="margin-top:14px">查看全部 →</button>
-            </div>
-          </div>
-
-        </section>
-
         <!-- ===== AI 写作助手 ===== -->
         <section class="panel-view" id="view-write">
           <div class="view-head">
@@ -873,10 +769,6 @@
       </main>
     </div>
     <nav class="bottom-nav" id="bottom-nav" aria-label="底部导航">
-      <button class="bnav-item" data-bnav="home">
-        <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1Z"/></svg>
-        <span>首页</span>
-      </button>
       <button class="bnav-item" data-bnav="inspire">
         <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 17 6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg>
         <span>找灵感</span>
@@ -892,10 +784,10 @@
 <!--OWNER_dialogs-->
 
 <script src="finance-rules.js?v=20261227b"></script>
-<script src="finance.js?v=20261228k"></script>
+<script src="finance.js?v=20261228m"></script>
 <script src="credit-search.js?v=20261228f"></script>
-<script src="flash.js?v=20261228g"></script>
-<script src="topic-ui.js?v=20261228k"></script>
+<script src="flash.js?v=20261228m"></script>
+<script src="topic-ui.js?v=20261228m"></script>
 <script>
 "use strict";
 var $ = function (s, r) { return (r || document).querySelector(s);};
@@ -903,7 +795,6 @@ var $$ = function (s, r) { return Array.prototype.slice.call((r || document).que
 
 /* ---------- 导航 ---------- */
 var ICONS = {
-home: '<svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1Z"/></svg>',
 write: '<svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>',
 topics: '<svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 22h4"/><path d="M12 2a7 7 0 0 0-5 12c1 1 1 2 1 3h8c0-1 0-2 1-3a7 7 0 0 0-5-12Z"/></svg>',
 hot: '<svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 17 6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg>',
@@ -913,7 +804,6 @@ typeset: '<svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="
 };
 ICONS.flash='<svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linejoin="round"><path d="M14 2L4 14h7l-1 8 10-12h-7z"/></svg>';
 var SIDE_NAV = [
-{ id: "home", label: "首页", icon: "home" },
 { group: "选题灵感" },
 { id: "hot", label: "热点广场", icon: "hot", mobileGroup: "inspire" },
 { id: "flash", label: "财经快讯", icon: "flash", mobileGroup: "inspire" },
@@ -924,7 +814,7 @@ var SIDE_NAV = [
 { id: "titles", label: "标题工坊", icon: "titles", mobileGroup: "create" },
 { id: "mine", label: "我的草稿与收藏", icon: "draft" }
 ];
-var currentView = "home";
+var currentView = "hot";
 var ownerView = !!document.querySelector("#view-mine");
 function buildNav() {
 var side = $("#side-nav"), html = "";
@@ -938,9 +828,9 @@ html += '<button type="button" class="nav-item" data-view="' + n.id + '">' + ICO
 side.innerHTML = html;
 markNav();
 }
-var BNAV_BY_VIEW = { home: "home", hot: "inspire", flash: "inspire", topics: "inspire", titles: "create", write: "create", import: "typeset", typeset: "typeset", mine: "mine" };
+var BNAV_BY_VIEW = { hot: "inspire", flash: "inspire", topics: "inspire", titles: "create", write: "create", import: "typeset", typeset: "typeset", mine: "mine" };
 function markNav() {
-var cur = BNAV_BY_VIEW[currentView] || "home";
+var cur = BNAV_BY_VIEW[currentView] || "inspire";
 var mobile = $("#mobile-nav");
 if (mobile.dataset.group !== cur) {
   var items = SIDE_NAV.filter(function (entry) { return entry.mobileGroup === cur; });
@@ -962,22 +852,21 @@ b.classList.toggle("active", b.getAttribute("data-bnav") === cur);
 });
 }
 function gotoView(id) {
-if (id==="gedai") {
+if (id==="gedai" || id==="home") {
   id="hot";
-  if(location.hash==="#gedai") history.replaceState(null,"","#hot");
+  if(["#home","#gedai"].includes(location.hash)) history.replaceState(null,"","#hot");
 }
 if (!ownerView && ["mine","typeset","import","owner"].includes(id)) {
   location.replace("owner-login.html#"+(id==="owner"?"mine":id)); return;
 }
 if (id==="flash") NewsFlash.enter();
 if (id === "plaza") { TopicDesk.select("今日推荐"); id = "topics"; }
-if (!Object.prototype.hasOwnProperty.call(BNAV_BY_VIEW, id)) id = "home";
+if (!Object.prototype.hasOwnProperty.call(BNAV_BY_VIEW, id)) id = "hot";
 currentView = id;
 $$(".panel-view").forEach(function (v) { v.classList.toggle("show", v.id === "view-" + id);});
 markNav();
-if (id === "topics" || id === "home") TopicDesk.enter();
+if (id === "topics") TopicDesk.enter();
 if(id==="hot"){renderHot();Finance.render();}
-if (id === "home") {renderHomeHot();Finance.render();}
 if (id === "mine" && typeof renderMine === "function") renderMine();
 if (id === "import") {
   var frame = $("#wechat-import-frame");
@@ -3300,15 +3189,6 @@ $("#tt-kw").addEventListener("keydown", function (e) { if (e.key === "Enter") ge
         }
       }
       $("#hot-kw").addEventListener("input", function () { hotKeyword = this.value; hotBatch = {}; hotExpanded = {}; renderHot(); });
-      /* ---------- 首页热点速览 + 数据条（只读 HOT_PLATFORMS，不改数据） ---------- */
-      function renderHomeHot() {
-        var total = currentHotPlatforms().reduce(function (s, p) { return s + p.items.length; }, 0);
-        var sh = $("#stat-hot"); if (sh) sh.textContent = total;
-
-        var ss = $("#stat-src"); if (ss) ss.textContent = currentHotPlatforms().length;
-        NewsFlash.enter();
-      }
-
 /*OWNER_mine*/
 
       /* ---------- 素材与信贷搜索 ---------- */
@@ -3356,7 +3236,7 @@ $("#tt-kw").addEventListener("keydown", function (e) { if (e.key === "Enter") ge
           }).finally(()=>clearTimeout(timer));
       }
       /* ---------- 底部固定导航 ---------- */
-      var BNAV_TARGET = { home: "home", inspire: "hot", create: "write", mine: "mine" };
+      var BNAV_TARGET = { inspire: "hot", create: "write", mine: "mine" };
 
       /* ---------- 初始化 ---------- */
 buildNav();
@@ -3365,11 +3245,10 @@ renderHot();
 CreditSearch.init();
 NewsFlash.init();
 TopicDesk.init();
-renderHomeHot();
 Finance.init();
 var initView = (location.hash || "").replace(/^#/, "");
-gotoView(initView || (ownerView?"mine":"home"));
-window.addEventListener("hashchange",()=>gotoView(location.hash.slice(1)||"home"));
+gotoView(initView || (ownerView?"mine":"hot"));
+window.addEventListener("hashchange",()=>gotoView(location.hash.slice(1)||"hot"));
 
       /* ---------- 打开时从 GitHub 拉最新热点数据（绕过服务器整点拉取与浏览器缓存） ---------- */
       (function refreshHotFromRemote() {
@@ -3423,7 +3302,6 @@ window.addEventListener("hashchange",()=>gotoView(location.hash.slice(1)||"home"
             HOT_UPDATED = data.updated;
             Finance.restoreLinks();
             renderHot();
-            renderHomeHot();
             Finance.render();
           }).catch(function () { /* 使用标注时间的内置数据 */ }).finally(()=>clearTimeout(timer));
         }

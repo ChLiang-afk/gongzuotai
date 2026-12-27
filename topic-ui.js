@@ -89,10 +89,6 @@ const TopicDesk = (() => {
       failed?"选题加载失败":"正在加载…";
     previous.clear();
     for (const r of list) previous.set(r.title,Finance.reportSimilar(r.title));
-    const pick=list.find(r=>r.kind==="官方发布"&&r.added.startsWith(renderedDay)&&!previous.get(r.title)) || list.find(r=>r.added.startsWith(renderedDay)&&!previous.get(r.title)) || list[0];
-    const daily=$("#daily-box");
-    daily.closest(".today-panel").hidden=!pick;
-    daily.replaceChildren(...(pick?[card(pick)]:[]));
     filters();
     render();
   }
@@ -156,7 +152,7 @@ const TopicDesk = (() => {
     $("#topic-more").onclick=()=>{visible+=10;render();};
     $("#btn-random-topic").onclick=draw;
     $("#btn-quick").onclick=async()=>{gotoView("topics");await refresh();if(currentView==="topics")draw();};
-    const check=()=>{if(!document.hidden && ["topics","home"].includes(currentView)) refresh();};
+    const check=()=>{if(!document.hidden && currentView==="topics") refresh();};
     document.addEventListener("visibilitychange",check);
     setInterval(check,60000);
   }

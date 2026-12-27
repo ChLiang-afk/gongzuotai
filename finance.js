@@ -291,7 +291,6 @@ const Finance = (() => {
     const visible=showAll?list:list.slice(0,10);
     $("#fd-filter").textContent=(area||days||select.value)?"已筛选":"筛选";
     $("#fd-count").textContent=list.length?"共 "+list.length+" 条":"";
-    if($("#stat-finance")) $("#stat-finance").textContent=String(filtered.length===items.length?list.length:rank(items).length);
     box.replaceChildren(...visible.map(pickCard));
     if (!visible.length) {
       const empty=node("div",null,"empty-note");
@@ -303,32 +302,6 @@ const Finance = (() => {
       showAll=!showAll;render();if(!showAll) $("#fd-tabs").scrollIntoView();
     }));
     $("#fd-status").textContent="";
-    const home=$("#home-hot");
-    const homeList=[];
-    const subject=t=>key(t.replace(/中国人民银行货币政策委员会|金融监管总局发布|央行|2026年|第(?=四季度)/g,""));
-    const ordered=items.filter(it=>it.pub && dayAge(it.pub)!==null && !isSearch(it.url) &&
-      !/股票增持|增持专项贷款|股东增持/.test(it.title) &&
-      /个贷|信贷|银行业|银行贷款|贷款|房贷|房抵贷|车贷|助贷|经营贷|消费贷|网贷|信用卡|征信|商转公|公积金|借贷|反诈|金融监管|中国人民银行|货币政策|LPR|降准|降息|还款|负债|信用报告|小微融资/i.test(it.title))
-      .map(it=>({...it,pub:it.pub.slice(0,10),clock:it.clock||it.pub.slice(11,16)}))
-      .sort((a,b)=>b.pub.localeCompare(a.pub) || Number(officialUrl(b.url))-Number(officialUrl(a.url)) ||
-        b.clock.localeCompare(a.clock));
-    for(const item of ordered){
-      if(homeList.some(x=>x.url===item.url || similar(x.title,item.title) ||
-        (x.pub===item.pub && (subject(x.title).includes(subject(item.title)) || subject(item.title).includes(subject(x.title))))))continue;
-      homeList.push(item);
-      if(homeList.length===5)break;
-    }
-    $("#home-hot-updated").textContent=homeList.length ?
-      (homeList[0].pub===today?"今天有更新":"最新发布 "+homeList[0].pub.slice(5)) : "";
-    if(home && !homeList.length) home.replaceChildren(node("div",loading?"正在加载近期资讯…":"暂无匹配的金融选题，请到热点广场搜索。","empty-note"));
-    if (home && homeList.length) {
-      home.replaceChildren(...homeList.slice(0,5).map((it,i)=>{
-        const row=node("div",null,"hh-item");
-        const a=node("a",it.title); a.href=it.url;a.target="_blank";a.rel="noopener noreferrer";
-        const info=node("div",null,"hot-main");info.append(a,node("div",it.source+" · "+(it.pub===today?"今天":it.pub.slice(5))+" 发布","hh-meta"));
-        row.append(node("span",i+1,"hot-num"),info);return row;
-      }));
-    }
   }
   function reset() {
     $("#fd-region").value="";$("#fd-source").value="";$("#fd-days").value="";

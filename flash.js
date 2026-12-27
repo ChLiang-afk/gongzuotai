@@ -28,31 +28,9 @@ const NewsFlash=(()=>{
     if(credit && /贷|授信/.test(text))return credit;
     return markets.find(([,pattern])=>pattern.test(text))?.[0] || credit;
   }
-  function renderHome(){
-    const panel=$("#home-flash"),box=$("#home-flash-items");
-    const now=Date.now(), day=shanghaiToday();
-    const rows=data.items.filter(r=>r.published.startsWith(day+" ") && Finance.link(r.url) &&
-      Date.parse(r.published.replace(" ","T")+"+08:00")<=now &&
-      /银行|央行|金融|信贷|贷款|存款|利率|债券|国债|债务|楼市|房地产|房贷|住房|征信|公积金|保险|支付|理财|财政|人民币|汇率|信用卡|货币政策|美联储|降息|降准/.test(r.title))
-      .sort((a,b)=>b.published.localeCompare(a.published));
-    box.replaceChildren();
-    const seen=[];
-    for(const r of rows){
-      const headline=r.title.replace(/^[^：:]{2,10}[：:]/,"");
-      if(seen.some(t=>t===headline || Finance.similar(t,headline))) continue;
-      seen.push(headline);
-      const row=el("div","hh-item"),body=el("div","hot-main"),link=el("a","",Finance.clean(r.title));
-      link.href=Finance.link(r.url);link.target="_blank";link.rel="noopener noreferrer";
-      body.append(link,el("div","hh-meta",r.source));
-      row.append(el("time","",r.published.slice(11,16)),body);box.append(row);
-      if(seen.length===2)break;
-    }
-    panel.hidden=!seen.length;
-  }
   function render(){
     const status=$("#flash-status"),box=$("#flash-list"),more=$("#flash-more");
     if(!data){status.textContent=error?"快讯暂时不可用，请稍后重试。":"正在读取财经快讯…";return;}
-    renderHome();
     const late=Date.now()-Date.parse(data.checked.replace(" ","T")+"+08:00")>15*60000;
     const failed=Object.keys(data.sources).filter(n=>!data.sources[n].ok);
     const note=error||late?"暂时无法更新，以下为上次内容。":failed.length?failed.join("、")+" 暂未更新。":"";
@@ -84,7 +62,6 @@ const NewsFlash=(()=>{
     more.hidden=rows.length<=limit;
   }
   async function enter(force=false){
-    if(data && currentView==="home")renderHome();
     if(pending)return;
     if(!force && data&&Date.now()-last<45000){render();return;}
     pending=true;
@@ -114,7 +91,7 @@ const NewsFlash=(()=>{
     }
     $("#flash-query").oninput=$("#flash-credit").onchange=()=>{limit=25;render();};
     $("#flash-more").onclick=()=>{limit+=25;render();};
-    const update=()=>{if(!document.hidden && ["flash","home"].includes(currentView)){enter(true);if(currentView==="home")Finance.render();}};
+    const update=()=>{if(!document.hidden && currentView==="flash")enter(true);};
     document.addEventListener("visibilitychange",update);
     const schedule=()=>setTimeout(()=>{update();schedule();},600000-((Date.now()-30000)%600000));
     schedule();
