@@ -65,7 +65,7 @@ const Finance = (() => {
       stale:!!p.stale, platform:p.name, heat:it.h || "", delta:it.rank_delta, since:it.rank_since};
   }
   function dateline(it) {
-    return [it.source, it.pub && it.pub + " 发布", it.issue && it.issue + " 日报",
+    return [it.source, it.pub && it.pub + (it.clock?" "+it.clock:"") + " 发布", it.issue && it.issue + " 日报",
       !it.pub && !it.issue && it.checked && it.checked + " 采集", it.stale && "暂未更新"].filter(Boolean).join(" · ");
   }
   function isSearch(url) {
@@ -85,6 +85,7 @@ const Finance = (() => {
   function angle(it) {
     const title=it.title||"";
     if(/行政处罚|被罚|罚款|罚单/.test(title))return ["关注银行业务的读者","案例分析","涉及哪些违规行为？机构和个人分别受到什么处罚？"];
+    if(/养老理财/.test(title))return ["关注养老理财的读者","收益解读","产品到期后，实际拿到的收益怎么和当初的业绩比较基准对照？"];
     if(/行政复议/.test(title))return ["对行政决定有异议的读者","政策解读","新办法涉及哪些决定，申请期限和渠道应向哪里核实？"];
     if(/贷款市场报价利率|LPR/i.test(title))return ["正在还贷的家庭","利率解读","先查合同约定的重定价日，再看这次报价是否影响月供。"];
     if(/存款余额/.test(title)) return ["关注经济数据的读者","数据解读","存款余额是哪些主体的合计，能直接推算人均存款吗？"];
@@ -194,7 +195,7 @@ const Finance = (() => {
         if (row.cat && row.url) all.push(row);
       }
     }
-    return verified.concat(all,extra).filter(it=>{
+    return verified.concat(all,extra,NewsFlash.featured()).filter(it=>{
       if(/系统.{0,6}(维护|升级)|卡面|积分|贵金属|保险服务|信用卡权益|增持专项|股票增持|年会|网点搬迁|招聘|抽奖|满减|获奖|利好股东/.test(it.title))return false;
       if(/(^|\.)(36kr\.com|toutiao\.com)$/.test(new URL(it.url).hostname))return false;
       const age=dayAge(it.pub || it.issue || it.checked);
@@ -220,7 +221,7 @@ const Finance = (() => {
     const official = it=>officialUrl(it.url);
     const priority = it=>Number(official(it))*80 + Number(!!it.pub)*5 + Number(!!it.summary)*2 - Number(!!it.stale)*3;
     return groups.map(group=>{
-      group.sort((a,b)=>priority(b)-priority(a));
+      group.sort((a,b)=>(b.pub||"").localeCompare(a.pub||"") || priority(b)-priority(a) || (b.clock||"").localeCompare(a.clock||""));
       const docs=new Set();
       const distinct=group.filter(x=>{
         const doc=bulletinKey(x);
@@ -229,7 +230,6 @@ const Finance = (() => {
         docs.add(doc);return true;
       });
       const [it,...related]=distinct;
-      const age=dayAge(it.pub || it.issue || it.checked);
       const sources=new Set(distinct.map(x=>x.source)).size;
       const prev=reportSimilar(it.title);
       const why=[];
@@ -238,9 +238,9 @@ const Finance = (() => {
       const moving=group.find(x=>Number.isInteger(x.delta) && x.since);
       if(moving) why.push(moving.source+"较 "+moving.since.slice(5)+" "+(moving.delta===0?"持平":(moving.delta>0?"上升":"下降")+Math.abs(moving.delta)+" 位"));
       if (prev) why.push("有相似草稿");
-      const score=priority(it)+Math.min(3,sources-1)*6-age*4-(prev?24:0);
+      const score=priority(it)+Math.min(3,sources-1)*6-(prev?24:0);
       return {...it,related,why,score,prev};
-    }).sort((a,b)=>b.score-a.score || String(b.pub || b.issue || b.checked).localeCompare(String(a.pub || a.issue || a.checked)));
+    }).sort((a,b)=>(b.pub||"").localeCompare(a.pub||"") || b.score-a.score || (b.clock||"").localeCompare(a.clock||""));
   }
   function pickCard(item,idx) {
     const card=node("article",null,"fd-story");
@@ -278,7 +278,7 @@ const Finance = (() => {
     toggle.setAttribute("aria-expanded","false");
     actions.append(toggle,button("写作助手",()=>write(item),"btn small primary"));
     card.append(header,h,node("p",dateline(item.pub?{...item,issue:""}:item),"fd-muted"));
-    if(angles[item.cat] || classify(item.title)) card.append(node("p",hook,"fd-hook"));
+    if(angles[item.cat] || classify(item.title) || /养老理财/.test(item.title)) card.append(node("p",hook,"fd-hook"));
     card.append(actions,details);
     return card;
   }
@@ -292,20 +292,24 @@ const Finance = (() => {
     select.replaceChildren(new Option("全部来源",""),...sources.map(name=>new Option(name,name)));
     select.value=sources.includes(selected)?selected:"";
     const area=$("#fd-region").value.trim().toLowerCase();
-    const days=Number($("#fd-days").value);
-    const filtered=items.filter(it=>(!category || it.cat===category) &&
+    const days=Number($("#fd-days").value)||1;
+    $('#fd-tabs [data-target="picks"]').textContent=days===1?"今日精选":"近"+days+"天精选";
+    const filtered=items.filter(it=>(!category || it.cat===category || (category==="银行信贷"&&it.cat==="银行业务") || (category==="金融政策"&&["货币政策","金融监管"].includes(it.cat))) &&
       (!select.value || it.source===select.value) &&
       (!area || (it.title+" "+it.summary).toLowerCase().includes(area)) &&
-      (!days || (it.pub && dayAge(it.pub)<days)));
+      (it.pub && dayAge(it.pub)>=0 && dayAge(it.pub)<days));
     const list=CreditSearch.groupedNotices(rank(filtered));
     const visible=showAll?list:list.slice(0,10);
-    $("#fd-filter").textContent=(area||days||select.value)?"已筛选":"筛选";
+    $("#fd-filter").textContent=(area||days!==1||select.value)?"已筛选":"筛选";
     $("#fd-count").textContent=list.length?"共 "+list.length+" 条":"";
     box.replaceChildren(...visible.map(pickCard));
     if (!visible.length) {
       const empty=node("div",null,"empty-note");
-      empty.append(node("p",loading ? "正在加载近期资讯…" : "当前条件下没有可靠匹配，可换个条件或搜索信贷新闻。"),
-        button("清除筛选",reset),button("信贷搜索",()=>{ $("#ks-input").value=$("#fd-region").value.trim(); switchTo("search"); }));
+      const restricted=category||area||select.value;
+      empty.append(node("p",loading?"正在加载…":days===1?"今天暂无匹配的精选":"所选时间内暂无匹配内容"));
+      if(restricted)empty.append(button("清除筛选",reset));
+      if(days<7)empty.append(button("查看近7天",()=>{ $("#fd-days").value="7";showAll=false;render(); }));
+      empty.append(button("信贷搜索",()=>{ $("#ks-input").value=$("#fd-region").value.trim(); switchTo("search"); }));
       box.append(empty);
     }
     if (list.length>10) box.append(button(showAll?"收起至前 10 条":"查看其余 "+(list.length-10)+" 条",()=>{
@@ -314,7 +318,7 @@ const Finance = (() => {
     $("#fd-status").textContent="";
   }
   function reset() {
-    $("#fd-region").value="";$("#fd-source").value="";$("#fd-days").value="";
+    $("#fd-region").value="";$("#fd-source").value="";$("#fd-days").value="1";
     $("#fd-cats button").click();
   }
   function switchTo(id) {
@@ -323,7 +327,7 @@ const Finance = (() => {
     $("#fd-picks").hidden=id!=="picks";
     $("#ks-panel").hidden=id!=="search";
     $("#fd-all").hidden=id!=="all";
-    if(id==="picks") render();
+    if(id==="picks") refresh();
     if(id==="search") CreditSearch.search();
   }
   let loading=false;
@@ -367,7 +371,7 @@ const Finance = (() => {
   function init() {
     if(ownerView)restoreLinks();
     for(const b of $$("#fd-tabs button")) b.onclick=()=>switchTo(b.dataset.target);
-    for (const name of ["","银行信贷","房贷公积金","征信负债","经营贷","信用卡消费贷","金融政策","金融反诈","监管处罚","助贷行业"]) {
+    for (const name of ["","银行信贷","基金理财","房贷公积金","征信负债","经营贷","信用卡消费贷","金融政策","金融反诈","监管处罚","助贷行业"]) {
       const b=button(({"银行信贷":"银行","房贷公积金":"房贷","征信负债":"征信","信用卡消费贷":"信用卡","金融政策":"政策","金融反诈":"反诈","监管处罚":"监管","助贷行业":"助贷"})[name]||name||"全部",()=>{
         category=name; showAll=false;
         for(const a of $$("#fd-cats button")) a.setAttribute("aria-pressed",String(a===b));
@@ -381,12 +385,15 @@ const Finance = (() => {
       const panel=$("#fd-more");panel.hidden=!panel.hidden;
       $("#fd-filter").setAttribute("aria-expanded",String(!panel.hidden));
     };
-    render();daily();
+    daily();refresh();
+  }
+  function refresh(){
+    render();
     CreditSearch.load().then(data=>{
       verified=data.items.filter(r=>link(r.url)&&classify(r.title)&&!/会见|举行会谈|副手视频会|出席|分委会|央行定了|^中国人民银行公告.{1,22}号$/.test(r.title))
         .map(r=>({...r,platform:r.tier,cat:CreditSearch.penaltyType(r)?"监管处罚":classify(r.title),summary:r.summary||""}));
       render();
     }).catch(()=>{});
   }
-  return {classify, promptFor, isSearch, referenceUrl, link, clean, key, write, dateline, similar, reportSimilar, render, init, restoreLinks, angle, itemOf};
+  return {refresh, classify, promptFor, isSearch, referenceUrl, link, clean, key, write, dateline, similar, reportSimilar, render, init, restoreLinks, angle, itemOf};
 })();

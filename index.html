@@ -714,7 +714,7 @@
               <input id="fd-region" placeholder="地区或关键词" aria-label="地区或关键词" type="search">
               <select id="fd-source" aria-label="新闻来源"></select>
               <select id="fd-days" aria-label="发布日期">
-                <option value="">近 7 天（含收录）</option><option value="1">今天发布</option>
+                <option value="1" selected>今天发布</option>
                 <option value="3">近 3 天发布</option><option value="7">近 7 天发布</option>
               </select>
               <button id="fd-reset" class="btn small">重置</button>
@@ -784,9 +784,9 @@
 <!--OWNER_dialogs-->
 
 <script src="finance-rules.js?v=20261227b"></script>
-<script src="finance.js?v=20261228n"></script>
+<script src="finance.js?v=20261228p"></script>
 <script src="credit-search.js?v=20261228n"></script>
-<script src="flash.js?v=20261228m"></script>
+<script src="flash.js?v=20261228p"></script>
 <script src="topic-ui.js?v=20261228m"></script>
 <script>
 "use strict";
@@ -805,8 +805,8 @@ typeset: '<svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="
 ICONS.flash='<svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linejoin="round"><path d="M14 2L4 14h7l-1 8 10-12h-7z"/></svg>';
 var SIDE_NAV = [
 { group: "选题灵感" },
-{ id: "hot", label: "热点广场", icon: "hot", mobileGroup: "inspire" },
 { id: "flash", label: "财经快讯", icon: "flash", mobileGroup: "inspire" },
+{ id: "hot", label: "热点广场", icon: "hot", mobileGroup: "inspire" },
 { id: "topics", label: "选题灵感库", icon: "topics", mobileGroup: "inspire" },
 { group: "创作" },
 { id: "write", label: "AI 写作助手", shortLabel: "写作助手", icon: "write", mobileGroup: "create" },
@@ -814,7 +814,7 @@ var SIDE_NAV = [
 { id: "titles", label: "标题工坊", icon: "titles", mobileGroup: "create" },
 { id: "mine", label: "我的草稿与收藏", icon: "draft" }
 ];
-var currentView = "hot";
+var currentView = "flash";
 var ownerView = !!document.querySelector("#view-mine");
 function buildNav() {
 var side = $("#side-nav"), html = "";
@@ -853,15 +853,15 @@ b.classList.toggle("active", b.getAttribute("data-bnav") === cur);
 }
 function gotoView(id, fromLocation=false) {
 if (id==="gedai" || id==="home") {
-  id="hot";
-  if(["#home","#gedai"].includes(location.hash)) history.replaceState(null,"","#hot");
+  id=id==="home"?"flash":"hot";
+  if(["#home","#gedai"].includes(location.hash)) history.replaceState(null,"","#"+id);
 }
 if (!ownerView && ["mine","typeset","import","owner"].includes(id)) {
   location.replace("owner-login.html#"+(id==="owner"?"mine":id)); return;
 }
-if (id==="flash") NewsFlash.enter();
+if (id==="flash" || id==="hot") NewsFlash.enter();
 if (id === "plaza") { TopicDesk.select("今日推荐"); id = "topics"; }
-if (!Object.prototype.hasOwnProperty.call(BNAV_BY_VIEW, id)) id = "hot";
+if (!Object.prototype.hasOwnProperty.call(BNAV_BY_VIEW, id)) id = "flash";
 if(!fromLocation && currentView!==id)history.pushState(null,"","#"+id);
 currentView = id;
 $$(".panel-view").forEach(function (v) { v.classList.toggle("show", v.id === "view-" + id);});
@@ -3382,7 +3382,7 @@ $("#tt-kw").addEventListener("keydown", function (e) { if (e.key === "Enter") ge
           }).finally(()=>clearTimeout(timer));
       }
       /* ---------- 底部固定导航 ---------- */
-      var BNAV_TARGET = { inspire: "hot", create: "write", mine: "mine" };
+      var BNAV_TARGET = { inspire: "flash", create: "write", mine: "mine" };
 
       /* ---------- 初始化 ---------- */
 buildNav();
@@ -3393,8 +3393,8 @@ NewsFlash.init();
 TopicDesk.init();
 Finance.init();
 var initView = (location.hash || "").replace(/^#/, "");
-gotoView(initView || (ownerView?"mine":"hot"),true);
-window.addEventListener("hashchange",()=>gotoView(location.hash.slice(1)||(ownerView?"mine":"hot"),true));
+gotoView(initView || (ownerView?"mine":"flash"),true);
+window.addEventListener("hashchange",()=>gotoView(location.hash.slice(1)||(ownerView?"mine":"flash"),true));
 
       /* ---------- 打开时从 GitHub 拉最新热点数据（绕过服务器整点拉取与浏览器缓存） ---------- */
       (function refreshHotFromRemote() {

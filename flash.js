@@ -28,6 +28,18 @@ const NewsFlash=(()=>{
     if(credit && /贷|授信/.test(text))return credit;
     return markets.find(([,pattern])=>pattern.test(text))?.[0] || credit;
   }
+  function featured(){
+    const now=Date.now();
+    return (data?.items||[]).flatMap(r=>{
+      const cat=categoryOf(r.title);
+      const time=Date.parse(r.published.replace(" ","T")+"+08:00");
+      if(!Number.isFinite(time)||time>now||!Finance.referenceUrl(r.url)||!cat)return [];
+      if(!Finance.classify(r.title) && !["银行业务","基金理财","金融监管","货币政策","保险","支付结算"].includes(cat))return [];
+      if(/(?:ETF.*停牌|论坛|大会举办|广告|签约仪式|盘前速览|行情速递|【公告全知道】)/i.test(r.title))return [];
+      return [{title:Finance.clean(r.title),source:r.source,url:r.url,platform:"财经快讯",cat,
+        pub:r.published.slice(0,10),clock:r.published.slice(11,16),summary:""}];
+    });
+  }
   function render(){
     const status=$("#flash-status"),box=$("#flash-list"),more=$("#flash-more");
     if(!data){status.textContent=error?"快讯暂时不可用，请稍后重试。":"正在读取财经快讯…";return;}
@@ -76,6 +88,7 @@ const NewsFlash=(()=>{
     }catch{error=true;}
     finally{clearTimeout(timer);pending=false;}
     render();
+    if(currentView==="hot") Finance.render();
   }
   function init(){
     const group=$("#flash-sources");
@@ -91,10 +104,10 @@ const NewsFlash=(()=>{
     }
     $("#flash-query").oninput=$("#flash-credit").onchange=()=>{limit=25;render();};
     $("#flash-more").onclick=()=>{limit+=25;render();};
-    const update=()=>{if(!document.hidden && currentView==="flash")enter(true);};
+    const update=()=>{if(!document.hidden && ["flash","hot"].includes(currentView)){enter(true);Finance.refresh();}};
     document.addEventListener("visibilitychange",update);
     const schedule=()=>setTimeout(()=>{update();schedule();},600000-((Date.now()-30000)%600000));
     schedule();
   }
-  return {init,enter};
+  return {init,enter,featured};
 })();
