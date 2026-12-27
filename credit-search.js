@@ -74,8 +74,12 @@ const CreditSearch=(()=>{
       const a=makeOrigLink(r.url);a.textContent=r.title;a.className="";
       title.append(a);
       const meta=element("div","gd-meta");
-      meta.append(element("span",r.tier==="官方发布"?"credit-tag official":"credit-tag",r.kind==="银行公告"?"银行公告":r.tier),
-        document.createTextNode(" "+r.source+(r.scope?" · "+r.scope:"")+" · "+r.pub+(r.clock?" "+r.clock:"")));
+      const tag=r.tier==="日报线索"?"日报·待核":r.kind==="银行公告"?"银行":r.tier==="官方发布"?"官方":"媒体";
+      const label=element("span",r.tier==="官方发布"?"credit-tag official":"credit-tag",tag);
+      if(r.tier==="日报线索")label.title="日报线索，原文及日期待核实";
+      const place=r.scope&&!r.source.includes(r.scope)?r.scope:"";
+      const stamp=r.pub+(r.clock?" "+r.clock:"");
+      meta.append(label,element("span","",[r.source,place,stamp].filter(Boolean).join(" · ")));
       row.append(meta,title);
       if(r.summary)row.append(element("p","gd-summary",r.summary.slice(0,185)));
       if(r.related.length){
@@ -169,7 +173,7 @@ const CreditSearch=(()=>{
     $("#lpr-card").hidden=!pinned;
     if(pinned)refreshQuote();
     const status=$("#ks-status"),box=$("#ks-results");
-    status.textContent="正在查询发布方记录…";
+    status.textContent="搜索中…";
     try{
       const useArchive=days!==1;
       const [data,archiveRows]=await Promise.all([load().catch(()=>null),useArchive?dailyLeads():[]]);
@@ -178,28 +182,15 @@ const CreditSearch=(()=>{
       const rows=(data?.items||[]).filter(r=>(!pinned||r.url!==lprUrl)&&Finance.link(r.url)&&within(r)&&(!q||match(r,q)));
       rows.sort((a,b)=>(a.grade||"C").localeCompare(b.grade||"C")||(b.pub+b.clock).localeCompare(a.pub+a.clock));
       const results=group(rows);
-      const n=results.filter(r=>r.tier==="官方发布").length;
-      const range=times[[1,3,7,30].indexOf(days)];
       const leads=group((archiveRows||[]).filter(r=>(!pinned||r.url!==lprUrl)&&within(r)&&Finance.link(r.url)&&!Finance.isSearch(r.url)&&
         (!q||match({...r,source:""},q))&&!rows.some(x=>x.url===r.url || Finance.key(x.title)===Finance.key(r.title)))
         .sort((a,b)=>b.pub.localeCompare(a.pub)));
       const direct=[],mentions=[];
       for(const r of leads)(!q||match({title:r.title,source:""},q)?direct:mentions).push(r);
-      status.textContent=(q?"":"近期信贷资讯 · ")+range+" · "+(data?("官方发布 "+n+" 条"+(results.length>n?" · 媒体报道 "+(results.length-n)+" 条":"")):"发布方数据暂不可用")+
-        (leads.length?" · 日报线索 "+leads.length+" 条":"");
-      if(pinned&&q)status.textContent=range+" · 其他相关资讯 "+(results.length+leads.length)+" 条";
-      if(days===1)status.append(element("div","credit-note","仅含明确标注发布时间的记录。"));
-      if(!archiveRows)status.append(element("div","credit-note","日报线索暂时无法加载。"));
-      if(!pinned&&!results.length&&!leads.length)status.append(element("div","credit-note","所选时段内暂无匹配，未显示更早或缺少发布日期的内容。"));
-      display(box,results);
-      if(leads.length){
-        box.append(element("p","credit-note","以下日期取自个贷日报，原文及日期待核实。"));
-        for(const [label,items] of [[q?"标题匹配":"相关日报",direct],["摘要提及",mentions]]){
-          if(!items.length)continue;
-          box.append(element("h3","gd-title",label+" · "+items.length+" 条"));
-          display(box,items);
-        }
-      }
+      const items=[...results,...direct,...mentions];
+      status.textContent=!data?"发布方数据暂不可用":!archiveRows?"日报暂不可用":
+        !items.length&&!pinned?"所选时间内暂无结果":"";
+      display(box,items);
       if(!results.length && !leads.length && days<30 && !(pinned&&q))box.append(button("查看近30天",()=>choose(30)));
     }catch{if(seq===version)status.textContent="发布方数据暂不可用，请稍后重试或直接查阅官网。";}
   }

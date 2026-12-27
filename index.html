@@ -681,7 +681,7 @@
         .gd-focus h2 { font-size: 19px; }
       }
     </style>
-    <link rel="stylesheet" href="finance.css?v=20261228c">
+    <link rel="stylesheet" href="finance.css?v=20261228d">
     <link rel="stylesheet" href="category-strip.css?v=20261227k">
     <script defer src="category-strip.js?v=20261227k"></script>
   </head>
@@ -736,7 +736,6 @@
             <div class="today-panel">
               <div class="today-head">
                 <h2>每日一题</h2>
-                <span class="hint">每天一道，写完就是一篇存货</span>
               </div>
               <div id="daily-box"></div>
             </div>
@@ -753,7 +752,7 @@
                 <span class="hint" id="home-hot-updated"></span>
               </div>
               <div id="home-hot"></div>
-              <button class="btn small" data-goto="hot" type="button" style="margin-top:14px">去热点广场看全部 →</button>
+              <button class="btn small" data-goto="hot" type="button" style="margin-top:14px">查看全部 →</button>
             </div>
           </div>
 
@@ -772,7 +771,7 @@
             </div>
             <textarea rows="2" id="ed-title" required placeholder="想帮读者弄明白什么问题？"></textarea>
             <label class="field-label" for="ed-source">参考素材与来源</label>
-            <textarea rows="3" id="ed-source" placeholder="可粘贴新闻链接、原文或摘要。从选题库带入时自动填写。"></textarea>
+            <textarea rows="3" id="ed-source" placeholder="粘贴新闻链接、原文或摘要"></textarea>
             <div class="prompt-pair">
               <label class="field-label">写作方向
                 <select id="ed-angle">
@@ -787,10 +786,10 @@
               </label>
             </div>
             <label class="field-label" for="ed-audience">目标读者</label>
-            <input type="text" id="ed-audience" placeholder="留空按选题匹配，也可填写小微企业主等" />
+            <input type="text" id="ed-audience" placeholder="留空自动匹配" />
             <label class="field-label" for="ed-extra">自定义要求</label>
             <textarea rows="2" id="ed-extra" placeholder="例如，控制在 1000 字以内，重点解释对存量房贷的影响。"></textarea>
-            <small id="extra-status" role="status">本页切换选题时保留要求，点击写作助手时自动复制完整提示词。</small>
+            <small id="extra-status" role="status"></small>
             <button class="btn primary" id="copy-brief" type="submit">生成并复制提示词</button>
             <details id="prompt-preview"><summary>预览完整提示词</summary>
               <pre id="prompt-text"></pre>
@@ -808,7 +807,7 @@
         <section class="panel-view" id="view-topics">
           <div class="view-head">
             <h1>选题灵感库</h1>
-            <p><span id="topic-status">正在读取动态选题…</span><br>每日 07:10、14:10、20:10 更新（北京时间）</p>
+            <p><span id="topic-status">正在加载…</span></p>
           </div>
           <div class="filter-row" id="topic-filters" aria-label="选题分类"></div>
           <div class="topic-result"><span id="topic-count" role="status"></span>
@@ -822,13 +821,12 @@
         <!-- ===== 标题工坊 ===== -->        <section class="panel-view" id="view-titles">
           <div class="view-head">
             <h1>标题工坊</h1>
-            <p>输入主题词，套用预设句式生成标题备选。数字、案例和政策变化需要按正文逐项核对。</p>
           </div>
           <div class="editor-card">
             <label class="field-label" for="tt-kw">主题词</label>
-            <input type="text" id="tt-kw" placeholder="例如：经营贷续贷 / 征信查询次数 / 公积金提取" />
+            <input type="text" id="tt-kw" placeholder="例如：经营贷续贷" />
             <div class="action-row">
-              <button class="btn primary" id="btn-gen-titles">套用标题句式</button>
+              <button class="btn primary" id="btn-gen-titles">生成备选标题</button>
             </div>
             <div class="title-list" id="title-list"></div>
           </div>
@@ -939,10 +937,10 @@
 <!--OWNER_dialogs-->
 
 <script src="finance-rules.js?v=20261227b"></script>
-<script src="finance.js?v=20261228a"></script>
-<script src="credit-search.js?v=20261228c"></script>
-<script src="flash.js?v=20261227t"></script>
-<script src="topic-ui.js?v=20261227q"></script>
+<script src="finance.js?v=20261228d"></script>
+<script src="credit-search.js?v=20261228d"></script>
+<script src="flash.js?v=20261228d"></script>
+<script src="topic-ui.js?v=20261228d"></script>
 <script>
 "use strict";
 var $ = function (s, r) { return (r || document).querySelector(s);};
@@ -1210,6 +1208,9 @@ var kw = $("#tt-kw").value.trim();
 var box = $("#title-list");
 if (!kw) { toast("先输入一个主题词"); return;}
 box.innerHTML = "";
+var note=document.createElement("small");
+note.textContent="标题为模板，数字和政策请与正文核对。";
+box.appendChild(note);
 var shuffled = TITLE_PATTERNS.slice().sort(function () { return Math.random() - 0.5;}).slice(0, 10);
 shuffled.forEach(function (p) {
 var title = p.tpl.replace(/\{kw\}/g, kw);
@@ -3304,9 +3305,7 @@ $("#tt-kw").addEventListener("keydown", function (e) { if (e.key === "Enter") ge
         var box = $("#hot-list");
         box.innerHTML = "";
         var kw = hotKeyword.trim().toLowerCase();
-        var finTotal = currentHotPlatforms().reduce(function (s, p) { return s + (p.fin ? p.items.length : 0); }, 0);
-        var allTotal = currentHotPlatforms().reduce(function (s, p) { return s + p.items.length; }, 0);
-        $("#hot-meta").textContent = "采集检查 " + HOT_UPDATED + " · 金融 " + finTotal + " 条 · 通用 " + (allTotal - finTotal) + " 条";
+        $("#hot-meta").textContent = HOT_UPDATED + " 更新";
         /* 各平台金融合并成一个「金融」组，与微博、知乎等平台组并列；组内财联社置顶在最前 */
         var finMerged = { name: "金融", rank: "", color: "#c8102e", fin: true, finGroup: true, updated: "", items: [] };
         currentHotPlatforms().forEach(function (p) {
@@ -3769,6 +3768,6 @@ window.addEventListener("hashchange",()=>gotoView(location.hash.slice(1)||"home"
 /*OWNER_typeset*/
 
 </script>
-<script src="editor-tools.js?v=20261227q"></script>
+<script src="editor-tools.js?v=20261228d"></script>
 </body>
 </html>

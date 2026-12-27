@@ -21,7 +21,7 @@ const TopicDesk = (() => {
   }
   function card(row) {
     const el=node("article","","topic-card");
-    const [audience,kind,hook]=Finance.angle(row);
+    const [,,hook]=Finance.angle(row);
     const meta=node("div","","topic-meta");
     meta.append(node("span",row.cat,"t-cat"),node("span",row.added ?
       (row.added.startsWith(today())?"今日收录":row.added.slice(0,10)+" 收录") : "旧题 · 需复核"));
@@ -35,11 +35,10 @@ const TopicDesk = (() => {
       a.href=href; a.target="_blank"; a.rel="noopener noreferrer";
       source.append(a);
     } else source.textContent="原文待补充";
-    const reason=node("p",[row.reason,kind,"适合"+audience].filter(Boolean).join(" · "));
     const actions=node("div","","t-actions");
     actions.append(button("写作助手",()=>Finance.write(row),"btn small primary"));
     const angle=row.added ? hook : row.summary.split(/原文：|https?:\/\//)[0];
-    el.append(meta,node("h3",row.title),source,node("div",angle,"fd-hook"),reason,actions);
+    el.append(meta,node("h3",row.title),source,node("div",angle,"fd-hook"),actions);
     return el;
   }
   function filters(){
@@ -66,7 +65,7 @@ const TopicDesk = (() => {
     const list=rows(), grid=$("#topic-grid");
     const fallback=selected===todayLabel && !library?.items.some(r=>r.added.startsWith(today()));
     const name=fallback ? (library?"近期选题":"旧题备选") : selected;
-    $("#topic-count").textContent=single?"随机选题":name+" · "+list.length+" 条";
+    $("#topic-count").textContent=single?"随机选题":(fallback?name+" · ":"")+"共 "+list.length+" 条";
     $("#btn-reset-topic").hidden=!single;
     $("#btn-random-topic").disabled=!list.length;
     $("#topic-more").hidden=!!single || visible>=list.length;
@@ -80,10 +79,9 @@ const TopicDesk = (() => {
   function redraw(){
     const list=library?.items||[];
     renderedDay=today();
-    const count=list.filter(r=>r.added.startsWith(renderedDay)).length;
     $("#topic-status").textContent=library ?
-      (failed?"更新失败，显示上次数据 · ":"")+"今日新增 "+count+" 条 · 共 "+list.length+" 条 · "+(library.updated.startsWith(renderedDay)?library.updated.slice(11):library.updated.slice(5))+" 检查" :
-      failed?"动态库暂不可用，显示 "+archive.length+" 条旧题":"正在读取动态选题…";
+      (failed?"更新失败，显示上次数据":(library.updated.startsWith(renderedDay)?library.updated.slice(11):library.updated.slice(5))+" 更新") :
+      failed?"更新失败，显示旧题":"正在加载…";
     previous.clear();
     for (const r of [...list,...archive]) previous.set(r.title,Finance.reportSimilar(r.title));
     const pick=list.find(r=>r.kind==="官方发布"&&r.added.startsWith(renderedDay)&&!previous.get(r.title)) || list.find(r=>r.added.startsWith(renderedDay)&&!previous.get(r.title)) || list[0] ||

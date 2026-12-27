@@ -36,7 +36,7 @@ const NewsFlash=(()=>{
     const late=Date.now()-Date.parse(data.checked.replace(" ","T")+"+08:00")>15*60000;
     const failed=Object.keys(data.sources).filter(n=>!data.sources[n].ok);
     const note=error?"读取失败，显示缓存。":late?"检查延迟，显示上次数据。":failed.length?failed.join("、")+" 本轮未更新。":"";
-    status.textContent=note+"最近检查 "+data.checked.slice(5,16)+" · 每 10 分钟";
+    status.textContent=note+data.checked.slice(5,16)+" 检查";
     status.classList.toggle("flash-late",!!note);
     const keyword=Finance.key($("#flash-query").value);
     const cutoff=Date.now()-48*3600000;

@@ -197,13 +197,12 @@ const Finance = (() => {
       const age=dayAge(it.pub || it.issue || it.checked);
       const sources=new Set(group.map(x=>x.source)).size;
       const prev=reportSimilar(it.title);
-      const why=[age===0 ? (it.pub?"今天发布":"今天收录") : age+" 天前"+(it.pub?"发布":"收录")];
+      const why=[];
       if (official(it)) why.push("官方来源");
       if (sources>1) why.push(sources+" 个来源同题");
       const moving=group.find(x=>Number.isInteger(x.delta) && x.since);
       if(moving) why.push(moving.source+"较 "+moving.since.slice(5)+" "+(moving.delta===0?"持平":(moving.delta>0?"上升":"下降")+Math.abs(moving.delta)+" 位"));
       if (prev) why.push("有相似草稿");
-      if (it.stale) why.push("本轮未更新");
       const score=priority(it)+Math.min(3,sources-1)*6-age*4-(prev?24:0);
       return {...it,related,why,score,prev};
     }).sort((a,b)=>b.score-a.score || String(b.pub || b.issue || b.checked).localeCompare(String(a.pub || a.issue || a.checked)));
@@ -228,7 +227,7 @@ const Finance = (() => {
     }
     const actions=node("div",null,"fd-actions");
     actions.append(button("写作助手",()=>write(item),"btn small primary"));
-    card.append(header,h,node("p",dateline(item),"fd-muted"),node("p",hook,"fd-hook"),details,actions);
+    card.append(header,h,node("p",dateline(item.pub?{...item,issue:""}:item),"fd-muted"),node("p",hook,"fd-hook"),details,actions);
     return card;
   }
   function render() {
@@ -248,7 +247,7 @@ const Finance = (() => {
       (!days || (it.pub && dayAge(it.pub)<days))));
     const visible=showAll?list:list.slice(0,10);
     $("#fd-filter").textContent=(area||days||select.value)?"已筛选":"筛选";
-    $("#fd-count").textContent="精选 "+visible.length+" / "+list.length+" 条";
+    $("#fd-count").textContent=list.length?"共 "+list.length+" 条":"";
     if($("#stat-finance")) $("#stat-finance").textContent=String(new Set(items.map(i=>key(i.title))).size);
     box.replaceChildren(...visible.map(pickCard));
     if (!visible.length) {
@@ -260,7 +259,7 @@ const Finance = (() => {
     if (list.length>10) box.append(button(showAll?"收起至前 10 条":"查看其余 "+(list.length-10)+" 条",()=>{
       showAll=!showAll;render();if(!showAll) $("#fd-tabs").scrollIntoView();
     }));
-    $("#fd-status").textContent="采集于 "+HOT_UPDATED+" · 优先官方、近期及多来源同题，已有相似草稿的选题后移。";
+    $("#fd-status").textContent="";
     const home=$("#home-hot");
     const homeList=[];
     const subject=t=>key(t.replace(/中国人民银行货币政策委员会|金融监管总局发布|央行|2026年|第(?=四季度)/g,""));

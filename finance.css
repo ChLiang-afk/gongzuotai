@@ -169,6 +169,13 @@ body .btn.primary {color:#fff;background:var(--accent);border-color:var(--accent
 .credit-tag {display:inline-block;color:#53617c;background:#f1f3f7;border-radius:6px;padding:2px 7px;font-weight:600;font-size:12px}
 .credit-tag.official {color:var(--accent-deep);background:var(--accent-soft)}
 #ks-panel .gd-title {margin-top:7px}
+#ks-results .gd-meta {flex-wrap:nowrap;gap:6px;align-items:baseline}
+#ks-results .credit-tag {flex:none;white-space:nowrap}
+#ks-results .gd-list {padding:0 12px 6px;box-shadow:none;border-radius:14px}
+#ks-results:not(:empty) {margin-top:12px}
+#extra-status:empty,#fd-status:empty {display:none}
+#view-topics .view-head {display:flex;align-items:baseline;justify-content:space-between;gap:8px;flex-wrap:wrap}
+#view-topics .view-head h1 {margin:0}
 @media(max-width:850px){
   #topic-filters,#ks-chips {flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;overscroll-behavior-x:contain;margin-bottom:6px;padding:2px 0}
   #topic-filters::-webkit-scrollbar,#ks-chips::-webkit-scrollbar {display:none}
