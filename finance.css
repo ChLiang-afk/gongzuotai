@@ -247,3 +247,14 @@ body :is(#ks-input,#hot-kw,#flash-query,#fd-more #fd-region):focus {
 #lpr-card .rates b {display:block;font-size:clamp(24px,7vw,30px);line-height:1.3;color:var(--accent);font-variant-numeric:tabular-nums}
 #lpr-card footer a {font-size:13px;color:var(--accent)}
 #lpr-card small {display:block;margin-top:6px}
+
+#ks-panel .ks-head {display:flex;align-items:center;justify-content:space-between;margin-bottom:6px}
+#ks-filter,#ks-reset {background:transparent;border:0;color:var(--accent);font-size:14px;font-weight:600;cursor:pointer;min-height:34px;padding:3px 6px}
+#ks-options {padding-bottom:8px}
+#ks-options small {display:block;color:var(--muted);font-size:12px}
+#ks-kinds,#ks-regions {display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin-bottom:10px}
+#ks-regions {grid-template-columns:repeat(4,minmax(0,1fr))}
+#ks-options #ks-reset {display:block;margin-left:auto}
+#ks-options button.chip-btn {font-size:13px;min-height:36px;padding:5px 1px;min-width:0;white-space:normal}
+#ks-options button[aria-pressed=true] {background:var(--accent);color:white;border-color:var(--accent)}
+#ks-selection {overflow-wrap:anywhere}

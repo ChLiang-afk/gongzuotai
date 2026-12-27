@@ -88,7 +88,7 @@ const Finance = (() => {
   }
   function officialUrl(raw){
     const u=link(raw);
-    return !!u && /(^|\.)(gov\.cn|pbccrc\.org\.cn|boc\.cn|ccb\.com|icbc\.com\.cn|abchina\.com)$/.test(new URL(u).hostname);
+    return !!u && /(^|\.)(gov\.cn|pbccrc\.org\.cn|boc\.cn|ccb\.com|icbc\.com\.cn|abchina\.com|psbc\.com|citicbank\.com|bank\.pingan\.com)$/.test(new URL(u).hostname);
   }
   function materials(it) {
     const lines=[], seen=new Set();
@@ -98,6 +98,7 @@ const Finance = (() => {
       seen.add(url);
       const label=ref===it?"来源":"相关来源";
       lines.push(label+"："+(dateline(ref)||new URL(url).hostname)+"\n"+url);
+      if(ref.scope && ref.scope!=="全国")lines.push("相关地区："+ref.scope+"。请核对原文适用范围，不推定为全国政策。");
     }
     if(!referenceUrl(it.url)){
       const details=dateline(it);
@@ -175,6 +176,7 @@ const Finance = (() => {
       }
     }
     return verified.concat(all,extra).filter(it=>{
+      if(/系统.{0,6}(维护|升级)|卡面|积分|贵金属|保险服务|信用卡权益|增持专项|股票增持|年会|网点搬迁|招聘|抽奖|满减|获奖|利好股东/.test(it.title))return false;
       if(/(^|\.)(36kr\.com|toutiao\.com)$/.test(new URL(it.url).hostname))return false;
       const age=dayAge(it.pub || it.issue || it.checked);
       return age !== null && age >= 0 && age < 7;

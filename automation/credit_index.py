@@ -7,9 +7,24 @@ from urllib.parse import urljoin, urlsplit
 
 import requests
 from bs4 import BeautifulSoup
+if __package__:
+    from .credit_policy import classify
+else:
+    from credit_policy import classify
 
 # The selectors bind each date to one entry on the publisher's own list.
 LISTS = [
+    ("中国人民银行","https://www.pbc.gov.cn/zhengcehuobisi/125207/125213/125440/index.html","td.unline",".hui12"),
+    ("中国人民银行征信中心","https://www.pbccrc.org.cn/zcfg/index.html","li","span.time"),
+    ("国家统计局","https://www.stats.gov.cn/sj/zxfb/","li","span"),
+    ("广州住房公积金管理中心","https://gjj.gz.gov.cn/gg/tzgg/","li","span.time"),
+    ("中国银行","https://www.boc.cn/bcservice/bi2/","li","span"),
+    ("农业银行","https://www.abchina.com/cn/CreditCard/AboutUs/Update/","span.details_rightC",".details_rightD"),
+    ("农业银行","https://www.abchina.com/cn/PersonalServices/svcbulletin/","span.details_rightC",".details_rightD"),
+    ("邮储银行","https://www.psbc.com/cn/gyyc/zygg/","li","span"),
+    ("邮储银行","https://www.psbc.com/cn/grfw/xyk/xxplzq/xxplzqywgg/","li","span"),
+    ("中信银行","https://www.citicbank.com/common/servicenotice/","li","span"),
+    ("平安银行","https://bank.pingan.com/about/gonggao/","a[otitle]","span.date"),
     ("中国人民银行","https://www.pbc.gov.cn/goutongjiaoliu/113456/113469/index.html","td:has(.newslist_style)",".hui12"),
     ("中国银行","https://www.boc.cn/custserv/bi2/","li","span"),
     ("中国银行","https://www.boc.cn/fimarkets/lilv/fd32/","li","span"),
@@ -31,22 +46,29 @@ def get(url):
     return response.content.decode("utf-8-sig")
 
 
-def html_list(name, url, selector, stamp):
+def html_list(name, url, selector, stamp_selector):
     doc = BeautifulSoup(get(url),"html.parser")
     for block in doc.select(selector):
         anchors=[block] if block.name=="a" else block.select("a[href]")
-        date=block.select_one(stamp)
+        date=block.select_one(stamp_selector)
         if not anchors or date is None:
             continue
         a=anchors[0]
-        if len(block.select(stamp)) != 1:
+        if len(block.select(stamp_selector)) != 1:
             continue
-        title=a.get("title") or a.get_text(" ",strip=True)
+        title=a.get("title") or a.get("otitle") or a.get_text(" ",strip=True)
         target=urljoin(url,a["href"])
         host=urlsplit(target).hostname
         if host != urlsplit(url).hostname and not (name=="21世纪经济报道" and host=="m.21jingji.com"):
             continue
-        yield title,target,date.get_text(" ",strip=True)
+        stamp = date.get_text(" ",strip=True).replace(".", "-")
+        if host=="gjj.gz.gov.cn" and target.startswith("http://"):
+            target="https://"+target[7:]
+        if name=="农业银行" and re.fullmatch(r"[0-9]{2}-[0-9]{2}",stamp):
+            match = re.search(r"/(20[0-9]{2})[0-9]{2}/t[0-9]{8}_",target)
+            if match:
+                stamp=match[1]+"-"+stamp
+        yield title,target,stamp
 
 
 def regulation(item):
@@ -154,13 +176,29 @@ def verify(row):
                 tier="官方发布" if u.hostname.endswith((".gov.cn",".pbccrc.org.cn",".boc.cn",".icbc.com.cn",".abchina.com",".ccb.com")) else "媒体报道")
 
 
+def local_penalties():
+    # Titles alone cannot distinguish insurance penalties from credit cases.
+    for title,url,stamp in list(regulation(4293))[:6]:
+        doc=int(url.split("docId=")[1].split("&")[0])
+        try:
+            detail=json.loads(get(f"https://www.nfra.gov.cn/cbircweb/DocInfo/SelectByDocId?docId={doc}"))["data"]
+            if str(detail["docId"])!=str(doc):
+                continue
+            text=BeautifulSoup(detail["docClob"],"html.parser").get_text("",strip=True)
+            terms=[k for k in ("个人经营性贷款","经营贷","个人贷款","住房贷款","消费贷款","贷款管理","信用卡","征信","信贷资金") if k in text]
+            if terms:
+                yield title+"（涉及"+"、".join(terms[:2])+"）",url,stamp
+        except (ValueError,KeyError,TypeError,requests.RequestException):
+            continue
+
+
 def refresh(path,now,write,hot):
     old=load_index(path)
-    if old.get("updated","")[:13] == now.strftime("%Y-%m-%d %H"):
+    if old.get("policy")==2 and old.get("updated","")[:13] == now.strftime("%Y-%m-%d %H"):
         return old
     cutoff=(now.date()-timedelta(days=29)).isoformat()
     jobs=[(name,html_list,(name,url,selector,stamp)) for name,url,selector,stamp in LISTS]
-    jobs.extend([(NFRA,regulation,(915,)),(NFRA,regulation,(861,)),(STATE,state,())])
+    jobs.extend([(NFRA,local_penalties,()),(NFRA,regulation,(915,)),(NFRA,regulation,(861,)),(STATE,state,())])
     def collect(job):
         name,read,params=job
         records=[]
@@ -203,11 +241,24 @@ def refresh(path,now,write,hot):
             if row and cutoff<=row["pub"] and row["pub"]+" "+row["clock"]<=now.strftime("%Y-%m-%d %H:%M"):
                 entries[row["url"]]=row
                 sources.add(row["source"])
+    flash=load_index(path.with_name("flash-news.json"))
+    hosts={"财联社":"www.cls.cn","第一财经":"m.yicai.com","证券时报":"www.stcn.com","新华财经":"www.cnfin.com"}
+    for name,health in flash.get("sources",{}).items():
+        if name in hosts and health.get("ok"):
+            sources.add(name)
+    for item in flash.get("items",[]):
+        url=item.get("url","")
+        match=DATE.fullmatch(item.get("published",""))
+        if not match or not url.startswith("https://") or urlsplit(url).netloc!=hosts.get(item.get("source")):
+            continue
+        day,clock=match.groups()
+        if cutoff<=day<=now.date().isoformat() and item["published"]<=now.strftime("%Y-%m-%d %H:%M:%S"):
+            entries.setdefault(url,dict(title=item["title"],url=url,source=item["source"],pub=day,clock=clock or "",tier="媒体报道"))
     if not sources or not entries:
         print("No fresh credit feeds; previous index preserved")
         return old
-    items=sorted(entries.values(),key=lambda x:(x["pub"],x["clock"]),reverse=True)
-    result=dict(updated=now.strftime("%Y-%m-%d %H:%M"),sources=sorted(sources),items=items)
+    items=sorted(filter(None,map(classify,entries.values())),key=lambda x:(x["pub"],x["clock"]),reverse=True)
+    result=dict(policy=2,updated=now.strftime("%Y-%m-%d %H:%M"),sources=sorted(sources),items=items)
     write(path,result)
     print("credit index",len(items),"items from",len(sources),"publishers")
     return result

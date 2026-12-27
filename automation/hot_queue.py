@@ -12,6 +12,10 @@ from pathlib import Path
 from urllib.parse import quote, urlsplit
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
+if __package__:
+    from .credit_policy import scope, NOISE
+else:
+    from credit_policy import scope, NOISE
 from fetch_hot import categorize_fin_title, daily_finance, usable_snapshot
 
 CST = timezone(timedelta(hours=8))
@@ -185,14 +189,14 @@ def daily_search(root, now):
                     continue
                 if parts.scheme not in ("https", "http") or not parts.hostname or parts.username or parts.password:
                     continue
-                if not row.get("title") or url in results:
+                if not row.get("title") or NOISE.search(row["title"]) or url in results:
                     continue
                 results[url] = dict(title=row["title"], source=row.get("source") or parts.hostname,
                     url=url, issue=issue, pub=day.isoformat(), clock="", tier="日报线索",
                     summary=re.sub("<[^>]*>", "", row.get("summary") or "")[:700])
         except (OSError, ValueError, KeyError, AttributeError, TypeError) as exc:
             print("Skipped invalid daily issue", issue, type(exc).__name__)
-    return dict(updated=now.strftime("%Y-%m-%d %H:%M"), items=list(results.values()))
+    return dict(updated=now.strftime("%Y-%m-%d %H:%M"), items=[dict(r,**scope(r)) for r in results.values()])
 
 
 def write_atomic(path, payload):
