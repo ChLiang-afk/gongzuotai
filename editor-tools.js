@@ -5,7 +5,7 @@
   let selected=null;
   function refresh() {
     const custom=$("#ed-extra").value.trim();
-    $("#extra-status").textContent=custom&&!title.value.trim()?"已填写自定义要求，请补充选题。":custom?"自定义要求已加入提示词开头 · "+custom.length+" 字":"切换选题时保留要求，也用于选题卡直接复制。";
+    $("#extra-status").textContent=custom&&!title.value.trim()?"已填写自定义要求，请补充选题。":custom?"自定义要求已加入提示词开头 · "+custom.length+" 字":"切换选题时保留要求，点击写作助手时自动复制完整提示词。";
     const topic={title:title.value.trim(),cat:selected?.title===title.value.trim()?selected.cat:null};
     const [reader,kind]=Finance.angle(topic);
     audience.placeholder=topic.title?reader:"留空按选题匹配";

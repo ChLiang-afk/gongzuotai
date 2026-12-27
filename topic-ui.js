@@ -37,11 +37,7 @@ const TopicDesk = (() => {
     } else source.textContent="原文待补充";
     const reason=node("p",[row.reason,kind,"适合"+audience].filter(Boolean).join(" · "));
     const actions=node("div","","t-actions");
-    actions.append(button("写作助手",()=>Finance.write(row),"btn small primary"),
-      button("复制提示词",()=>{
-        const extra=$("#ed-extra").value.trim();
-        copyText(Finance.promptFor(row,{extra}),extra?"已复制提示词，含自定义要求":"已复制，可粘贴给 AI 写作");
-      }));
+    actions.append(button("写作助手",()=>Finance.write(row),"btn small primary"));
     const angle=row.added ? hook : row.summary.split(/原文：|https?:\/\//)[0];
     el.append(meta,node("h3",row.title),source,node("div",angle,"fd-hook"),reason,actions);
     return el;

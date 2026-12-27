@@ -131,7 +131,8 @@ const Finance = (() => {
     $("#prompt-preview").open=false;
     form.dispatchEvent(new CustomEvent("topic-loaded",{detail:it}));
     gotoView("write");
-    toast("已带入选题和参考资料");
+    if(form.requestSubmit) form.requestSubmit();
+    else $("#copy-brief").click();
   }
   function similar(a,b) {
     const x=key(a), y=key(b);

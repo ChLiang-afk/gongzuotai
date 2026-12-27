@@ -764,7 +764,7 @@
             <input type="text" id="ed-audience" placeholder="留空按选题匹配，也可填写小微企业主等" />
             <label class="field-label" for="ed-extra">自定义要求</label>
             <textarea rows="2" id="ed-extra" placeholder="例如，控制在 1000 字以内，重点解释对存量房贷的影响。"></textarea>
-            <small id="extra-status" role="status">本页切换选题时保留要求，也用于选题卡直接复制。</small>
+            <small id="extra-status" role="status">本页切换选题时保留要求，点击写作助手时自动复制完整提示词。</small>
             <button class="btn primary" id="copy-brief" type="submit">生成并复制提示词</button>
             <details id="prompt-preview"><summary>预览完整提示词</summary>
               <pre id="prompt-text"></pre>
@@ -920,10 +920,10 @@
 <!--OWNER_dialogs-->
 
 <script src="finance-rules.js?v=20261227b"></script>
-<script src="finance.js?v=20261227j"></script>
+<script src="finance.js?v=20261227q"></script>
 <script src="credit-search.js?v=20261227m"></script>
 <script src="flash.js?v=20261227j"></script>
-<script src="topic-ui.js?v=20261227m"></script>
+<script src="topic-ui.js?v=20261227q"></script>
 <script>
 "use strict";
 var $ = function (s, r) { return (r || document).querySelector(s);};
@@ -3411,7 +3411,7 @@ $("#tt-kw").addEventListener("keydown", function (e) { if (e.key === "Enter") ge
             }
             var acts = row.querySelector(".hot-row");
             var cp = document.createElement("button");
-            cp.className = "btn small"; cp.textContent = "复制";
+            cp.className = "btn small"; cp.textContent = "复制标题";
             cp.addEventListener("click", function () { copyText(it.title, "热点标题已复制"); });
             var go = document.createElement("button");
             go.className = "btn small primary"; go.textContent = "写作助手";
@@ -3755,6 +3755,6 @@ window.addEventListener("hashchange",()=>gotoView(location.hash.slice(1)||"home"
 /*OWNER_typeset*/
 
 </script>
-<script src="editor-tools.js?v=20261227m"></script>
+<script src="editor-tools.js?v=20261227q"></script>
 </body>
 </html>
