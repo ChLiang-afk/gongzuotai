@@ -1,0 +1,99 @@
+/* 金融选题与写作工具 */
+#view-hot [hidden], #view-mine [hidden], #fd-audit[hidden] { display:none!important }
+.fd-title,.fd-kicker,.fd-actions,.fd-filters,#fd-cats,#fd-tabs { display:flex; align-items:center; gap:10px }
+.fd-title { justify-content:space-between; margin:0 0 12px }
+.fd-title h1 { font:700 26px/1.35 "Noto Serif SC",serif; margin:0 }
+.fd-title small,.fd-muted,.fd-kicker small { font-size:13px; line-height:1.6; color:var(--muted); font-weight:400 }
+#view-hot:not(:has(#fd-picks:not([hidden]))) #fd-count { display:none }
+#fd-tabs { border-bottom:1px solid var(--line); gap:26px; margin-bottom:12px }
+#fd-tabs button { font:inherit; font-size:15px; font-weight:600; padding:7px 0 9px; color:var(--muted); border:0; border-bottom:3px solid transparent; background:none; cursor:pointer }
+#fd-tabs [aria-pressed=true] { border-color:var(--accent); color:var(--accent) }
+#fd-cats { overflow-x:auto; min-width:0; padding:2px 0 6px; gap:7px; flex:1; scrollbar-width:thin }
+#fd-cats button,#fd-filter { flex:none; white-space:nowrap; padding:6px 12px; font-size:13px; min-height:35px }
+#fd-cats [aria-pressed=true],#fd-filter[aria-expanded=true] { color:var(--card);background:var(--accent);border-color:var(--accent) }
+.fd-filters { margin-bottom:8px; gap:8px }
+#fd-more { display:grid;grid-template-columns:2fr 1fr 1fr auto;gap:8px;margin:0 0 12px }
+#fd-more>* { width:100%; min-width:0; padding:9px; font-size:14px }
+#fd-list { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px; align-items:start }
+#fd-list>.empty-note,#fd-list>button { grid-column:1/-1 }
+#fd-list>.empty-note button { margin:4px }
+.fd-story,.fd-tools { background:var(--card); padding:20px; border:1px solid var(--line-soft); border-radius:18px; overflow-wrap:anywhere; min-width:0 }
+.fd-kicker { flex-wrap:wrap; gap:4px 10px; color:var(--accent);font-size:13px; font-weight:700 }
+.fd-kicker b { font:700 19px/1.1 Georgia,serif; font-variant-numeric:tabular-nums }
+.fd-kicker small { margin-left:auto; font-size:12px }
+.fd-story h3 { margin:10px 0 5px; font-size:19px; line-height:1.5; letter-spacing:.01em }
+.fd-story h3 a { color:var(--ink);text-decoration:none }
+.fd-story h3 a:hover,.fd-details a { text-decoration:underline; text-underline-offset:3px }
+.fd-story .fd-muted { margin:0 }
+.fd-hook { color:var(--ink-2); border-left:3px solid var(--accent-soft); padding-left:11px; font-size:15px; line-height:1.65; margin:12px 0 }
+.fd-details { font-size:14px; line-height:1.65; color:var(--ink-2) }
+.fd-details summary,.fd-tools summary { cursor:pointer; color:var(--accent); font-weight:600 }
+.fd-details a { display:block; color:var(--accent); padding:5px 0 }
+.fd-actions { justify-content:flex-end; margin-top:12px; padding-top:12px;border-top:1px solid var(--line-soft) }
+.fd-saved { color:var(--accent); background:var(--accent-soft) }
+.fd-tools { margin:14px 0; padding:14px 16px }
+.fd-tools .action-row { margin:12px 0; flex-wrap:wrap }
+#fd-output { width:100%;min-height:180px;margin-bottom:8px }
+#fd-audit { margin-top:12px; background:var(--accent-ghost); border-radius:12px; padding:12px 16px; font-size:14px; line-height:1.75; overflow-wrap:anywhere }
+#fd-audit p { margin:4px 0 }
+#fd-all .hot-meta { margin:4px 0 10px }
+#fd-more select,#fd-pass { background:var(--card); color:var(--ink); border:1px solid var(--line); border-radius:12px; padding:9px 12px }
+#fd-pass { width:100% }
+@media(max-width:900px) {
+  .mobile-bar:has([data-group=inspire]) { padding:7px 12px 6px }
+  .mobile-bar:has([data-group=inspire]) .brand { padding:0 0 6px; display:flex; align-items:center; gap:8px }
+  .mobile-bar:has([data-group=inspire]) .brand-mark { width:26px;height:26px;border-radius:8px }
+  .mobile-bar:has([data-group=inspire]) .brand-sub { display:none }
+  #mobile-nav[data-group=inspire] {display:flex; flex-wrap:nowrap; overflow-x:auto; gap:4px}
+  #mobile-nav[data-group=inspire] .nav-item {width:auto;flex:1 0 auto;min-height:36px;min-width:0;white-space:nowrap;padding:6px 7px;justify-content:center;font-size:13px}
+  #mobile-nav[data-group=inspire] svg {display:none}
+  .main:has(#view-hot.show) {padding:12px 12px 120px}
+  #fd-list { grid-template-columns:minmax(0,1fr);gap:10px }
+  #fd-more { grid-template-columns:1fr 1fr }
+  .fd-title h1 {font-size:21px}
+  .fd-title {margin:0 2px 3px}
+  #fd-tabs { margin:0 0 7px;justify-content:space-between;gap:6px }
+  #fd-tabs button {flex:1;font-size:14px;padding:8px 0}
+  #fd-cats {scrollbar-width:none}
+  .fd-story {padding:15px;border-radius:16px}
+  .fd-story h3 {font-size:18px; margin:7px 0 4px}
+  .fd-hook { font-size:14px; margin:9px 0 }
+  .fd-actions { margin-top:8px;padding-top:9px }
+  .fd-actions .btn { min-height:38px }
+  .fd-filters { margin-bottom:5px }
+  #fd-all #hot-chips,.ks-chips { flex-wrap:nowrap; overflow:auto; scrollbar-width:thin }
+  #fd-all #hot-chips button,.ks-chips button { flex:none; white-space:nowrap }
+  #fd-all .hot-sticky {position:static; padding:10px}
+  .lf-actions {flex-wrap:wrap}
+}
+
+@media(max-width: 720px) {
+  .main:has(#view-lowfan.show),.main:has(#view-home.show) {padding:12px 12px 115px}
+  #view-lowfan .view-head {background:transparent;border:none;box-shadow:none;padding:0 2px;margin:0 0 10px;overflow:visible}
+  #view-lowfan .view-head::before,#view-lowfan .view-head p {display:none}
+  #view-lowfan h1 {font-size:21px;margin:0}
+  #lf-meta {font-size:12px;line-height:1.5;margin-top:4px}
+  #view-lowfan .lf-algo-bar {margin:0 0 8px;padding:0;border:0;background:transparent;box-shadow:none}
+  #view-lowfan .lf-algo-head {justify-content:flex-end;position:absolute;right:0;top:0}
+  #view-lowfan {position:relative}
+  #lf-algo-toggle {padding:6px 10px;min-height:32px;font-size:12px}
+  #view-lowfan .lf-algo-controls {padding:10px;background:var(--card);border-radius:14px}
+  #lf-list .fd-tools {margin:0;padding:10px 14px;font-size:14px}
+  #view-lowfan .hot-search,#lf-sources,#view-lowfan .lf-toolbar {margin:0 0 9px}
+  #view-lowfan .chip-btn,#lf-sources .filter-chip {padding:6px 10px;font-size:13px}
+  #view-lowfan .lf-toolbar .action-row {gap:5px}
+  #lf-sort {min-width:0!important;width:37%;font-size:13px;padding:7px}
+  #view-lowfan .lf-card {padding:14px}
+  #lf-list:not(.is-images) .lf-card img {height:108px}
+  #view-home .home-head {padding:16px 18px;border-radius:18px}
+  #view-home .hh-title,#view-home .hh-eyebrow {display:none}
+  #view-home .hh-sub {margin:0 0 9px}
+  #view-home .hh-stats {margin-top:12px}
+  #view-home .today-panel {padding:16px;border-radius:18px}
+  #view-home .today-panel:has(#home-hot) {order:-1}
+  #view-home .hh-item {padding:10px 0}
+  #view-home #home-hot a {font-weight:600;line-height:1.5;color:var(--ink);text-decoration:none}
+  #view-home .hh-meta {font-size:12px}
+  #view-home .today-head {flex-wrap:wrap;gap:2px 8px}
+  #mobile-nav[data-group=inspire] {scrollbar-width:none}
+}

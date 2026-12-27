@@ -5,6 +5,7 @@
   if (!list || !meta) return;
 
   var rawData = [];
+  const platformsByTitle = new Map();
   var source = "全部";
   var mode = "articles";
   var search = "";
@@ -62,8 +63,9 @@
   function evaluateItem(item) {
     var stats = computeBaseline(item.history90d, params.meanAlpha);
     var baseline = typeof item.baseline === "number" && item.baseline > 0 && params.meanAlpha === 0.35 ? item.baseline : stats.baseline;
-    var reads = Number.isFinite(item.read_count) ? item.read_count : (Number.isFinite(item.reads) ? item.reads : null);
-    var surgeRatio = reads && reads > 0 ? Number((reads / baseline).toFixed(1)) : null;
+    var reads = item.read_count > 0 ? item.read_count : (item.reads > 0 ? item.reads : null);
+    var measured = !!item.observedAt && !stats.estimated && Number.isFinite(item.baseline);
+    var surgeRatio = measured && reads && reads > 0 ? Number((reads / baseline).toFixed(1)) : null;
     var hotScore = reads && reads > 0
       ? Number((Math.log(1 + (surgeRatio || 1)) * 18 + Math.log(1 + reads) * 4).toFixed(1))
       : 0;
@@ -72,7 +74,8 @@
       _baseline: baseline,
       _median: stats.median,
       _weightedMean: stats.weightedMean,
-      _estimated: stats.estimated && !(typeof item.baseline === "number" && item.baseline > 0),
+      _estimated: !measured,
+      _growth: Number.isFinite(item.growth24) && Date.now()-Date.parse(String(item.observedAt).replace(" ","T")+":00+08:00")<=7200000 ? item.growth24 : null,
       _surgeRatio: surgeRatio,
       _hotScore: hotScore
     });
@@ -115,9 +118,10 @@
     var evaluated = rawData.map(evaluateItem);
     var matches = evaluated.filter(function (item) {
       if (source !== "全部" && item.source !== source) return false;
+      if (sortBy === "growth" && item._growth == null) return false;
       if (mode === "images" && !validImage(item.image)) return false;
       if (params.minReads > 0 && (!item._reads || item._reads < params.minReads)) return false;
-      if (item._baseline > params.maxBaseline) return false;
+      if (!item._estimated && item._baseline > params.maxBaseline) return false;
       if (params.minSurge > 1 && (!item._surgeRatio || item._surgeRatio < params.minSurge)) return false;
       if (search) {
         var hay = (item.title + " " + item.author + " " + (item.keyword || "") + " " + (item.domain || "")).toLowerCase();
@@ -129,7 +133,7 @@
     matches.sort(function (a, b) {
       var newest = String(b.published_at || "").localeCompare(String(a.published_at || ""));
       if (sortBy === "published_at") return newest;
-      var field = { read_count: "_reads", surgeRatio: "_surgeRatio" }[sortBy] || "_hotScore";
+      var field = { growth: "_growth", read_count: "_reads", surgeRatio: "_surgeRatio" }[sortBy] || "_hotScore";
       var left = Number.isFinite(a[field]) ? a[field] : -1;
       var right = Number.isFinite(b[field]) ? b[field] : -1;
       return right - left || newest || a.title.localeCompare(b.title, "zh-CN");
@@ -141,10 +145,25 @@
       reset.type = "button";
       reset.addEventListener("click", resetFilters);
       empty.appendChild(reset);
+      if (sortBy === "growth") empty.prepend("需要同一篇文章相隔 23–25 小时的两次阅读数据。");
       list.appendChild(empty);
       return;
     }
 
+    const styleOf = t => /[？?]/.test(t) ? "提问" : /[0-9一二三四五六七八九十]+[个项点招条步]/.test(t) ? "清单" : /[0-9]+[%万亿]/.test(t) ? "数字对比" : /避坑|小心|提醒|警惕/.test(t) ? "提醒" : "陈述";
+    const groups = new Map();
+    matches.forEach(item=>{
+      const label=styleOf(item.title);
+      if(!groups.has(label)) groups.set(label,[]);
+      if(item._reads>0) groups.get(label).push(item._reads);
+    });
+    if(mode==="articles") {
+      const panel=el("details","fd-tools");
+      panel.append(el("summary","","标题分析 · "+matches.length+" 篇"));
+      groups.forEach((values,label)=>panel.append(el("p","fd-muted",label+" · "+values.length+" 篇有阅读数据"+(values.length?" · 中位阅读 "+Math.round(computeMedian(values)):""))));
+      panel.append(el("p","fd-muted","按当前筛选结果统计，阅读差异也可能来自账号和发布时间。"));
+      list.append(panel);
+    }
     matches.forEach(function (item) {
       var card = el("article", "lf-card");
       var link = validLink(item.url);
@@ -195,8 +214,9 @@
       }
       body.appendChild(heading);
 
-      var details = item.author + " · " + item.published_at + " · 基线 " + item._baseline.toLocaleString("zh-CN");
-      if (item._reads != null) details += " · 阅读 " + item._reads.toLocaleString("zh-CN");
+      var details = item.author + " · " + item.published_at + (item._estimated ? " · 基线样本不足" : " · 基线 "+item._baseline.toLocaleString("zh-CN"));
+      if (item._reads > 0) details += " · 阅读 " + item._reads.toLocaleString("zh-CN");
+      if (item._growth != null) details += " · 约24小时增量 "+(item._growth>=0?"+":"")+item._growth+"（截至 "+item.observedAt+"）";
       if (!item.followers_verified) details += " · 粉丝数未核实";
       body.appendChild(el("p", "lf-meta-line", details));
 
@@ -207,19 +227,22 @@
       var detailBox = el("div", "lf-detail-box");
       detailBox.hidden = true;
       detailBox.textContent = item._estimated
-        ? "暂无可核实的阅读历史，基线暂按 500 估算。"
+        ? "缺少可核实的历史样本，暂不显示爆发倍率。"
         : "90天中位数：" + item._median + " ｜ 均值×35%：" + item._weightedMean + " ｜ 最终基线：" + item._baseline + (item._surgeRatio != null ? " ｜ 爆发倍率：" + item._surgeRatio + "×" : "");
       body.appendChild(detailBox);
 
       var actions = el("div", "lf-actions");
-      var use = el("button", "btn small primary", "用这个选题创作");
-      use.type = "button";
-      use.addEventListener("click", function () {
-        if (typeof bringWriterDraft === "function") {
-          bringWriterDraft(item.title, "（一）话题背景\n先交代涉及的人群和已核实的事实。\n\n（二）关键影响\n分条说明对读者的影响。\n\n（三）实操建议\n列出可以核对的下一步。", "选题已带入写作台");
-        }
-      });
-      actions.appendChild(use);
+      const ref={title:item.title,source:item.source+" · "+item.author,platform:item.source,
+        url:link,pub:item.published_at,summary:item.summary};
+      const previous=Finance.reportSimilar(item.title);
+      const platforms=platformsByTitle.get(Finance.key(item.title)) || new Set();
+      const notes=[styleOf(item.title)+"型标题"];
+      if(platforms.size>1) notes.push("跨平台相似标题 · "+[...platforms].join(" / "));
+      if(previous) notes.push("已写过相似选题《"+previous.title+"》");
+      body.appendChild(el("p","fd-muted",notes.join(" · ")));
+      const use=el("button","btn small primary","去创作");
+      use.type="button"; use.onclick=()=>Finance.write(ref);
+      actions.append(use,Finance.fav(ref));
 
       var detailBtn = el("button", "btn small", "基线明细");
       detailBtn.type = "button";
@@ -247,6 +270,7 @@
   }
 
   function resetFilters() {
+    sortBy="hotScore"; document.getElementById("lf-sort").value=sortBy;
     source = "全部";
     search = "";
     params = Object.assign({}, initialParams);
@@ -302,6 +326,12 @@
       return item && typeof item.title === "string" && typeof item.author === "string" && typeof item.published_at === "string";
     });
     var sourceStatus = snapshot.source_success || {};
+    platformsByTitle.clear();
+    for(const row of rawData) {
+      const id=Finance.key(row.title);
+      if(!platformsByTitle.has(id)) platformsByTitle.set(id,new Set());
+      platformsByTitle.get(id).add(row.source);
+    }
     var staleSources = ["微信搜索", "今日头条"].filter(function (name) { return sourceStatus[name] === 0; });
     var updated = new Date(snapshot.generated_at);
     meta.textContent = (!Number.isNaN(updated.getTime()) ? "采集于 " + updated.toLocaleString("zh-CN", { timeZone: "Asia/Shanghai" }) + " · " : "") +

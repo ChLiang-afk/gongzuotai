@@ -1,2 +1,3 @@
 __pycache__/
 server/*.env
+data/article_observations_v2.json

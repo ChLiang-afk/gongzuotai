@@ -8,7 +8,7 @@
     <title>创作工作台</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700;900&family=Noto+Serif+SC:wght@700;900&display=swap" rel="stylesheet" />
+    <link media="print" onload="this.media='all'" href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700;900&family=Noto+Serif+SC:wght@700;900&display=swap" rel="stylesheet" />
     <style>
       button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) { min-height: 2.25rem; }
       * { box-sizing: border-box; }
@@ -770,6 +770,7 @@
         .gd-focus h2 { font-size: 19px; }
       }
     </style>
+    <link rel="stylesheet" href="finance.css?v=20261227a">
   </head>
   <body>
     <div class="layout">
@@ -820,9 +821,9 @@
             <p class="hh-sub">找选题、写文章、导入公众号草稿。</p>
             <a class="btn primary" href="#import" data-view="import">导入公众号图文 ZIP</a>
             <div class="hh-stats">
-              <div class="hh-stat"><b id="stat-hot">—</b><span>条实时热点</span></div>
-              <div class="hh-stat"><b id="stat-topic">—</b><span>条选题存货</span></div>
-              <div class="hh-stat"><b id="stat-src">—</b><span>个热点来源</span></div>
+              <div class="hh-stat"><b id="stat-hot">—</b><span>条榜单热点</span></div>
+              <div class="hh-stat"><b id="stat-finance">—</b><span>条金融选题</span></div>
+              <div class="hh-stat"><b id="stat-src">—</b><span>个榜单来源</span></div>
             </div>
           </div>
 
@@ -850,7 +851,7 @@
         <section class="panel-view" id="view-write">
           <div class="view-head">
             <h1>公众号写作台</h1>
-            <p>手动编辑正文，或粘贴 ChatGPT 写好的文章。结构模板用于插入提纲，标题和配图可先在 ChatGPT 中完成。</p>
+            <p>从选题带入原文，或直接粘贴正文。写完可自查金融表述、整理多平台初稿。</p>
           </div>
           <div class="editor-card">
             <label class="field-label" for="ed-title">文章标题</label>
@@ -865,9 +866,17 @@
               <span>预计阅读 <b id="st-read">0 分钟</b></span>
               <span>篇幅参考 <b id="st-fit">—</b></span>
             </div>
+            <div id="fd-audit" role="status" hidden></div>
+            <details class="fd-tools">
+              <summary>改写为小红书笔记、朋友圈或公众号提纲</summary>
+              <div class="action-row" id="fd-formats"></div>
+              <textarea id="fd-output" aria-label="改写草稿" placeholder="选择上方格式生成可编辑的初稿，原稿保留在正文区。"></textarea>
+              <button class="btn small" id="fd-copy">复制改写稿</button>
+              <button class="btn small" id="fd-save">另存为草稿</button>
+            </details>
             <div class="check-box" id="check-box" role="status"></div>
             <div class="action-row">
-              <button class="btn primary" id="btn-check">词表检查</button>
+              <button class="btn primary" id="btn-check">金融内容自查</button>
               <button class="btn" id="btn-save-draft">存入本地草稿</button>
               <button class="btn" id="btn-copy-article">复制全文</button>
               <button class="btn" id="btn-export-md">导出 Markdown</button>
@@ -961,15 +970,32 @@
 
         <!-- ===== 热点广场 ===== -->
         <section class="panel-view" id="view-hot">
-          <div class="view-head">
-            <h1>热点广场</h1>
-            <p>浏览各平台热榜，找到值得写的下一篇。</p>
-            <div class="hot-meta" id="hot-meta"></div>
+          <div class="fd-title"><h1>热点广场</h1><small id="fd-count"></small></div>
+          <div id="fd-tabs" aria-label="热点视图" role="group">
+            <button type="button" data-target="picks" aria-pressed="true">今日精选</button>
+            <button type="button" data-target="all" aria-pressed="false">全网热榜</button>
+            <button type="button" data-target="search" aria-pressed="false">信贷搜索</button>
           </div>
-          <div class="ks-panel" id="ks-panel">
+          <div id="fd-picks">
+            <div class="fd-filters"><div id="fd-cats" aria-label="按金融类别筛选"></div>
+              <button id="fd-filter" class="btn small" aria-controls="fd-more" aria-expanded="false">筛选</button>
+            </div>
+            <div id="fd-more" hidden>
+              <input id="fd-region" placeholder="地区或关键词，如深圳" aria-label="地区或关键词" type="search">
+              <select id="fd-source" aria-label="新闻来源"></select>
+              <select id="fd-days" aria-label="发布日期">
+                <option value="">近 7 天（含收录）</option><option value="1">今天发布</option>
+                <option value="3">近 3 天发布</option><option value="7">近 7 天发布</option>
+              </select>
+              <button id="fd-reset" class="btn small">重置</button>
+            </div>
+            <div id="fd-list"></div>
+            <p id="fd-status" class="fd-muted"></p>
+          </div>
+          <div class="ks-panel" id="ks-panel" hidden>
             <div class="ks-head">
               <h2>信贷搜索</h2>
-              <span class="hint">按关键词当场搜近 7 天的信贷新闻，点预置词直接搜</span>
+              <span class="hint">默认只看近 7 天发布的新闻，点关键词直接搜</span>
             </div>
             <div class="ks-row">
               <input type="text" id="ks-input" placeholder="例如：深圳经营贷 / 公积金提取 / 助贷监管" aria-label="信贷搜索关键词" />
@@ -979,6 +1005,7 @@
             <div class="ks-status" id="ks-status" role="status"></div>
             <div class="ks-results" id="ks-results"></div>
           </div>
+          <div id="fd-all" hidden><div class="hot-meta" id="hot-meta"></div>
           <div class="hot-sticky">
             <div class="hot-search">
               <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4-4"/></svg>
@@ -990,6 +1017,7 @@
             </div>
           </div>
           <div id="hot-list"></div>
+          </div>
         </section>
 
 
@@ -1140,8 +1168,8 @@
                 <!-- ===== 低粉爆文 / 低粉爆图 ===== -->
         <section class="panel-view" id="view-lowfan">
           <div class="view-head">
-            <h1>低粉爆文 & 爆图</h1>
-            <p>按阅读表现找选题。账号粉丝数或阅读历史无法核实的条目会注明。</p>
+            <h1>低粉发现</h1>
+            <p>按阅读表现找选题，粉丝数与爆发倍率分别标注。</p>
             <div class="hot-meta" id="lf-meta"></div>
           </div>
           <div class="lf-algo-bar">
@@ -1175,6 +1203,7 @@
             </div>
             <select id="lf-sort" aria-label="排序方式" style="min-width:150px;">
               <option value="hotScore">按爆文综合分</option>
+              <option value="growth">按约 24 小时阅读增量</option>
               <option value="surgeRatio">按爆发倍率</option>
               <option value="read_count">按阅读量</option>
               <option value="published_at">按最新发布</option>
@@ -1186,11 +1215,23 @@
         <section class="panel-view" id="view-mine">
           <div class="view-head">
             <h1>我的</h1>
-            <p>草稿箱和收藏的热点已自动保存在本地浏览器，写完可随时导出 Markdown 或复制全文。</p>
+            <p>点击存入草稿或收藏后，内容保存在当前浏览器。可用下方工具备份或合并。</p>
           </div>
+          <details class="fd-tools">
+            <summary>跨设备合并草稿与收藏</summary>
+            <p class="fd-muted">登录同一工作台，在两台设备上输入相同的独立同步口令并分别点击合并。内容在设备上加密，只同步已保存的草稿和收藏。删除仅影响本机，再次合并可恢复。</p>
+            <input type="password" autocomplete="off" id="fd-pass" aria-label="独立同步口令" placeholder="新建或输入至少 12 位的同步口令">
+            <div class="action-row">
+              <button class="btn small primary" id="fd-sync">加密合并</button>
+              <button class="btn small" id="fd-backup">导出本地备份</button>
+              <button class="btn small" id="fd-import">合并备份文件</button>
+              <input id="fd-file" type="file" accept=".json" hidden>
+            </div>
+            <p id="fd-sync-status" role="status" class="fd-muted">本地备份是明文 JSON，不包含登录信息。</p>
+          </details>
           <h2 class="section-title">草稿箱 <span class="hint">点「打开」回写作台继续写</span></h2>
           <div class="draft-list" id="mine-draft-list"></div>
-          <h2 class="section-title">收藏的热点 <span class="hint">在热点广场点条目右侧的星标收藏</span></h2>
+          <h2 class="section-title">收藏的热点 <span class="hint">点新闻的收藏按钮即可保存</span></h2>
           <div class="draft-list" id="mine-fav-list"></div>
         </section>
       </main>
@@ -1240,6 +1281,8 @@
         <div style="display:flex;gap:10px;justify-content:flex-end"><button class="btn" type="button" id="wechat-setup-cancel">取消</button><button class="btn primary" type="submit">设置密码</button></div>
       </form>
     </dialog>
+<script src="finance-rules.js?v=20261227a"></script>
+<script src="finance.js?v=20261227a"></script>
 <script>
 "use strict";
 var $ = function (s, r) { return (r || document).querySelector(s);};
@@ -1319,6 +1362,8 @@ if (!Object.prototype.hasOwnProperty.call(BNAV_BY_VIEW, id)) id = "home";
 currentView = id;
 $$(".panel-view").forEach(function (v) { v.classList.toggle("show", v.id === "view-" + id);});
 markNav();
+if(id==="hot"){renderHot();Finance.render();}
+if (id === "home") {renderHomeHot();Finance.render();}
 if (id === "mine" && typeof renderMine === "function") renderMine();
 if (id === "gedai" && typeof loadGedai === "function") loadGedai();
 if (id === "import") {
@@ -1470,6 +1515,7 @@ function putIntoWriter(title, body) {
   $("#ed-title").value = title;
   $("#ed-body").value = body;
   updateStats();
+  document.dispatchEvent(new Event("workbench:draft"));
   hideCheck();
   gotoView("write");
   return saved === "saved" ? "saved" : true;
@@ -1495,7 +1541,7 @@ b.className = "chip-btn"; b.textContent = t.name;
 b.addEventListener("click", function () {
 var ed = $("#ed-body");
 ed.value = ed.value.trim()? ed.value.replace(/\s+$/, "") + "\n\n" + t.body: t.body;
-updateStats(); ed.focus();
+updateStats(); ed.dispatchEvent(new Event("input")); ed.focus();
 toast("已插入「" + t.name + "」骨架");
 });
 row.appendChild(b);
@@ -3369,6 +3415,7 @@ $("#tt-kw").addEventListener("keydown", function (e) { if (e.key === "Enter") ge
       function currentHotPlatforms() {
         var order = ["微博", "知乎", "抖音", "今日头条", "百度", "哔哩哔哩", "豆瓣"];
         var now = Date.now();
+        const keepSources = arguments[0] === true;
         var financeTitles = new Set();
         return HOT_PLATFORMS.filter(function (platform) {
           if (["虎扑", "快手"].indexOf(platform.name) >= 0 || !platform.items.length) return false;
@@ -3380,14 +3427,15 @@ $("#tt-kw").addEventListener("keydown", function (e) { if (e.key === "Enter") ge
           if (a.fin) return Number(!!b.pinned) - Number(!!a.pinned) || b.updated.localeCompare(a.updated);
           return order.indexOf(a.name) - order.indexOf(b.name);
         }).map(function (platform) {
-          var seen = platform.fin ? financeTitles : new Set();
+          var seen = platform.fin && !keepSources ? financeTitles : new Set();
           var items = platform.items.filter(function (item) {
             var title = typeof item === "string" ? item : item.t;
-            if (!title || seen.has(title)) return false;
-            seen.add(title);
+            var id = keepSources && platform.fin ? title + "|" + item.u : title;
+            if (!title || seen.has(id) || (platform.fin && !Finance.classify(title))) return false;
+            seen.add(id);
             return true;
           });
-          return Object.assign({}, platform, { items: items });
+          return {...platform, items: platform.fin ? items.map(it=>({...it,c:Finance.classify(it.t)})) : items};
         }).filter(function (platform) { return platform.items.length; });
       }
       function hotTimeLabel(platform) {
@@ -3423,8 +3471,11 @@ $("#tt-kw").addEventListener("keydown", function (e) { if (e.key === "Enter") ge
         var savedFavs = JSON.parse(localStorage.getItem(FAVS_STORAGE_KEY) || "{}");
         if (savedFavs && typeof savedFavs === "object") hotFavs = savedFavs;
       } catch (_) { hotFavs = {}; }
-      function persistHotFavs() {
-        try { localStorage.setItem(FAVS_STORAGE_KEY, JSON.stringify(hotFavs)); } catch (_) {}
+      function persistHotFavs(next) {
+        try {
+          localStorage.setItem(FAVS_STORAGE_KEY,JSON.stringify(next));
+          hotFavs=next; return true;
+        } catch (_) { toast("收藏未保存，请检查浏览器存储空间"); return false; }
       }
       var hotBatch = {};
       var hotExpanded = {};
@@ -3448,7 +3499,7 @@ $("#tt-kw").addEventListener("keydown", function (e) { if (e.key === "Enter") ge
         });
         var fav = document.createElement("button");
         fav.className = "filter-chip" + (hotFavOnly ? " active" : "");
-        fav.textContent = "★ 收藏 " + Object.keys(hotFavs).length;
+        fav.textContent = "仅看榜内收藏";
         fav.addEventListener("click", function () { hotFavOnly = true; hotBatch = {}; hotExpanded = {}; renderHot(); });
         box.appendChild(fav);
       }
@@ -3471,7 +3522,7 @@ $("#tt-kw").addEventListener("keydown", function (e) { if (e.key === "Enter") ge
           p.items.forEach(function (it0) {
             if (typeof it0 === "string") { finMerged.items.push(it0); return; }
             var cp = {}; for (var k in it0) cp[k] = it0[k];
-            cp.src = (p.name === "财联社置顶") ? "财联社" : p.name;
+            cp.src = it0.source || (p.name === "财联社置顶" ? "财联社" : p.name);
             cp.srcRank = p.rank;
             cp.srcName = p.name;
             cp.sourceUpdated = p.source_updated || p.updated;
@@ -3498,6 +3549,7 @@ $("#tt-kw").addEventListener("keydown", function (e) { if (e.key === "Enter") ge
             if (hotFavOnly && !hotFavs[key]) return;
             if (kw && t.toLowerCase().indexOf(kw) < 0) return;
             items.push({ title: t, rank: i + 1, key: key, heat: (typeof it0 === "object" && it0.h) ? it0.h : "", url: (typeof it0 === "object" && it0.u) ? it0.u : "", cat: (typeof it0 === "object" && it0.c) ? it0.c : "", pin: !!(typeof it0 === "object" && it0.pin), pub: (typeof it0 === "object" && it0.pub) ? it0.pub : "", src: (typeof it0 === "object" && it0.src) ? it0.src : "", srcRank: (typeof it0 === "object" && it0.srcRank) ? it0.srcRank : "", sourceUpdated: it0.sourceUpdated || "", sourceStale: !!it0.sourceStale });
+            Object.assign(items[items.length-1],{delta:it0.rank_delta,since:it0.rank_since,source:it0.src || p.name, summary:it0.summary || "", issue:it0.issue || "", checked:it0.sourceUpdated || p.source_updated || p.updated});
           });
           if (!items.length) return;
           var pageSize = p.finGroup ? 8 : 4;
@@ -3563,12 +3615,12 @@ $("#tt-kw").addEventListener("keydown", function (e) { if (e.key === "Enter") ge
                 g.appendChild(dh2);
               }
             }
-            var rankHtml = it.src ? (it.src + (it.srcRank ? " · " + it.srcRank : "")) : (p.rank + ' <b>#' + it.rank + "</b>");
+            var rankHtml = it.src ? escHtmlText(it.src + (it.srcRank ? " · " + it.srcRank : "")) : (escHtmlText(p.rank || "") + ' <b>#' + it.rank + "</b>");
             var row = document.createElement("div");
             row.className = "hot-item" + (it.rank <= 3 ? " top3" : "");
             row.innerHTML = '<span class="hot-num">' + it.rank + '</span><div class="hot-main"><div class="hot-title">' + (it.pin ? '<span class="pin-badge">置顶</span>' : "") + '<a class="hot-title-link" target="_blank" rel="noopener noreferrer"></a></div><div class="hot-row"><span class="hot-rank">' + rankHtml + "</span></div></div>";
             var titleLink = row.querySelector(".hot-title-link");
-            titleLink.href = it.url || hotSearchUrl(p.name, it.title);
+            titleLink.href = Finance.link(it.url) || hotSearchUrl(p.name, it.title);
             titleLink.textContent = it.title;
             titleLink.title = it.url ? ("打开原文：" + it.title) : ("去" + p.name + "看「" + it.title + "」");
             if (it.sourceUpdated) {
@@ -3576,6 +3628,12 @@ $("#tt-kw").addEventListener("keydown", function (e) { if (e.key === "Enter") ge
               sourceTime.className = "hot-pub";
               sourceTime.textContent = hotTimeLabel({ updated: it.sourceUpdated, stale: it.sourceStale });
               row.querySelector(".hot-row").appendChild(sourceTime);
+            }
+            if (Number.isInteger(it.delta)) {
+              const trend=document.createElement("span");
+              trend.className="hot-pub";
+              trend.textContent="较 "+it.since.slice(5)+" "+(it.delta===0?"持平":(it.delta>0?"上升":"下降")+Math.abs(it.delta)+" 位");
+              row.querySelector(".hot-row").append(trend);
             }
             if (it.heat) {
               var heatEl = document.createElement("span");
@@ -3608,18 +3666,9 @@ $("#tt-kw").addEventListener("keydown", function (e) { if (e.key === "Enter") ge
             var go = document.createElement("button");
             go.className = "btn small primary"; go.textContent = "去创作";
             go.addEventListener("click", function () {
-              bringWriterDraft(it.title, hotSkeleton(), "热点已带入写作台");
+              Finance.write(it);
             });
-            var star = document.createElement("button");
-            star.className = "star-btn" + (hotFavs[it.key] ? " on" : "");
-            star.textContent = "★";
-            star.setAttribute("aria-label", hotFavs[it.key] ? "取消收藏" : "收藏");
-            star.addEventListener("click", function () {
-              if (hotFavs[it.key]) { delete hotFavs[it.key]; toast("已取消收藏"); }
-              else { hotFavs[it.key] = true; toast("已收藏，去「收藏」里能集中看"); }
-              persistHotFavs();
-              renderHot();
-            });
+            var star = Finance.fav(it,it.key,()=>{ if(hotFavOnly) renderHot(); });
             acts.appendChild(cp); acts.appendChild(go); acts.appendChild(star);
             g.appendChild(row);
           });
@@ -3653,7 +3702,7 @@ $("#tt-kw").addEventListener("keydown", function (e) { if (e.key === "Enter") ge
         if (!visible) {
           var empty = document.createElement("div");
           empty.className = "empty-note";
-          empty.textContent = hotFavOnly ? "当前榜单没有匹配的收藏。历史收藏可在「我的」查看。" : "没有匹配的热点，换个关键词试试。";
+          empty.textContent = hotFavOnly ? "此榜暂无匹配的收藏。全部收藏在「我的」查看。" : "没有匹配的热点，换个关键词试试。";
           box.appendChild(empty);
         }
       }
@@ -3662,7 +3711,7 @@ $("#tt-kw").addEventListener("keydown", function (e) { if (e.key === "Enter") ge
       function renderHomeHot() {
         var total = currentHotPlatforms().reduce(function (s, p) { return s + p.items.length; }, 0);
         var sh = $("#stat-hot"); if (sh) sh.textContent = total;
-        var st = $("#stat-topic"); if (st) st.textContent = TOPICS.length;
+
         var ss = $("#stat-src"); if (ss) ss.textContent = currentHotPlatforms().length;
         var upd = $("#home-hot-updated"); if (upd) upd.textContent = HOT_UPDATED + " 采集检查";
         var box = $("#home-hot");
@@ -3686,7 +3735,7 @@ $("#tt-kw").addEventListener("keydown", function (e) { if (e.key === "Enter") ge
           row.className = "hh-item" + (i < 3 ? " top3" : "");
           row.innerHTML = '<span class="hot-num">' + (i + 1) + '</span><div class="hot-main"><div class="hot-title">' + (it.pin ? '<span class="pin-badge">置顶</span>' : "") + '<a target="_blank" rel="noopener noreferrer"></a></div><div class="hh-meta"></div></div>';
           var a = row.querySelector("a");
-          a.href = it.u || "#";
+          a.href=Finance.link(it.u)||"#";
           a.textContent = it.t;
           a.title = "打开原文：" + it.t;
           var meta = row.querySelector(".hh-meta");
@@ -3740,7 +3789,7 @@ $("#tt-kw").addEventListener("keydown", function (e) { if (e.key === "Enter") ge
           fbox.innerHTML = "";
           var keys = Object.keys(hotFavs);
           if (!keys.length) {
-            fbox.innerHTML = '<div class="empty-note">还没有收藏的热点。去热点广场点条目右侧的星标就能收进来。</div>';
+            fbox.innerHTML = '<div class="empty-note">还没有收藏的热点。去热点广场点击收藏即可。</div>';
           }
           keys.forEach(function (key) {
             var parts = key.split("|");
@@ -3750,19 +3799,22 @@ $("#tt-kw").addEventListener("keydown", function (e) { if (e.key === "Enter") ge
             item.className = "draft-item";
             item.innerHTML = '<div class="d-main"><div class="d-title"><a target="_blank" rel="noopener noreferrer"></a></div><div class="d-meta"></div></div>';
             var favLink = item.querySelector(".d-title a");
-            favLink.href = (hotFavs[key] && hotFavs[key].url) ? hotFavs[key].url : hotSearchUrl(plat, title);
+            var entry=hotFavs[key];
+            var ref={title:title,source:plat,...(typeof entry==="object"?entry:{})};
+            favLink.href=Finance.link(ref.url) || hotSearchUrl(plat,title);
             favLink.textContent = title;
             favLink.title = "去" + plat + "看「" + title + "」";
-            item.querySelector(".d-meta").textContent = plat + " · 已收藏 · 点标题去平台看";
+            item.querySelector(".d-meta").textContent = Finance.dateline(ref) + (Finance.link(ref.url) ? " · 查看来源" : " · 历史收藏，仅可搜索标题");
             var go = document.createElement("button");
             go.className = "btn small primary"; go.textContent = "去创作";
             go.addEventListener("click", function () {
-              bringWriterDraft(title, hotSkeleton(), "热点已带入写作台");
+              Finance.write(ref);
             });
             var un = document.createElement("button");
             un.className = "btn small"; un.textContent = "取消收藏";
             un.addEventListener("click", function () {
-              delete hotFavs[key]; persistHotFavs(); renderHot(); renderMine(); toast("已取消收藏");
+              const next={...hotFavs};delete next[key];
+              if(persistHotFavs(next)){renderHot();renderMine();Finance.refreshStars();toast("已取消收藏");}
             });
             item.appendChild(go); item.appendChild(un);
             fbox.appendChild(item);
@@ -3783,40 +3835,18 @@ $("#tt-kw").addEventListener("keydown", function (e) { if (e.key === "Enter") ge
       function stripTagsText(s) {
         return String(s == null ? "" : s).replace(/<[^>]*>/g, "").replace(/\s+/g, " ").trim();
       }
-      function makeFavStar(plat, title, url, afterToggle) {
-        var key = plat + "|" + title;
-        var star = document.createElement("button");
-        star.type = "button";
-        star.className = "star-btn" + (hotFavs[key] ? " on" : "");
-        star.textContent = "★";
-        star.title = hotFavs[key] ? "取消收藏" : "收藏";
-        star.setAttribute("aria-label", hotFavs[key] ? "取消收藏" : "收藏");
-        star.addEventListener("click", function () {
-          if (hotFavs[key]) { delete hotFavs[key]; toast("已取消收藏"); }
-          else { hotFavs[key] = url ? { url: url } : true; toast("已收藏，去「我的」里能集中看"); }
-          persistHotFavs();
-          if (typeof renderHotChips === "function") renderHotChips();
-          if (afterToggle) afterToggle();
-          else { star.classList.toggle("on", !!hotFavs[key]); }
-        });
-        return star;
-      }
-      function makeGoCreateBtn(title, summary, sourceLabel) {
-        var go = document.createElement("button");
-        go.type = "button";
-        go.className = "btn small primary";
-        go.textContent = "去创作";
-        go.addEventListener("click", function () {
-          var body = "素材来源：" + sourceLabel + "\n\n" + (summary ? stripTagsText(summary) + "\n\n---\n\n" : "") + hotSkeleton();
-          bringWriterDraft(title, body, "已带入写作台");
-        });
-        return go;
+      function addSourceActions(acts,ref) {
+        if(Finance.link(ref.url)) acts.appendChild(makeOrigLink(ref.url));
+        const go=document.createElement("button");
+        go.type="button"; go.className="btn small primary";go.textContent="去创作";
+        go.onclick=()=>Finance.write(ref);
+        acts.append(go,Finance.fav(ref));
       }
       function makeOrigLink(url) {
         var a = document.createElement("a");
         a.className = "btn small";
         a.textContent = "原文";
-        a.href = url || "#";
+        a.href=Finance.link(url)||"#";
         a.target = "_blank";
         a.rel = "noopener noreferrer";
         return a;
@@ -3834,12 +3864,14 @@ $("#tt-kw").addEventListener("keydown", function (e) { if (e.key === "Enter") ge
         return d.toISOString().slice(0, 10);
       }
       function fetchGedaiDay(dateStr) {
-        return fetch("https://chliang-afk.github.io/gedai-hot/archive/" + dateStr + ".json", { cache: "no-store" })
+        const ctrl=new AbortController();
+        const timer=setTimeout(()=>ctrl.abort(),9000);
+        return fetch("https://chliang-afk.github.io/gedai-hot/archive/"+dateStr+".json",{cache:"no-store",signal:ctrl.signal})
           .then(function (resp) {
             if (resp.status === 404) return null;
             if (!resp.ok) throw new Error("HTTP " + resp.status);
             return resp.json();
-          });
+          }).finally(()=>clearTimeout(timer));
       }
       function renderGedai(data) {
         gedaiDate = data.date;
@@ -3880,7 +3912,7 @@ $("#tt-kw").addEventListener("keydown", function (e) { if (e.key === "Enter") ge
           var title = document.createElement("div");
           title.className = "gd-title";
           var a = document.createElement("a");
-          a.href = it.url || "#"; a.target = "_blank"; a.rel = "noopener noreferrer";
+          a.href=Finance.link(it.url)||"#";a.target="_blank";a.rel="noopener noreferrer";
           a.textContent = it.title || "";
           title.appendChild(a);
           row.appendChild(title);
@@ -3888,6 +3920,7 @@ $("#tt-kw").addEventListener("keydown", function (e) { if (e.key === "Enter") ge
           meta.className = "gd-meta";
           var metaParts = [];
           if (it.source) metaParts.push(it.source);
+          if(it.dateNote) metaParts.push(it.dateNote);
           if (it.category) metaParts.push(GEDAI_CATS[it.category] || it.category);
           if (it.tier) metaParts.push(it.tier);
           meta.textContent = metaParts.join(" · ");
@@ -3900,9 +3933,8 @@ $("#tt-kw").addEventListener("keydown", function (e) { if (e.key === "Enter") ge
           }
           var acts = document.createElement("div");
           acts.className = "gd-actions";
-          acts.appendChild(makeOrigLink(it.url));
-          acts.appendChild(makeGoCreateBtn(it.title || "", it.summary || "", "个贷日报 " + data.date + (it.source ? " · " + it.source : "")));
-          acts.appendChild(makeFavStar("个贷日报", it.title || "", it.url || ""));
+          addSourceActions(acts,{title:it.title||"",url:it.url,summary:it.summary,issue:data.date,
+            pub:/^\d{4}-\d{2}-\d{2}$/.test(it.dateNote)?it.dateNote:"",source:it.source||"个贷日报",platform:"个贷日报"});
           row.appendChild(acts);
           list.appendChild(row);
         });
@@ -3924,7 +3956,7 @@ $("#tt-kw").addEventListener("keydown", function (e) { if (e.key === "Enter") ge
           fetchGedaiDay(cursor).then(function (data) {
             if (data && data.date) { gedaiLoading = false; renderGedai(data); return; }
             tries += 1;
-            if (tries > 7) { finish(null, "最近 7 天都没有找到个贷日报，可能还没出刊，稍后再来。"); return; }
+            if (tries >= 7) { finish(null, "最近 7 天都没有找到个贷日报，可能还没出刊，稍后再来。"); return; }
             cursor = addDaysStr(cursor, dir);
             attempt();
           }).catch(function () {
@@ -3962,7 +3994,7 @@ $("#tt-kw").addEventListener("keydown", function (e) { if (e.key === "Enter") ge
       $("#gd-latest").addEventListener("click", function () { loadGedai(); });
 
       var KS_CHIPS = ["经营贷", "房抵贷", "公积金", "征信", "LPR", "消费贷贴息", "助贷监管"];
-      var ksSearching = false;
+      var ksController=null;
       function cleanSnippet(s) {
         return String(s == null ? "" : s)
           .replace(/!\[[^\]]*\]\([^)]*\)/g, "")
@@ -3980,10 +4012,15 @@ $("#tt-kw").addEventListener("keydown", function (e) { if (e.key === "Enter") ge
         box.innerHTML = "";
         var status = $("#ks-status");
         if (!results.length) {
-          status.textContent = "「" + query + "」没有搜到结果，换个关键词试试。";
+          status.textContent=widened?"没有匹配的结果，请换个关键词。":"近 7 天没有可确认发布日期的结果。";
+          if(!widened) {
+            const more=document.createElement("button");
+            more.className="btn small";more.textContent="改搜不限日期";
+            more.onclick=()=>searchCredit(query,true);box.appendChild(more);
+          }
           return;
         }
-        status.textContent = "「" + query + "」" + (widened ? "近 7 天无结果，已放宽到不限日期，" : "近 7 天") + "共 " + results.length + " 条";
+        status.textContent="「"+query+"」"+(widened?"不限日期，请核对时效，":"近 7 天")+"共 "+results.length+" 条";
         var list = document.createElement("div");
         list.className = "gd-list";
         results.forEach(function (r) {
@@ -3992,13 +4029,13 @@ $("#tt-kw").addEventListener("keydown", function (e) { if (e.key === "Enter") ge
           var title = document.createElement("div");
           title.className = "gd-title";
           var a = document.createElement("a");
-          a.href = r.url || "#"; a.target = "_blank"; a.rel = "noopener noreferrer";
+          a.href=Finance.link(r.url)||"#";a.target="_blank";a.rel="noopener noreferrer";
           a.textContent = r.title || r.url || "";
           title.appendChild(a);
           row.appendChild(title);
           var meta = document.createElement("div");
           meta.className = "gd-meta";
-          var dateLabel = r.published_at ? (r.published_at.slice(0, 10) + " 发布") : (r.acquired_at ? (r.acquired_at.slice(0, 10) + " 收录") : "");
+          var dateLabel = r.published_at ? (String(r.published_at).slice(0, 10) + " 发布") : (r.acquired_at ? (String(r.acquired_at).slice(0, 10) + " 收录") : "");
           meta.textContent = [ksDomain(r.url), dateLabel].filter(Boolean).join(" · ");
           row.appendChild(meta);
           var snippet = cleanSnippet(r.snippet);
@@ -4011,58 +4048,65 @@ $("#tt-kw").addEventListener("keydown", function (e) { if (e.key === "Enter") ge
               var tog = document.createElement("button");
               tog.type = "button";
               tog.className = "ks-toggle";
-              tog.textContent = "展开全文 ▾";
+              tog.textContent="展开摘要 ▾";
               tog.addEventListener("click", function () {
                 var open = sum.classList.toggle("open");
-                tog.textContent = open ? "收起 ▴" : "展开全文 ▾";
+                tog.textContent=open?"收起 ▴":"展开摘要 ▾";
               });
               row.appendChild(tog);
             }
           }
           var acts = document.createElement("div");
           acts.className = "gd-actions";
-          acts.appendChild(makeOrigLink(r.url));
-          acts.appendChild(makeGoCreateBtn(r.title || "", snippet, "信贷搜索「" + query + "」" + (ksDomain(r.url) ? " · " + ksDomain(r.url) : "")));
-          acts.appendChild(makeFavStar("信贷搜索", r.title || "", r.url || ""));
+          addSourceActions(acts,{title:r.title||r.url,summary:snippet,url:r.url,platform:"信贷搜索",
+            source:ksDomain(r.url),pub:r.published_at?String(r.published_at).slice(0,10):"",checked:r.acquired_at?String(r.acquired_at).slice(0,10):""});
           row.appendChild(acts);
           list.appendChild(row);
         });
         box.appendChild(list);
       }
-      function searchCredit(query, widened) {
-        var q = (query || "").trim();
-        if (!q || ksSearching) return;
-        ksSearching = true;
-        var btn = $("#ks-btn");
-        btn.disabled = true;
-        btn.textContent = "搜索中…";
-        $("#ks-status").textContent = "正在搜「" + q + "」" + (widened ? "（不限日期）" : "（近 7 天）") + "…";
-        var body = { query: q, max_results: 10, snippet_max_length: 400, disable_cards: true };
-        if (!widened) body.published_after = "7d";
-        fetch("https://api.keenable.ai/v1/search/public", {
-          method: "POST",
-          headers: { "Content-Type": "application/json", "X-Keenable-Title": "jjhbsai-gongzuotai" },
-          body: JSON.stringify(body)
-        }).then(function (resp) {
-          if (resp.status === 429) throw new Error("rate");
-          if (!resp.ok) throw new Error("HTTP " + resp.status);
-          return resp.json();
-        }).then(function (data) {
-          var results = (data && data.results) || [];
-          ksSearching = false;
-          btn.disabled = false;
-          btn.textContent = "搜索";
-          if (!results.length && !widened) { searchCredit(q, true); return; }
-          renderKsResults(results, q, widened);
-        }).catch(function (err) {
-          ksSearching = false;
-          btn.disabled = false;
-          btn.textContent = "搜索";
-          $("#ks-status").textContent = err && err.message === "rate"
-            ? "搜索太频繁被限流了，等一会儿再试。"
-            : "信贷搜索失败，检查网络后重试。";
-        });
+      async function searchCredit(query,widened) {
+        const q=(query||"").trim();
+        if(!q) return;
+        if(ksController) ksController.abort();
+        const ctrl=ksController=new AbortController();
+        const timer=setTimeout(()=>ctrl.abort(),12000);
+        const status=$("#ks-status"),btn=$("#ks-btn");
+        $("#ks-results").replaceChildren();
+        btn.textContent="搜索中…";
+        status.textContent="正在搜「"+q+"」"+(widened?"（不限日期）":"（近 7 天）");
+        const body={query:q,max_results:10,snippet_max_length:400,disable_cards:true};
+        if(!widened) body.published_after="7d";
+        try {
+          const response=await fetch("https://api.keenable.ai/v1/search/public",{
+            method:"POST",headers:{"Content-Type":"application/json","X-Keenable-Title":"jjhbsai-gongzuotai"},
+            signal:ctrl.signal,body:JSON.stringify(body)
+          });
+          if(!response.ok) throw Error(String(response.status));
+          const data=await response.json();
+          if(ctrl!==ksController) return;
+          if(!Array.isArray(data.results)) throw Error("format");
+          const seen=new Set(),today=shanghaiToday(),start=addDaysStr(today,-6);
+          const results=data.results.filter(r=>{
+            if(!r || !Finance.link(r.url) || seen.has(r.url)) return false;
+            const d=String(r.published_at||"").slice(0,10);
+            if(!widened && (!/^\d{4}-\d\d-\d\d$/.test(d)||d<start||d>today)) return false;
+            seen.add(r.url); return true;
+          });
+          renderKsResults(results,q,widened);
+        } catch(err) {
+          if(ctrl===ksController) status.textContent=err.message==="429"?"搜索太频繁，请稍后重试。":
+            ctrl.signal.aborted?"搜索超时，请重试。":"搜索失败，请检查网络后重试。";
+        } finally {
+          clearTimeout(timer);
+          if(ctrl===ksController){ksController=null;btn.textContent="搜索";}
+        }
       }
+      $("#ks-input").addEventListener("input",()=>{
+        if(ksController) ksController.abort();
+        ksController=null; $("#ks-btn").textContent="搜索";
+        $("#ks-results").replaceChildren();$("#ks-status").textContent="";
+      });
       (function initCreditSearch() {
         var chips = $("#ks-chips");
         KS_CHIPS.forEach(function (word) {
@@ -4092,6 +4136,7 @@ renderTemplates();
 renderHot();
 renderDaily();
 renderHomeHot();
+Finance.init();
 renderTopicFilters();
 renderTopics();
 updateStats();
@@ -4139,7 +4184,6 @@ gotoView(initView || "home");
           var opts = { cache: "no-store" };
           if (ctrl) opts.signal = ctrl.signal;
           fetch(RAW_URL, opts).then(function (res) {
-            if (timer) clearTimeout(timer);
             if (!res.ok) return null;
             return res.text();
           }).then(function (text) {
@@ -4149,10 +4193,12 @@ gotoView(initView || "home");
             if (data.updated <= HOT_UPDATED) return;
             HOT_PLATFORMS = data.platforms;
             HOT_UPDATED = data.updated;
+            Finance.restoreLinks();
             renderHot();
             renderHomeHot();
+            Finance.render();
             updateStats();
-          }).catch(function () { /* 静默用内置数据 */ });
+          }).catch(function () { /* 使用标注时间的内置数据 */ }).finally(()=>clearTimeout(timer));
         }
         if (document.readyState === "complete") { doFetch(); }
         else { window.addEventListener("load", doFetch); }
@@ -4626,6 +4672,7 @@ function tsFormatSelection(input, format) {
 /* ---------- 公众号排版：结束 ---------- */
 
 </script>
-<script src="lowfan.js?v=20261212-3"></script>
+<script src="editor-tools.js?v=20261227a"></script>
+<script src="lowfan.js?v=20261227a"></script>
 </body>
 </html>

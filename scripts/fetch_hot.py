@@ -4,7 +4,8 @@ import re
 import json
 import argparse
 from datetime import datetime, timezone, timedelta
-from urllib.parse import quote_plus
+from pathlib import Path
+from urllib.parse import quote_plus, urlsplit
 
 # User requested: pip install requests
 try:
@@ -69,21 +70,67 @@ class MappingHistoryStore:
         with open(self.filepath, 'w', encoding='utf-8') as f:
             json.dump(self.history, f, ensure_ascii=False, indent=2)
 
+def load_rules():
+    text = (Path(__file__).resolve().parents[1] / "finance-rules.js").read_text("utf-8")
+    rows = json.loads(text.split("window.FINANCE_RULES =", 1)[1].strip().rstrip(";"))
+    return [(name, re.compile(pattern, re.I)) for name, pattern in rows]
+
+
+RULES = load_rules()
+
+
 def categorize_fin_title(title):
-    title = title.lower()
-    if any(k in title for k in ["罚单", "罚款", "监管", "证监会", "银保监", "金管局", "违规", "禁止", "处分", "警告"]):
-        return "监管处罚"
-    if any(k in title for k in ["经营贷", "企业贷", "小微", "个体户", "续贷", "无还本", "延期"]):
-        return "经营贷实操"
-    if any(k in title for k in ["公积金", "个税", "税务", "养老金"]):
-        return "公积金个税"
-    if any(k in title for k in ["征信", "风控", "黑名单", "逾期", "老赖", "限高", "法拍", "不良"]):
-        return "征信风控"
-    if any(k in title for k in ["房抵", "抵押", "按揭", "房贷", "首付", "楼市", "二手房", "房地产"]):
-        return "房抵贷"
-    if any(k in title for k in ["贷款", "lpr", "利率", "央行", "降息", "准备金", "信贷", "银行", "放款", "降准"]):
-        return "信贷政策"
-    return None
+    return next((name for name, pattern in RULES if pattern.search(title)), None)
+
+
+def daily_finance(now):
+    """Use the existing public daily archive. Preserve the issue and article dates."""
+    groups = {}
+    for offset in range(3):
+        issue = (now.date() - timedelta(days=offset)).isoformat()
+        try:
+            response = requests.get(f"https://chliang-afk.github.io/gedai-hot/archive/{issue}.json", timeout=6)
+            if response.status_code == 404:
+                continue
+            response.raise_for_status()
+            data = response.json()
+            if not isinstance(data, dict) or data.get("date") != issue or not isinstance(data.get("items"), list):
+                continue
+            for row in data["items"]:
+                if not isinstance(row, dict):
+                    continue
+                title = str(row.get("title") or "").strip()[:240]
+                url = str(row.get("url") or "").strip()
+                category = categorize_fin_title(title)
+                if not category or (title, url) in groups or not url.startswith("https://") or not urlsplit(url).hostname:
+                    continue
+                date = str(row.get("dateNote") or "")
+                published = date if re.fullmatch(r"20[0-9]{2}-[0-9]{2}-[0-9]{2}", date) else ""
+                if published and not (now.date() - timedelta(days=6)).isoformat() <= published <= now.date().isoformat():
+                    continue
+                source = str(row.get("source") or urlsplit(url).hostname)[:60]
+                item = {"t": title, "u": url, "c": category, "issue": issue, "source": source,
+                        "summary": re.sub("<[^>]*>", "", str(row.get("summary") or ""))[:450]}
+                if published:
+                    item["pub"] = published
+                groups[title, url] = item
+        except (requests.RequestException, TypeError, ValueError) as exc:
+            print("Daily archive unavailable", issue, type(exc).__name__)
+    return list(groups.values())[:60]
+
+
+def normalize_finance(groups):
+    clean = []
+    for group in groups:
+        items = []
+        for item in group.get("items", []):
+            category = categorize_fin_title(item.get("t", ""))
+            if category:
+                items.append(dict(item, c=category))
+        if items:
+            clean.append(dict(group, items=items))
+    return clean
+
 
 def parse_fin_title(title):
     title = re.sub(r'<[^>]+>', '', title).strip()
@@ -92,8 +139,7 @@ def parse_fin_title(title):
         return match.group(1).strip()
         
     title = title.split('。')[0]
-    if len(title) > 40:
-        title = title[:37] + "..."
+    title = title[:180]
     return title.strip()
 
 def _format_heat(value):
@@ -325,7 +371,7 @@ def fetch_fin_cls(seen):
                     if ctime:
                         pub = datetime.fromtimestamp(int(ctime), CST).strftime("%Y-%m-%d %H:%M")
                     else:
-                        pub = datetime.now(CST).strftime("%Y-%m-%d %H:%M")
+                        pub = ""
                     pinned.append({"t": title, "c": cat, "u": url, "pin": True, "pub": pub})
                 else:
                     items.append({"t": title, "c": cat, "u": url})
@@ -364,7 +410,11 @@ def fetch_fin_sina(seen):
             cat = categorize_fin_title(title)
             if cat and title not in seen:
                 seen.add(title)
-                items.append({"t": title, "c": cat, "u": url})
+                record = {"t": title, "c": cat, "u": url}
+                published = str(item.get("create_time") or "")
+                if re.fullmatch(r"20[0-9]{2}-[0-9]{2}-[0-9]{2} [0-9]{2}:[0-9]{2}:[0-9]{2}", published):
+                    record["pub"] = published[:16]
+                items.append(record)
         return items if items else None
     except Exception as e:
         print(f"Sina fetch error: {e}")
@@ -398,7 +448,6 @@ def fetch_finance(store):
     last_fin_dict = {g["name"]: g for g in last_fin if "name" in g}
     
     new_fin_groups = []
-    seen = set()
     pinned = []
     pinned_fresh = False
     
@@ -408,7 +457,7 @@ def fetch_finance(store):
         source_group = None
         
         if name == "财联社":
-            items, p = fetch_fin_cls(seen)
+            items, p = fetch_fin_cls(set())
             if p is not None and len(p) > 0:
                 pinned = p
                 pinned_fresh = True
@@ -416,9 +465,9 @@ def fetch_finance(store):
             # 从历史记录里把同一批 11-13 的旧条捞回来，永远不变。
             # 置顶只认当轮活取，取不到就是没有，不再从历史续。
         elif name == "新浪财经":
-            items = fetch_fin_sina(seen)
+            items = fetch_fin_sina(set())
         else:
-            source_group = fetch_fin_tunbang(s["tb_url"], seen)
+            source_group = fetch_fin_tunbang(s["tb_url"], set())
             items = source_group["items"] if source_group else None
             
         if items is None or len(items) == 0:
@@ -446,7 +495,14 @@ def fetch_finance(store):
                 "items": items
             })
             
-    return pinned, new_fin_groups, pinned_fresh
+    now = datetime.now(CST)
+    daily = daily_finance(now)
+    if daily:
+        new_fin_groups.append({"name": "个贷日报", "rank": "近三期", "fin": True,
+                               "updated": now.strftime("%Y-%m-%d %H:%M"), "items": daily})
+    elif usable_snapshot(last_fin_dict.get("个贷日报", {})):
+        new_fin_groups.append(dict(last_fin_dict["个贷日报"], stale=True))
+    return pinned, normalize_finance(new_fin_groups), pinned_fresh
 
 def _find_balanced_json_span(text, start_idx):
     stack = []
@@ -477,8 +533,7 @@ def _find_balanced_json_span(text, start_idx):
     return -1
 
 def _load_existing_platforms(html):
-    """Parse the current HOT_PLATFORMS array (JS literal, unquoted keys
-    allowed) into {name: group}. Used as fallback when a fetch fails."""
+    """Read the previous JSON snapshot as data only."""
     start_idx = html.find('var HOT_PLATFORMS')
     if start_idx == -1:
         return {}
@@ -491,16 +546,29 @@ def _load_existing_platforms(html):
         return {g["name"]: g for g in groups if "name" in g}
     except Exception:
         pass
-    try:
-        import subprocess
-        js = "const a=" + html[bracket_start:end_idx] + ";console.log(JSON.stringify(a));"
-        out = subprocess.run(["node", "-e", js], capture_output=True, text=True, timeout=30)
-        if out.returncode == 0:
-            groups = json.loads(out.stdout)
-            return {g["name"]: g for g in groups if "name" in g}
-    except Exception as e:
-        print(f"Warning: could not parse existing HOT_PLATFORMS: {e}")
+    print("Warning: previous snapshot is not JSON, no fallback used")
     return {}
+
+
+def compare_ranks(groups, previous):
+    for group in groups:
+        if group.get("fin"):
+            continue
+        old = previous.get(group["name"], {})
+        before = old.get("source_updated") or old.get("updated")
+        current = group.get("source_updated") or group.get("updated")
+        ranks = {it["t"]: i for i, it in enumerate(old.get("items", []), 1)
+                 if isinstance(it, dict) and it.get("t")}
+        for i, it in enumerate(group.get("items", []), 1):
+            if not isinstance(it, dict):
+                continue
+            it.pop("rank_delta", None)
+            it.pop("rank_since", None)
+            if (before and current and before < current and not group.get("stale")
+                    and usable_snapshot(old) and it.get("t") in ranks):
+                it["rank_delta"] = ranks[it["t"]] - i
+                it["rank_since"] = before
+
 
 def update_document(repo_root):
     index_path = os.path.join(repo_root, "index.html")
@@ -520,6 +588,7 @@ def update_document(repo_root):
     
     print("Fetching Tunbang...")
     tb_data = fetch_tunbang(old_by_name)
+    compare_ranks(tb_data, old_by_name)
     
     print("Fetching Finance...")
     pinned, fin_groups, pinned_fresh = fetch_finance(store)
@@ -562,7 +631,7 @@ def update_document(repo_root):
         print("Could not find balanced JSON span for HOT_PLATFORMS")
         sys.exit(1)
         
-    json_str = json.dumps(final_platforms, ensure_ascii=False, indent=2)
+    json_str = json.dumps(final_platforms, ensure_ascii=False, indent=2).replace("<", "\\u003c")
     new_js = "[\n" + json_str[1:-1] + "\n]"
     html = html[:bracket_start] + new_js + html[end_idx:]
     

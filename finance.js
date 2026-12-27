@@ -1,0 +1,289 @@
+"use strict";
+const Finance = (() => {
+  const rules = window.FINANCE_RULES.map(([name, pattern]) => [name, new RegExp(pattern, "i")]);
+  const angles = {
+    "金融反诈":["普通消费者","拆解骗局","对方要求你转账或交资料之前，先核实哪一步？"],
+    "助贷行业":["借款人、小微企业主","费用拆解","合同里的放款方、服务方和收费项目分别是什么？"],
+    "监管处罚":["金融从业者、客户","监管解读","处罚针对哪项行为，是否涉及普通客户？"],
+    "征信负债":["负债人群","案例拆解","怎样核对自己的征信记录与还款安排？"],
+    "房贷公积金":["购房家庭","本地政策","哪些城市和贷款类型适用，已放款的家庭受影响吗？"],
+    "经营贷":["小微企业主","业务实操","申请、续贷、资金用途分别需要核对什么？"],
+    "信用卡消费贷":["持卡人、工薪族","避坑清单","账单、利息、分期费如何逐项核对？"],
+    "金融政策":["家庭、小微企业主","政策解读","文件何时生效，哪些人符合条件？"],
+    "银行信贷":["储户、借款人","产品比较","哪些条件写进了合同，哪些还需向银行确认？"]
+  };
+  const classify = title => (rules.find(([,re]) => re.test(title)) || [null])[0];
+  const clean = value => String(value ?? "").replace(/<[^>]*>/g,"").trim();
+  const key = title => clean(title).normalize("NFKC").toLowerCase().replace(/[^\p{L}\p{N}%+.\-]+/gu,"");
+  const link = raw => {
+    try {
+      const u = new URL(raw);
+      if (/^https?:$/.test(u.protocol) && !u.username && !u.password) return u.href;
+    } catch {}
+    return "";
+  };
+  function node(tag, text, cls) {
+    const el = document.createElement(tag);
+    if (text != null) el.textContent = text;
+    if (cls) el.className = cls;
+    return el;
+  }
+  function button(label, fn, cls="btn small") {
+    const b = node("button", label, cls);
+    b.type = "button"; b.onclick = fn;
+    return b;
+  }
+  function itemOf(p,it) {
+    const name = it.source || (p.name === "财联社置顶" ? "财联社" : p.name);
+    return {title:it.t, url:link(it.u), source:name, pub:it.pub || "", issue:it.issue || "",
+      checked:p.source_updated || p.updated, summary:clean(it.summary), cat:classify(it.t),
+      stale:!!p.stale, platform:p.name, heat:it.h || "", delta:it.rank_delta, since:it.rank_since};
+  }
+  function dateline(it) {
+    return [it.source, it.pub && it.pub + " 发布", it.issue && it.issue + " 日报",
+      !it.pub && !it.issue && it.checked && it.checked + " 采集", it.stale && "上次快照"].filter(Boolean).join(" · ");
+  }
+  function isSearch(url) {
+    if(!link(url)) return false;
+    const u=new URL(url);
+    return /(^|\.)(s\.weibo\.com|www\.baidu\.com|www\.sogou\.com)$/.test(u.hostname) || /\/(search|weibo|s)(\/|$)/.test(u.pathname);
+  }
+  function citation(it) {
+    return ["来源：" + dateline(it), (isSearch(it.url)?"检索入口（原文待核实） ":"")+link(it.url) || "原文链接待补充",
+      ...(it.related || []).map(r => "相关来源：" + dateline(r) + " " + link(r.url))].join("\n");
+  }
+  function angle(it) {
+    const title=it.title||"";
+    if(/商转公/.test(title)) return ["正在还商贷的家庭","当地政策","商贷转公积金贷款，缴存、还款和征信条件分别怎么查？"];
+    if(/净息差|净利|零售信贷|较年初/.test(title)) return ["关心银行经营的读者","数据解读","先核对统计区间与样本银行，再看这些变化能说明什么。"];
+    if(/贴息/.test(title)) return ["有融资需求的家庭和商户","费用拆解","贴息覆盖哪些人、能享受多久，期满后要还多少钱？"];
+    return angles[it.cat || classify(it.title)] || ["关注该事件的读者","事实梳理","有哪些原始材料，哪些结论还需要确认？"];
+  }
+  function write(it) {
+    const [audience, kind, hook] = angle(it);
+    const body = [citation(it), it.summary ? "素材摘要（待核对）\n"+clean(it.summary) : "",
+      kind+" · 面向"+audience+"\n"+hook,hotSkeleton()].filter(Boolean).join("\n\n");
+    bringWriterDraft(it.title, body, "已带入原文和写作提纲");
+  }
+  function fav(it, storageKey, callback) {
+    const id = storageKey || (it.platform || it.source)+"|"+it.title;
+    const b = button("收藏", () => {
+      const next = {...hotFavs};
+      if (next[id]) delete next[id];
+      else {
+        const {prev, ...record}=it;
+        next[id] = {...record,url:link(it.url),savedAt:new Date().toISOString()};
+      }
+      if (!persistHotFavs(next)) return;
+      refreshStars();
+      if (callback) callback();
+      toast(next[id] ? "已收藏到「我的」" : "已取消收藏");
+    });
+    b.dataset.favorite = id;
+    markStar(b);
+    return b;
+  }
+  function markStar(b) {
+    const on = !!hotFavs[b.dataset.favorite];
+    b.setAttribute("aria-pressed",String(on));
+    b.textContent = on ? "已收藏" : "收藏";
+    b.classList.toggle("fd-saved",on);
+  }
+  function refreshStars() { $$("[data-favorite]").forEach(markStar); }
+  function similar(a,b) {
+    const x=key(a), y=key(b);
+    if (!x || !y) return false;
+    if (x===y) return true;
+    if (Math.min(x.length,y.length)<9 || String(x.match(/[\d.]+/g))!==String(y.match(/[\d.]+/g))) return false;
+    const grams = s => new Set(Array.from(s.slice(1),(_,i)=>s.slice(i,i+2)));
+    const m=grams(x), n=grams(y);
+    return 2*[...m].filter(g=>n.has(g)).length/(m.size+n.size) >= 0.78;
+  }
+  function reportSimilar(title) {
+    return drafts.find(d=>similar(d.title,title));
+  }
+  let category = "", extra=[], showAll=false;
+  let today=shanghaiTodaySafe();
+  function shanghaiTodaySafe(){return new Date(Date.now()+8*3600000).toISOString().slice(0,10);}
+  function dayAge(date) {
+    if (!date) return null;
+    const delta = (Date.parse(today) - Date.parse(date.slice(0,10)))/86400000;
+    return Number.isFinite(delta) ? delta : null;
+  }
+  function candidates() {
+    const all = [];
+    for (const p of currentHotPlatforms(true)) {
+      for (const raw of p.items) {
+        if (typeof raw !== "object") continue;
+        const row = itemOf(p,raw);
+        if (row.cat && row.url) all.push(row);
+      }
+    }
+    return all.concat(extra).filter(it=>{
+      const age=dayAge(it.pub || it.issue || it.checked);
+      return age !== null && age >= 0 && age < 7;
+    });
+  }
+  function rank(items) {
+    const groups=[];
+    for (const item of items) {
+      const group=groups.find(g=>g.some(x=>key(x.title)===key(item.title) || (x.url===item.url && similar(x.title,item.title))));
+      if (!group) groups.push([item]);
+      else if (!group.some(x=>x.url===item.url && x.source===item.source)) group.push(item);
+    }
+    const official = it=>/(^|\.)(gov\.cn|pbccrc\.org\.cn)$/.test(new URL(it.url).hostname);
+    const priority = it=>Number(official(it))*20 + Number(!!it.pub)*5 + Number(!!it.summary)*2 - Number(!!it.stale)*3;
+    return groups.map(group=>{
+      group.sort((a,b)=>priority(b)-priority(a));
+      const [it,...related]=group;
+      const age=dayAge(it.pub || it.issue || it.checked);
+      const sources=new Set(group.map(x=>x.source)).size;
+      const prev=reportSimilar(it.title);
+      const why=[age===0 ? (it.pub?"今天发布":"今天收录") : age+" 天前"+(it.pub?"发布":"收录")];
+      if (official(it)) why.push("官方来源");
+      if (sources>1) why.push(sources+" 个来源同题");
+      const moving=group.find(x=>Number.isInteger(x.delta) && x.since);
+      if(moving) why.push(moving.source+"较 "+moving.since.slice(5)+" "+(moving.delta===0?"持平":(moving.delta>0?"上升":"下降")+Math.abs(moving.delta)+" 位"));
+      if (prev) why.push("有相似草稿");
+      if (it.stale) why.push("本轮未更新");
+      const score=priority(it)+Math.min(3,sources-1)*6-age*4-(prev?24:0);
+      return {...it,related,why,score,prev};
+    }).sort((a,b)=>b.score-a.score || String(b.pub || b.issue || b.checked).localeCompare(String(a.pub || a.issue || a.checked)));
+  }
+  function pickCard(item,idx) {
+    const card=node("article",null,"fd-story");
+    const header=node("div",null,"fd-kicker");
+    header.append(node("b",String(idx+1).padStart(2,"0")),node("span",item.cat),node("small",item.why.join(" · ")));
+    const h=node("h3");
+    const title=node("a",item.title);
+    title.href=item.url; title.target="_blank"; title.rel="noopener noreferrer";
+    h.append(title);
+    const [audience,kind,hook]=angle(item);
+    const details=node("details",null,"fd-details");
+    details.append(node("summary","选题依据与原文"),node("p",audience+" · "+kind+" · "+(/清单|拆解/.test(kind)?"小红书 / 公众号":"公众号 / 朋友圈")));
+    if (item.summary) details.append(node("p",item.summary));
+    if (item.prev) details.append(node("p","相似草稿《"+item.prev.title+"》 "+item.prev.time+"，建议补充新进展。"));
+    for (const source of [item,...item.related]) {
+      const a=node("a",dateline(source)+(isSearch(source.url)?" · 搜索页":"")+" ↗");
+      a.href=source.url; a.target="_blank"; a.rel="noopener noreferrer";
+      details.append(a);
+    }
+    const actions=node("div",null,"fd-actions");
+    actions.append(fav(item),button("去创作",()=>write(item),"btn small primary"));
+    card.append(header,h,node("p",dateline(item),"fd-muted"),node("p",hook,"fd-hook"),details,actions);
+    return card;
+  }
+  function render() {
+    const box=$("#fd-list");
+    if (!box) return;
+    today=shanghaiTodaySafe();
+    const items=candidates();
+    const select=$("#fd-source"), selected=select.value;
+    const sources=[...new Set(items.map(it=>it.source))].sort();
+    select.replaceChildren(new Option("全部来源",""),...sources.map(name=>new Option(name,name)));
+    select.value=sources.includes(selected)?selected:"";
+    const area=$("#fd-region").value.trim().toLowerCase();
+    const days=Number($("#fd-days").value);
+    const list=rank(items.filter(it=>(!category || it.cat===category) &&
+      (!select.value || it.source===select.value) &&
+      (!area || (it.title+" "+it.summary).toLowerCase().includes(area)) &&
+      (!days || (it.pub && dayAge(it.pub)<days))));
+    const visible=showAll?list:list.slice(0,10);
+    $("#fd-filter").textContent=(area||days||select.value)?"已筛选":"筛选";
+    $("#fd-count").textContent="精选 "+visible.length+" / "+list.length+" 条";
+    if($("#stat-finance")) $("#stat-finance").textContent=String(new Set(items.map(i=>key(i.title))).size);
+    box.replaceChildren(...visible.map(pickCard));
+    if (!visible.length) {
+      const empty=node("div",null,"empty-note");
+      empty.append(node("p",loading ? "正在读取近期个贷日报…" : "当前条件下没有可靠匹配，可换个条件或搜索信贷新闻。"),
+        button("清除筛选",reset),button("信贷搜索",()=>switchTo("search")));
+      box.append(empty);
+    }
+    if (list.length>10) box.append(button(showAll?"收起至前 10 条":"查看其余 "+(list.length-10)+" 条",()=>{
+      showAll=!showAll;render();if(!showAll) $("#fd-tabs").scrollIntoView();
+    }));
+    $("#fd-status").textContent="采集于 "+HOT_UPDATED+" · 优先官方、近期及多来源同题，已有相似草稿的选题后移。";
+    const home=$("#home-hot");
+    const homeList=category || area || days || select.value ? rank(items) : list;
+    if(home && !homeList.length) home.replaceChildren(node("div",loading?"正在读取近期个贷日报…":"暂无匹配的金融选题，请到热点广场搜索。","empty-note"));
+    if (home && homeList.length) {
+      home.replaceChildren(...homeList.slice(0,5).map((it,i)=>{
+        const row=node("div",null,"hh-item");
+        const a=node("a",it.title); a.href=it.url;a.target="_blank";a.rel="noopener noreferrer";
+        const info=node("div",null,"hot-main");info.append(a,node("div",dateline(it),"hh-meta"));
+        row.append(node("span",i+1,"hot-num"),info);return row;
+      }));
+    }
+  }
+  function reset() {
+    $("#fd-region").value="";$("#fd-source").value="";$("#fd-days").value="";
+    $("#fd-cats button").click();
+  }
+  function switchTo(id) {
+    $("#fd-count").hidden=id!=="picks";
+    for(const b of $$("#fd-tabs button")) b.setAttribute("aria-pressed",String(id===b.dataset.target));
+    $("#fd-picks").hidden=id!=="picks";
+    $("#ks-panel").hidden=id!=="search";
+    $("#fd-all").hidden=id!=="all";
+    if(id==="picks") render();
+    if(id==="search") $("#ks-input").focus();
+  }
+  let loading=false;
+  async function daily() {
+    if (currentHotPlatforms().some(p=>p.name==="个贷日报" && !p.stale)) return;
+    loading=true;render();
+    const dates=[0,-1,-2].map(n=>addDaysStr(today,n));
+    const issues=await Promise.allSettled(dates.map(date=>fetchGedaiDay(date)));
+    extra=[];
+    issues.forEach((res,i)=>{
+      const data=res.value;
+      if(!data || data.date!==dates[i] || !Array.isArray(data.items)) return;
+      for(const it of data.items) {
+        if(!it || typeof it.title!=="string" || !classify(it.title) || !link(it.url)) continue;
+        extra.push({title:clean(it.title),cat:classify(it.title),source:clean(it.source)||new URL(it.url).hostname,
+          url:link(it.url),pub:/^\d{4}-\d{2}-\d{2}$/.test(it.dateNote)?it.dateNote:"",issue:data.date,
+          platform:"个贷日报",stale:false,summary:clean(it.summary)});
+      }
+    });
+    loading=false;render();
+    if(!extra.length && issues.some(r=>r.status==="rejected")) $("#fd-status").textContent+=" 日报加载失败，可在个贷日报重试。";
+  }
+  function restoreLinks() {
+    const next={...hotFavs};
+    let changed=false;
+    const matches=new Map();
+    for(const p of currentHotPlatforms(true)){
+      for(const raw of p.items){
+        if(typeof raw!=="object" || !link(raw.u)) continue;
+        const id=p.name+"|"+raw.t;
+        if(!next[id] || link(next[id].url))continue;
+        if(matches.has(id) && matches.get(id)?.url!==link(raw.u))matches.set(id,null);
+        else matches.set(id,itemOf(p,raw));
+      }
+    }
+    for(const [id,value] of matches){
+      if(value){next[id]=value;changed=true;}
+    }
+    if(changed && persistHotFavs(next) && currentView==="mine") renderMine();
+  }
+  function init() {
+    restoreLinks();
+    for(const b of $$("#fd-tabs button")) b.onclick=()=>switchTo(b.dataset.target);
+    for (const name of ["","银行信贷","房贷公积金","征信负债","经营贷","信用卡消费贷","金融政策","金融反诈","监管处罚","助贷行业"]) {
+      const b=button(({"银行信贷":"银行","房贷公积金":"房贷","征信负债":"征信","信用卡消费贷":"信用卡","金融政策":"政策","金融反诈":"反诈","监管处罚":"监管","助贷行业":"助贷"})[name]||name||"全部",()=>{
+        category=name; showAll=false;
+        for(const a of $$("#fd-cats button")) a.setAttribute("aria-pressed",String(a===b));
+        render();
+      },"chip-btn");
+      b.setAttribute("aria-pressed",String(!name));$("#fd-cats").append(b);
+    }
+    for(const id of ["fd-source","fd-days","fd-region"]) $("#"+id).oninput=()=>{showAll=false;render();};
+    $("#fd-reset").onclick=reset;
+    $("#fd-filter").onclick=()=>{
+      const panel=$("#fd-more");panel.hidden=!panel.hidden;
+      $("#fd-filter").setAttribute("aria-expanded",String(!panel.hidden));
+    };
+    render();daily();
+  }
+  return {classify, link, clean, key, write, fav, refreshStars, dateline, similar, reportSimilar, render, init, restoreLinks, angle, itemOf};
+})();

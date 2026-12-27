@@ -200,31 +200,52 @@ def atomic_write_json(path, payload):
             os.unlink(temporary)
 
 
+def article_key(item):
+    return (item["source"], item.get("author",""), re.sub(r"\W+", "", item["title"]), item.get("published_at","")[:10])
+
+
 def enrich_with_baseline(articles, history_path, now):
-    author_history = {}
-    if history_path.exists():
-        try:
-            author_history = json.loads(history_path.read_text(encoding="utf-8"))
-        except (ValueError, OSError):
-            author_history = {}
-
-    for item in articles:
-        acc = item.get("account") or item.get("author") or "未知账号"
-        reads = item.get("read_count")
-        series = author_history.get(acc, [])
-        if isinstance(reads, int) and reads > 0:
-            series = (series + [reads])[-30:]
-            author_history[acc] = series
-        stats = compute_baseline(series)
-        item["history90d"] = series or [stats["baseline"]]
-        item["baseline"] = stats["baseline"]
-        effective_reads = reads if isinstance(reads, int) and reads > 0 else 0
-        item["reads"] = effective_reads
-        item["surgeRatio"] = round(effective_reads / stats["baseline"], 1) if effective_reads > 0 else None
-        item["hotScore"] = round(math.log2(1 + (item["surgeRatio"] or 1)) * 18 + math.log10(1 + effective_reads) * 8, 1)
-        item["snapshotDate"] = now.strftime("%Y-%m-%d")
-
-    atomic_write_json(history_path, author_history)
+    # Keep one observation per hour and one baseline value per distinct article.
+    stamp = int(now.timestamp())
+    try:
+        saved = json.loads(history_path.read_text(encoding="utf-8"))
+        history = {k:v for k,v in saved.items() if v["last"] >= stamp - 90*86400}
+    except (ValueError, TypeError, AttributeError, KeyError, OSError):
+        history = {}
+    def identity(item):
+        return json.dumps(article_key(item), ensure_ascii=False)
+    for it in articles:
+        ident = identity(it)
+        value = it.get("read_count")
+        record = history.get(ident)
+        if it.pop("_observed", False) and isinstance(value,int) and value > 0:
+            record = history.setdefault(ident, {"author":article_key(it)[:2],"samples":[]})
+            samples = [x for x in record["samples"] if stamp-27*3600 <= x[0] and x[0]//3600 != stamp//3600]
+            record.update(last=stamp, reads=value, samples=samples+[[stamp,value]])
+        it["growth24"] = None
+        it["observedAt"] = ""
+        if record:
+            it["read_count"] = record["reads"]
+            last = record["last"]
+            it["observedAt"] = datetime.fromtimestamp(last, CST).strftime("%Y-%m-%d %H:%M")
+            near = [x for x in record["samples"] if 23*3600 <= last-x[0] <= 25*3600]
+            if near and stamp-last <= 2*3600:
+                old = min(near,key=lambda x:abs(last-x[0]-86400))
+                it["growth24"] = record["reads"]-old[1]
+    by_author = {}
+    for ident,row in history.items():
+        by_author.setdefault(tuple(row["author"]),[]).append((row["last"],ident,row["reads"]))
+    for it in articles:
+        ident = identity(it)
+        other = by_author.get(article_key(it)[:2],[]) if it.get("author") else []
+        series = [v for _,key,v in sorted(other,reverse=True) if key != ident][:30]
+        baseline = compute_baseline(series)["baseline"] if series else None
+        reads = it.get("read_count") or 0
+        ratio = round(reads / baseline,1) if reads and baseline else None
+        it.update(history90d=series, baseline=baseline, reads=reads, surgeRatio=ratio,
+                  hotScore=round(math.log2(1+(ratio or 0))*18+math.log10(1+reads)*8,1),
+                  snapshotDate=now.strftime("%Y-%m-%d"))
+    atomic_write_json(history_path,history)
 
 
 def collect(output, now, sleep=True):
@@ -264,6 +285,8 @@ def collect(output, now, sleep=True):
     old_items = old.get("articles", [])
 
     for source in by_source:
+        for it in by_source[source]:
+            it["_observed"] = True
         by_source[source].extend(
             item for item in old_items
             if item.get("source") == source and fresh(item.get("published_at"), now)
@@ -271,8 +294,8 @@ def collect(output, now, sleep=True):
 
     seen = set()
     articles = []
-    for item in sorted(sum(by_source.values(), []), key=lambda x: (x["published_at"], x.get("read_count") or 0), reverse=True):
-        key = (item["source"], re.sub(r"\W+", "", item["title"]))
+    for item in sorted(sum(by_source.values(), []), key=lambda x: (x["published_at"], bool(x.get("_observed")), x.get("read_count") or 0), reverse=True):
+        key = article_key(item)
         if key in seen:
             continue
         seen.add(key)
@@ -282,7 +305,7 @@ def collect(output, now, sleep=True):
         raise RuntimeError("No fresh articles; existing snapshot preserved")
     articles = articles[:200]
 
-    history_path = output.parent / "data" / "author_history.json"
+    history_path = output.parent / "data" / "article_observations_v2.json"
     enrich_with_baseline(articles, history_path, now)
 
     previous_success = old.get("source_last_success", {})

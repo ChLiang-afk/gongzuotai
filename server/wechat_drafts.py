@@ -41,6 +41,7 @@ _token = ""
 _token_until = 0.0
 _token_lock = threading.Lock()
 _login_lock = threading.Lock()
+_editor_lock = threading.Lock()
 _login_failures = {}
 _gpt_token_lock = threading.Lock()
 _v2_slots = threading.BoundedSemaphore(2)
@@ -435,7 +436,54 @@ class Handler(BaseHTTPRequestHandler):
             raise ValueError("请求大小不正确")
         return json.loads(self.rfile.read(length))
 
+    def editor_sync(self, save=False):
+        """One encrypted, versioned archive per workbench admin. No access by GPT tokens."""
+        if not admin_authorized(self.headers.get("Cookie", "")):
+            return self.send_json(401, {"error": "login_required"})
+        if save and (self.headers.get("Origin") != PUBLIC_ORIGIN or
+                     self.headers.get_content_type() != "application/json"):
+            return self.send_json(403, {"error": "invalid_origin_or_type"})
+        path = AUTH_FILE.with_name("editor-sync-v1.json")
+        if save:
+            try:
+                data = self.read_json(MAX_REQUEST)
+                if not isinstance(data, dict) or type(data.get("revision")) is not int:
+                    raise ValueError()
+                for key, low, high in (("iv", 12, 12), ("salt", 16, 16), ("blob", 17, 88000)):
+                    if not isinstance(data.get(key), str) or not low <= len(base64.b64decode(data[key], validate=True)) <= high:
+                        raise ValueError()
+            except (TypeError, ValueError):
+                return self.send_json(400, {"error": "invalid_archive"})
+        try:
+            with _editor_lock:
+                current = json.loads(path.read_text("utf-8")) if path.exists() else {"revision": 0}
+                if not save:
+                    result = current
+                    code = 200
+                elif data["revision"] != current["revision"] or (current["revision"] and current["salt"] != data["salt"]):
+                    result, code = {"error": "archive_changed"}, 409
+                else:
+                    record = {key: data[key] for key in ("iv", "salt", "blob")}
+                    record["revision"] = current["revision"] + 1
+                    tmp = None
+                    try:
+                        with tempfile.NamedTemporaryFile(mode="w", dir=path.parent, delete=False, encoding="utf-8") as fp:
+                            tmp = Path(fp.name)
+                            json.dump(record, fp)
+                            fp.flush()
+                            os.fsync(fp.fileno())
+                        os.replace(tmp, path)
+                    finally:
+                        if tmp is not None:
+                            tmp.unlink(missing_ok=True)
+                    result, code = {"revision": record["revision"]}, 200
+        except (OSError, KeyError, ValueError, TypeError):
+            return self.send_json(503, {"error": "archive_unavailable"})
+        return self.send_json(code, result)
+
     def do_GET(self):
+        if self.path == "/editor-sync":
+            return self.editor_sync()
         if self.path == "/gpt/v2/accounts":
             if not admin_authorized(self.headers.get("Cookie", "")):
                 return self.send_json(401, {"error": "login_required"})
@@ -464,6 +512,8 @@ class Handler(BaseHTTPRequestHandler):
         self.send_json(200, result)
 
     def do_POST(self):
+        if self.path == "/editor-sync":
+            return self.editor_sync(save=True)
         if self.path.startswith("/gpt/v2/"):
             return self.handle_v2()
         if self.path == "/gpt/v1/drafts":
