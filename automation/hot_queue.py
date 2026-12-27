@@ -221,7 +221,8 @@ if __name__ == "__main__":
     index_text = args.index.read_text(encoding="utf-8")
     snapshot = {}  # Historical popularity snapshots are not evidence for credit policy.
     rows = list(hot_items(index_text, now, supplement=True))
-    from credit_index import refresh as refresh_index
+    from credit_index import refresh as refresh_index, refresh_lpr
+    refresh_lpr(args.output.with_name("lpr.json"), now, write_atomic)
     index = refresh_index(args.output.with_name("credit-index.json"), now, write_atomic, rows)
     trusted = [dict(hot_title=x["title"], platform=x["tier"], source=x["source"], rank=i,
                     published_at=x["pub"], issue="", search_url=x["url"], summary="")

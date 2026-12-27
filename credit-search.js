@@ -117,10 +117,57 @@ const CreditSearch=(()=>{
       return archive;
     }catch{return null;}finally{clearTimeout(timer);}
   }
+  const lprUrl="https://www.boc.cn/fimarkets/lilv/fd32/201310/t20131031_2591219.html";
+  const wantsQuote=q=>!q||/lpr|贷款市场报价利率/i.test(q.normalize("NFKC"));
+  let quote=null,lastQuote=0,pendingQuote;
+  function showQuote(){
+    const card=$("#lpr-card");
+    card.hidden=!wantsQuote($("#ks-input").value.trim());
+    if(card.hidden)return;
+    const source=makeOrigLink(lprUrl);
+    source.textContent="中国银行原文 ↗";source.className="";
+    if(!quote){
+      card.replaceChildren(element("strong","","LPR 报价暂不可用 "),source);
+      return;
+    }
+    const {pub,one,five,checked}=quote;
+    const head=element("header",""),rates=element("div","rates"),foot=element("footer","");
+    head.append(element("strong","","LPR 报价"),element("span","",pub+" 发布"));
+    for(const [name,value] of [["1年期",one],["5年期以上",five]]){
+      const col=element("div","",name);
+      col.append(element("b","",value));rates.append(col);
+    }
+    const info={title:"贷款市场报价利率（LPR）",source:"中国银行",pub,url:lprUrl,
+      summary:pub+" 报价：1年期 "+one+"，5年期以上 "+five+"。"};
+    foot.append(source,button("写作助手",()=>Finance.write(info)));
+    card.replaceChildren(head,rates,foot);
+    if(!checked||Date.now()-Date.parse(checked.replace(" ","T")+":00+08:00")>2*3600000)
+      card.append(element("small","","上次保存的报价，最新数据请查原文。"));
+  }
+  async function refreshQuote(){
+    if(quote && Date.now()-lastQuote<300000){showQuote();return;}
+    if(pendingQuote)return pendingQuote;
+    pendingQuote=(async()=>{
+      const ctrl=new AbortController(),timer=setTimeout(()=>ctrl.abort(),5000);
+      try{
+        const res=await fetch("lpr.json",{cache:"no-store",signal:ctrl.signal});
+        if(!res.ok)throw Error();
+        const v=await res.json();
+        if(v.url!==lprUrl || !/^\d{4}-\d\d-\d\d$/.test(v.pub) ||
+           ![v.one,v.five].every(x=>/^\d{1,2}\.\d{2}%$/.test(x)) || (quote && v.pub<quote.pub))throw Error();
+        quote=v;lastQuote=Date.now();
+      }catch{if(quote)quote.checked="";}
+      finally{clearTimeout(timer);pendingQuote=null;showQuote();}
+    })();
+    return pendingQuote;
+  }
   async function search(){
     reset();
     const q=$("#ks-input").value.trim(),seq=version;
     if(q && !Finance.key(q))return $("#ks-input").focus();
+    const pinned=wantsQuote(q);
+    $("#lpr-card").hidden=!pinned;
+    if(pinned)refreshQuote();
     const status=$("#ks-status"),box=$("#ks-results");
     status.textContent="正在查询发布方记录…";
     try{
@@ -128,21 +175,22 @@ const CreditSearch=(()=>{
       const [data,archiveRows]=await Promise.all([load().catch(()=>null),useArchive?dailyLeads():[]]);
       if(seq!==version)return;
       if(!data && !archiveRows?.length)throw Error();
-      const rows=(data?.items||[]).filter(r=>Finance.link(r.url)&&within(r)&&(q?match(r,q):/贷款|房贷|车贷|信贷|信用卡|公积金|征信|助贷|经营贷|LPR|利率|房抵贷|消费贷/i.test(r.title)));
+      const rows=(data?.items||[]).filter(r=>(!pinned||r.url!==lprUrl)&&Finance.link(r.url)&&within(r)&&(q?match(r,q):/贷款|房贷|车贷|信贷|信用卡|公积金|征信|助贷|经营贷|LPR|利率|房抵贷|消费贷/i.test(r.title)));
       rows.sort((a,b)=>Number(b.tier==="官方发布")-Number(a.tier==="官方发布")||(b.pub+b.clock).localeCompare(a.pub+a.clock));
       const results=group(rows,q?Infinity:2);
       const n=results.filter(r=>r.tier==="官方发布").length;
       const range=times[[1,3,7,30].indexOf(days)];
-      const leads=group((archiveRows||[]).filter(r=>within(r)&&Finance.link(r.url)&&!Finance.isSearch(r.url)&&
+      const leads=group((archiveRows||[]).filter(r=>(!pinned||r.url!==lprUrl)&&within(r)&&Finance.link(r.url)&&!Finance.isSearch(r.url)&&
         match({...r,source:""},q)&&!rows.some(x=>x.url===r.url || Finance.key(x.title)===Finance.key(r.title)))
         .sort((a,b)=>b.pub.localeCompare(a.pub)),Infinity);
       const direct=[],mentions=[];
       for(const r of leads)(match({title:r.title,source:""},q)?direct:mentions).push(r);
       status.textContent=(q?"":"近期信贷资讯 · ")+range+" · "+(data?("官方发布 "+n+" 条"+(results.length>n?" · 媒体报道 "+(results.length-n)+" 条":"")):"发布方数据暂不可用")+
         (leads.length?" · 日报线索 "+leads.length+" 条":"");
+      if(pinned&&q)status.textContent=range+" · 其他相关资讯 "+(results.length+leads.length)+" 条";
       if(days===1)status.append(element("div","credit-note","仅含明确标注发布时间的记录。"));
       if(!archiveRows)status.append(element("div","credit-note","日报线索暂时无法加载。"));
-      if(!results.length&&!leads.length)status.append(element("div","credit-note","当前收录范围内未找到匹配，试试其他关键词或日期。"));
+      if(!pinned&&!results.length&&!leads.length)status.append(element("div","credit-note","当前收录范围内未找到匹配，试试其他关键词或日期。"));
       display(box,results);
       if(leads.length){
         box.append(element("p","credit-note","以下日期取自个贷日报，原文及日期待核实。"));
@@ -152,7 +200,7 @@ const CreditSearch=(()=>{
           display(box,items);
         }
       }
-      if(!n && days<30)box.append(button("查看近30天",()=>choose(30)));
+      if(!n && days<30 && !(pinned&&q&&leads.length))box.append(button("查看近30天",()=>choose(30)));
     }catch{if(seq===version)status.textContent="发布方数据暂不可用，请稍后重试或直接查阅官网。";}
     if(seq===version)$("#ks-extend").hidden=!q;
   }
@@ -193,7 +241,16 @@ const CreditSearch=(()=>{
       $("#ks-chips").append(button(key,()=>{$("#ks-input").value=key;search();}));
     }
     for(const [label,url] of portals){const a=makeOrigLink(url);a.textContent=label+" ↗";$("#ks-links").append(a);}
-    $("#ks-input").oninput=()=>$("#ks-input").value.trim()?reset():search();
+    $("#ks-input").oninput=()=>{
+      const q=$("#ks-input").value.trim();
+      $("#lpr-card").hidden=!wantsQuote(q);
+      if(q)reset();else search();
+    };
+    const updateQuote=()=>{
+      if(!document.hidden&&$("#ks-panel").getClientRects().length&&wantsQuote($("#ks-input").value.trim()))refreshQuote();
+    };
+    document.addEventListener("visibilitychange",updateQuote);
+    setInterval(updateQuote,300000);
     document.querySelector('[data-target="search"]').addEventListener("click",search);
     $("#ks-input").onkeydown=e=>{if(e.key==="Enter"&&!e.isComposing){e.preventDefault();e.currentTarget.blur();search();}};
     $("#ks-btn").onclick=search;$("#ks-extend").onclick=extend;

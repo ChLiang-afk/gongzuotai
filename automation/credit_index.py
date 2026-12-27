@@ -72,6 +72,49 @@ def load_index(path):
         return {}
 
 
+LPR_URL = "https://www.boc.cn/fimarkets/lilv/fd32/201310/t20131031_2591219.html"
+
+
+def parse_lpr(html, today):
+    doc = BeautifulSoup(html, "html.parser")
+    for table in doc.select("table"):
+        rows = table.select("tr")
+        if not rows:
+            continue
+        header = [cell.get_text(strip=True) for cell in rows[0].select("th,td")]
+        if header != ["LPR报价", "1年期", "5年期以上"]:
+            continue
+        for row in rows[1:]:
+            fields = [cell.get_text(strip=True) for cell in row.select("td")]
+            if len(fields)!=3:
+                continue
+            stamp, one, five = fields
+            if not re.fullmatch(r"20[0-9]{2}-[0-9]{2}-[0-9]{2}", stamp):
+                continue
+            if datetime.strptime(stamp,"%Y-%m-%d").date()>today:
+                continue
+            if not all(re.fullmatch(r"[0-9]{1,2}[.][0-9]{2}%", x) and float(x[:-1])>0 for x in (one,five)):
+                raise ValueError("Incomplete LPR quote")
+            return dict(pub=stamp,one=one,five=five,url=LPR_URL)
+    raise ValueError("LPR table unavailable")
+
+
+def refresh_lpr(path, now, write):
+    old = load_index(path)
+    try:
+        response = requests.get(LPR_URL, timeout=(4,8), allow_redirects=False)
+        response.raise_for_status()
+        quote = parse_lpr(response.content.decode("utf-8"), now.date())
+        if quote["pub"] < old.get("pub",""):
+            raise ValueError("Older LPR quote")
+        quote["checked"] = now.strftime("%Y-%m-%d %H:%M")
+        write(path,quote)
+        return quote
+    except (ValueError, requests.RequestException, OSError) as exc:
+        print("Kept previous LPR quote:",type(exc).__name__)
+        return old
+
+
 ARCHIVE_HOSTS={
     "finance.sina.cn":"新浪财经","finance.sina.com.cn":"新浪财经","news.sina.com.cn":"新浪新闻",
     "finance.ifeng.com":"凤凰财经","gs.ifeng.com":"凤凰网甘肃","liaon.ifeng.com":"凤凰网辽宁",
