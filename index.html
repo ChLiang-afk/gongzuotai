@@ -582,7 +582,7 @@
         .gd-list { padding: 4px 14px 10px; }
       }
     </style>
-    <link rel="stylesheet" href="finance.css?v=20261228r">
+    <link rel="stylesheet" href="finance.css?v=20261228s">
     <link rel="stylesheet" href="category-strip.css?v=20261227k">
     <script defer src="category-strip.js?v=20261227k"></script>
   </head>
@@ -598,6 +598,7 @@
             <div class="brand-name">创作工作台</div>
             <div class="brand-sub">居间好帮手</div>
           </div>
+          <a class="tools-return" href="https://fcm.jjhbsai.com/#/h5" hidden>← 返回主站</a>
         </div>
         <nav class="mobile-nav" id="mobile-nav" aria-label="工具导航"></nav>
       </div>
@@ -613,6 +614,7 @@
             <div class="brand-sub">居间好帮手</div>
           </div>
         </div>
+        <a class="tools-return" href="https://fcm.jjhbsai.com/#/h5" hidden>← 返回主站</a>
         <nav class="nav" id="side-nav" aria-label="工具导航"></nav>
         <div class="side-actions">
           <button class="side-quick" id="btn-quick" type="button">抽个选题</button>
@@ -622,6 +624,11 @@
         </div>
       </aside>
 
+      <script>
+        if (new URLSearchParams(location.search).get("from") === "fcm") {
+          document.querySelectorAll(".tools-return").forEach(link => link.hidden = false);
+        }
+      </script>
       <main class="main">
         <!-- ===== AI 写作助手 ===== -->
         <section class="panel-view" id="view-write">

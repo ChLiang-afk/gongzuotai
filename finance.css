@@ -357,3 +357,8 @@ body :is(button,a,summary):focus-visible {outline:2px solid var(--accent);outlin
   body .layout {grid-template-columns:200px minmax(0,1fr);gap:18px;padding-inline:18px}
   #flash-sources button {padding-inline:7px}
 }
+
+.tools-return:not([hidden]) {display:flex;align-items:center;min-height:40px;font-size:14px;color:var(--accent);text-decoration:none}
+.tools-return:hover {text-decoration:underline}
+.mobile-bar .tools-return {margin:-6px 0 -6px auto;padding:0 4px}
+.sidebar .tools-return {padding:0 10px}
