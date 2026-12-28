@@ -582,7 +582,7 @@
         .gd-list { padding: 4px 14px 10px; }
       }
     </style>
-    <link rel="stylesheet" href="finance.css?v=20261228s">
+    <link rel="stylesheet" href="finance.css?v=20261229a">
     <link rel="stylesheet" href="category-strip.css?v=20261227k">
     <script defer src="category-strip.js?v=20261227k"></script>
   </head>
@@ -598,6 +598,7 @@
             <div class="brand-name">创作工作台</div>
             <div class="brand-sub">居间好帮手</div>
           </div>
+          <button type="button" id="deskSwitch" hidden>去写作</button>
           <a class="tools-return" href="https://fcm.jjhbsai.com/#/h5" hidden>← 返回主站</a>
         </div>
         <nav class="mobile-nav" id="mobile-nav" aria-label="工具导航"></nav>
@@ -822,6 +823,22 @@ var SIDE_NAV = [
 { id: "mine", label: "我的草稿与收藏", icon: "draft" }
 ];
 var currentView = "flash";
+const inMainSite = parent !== window && new URLSearchParams(location.search).get("from")==="main";
+let lastBrowse="flash", browseTop=0, directWrite=false;
+if(inMainSite){
+  document.documentElement.classList.add("main-site");
+  const switcher=document.getElementById("deskSwitch");
+  switcher.hidden=false;
+  switcher.onclick=()=>{
+    if(directWrite && ["write","titles"].includes(currentView)) history.back();
+    else gotoView(["write","titles"].includes(currentView)?lastBrowse:"write");
+  };
+  window.addEventListener("message",e=>{
+    if(e.source!==parent || e.origin!=="https://fcm.jjhbsai.com" || e.data!=="create-resume") return;
+    directWrite=false;
+    if(currentView==="flash" && scrollY<10) NewsFlash.enter();
+  });
+}
 var ownerView = !!document.querySelector("#view-mine");
 function buildNav() {
 var side = $("#side-nav"), html = "";
@@ -869,19 +886,30 @@ if (!ownerView && ["mine","typeset","import","owner"].includes(id)) {
 if (id==="flash" || id==="hot") NewsFlash.enter();
 if (id === "plaza") { TopicDesk.select("今日推荐"); id = "topics"; }
 if (!Object.prototype.hasOwnProperty.call(BNAV_BY_VIEW, id)) id = "flash";
-if(!fromLocation && currentView!==id)history.pushState(null,"","#"+id);
+const editing = id==="write" || id==="titles";
+const wasEditing = currentView==="write" || currentView==="titles";
+const restoreBrowse = inMainSite && wasEditing && id===lastBrowse;
+if(inMainSite){
+  if(editing && !wasEditing){ lastBrowse=currentView; browseTop=scrollY; directWrite=!fromLocation; }
+  if(!editing) directWrite=false;
+  $("#deskSwitch").textContent=editing?"← 返回选题":"去写作";
+}
+if(!fromLocation && currentView!==id){
+  if(inMainSite && !(editing && !wasEditing)) history.replaceState(null,"","#"+id);
+  else history.pushState(null,"","#"+id);
+}
 currentView = id;
 $$(".panel-view").forEach(function (v) { v.classList.toggle("show", v.id === "view-" + id);});
 markNav();
-if (id === "topics") TopicDesk.enter();
-if(id==="hot"){renderHot();Finance.render();}
+if (!restoreBrowse && id === "topics") TopicDesk.enter();
+if(!restoreBrowse && id==="hot"){renderHot();Finance.render();}
 if (id === "mine" && typeof renderMine === "function") renderMine();
 if (id === "import") {
   var frame = $("#wechat-import-frame");
   if (!frame.getAttribute("src")) frame.src = frame.dataset.src;
   else frame.contentWindow.postMessage({ type: "workbench-import-active" }, location.origin);
 }
-window.scrollTo({top:0,behavior:"instant"});
+window.scrollTo({top:restoreBrowse?browseTop:0,behavior:"instant"});
 }
 /* 全局点击委托兜底：胶囊/底部导航的点击落到图标或文字子元素上也能触发切换，
    且不依赖单颗按钮各自绑定的监听是否还在。 */
@@ -3455,6 +3483,7 @@ TopicDesk.init();
 Finance.init();
 var initView = (location.hash || "").replace(/^#/, "");
 gotoView(initView || (ownerView?"mine":"flash"),true);
+if(inMainSite) parent.postMessage("create-ready","https://fcm.jjhbsai.com");
 window.addEventListener("hashchange",()=>gotoView(location.hash.slice(1)||(ownerView?"mine":"flash"),true));
 
       (function localHotFeed(){

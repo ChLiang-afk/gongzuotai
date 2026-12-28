@@ -362,3 +362,9 @@ body :is(button,a,summary):focus-visible {outline:2px solid var(--accent);outlin
 .tools-return:hover {text-decoration:underline}
 .mobile-bar .tools-return {margin:-6px 0 -6px auto;padding:0 4px}
 .sidebar .tools-return {padding:0 10px}
+
+.main-site #bottom-nav {display:none!important}
+.main-site body .main {padding-bottom:24px}
+.main-site #toast {bottom:18px}
+#deskSwitch {margin:-6px 0 -6px auto;min-height:40px;padding:0 6px;color:var(--accent);background:none;border:0;font-size:15px;font-weight:600}
+#deskSwitch[hidden] {display:none}
