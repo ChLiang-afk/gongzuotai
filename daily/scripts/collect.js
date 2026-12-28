@@ -12,7 +12,7 @@ const path = require("path");
 const ROOT = path.join(__dirname, "..");
 const DATA_DIR = path.join(ROOT, "data");
 const SEEN_FILE = path.join(DATA_DIR, "seen.json");
-const OUT_FILE = path.join(DATA_DIR, "collected.json");
+const OUT_FILE = path.join(process.env.GZT_STATE_DIR || DATA_DIR, "collected.json");
 
 const MAX_AGE_HOURS = 120; // 5天窗口：兼顾丰富度与时效（远低于1个月底线）
 // 新浪滚动频道：2509=财经全部（高频更新，配合 matchKeywords 本地过滤；抓12页≈600条覆盖48小时）

@@ -3459,63 +3459,31 @@ var initView = (location.hash || "").replace(/^#/, "");
 gotoView(initView || (ownerView?"mine":"flash"),true);
 window.addEventListener("hashchange",()=>gotoView(location.hash.slice(1)||(ownerView?"mine":"flash"),true));
 
-      /* ---------- 打开时从 GitHub 拉最新热点数据（绕过服务器整点拉取与浏览器缓存） ---------- */
-      (function refreshHotFromRemote() {
-        var RAW_URL = "https://raw.githubusercontent.com/ChLiang-afk/gongzuotai/main/index.html";
-        function extractHotData(text) {
-          var mUp = text.match(/var HOT_UPDATED\s*=\s*"([^"]*)"/);
-          if (!mUp) return null;
-          var key = "var HOT_PLATFORMS = ";
-          var start = text.indexOf(key);
-          if (start < 0) return null;
-          var i = text.indexOf("[", start + key.length);
-          if (i < 0) return null;
-          var depth = 0, inStr = false, esc = false, j = i;
-          for (; j < text.length; j++) {
-            var ch = text[j];
-            if (inStr) {
-              if (esc) { esc = false; }
-              else if (ch === "\\") { esc = true; }
-              else if (ch === '"') { inStr = false; }
-            } else {
-              if (ch === '"') { inStr = true; }
-              else if (ch === "[") { depth++; }
-              else if (ch === "]") { depth--; if (depth === 0) { j++; break; } }
-            }
-          }
-          if (depth !== 0) return null;
-          var arr;
-          try { arr = JSON.parse(text.slice(i, j)); } catch (e) { return null; }
-          if (!Array.isArray(arr)) return null;
-          return { platforms: arr, updated: mUp[1] };
-        }
-        function doFetch() {
-          var ctrl = null, timer = null;
-          try {
-            if (window.AbortController) {
-              ctrl = new AbortController();
-              timer = setTimeout(function () { try { ctrl.abort(); } catch (e) {} }, 10000);
-            }
-          } catch (e) {}
-          var opts = { cache: "no-store" };
-          if (ctrl) opts.signal = ctrl.signal;
-          fetch(RAW_URL, opts).then(function (res) {
-            if (!res.ok) return null;
-            return res.text();
-          }).then(function (text) {
-            if (!text) return;
-            var data = extractHotData(text);
-            if (!data) return;
-            if (data.updated <= HOT_UPDATED) return;
-            HOT_PLATFORMS = data.platforms;
-            HOT_UPDATED = data.updated;
-            Finance.restoreLinks();
+      (function localHotFeed(){
+        let busy=false, checked=0;
+        async function refresh(){
+          if(busy || document.hidden || Date.now()-checked<60000)return;
+          busy=true;
+          const ctrl=new AbortController(), timer=setTimeout(()=>ctrl.abort(),9000);
+          try{
+            const res=await fetch("hot-feed.json",{cache:"no-store",signal:ctrl.signal});
+            if(!res.ok)throw Error();
+            const data=await res.json();
+            if(typeof data.updated!=="string" || !Array.isArray(data.platforms) || !data.platforms.length ||
+               !data.platforms.every(p=>p && typeof p.name==="string" && Array.isArray(p.items)))throw Error();
+            checked=Date.now();
+            if(data.updated<=HOT_UPDATED)return;
+            HOT_PLATFORMS=data.platforms;
+            HOT_UPDATED=data.updated;
+            if(ownerView)Finance.restoreLinks();
             renderHot();
             Finance.render();
-          }).catch(function () { /* 使用标注时间的内置数据 */ }).finally(()=>clearTimeout(timer));
+          }catch{ /* Keep the last dated snapshot. */ }
+          finally{clearTimeout(timer);busy=false;}
         }
-        if (document.readyState === "complete") { doFetch(); }
-        else { window.addEventListener("load", doFetch); }
+        refresh();
+        document.addEventListener("visibilitychange",refresh);
+        setInterval(refresh,300000);
       })();
 
 /*OWNER_typeset*/

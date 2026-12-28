@@ -3,6 +3,7 @@ import sys
 import re
 import json
 import argparse
+import tempfile
 from datetime import datetime, timezone, timedelta
 from pathlib import Path
 from urllib.parse import quote_plus, urlsplit
@@ -28,6 +29,21 @@ def usable_snapshot(group, now=None):
         return False
     age = (now or datetime.now(CST)) - updated
     return timedelta(minutes=-5) <= age <= MAX_SNAPSHOT_AGE
+
+def atomic_json(path, payload, mode=0o644):
+    path=Path(path)
+    fd,name=tempfile.mkstemp(dir=path.parent,prefix=".gzt-")
+    try:
+        with os.fdopen(fd,"w",encoding="utf8") as out:
+            json.dump(payload,out,ensure_ascii=False,separators=(",",":"))
+            out.flush()
+            os.fsync(out.fileno())
+        os.chmod(name,mode)
+        os.replace(name,path)
+    finally:
+        if os.path.exists(name):
+            os.unlink(name)
+
 
 class MappingHistoryStore:
     def __init__(self, filepath="data/history_state.json"):
@@ -67,8 +83,7 @@ class MappingHistoryStore:
         self.history.append(state)
         self.history = self.history[-2:]
         os.makedirs(os.path.dirname(self.filepath), exist_ok=True)
-        with open(self.filepath, 'w', encoding='utf-8') as f:
-            json.dump(self.history, f, ensure_ascii=False, indent=2)
+        atomic_json(self.filepath,self.history,0o600)
 
 def load_rules():
     text = (Path(__file__).resolve().parents[1] / "finance-rules.js").read_text("utf-8")
@@ -587,7 +602,9 @@ def update_document(repo_root):
         print(f"Error: {index_path} not found")
         sys.exit(1)
         
-    store = MappingHistoryStore(os.path.join(repo_root, "data", "history_state.json"))
+    output=Path(repo_root)/"hot-feed.json"
+    state_dir=Path(os.environ.get("GZT_STATE_DIR",Path(repo_root)/"data"))
+    store=MappingHistoryStore(str(state_dir/"hot-history.json"))
     # Capture the previous round's timestamp BEFORE save_round() appends
     # the new one; it is what the pinned strip shows when pinned items
     # come from history.
@@ -596,6 +613,11 @@ def update_document(repo_root):
     with open(index_path, 'r', encoding='utf-8') as f:
         html = f.read()
     old_by_name = _load_existing_platforms(html)
+    if output.exists():
+        try:
+            old_by_name={g["name"]:g for g in json.loads(output.read_text("utf8"))["platforms"]}
+        except (OSError,TypeError,ValueError,KeyError):
+            print("Cannot read previous feed, using bundled fallback")
     
     print("Fetching Tunbang...")
     tb_data = fetch_tunbang(old_by_name)
@@ -604,7 +626,7 @@ def update_document(repo_root):
     print("Fetching Finance...")
     pinned, fin_groups, pinned_fresh = fetch_finance(store)
     
-    store.save_round(pinned, fin_groups)
+
 
     now_str = datetime.now(CST).strftime("%Y-%m-%d %H:%M")
     final_fin_groups = []
@@ -630,29 +652,11 @@ def update_document(repo_root):
     
     final_platforms = [group for group in final_fin_groups + tb_data if usable_snapshot(group)]
     
-    start_idx = html.find('var HOT_PLATFORMS')
-    if start_idx == -1:
-        print("Could not find var HOT_PLATFORMS")
-        sys.exit(1)
-        
-    bracket_start = html.find('[', start_idx)
-    end_idx = _find_balanced_json_span(html, bracket_start)
-    
-    if end_idx == -1:
-        print("Could not find balanced JSON span for HOT_PLATFORMS")
-        sys.exit(1)
-        
-    json_str = json.dumps(final_platforms, ensure_ascii=False, indent=2).replace("<", "\\u003c")
-    new_js = "[\n" + json_str[1:-1] + "\n]"
-    html = html[:bracket_start] + new_js + html[end_idx:]
-    
-    pattern = r'(\bHOT_UPDATED\s*=\s*)(["\'])(.*?)\2'
-    html = re.sub(pattern, rf'\g<1>\g<2>{now_str}\g<2>', html)
-    
-    with open(index_path, 'w', encoding='utf-8') as f:
-        f.write(html)
-        
-    print("Successfully updated index.html")
+    if not any(not g.get("stale") for g in tb_data):
+        raise RuntimeError("No live hot lists; previous feed preserved")
+    store.save_round(pinned,fin_groups)
+    atomic_json(output,dict(updated=now_str,platforms=final_platforms))
+    print("Published hot-feed.json",now_str)
     print(f"Tunbang platforms fetched: {len(tb_data)}")
     for d in tb_data:
         items = d.get('items', [])

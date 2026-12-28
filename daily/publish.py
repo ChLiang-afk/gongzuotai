@@ -1,12 +1,11 @@
-"""One archive for the workbench. An existing editorial edition takes priority."""
+"""Daily local digest. Keep all previously published editions intact."""
 import json
+import os
 import re
 import subprocess
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from urllib.parse import urlsplit
-
-import requests
 
 ROOT = Path(__file__).resolve().parent
 CST = timezone(timedelta(hours=8))
@@ -39,6 +38,10 @@ def digest(now, rows, archive):
             continue
         if u.scheme != "https" or not u.hostname or not now-timedelta(hours=72) <= stamp <= now:
             continue
+        if re.search("资本公积|盈余公积|转增股|股份回购|抽奖|股权激励|行情预测|投资策略|股市周报",title):
+            continue
+        if u.username or u.password or u.path in ("","/") or re.search(r"(^|\.)(36kr\.com|toutiao\.com)$",u.hostname):
+            continue
         cat = next((k for k, pattern in TAGS if re.search(pattern, title, re.I)), None)
         if cat:
             items.append(dict(title=title, url=url, source=row.get("source") or u.hostname,
@@ -56,15 +59,11 @@ PUBLIC_HOSTS = {"www.nfra.gov.cn","www.pbc.gov.cn","www.gov.cn","www.pbccrc.org.
 
 
 def official_rows(now):
-    # Reuse the workbench's publisher-dated feed. No media or daily leads.
     try:
-        response=requests.get("https://jjhbsai.com/gongzuotai/credit-index.json",timeout=8,allow_redirects=False)
-        if response.status_code!=200:
-            return []
-        payload=response.json()
+        payload=json.loads((ROOT.parent/"credit-index.json").read_text("utf8"))
         rows=payload.get("items",[]) if isinstance(payload,dict) else []
-    except (ValueError,requests.RequestException) as exc:
-        print("Official supplement unavailable:",type(exc).__name__)
+    except (ValueError,OSError) as exc:
+        print("Local index unavailable:",type(exc).__name__)
         return []
     return eligible(now,rows) if isinstance(rows,list) else []
 
@@ -129,40 +128,26 @@ def publish(now):
     archive = ROOT / "archive"
     issue = str(now.date())
     target = archive / (issue+".json")
-    if target.exists() and json.loads(target.read_text(encoding="utf8")).get("edition") != "digest":
+    if target.exists() or now.hour < 6:
+        print("Existing edition or outside publishing window",issue)
         return
-    if now.hour < 6:
-        return
-    # Optional bridge while the independently published AI edition still exists.
-    data = None
+    rows=official_rows(now)
+    state=Path(os.environ.get("GZT_STATE_DIR",ROOT/"data"))
     try:
-        r = requests.get(f"https://chliang-afk.github.io/gedai-hot/archive/{issue}.json", timeout=8)
-        r.raise_for_status()
-        doc = r.json()
-        if (isinstance(doc, dict) and doc.get("date")==issue and isinstance(doc.get("items"), list)
-                and doc["items"] and all(isinstance(i,dict) and isinstance(i.get("title"),str)
-                    and i["title"].strip() and isinstance(i.get("url"),str)
-                    and re.match(r"^https?://[^/\s]+/",i["url"]) for i in doc["items"])):
-            data = doc
-    except (requests.RequestException, ValueError) as exc:
-        print("Editorial edition unavailable:", type(exc).__name__)
-    if not data:
-        if target.exists() or now.hour < 7:
-            return
-        try:
-            subprocess.run(["node","scripts/collect.js"], cwd=ROOT, check=True, timeout=155)
-            rows = json.loads((ROOT/"data/collected.json").read_text(encoding="utf8"))["items"]
-        except (OSError,subprocess.SubprocessError,ValueError,KeyError) as exc:
-            print("Digest collector unavailable:",type(exc).__name__)
-            rows=[]
-        data = digest(now, official_rows(now)+rows, archive)
-    else:
-        data = supplement(data,now,archive,official_rows(now))
+        subprocess.run(["node","scripts/collect.js"],cwd=ROOT,check=True,timeout=155)
+        collected=json.loads((state/"collected.json").read_text("utf8"))["items"]
+        rows.extend(collected)
+    except (OSError,subprocess.SubprocessError,ValueError,KeyError) as exc:
+        print("Digest collector unavailable:",type(exc).__name__)
+    if not rows:
+        raise RuntimeError("No source data; previous editions preserved")
+    data=digest(now,rows,archive)
     if data["items"]:
-        tmp = target.with_suffix(".tmp")
+        tmp=target.with_suffix(".tmp")
         tmp.write_text(json.dumps(data,ensure_ascii=False),encoding="utf8")
+        tmp.chmod(0o644)
         tmp.replace(target)
-        print(issue, len(data["items"]), data.get("edition","editorial"))
+        print(issue,len(data["items"]),"digest")
     else:
         print("No qualified items; keep most recent edition")
 

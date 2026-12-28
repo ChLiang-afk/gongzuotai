@@ -10,7 +10,7 @@
 - **本地草稿与收藏**：站主登录后通过「我的」集中查看历史记录，数据保存在当前浏览器的 `localStorage`。
 - **公众号草稿箱**：「排版」在工作台内打开图文 ZIP 导入，可选择公众号，预览文章信息及封面，再存入草稿箱。切回「创作」可继续调整写作要求。下方提供传统排版入口，也可直接使用[独立导入页](https://jjhbsai.com/gongzuotai/wechat-import.html)。
 - **自动更新脚本**：
-  - [fetch_hot.py](scripts/fetch_hot.py) & [.github/workflows/hot-refresh.yml](.github/workflows/hot-refresh.yml)：定时刷新 `index.html` 热点广场数据。
+  - [feed_job.sh](scripts/feed_job.sh) 在服务器调用 [fetch_hot.py](scripts/fetch_hot.py)，原子更新同域 hot-feed.json。配置与恢复步骤见 [运行手册](server/feeds.md)。
   - [hot_queue.py](automation/hot_queue.py)：从发布方日期索引生成 `editorial_queue.json`。
 
 ## 金融选题与草稿工具

@@ -8,3 +8,6 @@ data/article_observations_v2.json
 /daily/data/collected.json
 /credit-daily.json
 /lpr.json
+
+/hot-feed.json
+/data/hot-history.json

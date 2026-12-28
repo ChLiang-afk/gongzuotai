@@ -1,0 +1,3 @@
+
+/scripts/feed_job.sh text eol=lf
+/server/gongzuotai-feeds.* text eol=lf

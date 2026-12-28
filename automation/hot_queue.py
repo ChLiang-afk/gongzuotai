@@ -66,7 +66,9 @@ def _find_balanced_span(text, start_idx):
     return -1
 
 
-def hot_items(page, now, supplement=False):
+def read_platforms(page):
+    if page.lstrip().startswith("{"):
+        return json.loads(page)["platforms"]
     start_idx = page.find("var HOT_PLATFORMS")
     if start_idx == -1:
         raise ValueError("HOT_PLATFORMS snapshot not found")
@@ -74,7 +76,11 @@ def hot_items(page, now, supplement=False):
     end_idx = _find_balanced_span(page, bracket_start)
     if end_idx == -1:
         raise ValueError("HOT_PLATFORMS array unbalanced")
-    platforms = json.loads(page[bracket_start:end_idx])
+    return json.loads(page[bracket_start:end_idx])
+
+
+def hot_items(page, now, supplement=False):
+    platforms = read_platforms(page)
     if supplement and not any(g.get("name") == "个贷日报" and usable_snapshot(g, now) for g in platforms):
         daily = daily_finance(now)
         if daily:
@@ -215,7 +221,8 @@ def write_atomic(path, payload):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     root = Path(__file__).resolve().parents[1]
-    parser.add_argument("--index", type=Path, default=root / "index.html")
+    feed = root / "hot-feed.json"
+    parser.add_argument("--index", type=Path, default=feed if feed.exists() else root / "index.html")
     parser.add_argument("--articles", type=Path, default=root / "lowfan.json")
     parser.add_argument("--output", type=Path, default=root / "editorial_queue.json")
     args = parser.parse_args()

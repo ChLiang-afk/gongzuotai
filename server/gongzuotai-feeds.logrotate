@@ -1,0 +1,10 @@
+/var/log/gongzuotai-feeds.log /var/log/gongzuotai-flash.log /var/log/gongzuotai-hot-queue.log /var/log/gongzuotai-sync.log /var/log/gongzuotai-collector.log {
+    daily
+    maxsize 5M
+    rotate 14
+    missingok
+    notifempty
+    compress
+    delaycompress
+    create 0640 root root
+}
