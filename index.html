@@ -582,7 +582,7 @@
         .gd-list { padding: 4px 14px 10px; }
       }
     </style>
-    <link rel="stylesheet" href="finance.css?v=20261228n">
+    <link rel="stylesheet" href="finance.css?v=20261228q">
     <link rel="stylesheet" href="category-strip.css?v=20261227k">
     <script defer src="category-strip.js?v=20261227k"></script>
   </head>
@@ -784,7 +784,7 @@
 <!--OWNER_dialogs-->
 
 <script src="finance-rules.js?v=20261227b"></script>
-<script src="finance.js?v=20261228p"></script>
+<script src="finance.js?v=20261228q"></script>
 <script src="credit-search.js?v=20261228n"></script>
 <script src="flash.js?v=20261228p"></script>
 <script src="topic-ui.js?v=20261228m"></script>
@@ -874,16 +874,7 @@ if (id === "import") {
   if (!frame.getAttribute("src")) frame.src = frame.dataset.src;
   else frame.contentWindow.postMessage({ type: "workbench-import-active" }, location.origin);
 }
-/* 切完直接把新分区滚到眼前：以前是滚回页顶，顶部导航整屏高，
-   用户只看到高亮变色、正文在屏外，看起来就像点不动。 */
-var panel = document.getElementById("view-" + id);
-if ($("#mobile-nav").offsetWidth) {
-document.querySelector(".mobile-bar").scrollIntoView({ block: "start", behavior: "auto" });
-} else if (panel && panel.scrollIntoView) {
-panel.scrollIntoView({ block: "start", behavior: "auto"});
-} else {
-window.scrollTo({ top: 0});
-}
+window.scrollTo({top:0,behavior:"instant"});
 }
 /* 全局点击委托兜底：胶囊/底部导航的点击落到图标或文字子元素上也能触发切换，
    且不依赖单颗按钮各自绑定的监听是否还在。 */

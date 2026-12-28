@@ -257,7 +257,6 @@ const Finance = (() => {
     const title=node("a",item.title);
     title.href=item.url; title.target="_blank"; title.rel="noopener noreferrer";
     h.append(title);
-    const [,,hook]=angle(item);
     const details=node("div",null,"fd-details");
     details.id="pick-source-"+idx;
     details.hidden=true;
@@ -278,7 +277,6 @@ const Finance = (() => {
     toggle.setAttribute("aria-expanded","false");
     actions.append(toggle,button("写作助手",()=>write(item),"btn small primary"));
     card.append(header,h,node("p",dateline(item.pub?{...item,issue:""}:item),"fd-muted"));
-    if(angles[item.cat] || classify(item.title) || /养老理财/.test(item.title)) card.append(node("p",hook,"fd-hook"));
     card.append(actions,details);
     return card;
   }
